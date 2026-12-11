@@ -17,7 +17,10 @@ enum class EHaivenOutgoingChatState : uint8
 	Unconfirmed,
 	/** Accepted and visible to the channel (`allowed` or `warned`). */
 	Accepted,
-	/** Accepted but held for moderation (`pending`, `review_pending`, or a state this build does not know). */
+	/**
+	 * Accepted but held for moderation (`pending`, `review_pending`, or a state this build does not know).
+	 * Not final: a later chat.message.moderated moves it on, through OnOutgoingChatChanged.
+	 */
 	Held,
 	/** Accepted but not shown (`hidden` or `blocked`). */
 	Removed,
@@ -103,10 +106,18 @@ public:
 
 	/**
 	 * A reply from the attached session. A successful chat.send reply is decoded
-	 * as ChatMessageSubmissionV0; one that does not decode leaves the message
+	 * as Haiven::Contracts::V0::ChatMessageSubmission; one that does not decode leaves the message
 	 * Held without a message id, never visible. Any other reply is ignored.
 	 */
 	void HandleReply(const Haiven::FServerFrame& Frame, const std::string& Json);
+
+	/**
+	 * An event from the attached session. A chat.message.moderated event is
+	 * decoded as Haiven::Contracts::V0::ChatMessageModerated and moves the message this player sent
+	 * to the decision's state (Haiven::FChatCore::HandleModerated); one that
+	 * does not decode changes nothing. Any other event is ignored.
+	 */
+	void HandleEvent(const Haiven::FServerFrame& Frame, const std::string& Json);
 
 	/** The attached session's socket closed: unanswered sends become unconfirmed. */
 	void HandleClosed();
@@ -116,6 +127,25 @@ public:
 	 * nothing, only when ChannelId is empty.
 	 */
 	bool Send(const FString& ChannelId, const FString& Content, const TOptional<FString>& ParentMessageId, FHaivenOutgoingChatMessage& OutMessage, FString& OutError);
+
+	/** Sends chat.typing with isTyping true. Typing is best effort and is never resent. */
+	void SendTyping(const FString& ChannelId);
+
+	/**
+	 * Marks ChannelId as the channel this player has open, with
+	 * chat.channel.active: now, or on the next Attach when no session is
+	 * attached (Haiven::FChatCore::SetActiveChannel). The server delivers
+	 * chat.typing only to the users who have a channel open. After a reconnect,
+	 * mark a session channel again once session.resume succeeds, never before.
+	 * Fails, marking nothing, only when ChannelId is empty.
+	 */
+	bool SetActiveChannel(const FString& ChannelId, FString& OutError);
+
+	/** Forgets the mark for ChannelId; it does nothing when another channel is open. */
+	void ClearActiveChannel(const FString& ChannelId);
+
+	/** The channel marked open with SetActiveChannel, or empty for none. */
+	FString GetActiveChannelId() const;
 
 	/** Messages this player sent, oldest first, until Forget. */
 	TArray<FHaivenOutgoingChatMessage> Outbox() const;

@@ -20,37 +20,40 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_ThreeParams(FHaivenRealtimeRequestFailed, con
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenRealtimeRequestReplied, const FHaivenRealtimeReply&, Reply);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenRealtimeRequestSent, const FString&, RequestId);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRealtimeEventInvalid, const FString&, Type, const FString&, Error);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenChatMessageSubmissionV0Replied, const FHaivenRealtimeReply&, Reply, const FHaivenChatMessageSubmissionV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenNotificationV0Replied, const FHaivenRealtimeReply&, Reply, const FHaivenNotificationV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenNotificationListV0Replied, const FHaivenRealtimeReply&, Reply, const TArray<FHaivenNotificationListV0Item>&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenP2pIceServersReplyV0Replied, const FHaivenRealtimeReply&, Reply, const FHaivenP2pIceServersReplyV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenSessionResumeReplyV0Replied, const FHaivenRealtimeReply&, Reply, const FHaivenSessionResumeReplyV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenAccountIdentityLinkFailedV0Received, const FHaivenAccountIdentityLinkFailedV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenAccountIdentityLinkedV0Received, const FHaivenAccountIdentityLinkedV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenAgegateUpdatedV0Received, const FHaivenAgegateUpdatedV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatChannelV0Received, const FHaivenChatChannelV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatCommunityDeletedV0Received, const FHaivenChatCommunityDeletedV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatCommunityMemberV0Received, const FHaivenChatCommunityMemberV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatCommunityUpdateV0Received, const FHaivenChatCommunityUpdateV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatDmV0Received, const FHaivenChatDmV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatMessageV0Received, const FHaivenChatMessageV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatMessageModeratedV0Received, const FHaivenChatMessageModeratedV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatTypingV0Received, const FHaivenChatTypingV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenEntitlementsUpdatedV0Received, const FHaivenEntitlementsUpdatedV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenFriendRemovedV0Received, const FHaivenFriendRemovedV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenFriendRelationshipV0Received, const FHaivenFriendRelationshipV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenFriendRequestV0Received, const FHaivenFriendRequestV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenMotdV0Received, const FHaivenMotdV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenNotificationDeleteV0Received, const FHaivenNotificationDeleteV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenNotificationV0Received, const FHaivenNotificationV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenP2pSignalAckEventV0Received, const FHaivenP2pSignalAckEventV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenP2pSignalReceivedV0Received, const FHaivenP2pSignalReceivedV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenPresenceV0Received, const FHaivenPresenceV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionClosedV0Received, const FHaivenSessionClosedV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionMemberJoinedV0Received, const FHaivenSessionMemberJoinedV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionMemberLeftV0Received, const FHaivenSessionMemberLeftV0&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionUpdatedV0Received, const FHaivenSessionUpdatedV0&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenChatMessageSubmissionReplied, const FHaivenRealtimeReply&, Reply, const FHaivenChatMessageSubmission&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenNotificationReplied, const FHaivenRealtimeReply&, Reply, const FHaivenNotification&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenNotificationListReplied, const FHaivenRealtimeReply&, Reply, const TArray<FHaivenNotificationListItem>&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenP2pIceServersReplyReplied, const FHaivenRealtimeReply&, Reply, const FHaivenP2pIceServersReply&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenSessionResumeReplyReplied, const FHaivenRealtimeReply&, Reply, const FHaivenSessionResumeReply&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenAccountIdentityLinkFailedReceived, const FHaivenAccountIdentityLinkFailed&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenAccountIdentityLinkedReceived, const FHaivenAccountIdentityLinked&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenAgegateUpdatedReceived, const FHaivenAgegateUpdated&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatChannelReceived, const FHaivenChatChannel&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatChannelRemovedReceived, const FHaivenChatChannelRemoved&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatCommunityDeletedReceived, const FHaivenChatCommunityDeleted&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatCommunityMemberReceived, const FHaivenChatCommunityMember&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatCommunityUpdateReceived, const FHaivenChatCommunityUpdate&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatDmReceived, const FHaivenChatDm&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatMessageReceived, const FHaivenChatMessage&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatMessageModeratedReceived, const FHaivenChatMessageModerated&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatMessageReactionReceived, const FHaivenChatMessageReaction&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenChatTypingReceived, const FHaivenChatTyping&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenEntitlementsUpdatedReceived, const FHaivenEntitlementsUpdated&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenFriendRemovedReceived, const FHaivenFriendRemoved&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenFriendRelationshipReceived, const FHaivenFriendRelationship&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenFriendRequestReceived, const FHaivenFriendRequest&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenMotdReceived, const FHaivenMotd&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenNotificationDeleteReceived, const FHaivenNotificationDelete&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenNotificationReceived, const FHaivenNotification&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenP2pSignalAckEventReceived, const FHaivenP2pSignalAckEvent&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenP2pSignalReceivedReceived, const FHaivenP2pSignalReceived&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenPresenceReceived, const FHaivenPresence&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionClosedReceived, const FHaivenSessionClosed&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionMemberJoinedReceived, const FHaivenSessionMemberJoined&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionMemberLeftReceived, const FHaivenSessionMemberLeft&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionUpdatedReceived, const FHaivenSessionUpdated&, Payload);
 
+/** The Blueprint node that sends chat.channel.active. */
 UCLASS()
 class HAIVEN_API UHaivenChatChannelActiveAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -84,6 +87,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends chat.edit. */
 UCLASS()
 class HAIVEN_API UHaivenChatEditAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -91,14 +95,14 @@ class HAIVEN_API UHaivenChatEditAsyncAction : public UBlueprintAsyncActionBase
 
 public:
 	/**
-	 * Sends chat.edit and completes with its ChatMessageSubmissionV0 reply. Failed carries the reply's error code.
+	 * Sends chat.edit and completes with its V0.ChatMessageSubmission reply. Failed carries the reply's error code.
 	 *
 	 * Schema: chat-edit-request/v0
 	 *
-	 * Error codes (open: an unlisted code is still possible): forbidden, internal_error, invalid_payload, message_not_found.
+	 * Error codes (open: an unlisted code is still possible): emoji_not_owned, forbidden, internal_error, invalid_emoji, invalid_payload, message_not_found.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
-	static UHaivenChatEditAsyncAction* RealtimeChatEdit(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatEditRequestV0& Payload);
+	static UHaivenChatEditAsyncAction* RealtimeChatEdit(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatEditRequest& Payload);
 
 	virtual void Activate() override;
 
@@ -106,7 +110,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenChatMessageSubmissionV0Replied Completed;
+	FHaivenChatMessageSubmissionReplied Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenRealtimeRequestFailed Failed;
@@ -120,6 +124,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends chat.send. */
 UCLASS()
 class HAIVEN_API UHaivenChatSendAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -127,14 +132,14 @@ class HAIVEN_API UHaivenChatSendAsyncAction : public UBlueprintAsyncActionBase
 
 public:
 	/**
-	 * Sends chat.send and completes with its ChatMessageSubmissionV0 reply. Failed carries the reply's error code.
+	 * Sends chat.send and completes with its V0.ChatMessageSubmission reply. Failed carries the reply's error code.
 	 *
 	 * Schema: chat-send-request/v0
 	 *
-	 * Error codes (open: an unlisted code is still possible): client_message_id_conflict, client_message_id_invalid, content_required, content_too_long, forbidden, internal_error, invalid_channel_id, invalid_parent_message_id, invalid_payload, not_channel_member.
+	 * Error codes (open: an unlisted code is still possible): client_message_id_conflict, client_message_id_invalid, content_required, content_too_long, emoji_not_owned, forbidden, internal_error, invalid_channel_id, invalid_emoji, invalid_parent_message_id, invalid_payload, not_channel_member.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
-	static UHaivenChatSendAsyncAction* RealtimeChatSend(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatSendRequestV0& Payload);
+	static UHaivenChatSendAsyncAction* RealtimeChatSend(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatSendRequest& Payload);
 
 	virtual void Activate() override;
 
@@ -142,7 +147,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenChatMessageSubmissionV0Replied Completed;
+	FHaivenChatMessageSubmissionReplied Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenRealtimeRequestFailed Failed;
@@ -156,6 +161,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends chat.typing. */
 UCLASS()
 class HAIVEN_API UHaivenChatTypingAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -170,7 +176,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): forbidden, internal_error, invalid_payload, not_channel_member.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
-	static UHaivenChatTypingAsyncAction* RealtimeChatTyping(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatTypingV0& Payload);
+	static UHaivenChatTypingAsyncAction* RealtimeChatTyping(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatTyping& Payload);
 
 	virtual void Activate() override;
 
@@ -189,6 +195,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends notifications.get. */
 UCLASS()
 class HAIVEN_API UHaivenNotificationsGetAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -196,14 +203,14 @@ class HAIVEN_API UHaivenNotificationsGetAsyncAction : public UBlueprintAsyncActi
 
 public:
 	/**
-	 * Sends notifications.get and completes with its NotificationV0 reply. Failed carries the reply's error code.
+	 * Sends notifications.get and completes with its V0.Notification reply. Failed carries the reply's error code.
 	 *
 	 * Schema: notification-get-request/v0
 	 *
 	 * Error codes (open: an unlisted code is still possible): db_failed, internal_error, invalid_payload.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
-	static UHaivenNotificationsGetAsyncAction* RealtimeNotificationsGet(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationGetRequestV0& Payload);
+	static UHaivenNotificationsGetAsyncAction* RealtimeNotificationsGet(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationGetRequest& Payload);
 
 	virtual void Activate() override;
 
@@ -211,7 +218,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenNotificationV0Replied Completed;
+	FHaivenNotificationReplied Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenRealtimeRequestFailed Failed;
@@ -225,6 +232,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends notifications.list. */
 UCLASS()
 class HAIVEN_API UHaivenNotificationsListAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -232,7 +240,7 @@ class HAIVEN_API UHaivenNotificationsListAsyncAction : public UBlueprintAsyncAct
 
 public:
 	/**
-	 * Sends notifications.list and completes with its NotificationListV0 reply. Failed carries the reply's error code.
+	 * Sends notifications.list and completes with its V0.NotificationList reply. Failed carries the reply's error code.
 	 *
 	 * Error codes (open: an unlisted code is still possible): db_failed, internal_error, invalid_payload.
 	 */
@@ -245,7 +253,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenNotificationListV0Replied Completed;
+	FHaivenNotificationListReplied Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenRealtimeRequestFailed Failed;
@@ -259,6 +267,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends notifications.list.unread. */
 UCLASS()
 class HAIVEN_API UHaivenNotificationsListUnreadAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -266,7 +275,7 @@ class HAIVEN_API UHaivenNotificationsListUnreadAsyncAction : public UBlueprintAs
 
 public:
 	/**
-	 * Sends notifications.list.unread and completes with its NotificationListV0 reply. Failed carries the reply's error code.
+	 * Sends notifications.list.unread and completes with its V0.NotificationList reply. Failed carries the reply's error code.
 	 *
 	 * Error codes (open: an unlisted code is still possible): db_failed, internal_error, invalid_payload.
 	 */
@@ -279,7 +288,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenNotificationListV0Replied Completed;
+	FHaivenNotificationListReplied Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenRealtimeRequestFailed Failed;
@@ -293,6 +302,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends notifications.read. */
 UCLASS()
 class HAIVEN_API UHaivenNotificationsReadAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -307,7 +317,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): db_failed, internal_error, invalid_payload.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
-	static UHaivenNotificationsReadAsyncAction* RealtimeNotificationsRead(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationReadRequestV0& Payload);
+	static UHaivenNotificationsReadAsyncAction* RealtimeNotificationsRead(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationReadRequest& Payload);
 
 	virtual void Activate() override;
 
@@ -329,6 +339,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends notifications.update. */
 UCLASS()
 class HAIVEN_API UHaivenNotificationsUpdateAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -336,14 +347,14 @@ class HAIVEN_API UHaivenNotificationsUpdateAsyncAction : public UBlueprintAsyncA
 
 public:
 	/**
-	 * Sends notifications.update and completes with its NotificationV0 reply. Failed carries the reply's error code.
+	 * Sends notifications.update and completes with its V0.Notification reply. Failed carries the reply's error code.
 	 *
 	 * Schema: notification-update-request/v0
 	 *
 	 * Error codes (open: an unlisted code is still possible): db_failed, internal_error, invalid_payload.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
-	static UHaivenNotificationsUpdateAsyncAction* RealtimeNotificationsUpdate(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationUpdateRequestV0& Payload);
+	static UHaivenNotificationsUpdateAsyncAction* RealtimeNotificationsUpdate(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationUpdateRequest& Payload);
 
 	virtual void Activate() override;
 
@@ -351,7 +362,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenNotificationV0Replied Completed;
+	FHaivenNotificationReplied Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenRealtimeRequestFailed Failed;
@@ -365,6 +376,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends p2p.ice.servers. */
 UCLASS()
 class HAIVEN_API UHaivenP2pIceServersAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -372,7 +384,7 @@ class HAIVEN_API UHaivenP2pIceServersAsyncAction : public UBlueprintAsyncActionB
 
 public:
 	/**
-	 * Sends p2p.ice.servers and completes with its P2pIceServersReplyV0 reply. Failed carries the reply's error code.
+	 * Sends p2p.ice.servers and completes with its V0.P2pIceServersReply reply. Failed carries the reply's error code.
 	 *
 	 * Error codes (open: an unlisted code is still possible): internal_error, rate_limited, relay_unavailable, session_not_found.
 	 */
@@ -385,7 +397,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenP2pIceServersReplyV0Replied Completed;
+	FHaivenP2pIceServersReplyReplied Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenRealtimeRequestFailed Failed;
@@ -399,6 +411,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends p2p.signal. */
 UCLASS()
 class HAIVEN_API UHaivenP2pSignalAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -413,7 +426,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): internal_error, invalid_payload, peer_not_in_session, rate_limited, session_not_found.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
-	static UHaivenP2pSignalAsyncAction* RealtimeP2pSignal(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenP2pSignalV0& Payload);
+	static UHaivenP2pSignalAsyncAction* RealtimeP2pSignal(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenP2pSignal& Payload);
 
 	virtual void Activate() override;
 
@@ -435,6 +448,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends p2p.signal.ack. */
 UCLASS()
 class HAIVEN_API UHaivenP2pSignalAckAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -449,7 +463,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): internal_error, invalid_payload, peer_not_in_session, rate_limited, session_not_found.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
-	static UHaivenP2pSignalAckAsyncAction* RealtimeP2pSignalAck(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenP2pSignalAckV0& Payload);
+	static UHaivenP2pSignalAckAsyncAction* RealtimeP2pSignalAck(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenP2pSignalAck& Payload);
 
 	virtual void Activate() override;
 
@@ -471,6 +485,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends session.peer.connected. */
 UCLASS()
 class HAIVEN_API UHaivenSessionPeerConnectedAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -485,7 +500,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): internal_error, invalid_payload, rate_limited, session_not_found.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
-	static UHaivenSessionPeerConnectedAsyncAction* RealtimeSessionPeerConnected(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenSessionPeerConnectedV0& Payload);
+	static UHaivenSessionPeerConnectedAsyncAction* RealtimeSessionPeerConnected(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenSessionPeerConnected& Payload);
 
 	virtual void Activate() override;
 
@@ -507,6 +522,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends session.resume. */
 UCLASS()
 class HAIVEN_API UHaivenSessionResumeAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -514,14 +530,14 @@ class HAIVEN_API UHaivenSessionResumeAsyncAction : public UBlueprintAsyncActionB
 
 public:
 	/**
-	 * Sends session.resume and completes with its SessionResumeReplyV0 reply. Failed carries the reply's error code.
+	 * Sends session.resume and completes with its V0.SessionResumeReply reply. Failed carries the reply's error code.
 	 *
 	 * Schema: session-resume-request/v0
 	 *
 	 * Error codes (open: an unlisted code is still possible): internal_error, invalid_payload, rate_limited, session_not_found.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
-	static UHaivenSessionResumeAsyncAction* RealtimeSessionResume(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenSessionResumeRequestV0& Payload);
+	static UHaivenSessionResumeAsyncAction* RealtimeSessionResume(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenSessionResumeRequest& Payload);
 
 	virtual void Activate() override;
 
@@ -529,7 +545,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenSessionResumeReplyV0Replied Completed;
+	FHaivenSessionResumeReplyReplied Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenRealtimeRequestFailed Failed;
@@ -543,6 +559,7 @@ private:
 	FString RequestId;
 };
 
+/** The Blueprint node that sends ping. */
 UCLASS()
 class HAIVEN_API UHaivenTransportPingAsyncAction : public UBlueprintAsyncActionBase
 {
@@ -602,252 +619,268 @@ public:
 	EHaivenRealtimeEventRoute Route(const FString& Type, const FString& Json);
 
 	/**
-	 * account.identity.link.failed, with its AccountIdentityLinkFailedV0 payload.
+	 * account.identity.link.failed, with its V0.AccountIdentityLinkFailed payload.
 	 *
 	 * Schema: account-identity-link-failed/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenAccountIdentityLinkFailedV0Received OnAccountIdentityLinkFailed;
+	FHaivenAccountIdentityLinkFailedReceived OnAccountIdentityLinkFailed;
 
 	/**
-	 * account.identity.linked, with its AccountIdentityLinkedV0 payload.
+	 * account.identity.linked, with its V0.AccountIdentityLinked payload.
 	 *
 	 * Schema: account-identity-linked/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenAccountIdentityLinkedV0Received OnAccountIdentityLinked;
+	FHaivenAccountIdentityLinkedReceived OnAccountIdentityLinked;
 
 	/**
-	 * agegate.updated, with its AgegateUpdatedV0 payload.
+	 * agegate.updated, with its V0.AgegateUpdated payload.
 	 *
 	 * Schema: agegate-updated/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenAgegateUpdatedV0Received OnAgegateUpdated;
+	FHaivenAgegateUpdatedReceived OnAgegateUpdated;
 
 	/**
-	 * chat.channel, with its ChatChannelV0 payload.
+	 * chat.channel, with its V0.ChatChannel payload.
 	 *
 	 * Schema: chat-channel/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatChannelV0Received OnChatChannel;
+	FHaivenChatChannelReceived OnChatChannel;
 
 	/**
-	 * chat.channel.deleted, with its ChatChannelV0 payload.
+	 * chat.channel.deleted, with its V0.ChatChannel payload.
 	 *
 	 * Schema: chat-channel/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatChannelV0Received OnChatChannelDeleted;
+	FHaivenChatChannelReceived OnChatChannelDeleted;
 
 	/**
-	 * chat.channel.updated, with its ChatChannelV0 payload.
+	 * chat.channel.removed, with its V0.ChatChannelRemoved payload.
+	 *
+	 * Schema: chat-channel-removed/v0
+	 */
+	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
+	FHaivenChatChannelRemovedReceived OnChatChannelRemoved;
+
+	/**
+	 * chat.channel.updated, with its V0.ChatChannel payload.
 	 *
 	 * Schema: chat-channel/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatChannelV0Received OnChatChannelUpdated;
+	FHaivenChatChannelReceived OnChatChannelUpdated;
 
 	/**
-	 * chat.community.deleted, with its ChatCommunityDeletedV0 payload.
+	 * chat.community.deleted, with its V0.ChatCommunityDeleted payload.
 	 *
 	 * Schema: chat-community-deleted/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatCommunityDeletedV0Received OnChatCommunityDeleted;
+	FHaivenChatCommunityDeletedReceived OnChatCommunityDeleted;
 
 	/**
-	 * chat.community.member.joined, with its ChatCommunityMemberV0 payload.
+	 * chat.community.member.joined, with its V0.ChatCommunityMember payload.
 	 *
 	 * Schema: chat-community-member/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatCommunityMemberV0Received OnChatCommunityMemberJoined;
+	FHaivenChatCommunityMemberReceived OnChatCommunityMemberJoined;
 
 	/**
-	 * chat.community.member.left, with its ChatCommunityMemberV0 payload.
+	 * chat.community.member.left, with its V0.ChatCommunityMember payload.
 	 *
 	 * Schema: chat-community-member/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatCommunityMemberV0Received OnChatCommunityMemberLeft;
+	FHaivenChatCommunityMemberReceived OnChatCommunityMemberLeft;
 
 	/**
-	 * chat.community.updated, with its ChatCommunityUpdateV0 payload.
+	 * chat.community.updated, with its V0.ChatCommunityUpdate payload.
 	 *
 	 * Schema: chat-community-update/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatCommunityUpdateV0Received OnChatCommunityUpdated;
+	FHaivenChatCommunityUpdateReceived OnChatCommunityUpdated;
 
 	/**
-	 * chat.dm.left, with its ChatDmV0 payload.
+	 * chat.dm.left, with its V0.ChatDm payload.
 	 *
 	 * Schema: chat-dm/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatDmV0Received OnChatDmLeft;
+	FHaivenChatDmReceived OnChatDmLeft;
 
 	/**
-	 * chat.dm.new, with its ChatDmV0 payload.
+	 * chat.dm.new, with its V0.ChatDm payload.
 	 *
 	 * Schema: chat-dm/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatDmV0Received OnChatDmNew;
+	FHaivenChatDmReceived OnChatDmNew;
 
 	/**
-	 * chat.message, with its ChatMessageV0 payload.
+	 * chat.message, with its V0.ChatMessage payload.
 	 *
 	 * Schema: chat-message/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatMessageV0Received OnChatMessage;
+	FHaivenChatMessageReceived OnChatMessage;
 
 	/**
-	 * chat.message.deleted, with its ChatMessageV0 payload.
+	 * chat.message.deleted, with its V0.ChatMessage payload.
 	 *
 	 * Schema: chat-message/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatMessageV0Received OnChatMessageDeleted;
+	FHaivenChatMessageReceived OnChatMessageDeleted;
 
 	/**
-	 * chat.message.moderated, with its ChatMessageModeratedV0 payload.
+	 * chat.message.moderated, with its V0.ChatMessageModerated payload.
 	 *
 	 * Schema: chat-message-moderated/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatMessageModeratedV0Received OnChatMessageModerated;
+	FHaivenChatMessageModeratedReceived OnChatMessageModerated;
 
 	/**
-	 * chat.message.updated, with its ChatMessageV0 payload.
+	 * chat.message.reaction, with its V0.ChatMessageReaction payload.
+	 *
+	 * Schema: chat-message-reaction/v0
+	 */
+	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
+	FHaivenChatMessageReactionReceived OnChatMessageReaction;
+
+	/**
+	 * chat.message.updated, with its V0.ChatMessage payload.
 	 *
 	 * Schema: chat-message/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatMessageV0Received OnChatMessageUpdated;
+	FHaivenChatMessageReceived OnChatMessageUpdated;
 
 	/**
-	 * chat.typing, with its ChatTypingV0 payload.
+	 * chat.typing, with its V0.ChatTyping payload.
 	 *
 	 * Schema: chat-typing/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenChatTypingV0Received OnChatTyping;
+	FHaivenChatTypingReceived OnChatTyping;
 
 	/**
-	 * entitlements.updated, with its EntitlementsUpdatedV0 payload.
+	 * entitlements.updated, with its V0.EntitlementsUpdated payload.
 	 *
 	 * Schema: entitlements-updated/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenEntitlementsUpdatedV0Received OnEntitlementsUpdated;
+	FHaivenEntitlementsUpdatedReceived OnEntitlementsUpdated;
 
 	/**
-	 * friends.removed, with its FriendRemovedV0 payload.
+	 * friends.removed, with its V0.FriendRemoved payload.
 	 *
 	 * Schema: friend-removed/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenFriendRemovedV0Received OnFriendsRemoved;
+	FHaivenFriendRemovedReceived OnFriendsRemoved;
 
 	/**
-	 * friends.request.accepted, with its FriendRelationshipV0 payload.
+	 * friends.request.accepted, with its V0.FriendRelationship payload.
 	 *
 	 * Schema: friend-relationship/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenFriendRelationshipV0Received OnFriendsRequestAccepted;
+	FHaivenFriendRelationshipReceived OnFriendsRequestAccepted;
 
 	/**
-	 * friends.request.new, with its FriendRequestV0 payload.
+	 * friends.request.new, with its V0.FriendRequest payload.
 	 *
 	 * Schema: friend-request/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenFriendRequestV0Received OnFriendsRequestNew;
+	FHaivenFriendRequestReceived OnFriendsRequestNew;
 
 	/**
-	 * motd, with its MotdV0 payload.
+	 * motd, with its V0.Motd payload.
 	 *
 	 * Schema: motd/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenMotdV0Received OnMotd;
+	FHaivenMotdReceived OnMotd;
 
 	/**
-	 * notifications.delete, with its NotificationDeleteV0 payload.
+	 * notifications.delete, with its V0.NotificationDelete payload.
 	 *
 	 * Schema: notification-delete/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenNotificationDeleteV0Received OnNotificationsDelete;
+	FHaivenNotificationDeleteReceived OnNotificationsDelete;
 
 	/**
-	 * notifications.new, with its NotificationV0 payload.
+	 * notifications.new, with its V0.Notification payload.
 	 *
 	 * Schema: notification/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenNotificationV0Received OnNotificationsNew;
+	FHaivenNotificationReceived OnNotificationsNew;
 
 	/**
-	 * p2p.signal.ack, with its P2pSignalAckEventV0 payload.
+	 * p2p.signal.ack, with its V0.P2pSignalAckEvent payload.
 	 *
 	 * Schema: p2p-signal-ack-event/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenP2pSignalAckEventV0Received OnP2pSignalAck;
+	FHaivenP2pSignalAckEventReceived OnP2pSignalAck;
 
 	/**
-	 * p2p.signal.received, with its P2pSignalReceivedV0 payload.
+	 * p2p.signal.received, with its V0.P2pSignalReceived payload.
 	 *
 	 * Schema: p2p-signal-received/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenP2pSignalReceivedV0Received OnP2pSignalReceived;
+	FHaivenP2pSignalReceivedReceived OnP2pSignalReceived;
 
 	/**
-	 * presence.updated, with its PresenceV0 payload.
+	 * presence.updated, with its V0.Presence payload.
 	 *
 	 * Schema: presence/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenPresenceV0Received OnPresenceUpdated;
+	FHaivenPresenceReceived OnPresenceUpdated;
 
 	/**
-	 * session.closed, with its SessionClosedV0 payload.
+	 * session.closed, with its V0.SessionClosed payload.
 	 *
 	 * Schema: session-closed/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenSessionClosedV0Received OnSessionClosed;
+	FHaivenSessionClosedReceived OnSessionClosed;
 
 	/**
-	 * session.member.joined, with its SessionMemberJoinedV0 payload.
+	 * session.member.joined, with its V0.SessionMemberJoined payload.
 	 *
 	 * Schema: session-member-joined/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenSessionMemberJoinedV0Received OnSessionMemberJoined;
+	FHaivenSessionMemberJoinedReceived OnSessionMemberJoined;
 
 	/**
-	 * session.member.left, with its SessionMemberLeftV0 payload.
+	 * session.member.left, with its V0.SessionMemberLeft payload.
 	 *
 	 * Schema: session-member-left/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenSessionMemberLeftV0Received OnSessionMemberLeft;
+	FHaivenSessionMemberLeftReceived OnSessionMemberLeft;
 
 	/**
-	 * session.updated, with its SessionUpdatedV0 payload.
+	 * session.updated, with its V0.SessionUpdated payload.
 	 *
 	 * Schema: session-updated/v0
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
-	FHaivenSessionUpdatedV0Received OnSessionUpdated;
+	FHaivenSessionUpdatedReceived OnSessionUpdated;
 
 	/** A known event whose payload did not match its contract, with the reason. */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")

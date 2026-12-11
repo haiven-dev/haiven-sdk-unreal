@@ -105,7 +105,7 @@ void UHaivenChatChannelActiveAsyncAction::Finish(const FHaivenRealtimeReply& Rep
 	(void)Reply;
 }
 
-UHaivenChatEditAsyncAction* UHaivenChatEditAsyncAction::RealtimeChatEdit(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatEditRequestV0& Payload)
+UHaivenChatEditAsyncAction* UHaivenChatEditAsyncAction::RealtimeChatEdit(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatEditRequest& Payload)
 {
 	UHaivenChatEditAsyncAction* Action = NewObject<UHaivenChatEditAsyncAction>();
 	Action->Owner = Subsystem;
@@ -138,9 +138,9 @@ void UHaivenChatEditAsyncAction::Finish(const FHaivenRealtimeReply& Reply)
 		SetReadyToDestroy();
 		return;
 	}
-	Haiven::ChatMessageSubmissionV0 Parsed;
+	Haiven::Contracts::V0::ChatMessageSubmission Parsed;
 	FString Error;
-	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerReplyV0>(Reply.Json, Parsed, Error))
+	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerReply>(Reply.Json, Parsed, Error))
 	{
 		FHaivenRealtimeReply Unreadable = Reply;
 		Unreadable.bSucceeded = false;
@@ -153,7 +153,7 @@ void UHaivenChatEditAsyncAction::Finish(const FHaivenRealtimeReply& Reply)
 	SetReadyToDestroy();
 }
 
-UHaivenChatSendAsyncAction* UHaivenChatSendAsyncAction::RealtimeChatSend(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatSendRequestV0& Payload)
+UHaivenChatSendAsyncAction* UHaivenChatSendAsyncAction::RealtimeChatSend(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatSendRequest& Payload)
 {
 	UHaivenChatSendAsyncAction* Action = NewObject<UHaivenChatSendAsyncAction>();
 	Action->Owner = Subsystem;
@@ -186,9 +186,9 @@ void UHaivenChatSendAsyncAction::Finish(const FHaivenRealtimeReply& Reply)
 		SetReadyToDestroy();
 		return;
 	}
-	Haiven::ChatMessageSubmissionV0 Parsed;
+	Haiven::Contracts::V0::ChatMessageSubmission Parsed;
 	FString Error;
-	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerReplyV0>(Reply.Json, Parsed, Error))
+	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerReply>(Reply.Json, Parsed, Error))
 	{
 		FHaivenRealtimeReply Unreadable = Reply;
 		Unreadable.bSucceeded = false;
@@ -201,7 +201,7 @@ void UHaivenChatSendAsyncAction::Finish(const FHaivenRealtimeReply& Reply)
 	SetReadyToDestroy();
 }
 
-UHaivenChatTypingAsyncAction* UHaivenChatTypingAsyncAction::RealtimeChatTyping(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatTypingV0& Payload)
+UHaivenChatTypingAsyncAction* UHaivenChatTypingAsyncAction::RealtimeChatTyping(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatTyping& Payload)
 {
 	UHaivenChatTypingAsyncAction* Action = NewObject<UHaivenChatTypingAsyncAction>();
 	Action->Owner = Subsystem;
@@ -236,7 +236,7 @@ void UHaivenChatTypingAsyncAction::Finish(const FHaivenRealtimeReply& Reply)
 	(void)Reply;
 }
 
-UHaivenNotificationsGetAsyncAction* UHaivenNotificationsGetAsyncAction::RealtimeNotificationsGet(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationGetRequestV0& Payload)
+UHaivenNotificationsGetAsyncAction* UHaivenNotificationsGetAsyncAction::RealtimeNotificationsGet(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationGetRequest& Payload)
 {
 	UHaivenNotificationsGetAsyncAction* Action = NewObject<UHaivenNotificationsGetAsyncAction>();
 	Action->Owner = Subsystem;
@@ -269,9 +269,9 @@ void UHaivenNotificationsGetAsyncAction::Finish(const FHaivenRealtimeReply& Repl
 		SetReadyToDestroy();
 		return;
 	}
-	Haiven::NotificationV0 Parsed;
+	Haiven::Contracts::V0::Notification Parsed;
 	FString Error;
-	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerReplyV0>(Reply.Json, Parsed, Error))
+	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerReply>(Reply.Json, Parsed, Error))
 	{
 		FHaivenRealtimeReply Unreadable = Reply;
 		Unreadable.bSucceeded = false;
@@ -316,9 +316,9 @@ void UHaivenNotificationsListAsyncAction::Finish(const FHaivenRealtimeReply& Rep
 		SetReadyToDestroy();
 		return;
 	}
-	Haiven::NotificationListV0 Parsed;
+	Haiven::Contracts::V0::NotificationList Parsed;
 	FString Error;
-	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerReplyV0>(Reply.Json, Parsed, Error))
+	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerReply>(Reply.Json, Parsed, Error))
 	{
 		FHaivenRealtimeReply Unreadable = Reply;
 		Unreadable.bSucceeded = false;
@@ -363,9 +363,9 @@ void UHaivenNotificationsListUnreadAsyncAction::Finish(const FHaivenRealtimeRepl
 		SetReadyToDestroy();
 		return;
 	}
-	Haiven::NotificationListV0 Parsed;
+	Haiven::Contracts::V0::NotificationList Parsed;
 	FString Error;
-	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerReplyV0>(Reply.Json, Parsed, Error))
+	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerReply>(Reply.Json, Parsed, Error))
 	{
 		FHaivenRealtimeReply Unreadable = Reply;
 		Unreadable.bSucceeded = false;
@@ -378,7 +378,7 @@ void UHaivenNotificationsListUnreadAsyncAction::Finish(const FHaivenRealtimeRepl
 	SetReadyToDestroy();
 }
 
-UHaivenNotificationsReadAsyncAction* UHaivenNotificationsReadAsyncAction::RealtimeNotificationsRead(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationReadRequestV0& Payload)
+UHaivenNotificationsReadAsyncAction* UHaivenNotificationsReadAsyncAction::RealtimeNotificationsRead(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationReadRequest& Payload)
 {
 	UHaivenNotificationsReadAsyncAction* Action = NewObject<UHaivenNotificationsReadAsyncAction>();
 	Action->Owner = Subsystem;
@@ -415,7 +415,7 @@ void UHaivenNotificationsReadAsyncAction::Finish(const FHaivenRealtimeReply& Rep
 	SetReadyToDestroy();
 }
 
-UHaivenNotificationsUpdateAsyncAction* UHaivenNotificationsUpdateAsyncAction::RealtimeNotificationsUpdate(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationUpdateRequestV0& Payload)
+UHaivenNotificationsUpdateAsyncAction* UHaivenNotificationsUpdateAsyncAction::RealtimeNotificationsUpdate(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenNotificationUpdateRequest& Payload)
 {
 	UHaivenNotificationsUpdateAsyncAction* Action = NewObject<UHaivenNotificationsUpdateAsyncAction>();
 	Action->Owner = Subsystem;
@@ -448,9 +448,9 @@ void UHaivenNotificationsUpdateAsyncAction::Finish(const FHaivenRealtimeReply& R
 		SetReadyToDestroy();
 		return;
 	}
-	Haiven::NotificationV0 Parsed;
+	Haiven::Contracts::V0::Notification Parsed;
 	FString Error;
-	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerReplyV0>(Reply.Json, Parsed, Error))
+	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerReply>(Reply.Json, Parsed, Error))
 	{
 		FHaivenRealtimeReply Unreadable = Reply;
 		Unreadable.bSucceeded = false;
@@ -495,9 +495,9 @@ void UHaivenP2pIceServersAsyncAction::Finish(const FHaivenRealtimeReply& Reply)
 		SetReadyToDestroy();
 		return;
 	}
-	Haiven::P2pIceServersReplyV0 Parsed;
+	Haiven::Contracts::V0::P2pIceServersReply Parsed;
 	FString Error;
-	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerReplyV0>(Reply.Json, Parsed, Error))
+	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerReply>(Reply.Json, Parsed, Error))
 	{
 		FHaivenRealtimeReply Unreadable = Reply;
 		Unreadable.bSucceeded = false;
@@ -510,7 +510,7 @@ void UHaivenP2pIceServersAsyncAction::Finish(const FHaivenRealtimeReply& Reply)
 	SetReadyToDestroy();
 }
 
-UHaivenP2pSignalAsyncAction* UHaivenP2pSignalAsyncAction::RealtimeP2pSignal(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenP2pSignalV0& Payload)
+UHaivenP2pSignalAsyncAction* UHaivenP2pSignalAsyncAction::RealtimeP2pSignal(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenP2pSignal& Payload)
 {
 	UHaivenP2pSignalAsyncAction* Action = NewObject<UHaivenP2pSignalAsyncAction>();
 	Action->Owner = Subsystem;
@@ -547,7 +547,7 @@ void UHaivenP2pSignalAsyncAction::Finish(const FHaivenRealtimeReply& Reply)
 	SetReadyToDestroy();
 }
 
-UHaivenP2pSignalAckAsyncAction* UHaivenP2pSignalAckAsyncAction::RealtimeP2pSignalAck(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenP2pSignalAckV0& Payload)
+UHaivenP2pSignalAckAsyncAction* UHaivenP2pSignalAckAsyncAction::RealtimeP2pSignalAck(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenP2pSignalAck& Payload)
 {
 	UHaivenP2pSignalAckAsyncAction* Action = NewObject<UHaivenP2pSignalAckAsyncAction>();
 	Action->Owner = Subsystem;
@@ -584,7 +584,7 @@ void UHaivenP2pSignalAckAsyncAction::Finish(const FHaivenRealtimeReply& Reply)
 	SetReadyToDestroy();
 }
 
-UHaivenSessionPeerConnectedAsyncAction* UHaivenSessionPeerConnectedAsyncAction::RealtimeSessionPeerConnected(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenSessionPeerConnectedV0& Payload)
+UHaivenSessionPeerConnectedAsyncAction* UHaivenSessionPeerConnectedAsyncAction::RealtimeSessionPeerConnected(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenSessionPeerConnected& Payload)
 {
 	UHaivenSessionPeerConnectedAsyncAction* Action = NewObject<UHaivenSessionPeerConnectedAsyncAction>();
 	Action->Owner = Subsystem;
@@ -621,7 +621,7 @@ void UHaivenSessionPeerConnectedAsyncAction::Finish(const FHaivenRealtimeReply& 
 	SetReadyToDestroy();
 }
 
-UHaivenSessionResumeAsyncAction* UHaivenSessionResumeAsyncAction::RealtimeSessionResume(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenSessionResumeRequestV0& Payload)
+UHaivenSessionResumeAsyncAction* UHaivenSessionResumeAsyncAction::RealtimeSessionResume(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenSessionResumeRequest& Payload)
 {
 	UHaivenSessionResumeAsyncAction* Action = NewObject<UHaivenSessionResumeAsyncAction>();
 	Action->Owner = Subsystem;
@@ -654,9 +654,9 @@ void UHaivenSessionResumeAsyncAction::Finish(const FHaivenRealtimeReply& Reply)
 		SetReadyToDestroy();
 		return;
 	}
-	Haiven::SessionResumeReplyV0 Parsed;
+	Haiven::Contracts::V0::SessionResumeReply Parsed;
 	FString Error;
-	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerReplyV0>(Reply.Json, Parsed, Error))
+	if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerReply>(Reply.Json, Parsed, Error))
 	{
 		FHaivenRealtimeReply Unreadable = Reply;
 		Unreadable.bSucceeded = false;
@@ -729,8 +729,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	FString Error;
 	if (Type == TEXT("account.identity.link.failed"))
 	{
-		Haiven::AccountIdentityLinkFailedV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::AccountIdentityLinkFailed Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -740,8 +740,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("account.identity.linked"))
 	{
-		Haiven::AccountIdentityLinkedV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::AccountIdentityLinked Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -751,8 +751,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("agegate.updated"))
 	{
-		Haiven::AgegateUpdatedV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::AgegateUpdated Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -762,8 +762,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.channel"))
 	{
-		Haiven::ChatChannelV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatChannel Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -773,8 +773,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.channel.deleted"))
 	{
-		Haiven::ChatChannelV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatChannel Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -782,10 +782,21 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 		OnChatChannelDeleted.Broadcast(Haiven::Blueprint::FromCpp(Parsed));
 		return EHaivenRealtimeEventRoute::Routed;
 	}
+	if (Type == TEXT("chat.channel.removed"))
+	{
+		Haiven::Contracts::V0::ChatChannelRemoved Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
+		{
+			OnInvalidEvent.Broadcast(Type, Error);
+			return EHaivenRealtimeEventRoute::Invalid;
+		}
+		OnChatChannelRemoved.Broadcast(Haiven::Blueprint::FromCpp(Parsed));
+		return EHaivenRealtimeEventRoute::Routed;
+	}
 	if (Type == TEXT("chat.channel.updated"))
 	{
-		Haiven::ChatChannelV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatChannel Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -795,8 +806,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.community.deleted"))
 	{
-		Haiven::ChatCommunityDeletedV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatCommunityDeleted Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -806,8 +817,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.community.member.joined"))
 	{
-		Haiven::ChatCommunityMemberV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatCommunityMember Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -817,8 +828,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.community.member.left"))
 	{
-		Haiven::ChatCommunityMemberV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatCommunityMember Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -828,8 +839,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.community.updated"))
 	{
-		Haiven::ChatCommunityUpdateV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatCommunityUpdate Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -839,8 +850,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.dm.left"))
 	{
-		Haiven::ChatDmV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatDm Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -850,8 +861,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.dm.new"))
 	{
-		Haiven::ChatDmV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatDm Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -861,8 +872,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.message"))
 	{
-		Haiven::ChatMessageV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatMessage Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -872,8 +883,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.message.deleted"))
 	{
-		Haiven::ChatMessageV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatMessage Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -883,8 +894,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.message.moderated"))
 	{
-		Haiven::ChatMessageModeratedV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatMessageModerated Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -892,10 +903,21 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 		OnChatMessageModerated.Broadcast(Haiven::Blueprint::FromCpp(Parsed));
 		return EHaivenRealtimeEventRoute::Routed;
 	}
+	if (Type == TEXT("chat.message.reaction"))
+	{
+		Haiven::Contracts::V0::ChatMessageReaction Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
+		{
+			OnInvalidEvent.Broadcast(Type, Error);
+			return EHaivenRealtimeEventRoute::Invalid;
+		}
+		OnChatMessageReaction.Broadcast(Haiven::Blueprint::FromCpp(Parsed));
+		return EHaivenRealtimeEventRoute::Routed;
+	}
 	if (Type == TEXT("chat.message.updated"))
 	{
-		Haiven::ChatMessageV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatMessage Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -905,8 +927,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("chat.typing"))
 	{
-		Haiven::ChatTypingV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::ChatTyping Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -916,8 +938,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("entitlements.updated"))
 	{
-		Haiven::EntitlementsUpdatedV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::EntitlementsUpdated Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -927,8 +949,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("friends.removed"))
 	{
-		Haiven::FriendRemovedV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::FriendRemoved Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -938,8 +960,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("friends.request.accepted"))
 	{
-		Haiven::FriendRelationshipV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::FriendRelationship Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -949,8 +971,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("friends.request.new"))
 	{
-		Haiven::FriendRequestV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::FriendRequest Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -960,8 +982,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("motd"))
 	{
-		Haiven::MotdV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::Motd Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -971,8 +993,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("notifications.delete"))
 	{
-		Haiven::NotificationDeleteV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::NotificationDelete Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -982,8 +1004,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("notifications.new"))
 	{
-		Haiven::NotificationV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::Notification Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -993,8 +1015,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("p2p.signal.ack"))
 	{
-		Haiven::P2pSignalAckEventV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::P2pSignalAckEvent Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -1004,8 +1026,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("p2p.signal.received"))
 	{
-		Haiven::P2pSignalReceivedV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::P2pSignalReceived Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -1015,8 +1037,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("presence.updated"))
 	{
-		Haiven::PresenceV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::Presence Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -1026,8 +1048,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("session.closed"))
 	{
-		Haiven::SessionClosedV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::SessionClosed Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -1037,8 +1059,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("session.member.joined"))
 	{
-		Haiven::SessionMemberJoinedV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::SessionMemberJoined Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -1048,8 +1070,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("session.member.left"))
 	{
-		Haiven::SessionMemberLeftV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::SessionMemberLeft Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;
@@ -1059,8 +1081,8 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 	}
 	if (Type == TEXT("session.updated"))
 	{
-		Haiven::SessionUpdatedV0 Parsed;
-		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::WsServerEventV0>(Json, Parsed, Error))
+		Haiven::Contracts::V0::SessionUpdated Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
 		{
 			OnInvalidEvent.Broadcast(Type, Error);
 			return EHaivenRealtimeEventRoute::Invalid;

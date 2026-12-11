@@ -4,7 +4,7 @@ The Haiven client as an Unreal Engine plugin. It signs a player in with
 Haiven's game-login handoff, calls the Haiven HTTP API, and keeps an
 authenticated `/v0/ws` session.
 
-The plugin is beta (`0.1.0-preview.1`).
+The plugin is beta (`0.1.0-preview.2`).
 
 ## Requirements
 
@@ -17,38 +17,51 @@ The plugin is beta (`0.1.0-preview.1`).
 
 ## Install
 
-Place the `Haiven` directory (the one that contains `Haiven.uplugin`, not
-the repository root) at:
+Download `haiven-unreal-plugin-0.1.0-preview.2-source.zip`, the plugin source, from the
+[Unreal SDK release](https://github.com/haiven-dev/haiven-sdk-unreal/releases/tag/v0.1.0-preview.2)
+and extract the `Haiven` folder. The release includes `SHA256SUMS`. Files
+ending in `-source` are source; everything else is a ready-to-use binary.
+A release that carries a compiled plugin build lists it in `DOWNLOADS.md` as `haiven-unreal-plugin-<version>-<platform>.tar.gz`,
+with its digest in `SHA256SUMS.binaries`; its `Haiven` folder installs the same
+way, on the Unreal Engine version its extracted folder names.
+
+To use the public source checkout, clone the release tag and copy the
+`haiven-sdk-unreal/Haiven` folder.
+
+```sh
+git clone --depth 1 --branch v0.1.0-preview.2 https://github.com/haiven-dev/haiven-sdk-unreal.git
+```
+
+Place the `Haiven` directory in `Plugins` so your project contains this file.
 
 ```text
 <YourProject>/Plugins/Haiven/Haiven.uplugin
 ```
 
 Regenerate project files, compile, and confirm **Haiven** is enabled
-under Edit → Plugins. A release zip has one top-level `Haiven/` folder;
-install it the same way.
+under **Edit → Plugins**.
 
 ## Quick start
 
 ```cpp
 UHaivenSubsystem* Haiven = GetGameInstance()->GetSubsystem<UHaivenSubsystem>();
 
+// Or put these keys in Config/DefaultGame.ini under [/Script/Haiven.HaivenSettings]
+// (environment, integration_id, redirect_uri, app_id): the subsystem reads them at start.
 FHaivenClientOptions Client;
-Client.BaseUrl = TEXT("https://<haiven-host>");
-Client.RealtimeUrl = TEXT("wss://<haiven-host>/v0/ws");
+Client.Environment = TEXT("<from Studio>"); // keep the value from the Studio download at https://haiven.gg
+Client.IntegrationId = TEXT("<public-integration-id>");
+Client.RedirectUrl = TEXT("your-game://haiven/callback");
 Client.AppId = TEXT("<app-id>");
-Haiven->Configure(Client);
+FHaivenError ConfigError;
+Haiven->TryConfigure(Client, ConfigError); // derives the REST, realtime, sign-in and exchange URLs
 
 Haiven->OnGameLoginCompleted.AddDynamic(
     this, &UYourGameSubsystem::OnHaivenLogin);
 Haiven->OnGameLoginFailed.AddDynamic(
     this, &UYourGameSubsystem::OnHaivenLoginFailed);
 
-FHaivenGameLoginOptions Login;
-Login.EntryUrl = TEXT("https://<haiven-host>/connect/game");
-Login.ExchangeUrl = TEXT("https://<haiven-host>/v0/auth/handoff/exchange");
-Login.IntegrationId = TEXT("<public-integration-id>");
-Login.RedirectUrl = TEXT("your-game://haiven/callback");
+FHaivenGameLoginOptions Login; // empty fields come from the configuration
 
 FString AuthorizationUrl;
 FString Error;
@@ -58,10 +71,12 @@ if (!Haiven->BeginGameLogin(Login, AuthorizationUrl, Error))
 }
 ```
 
-`OnHaivenLogin` and `OnHaivenLoginFailed` must be `UFUNCTION`s. Pass the
+`OnHaivenLogin` and `OnHaivenLoginFailed` must be `UFUNCTION`s. Every failure
+also carries an `FHaivenError` with its code and guidance (next step and docs
+link), for example on `OnGameLoginFailedWithError`. Pass the
 redirect to `HandleGameLoginCallback`, or use `BeginLoopbackGameLogin` on
 desktop. After login, call the API with `Request` and open realtime with
-`ConnectRealtime`.
+`ConnectRealtime`. Revoking signs the player out of all games, not one game.
 
 ## Documentation
 
@@ -104,6 +119,9 @@ plugin is Haiven source that calls Unreal Engine APIs.
 | REST | ○ |
 | Game login handoff | ○ |
 | P2P sessions | ○ |
+| Credential lifecycle | ✅ |
+| GUIDE | ✅ |
+| Chat | ○ |
 | API surface | ✅ |
 | Product | ~ |
 | Developer experience | ~ |

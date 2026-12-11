@@ -9,6 +9,7 @@
 #include "CoreMinimal.h"
 #include "HaivenBlueprintRestTypes.generated.h"
 
+/** Sent by POST /legal/accept. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAcceptRequest
 {
@@ -29,6 +30,7 @@ struct HAIVEN_API FHaivenRestAcceptRequest
 	FString Version;
 };
 
+/** Part of AccessAgeVerificationRequest, AgeAppealRequest, AgeKeyVerificationRequest, and 5 more. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestVerificationCriteria
 {
@@ -49,6 +51,7 @@ struct HAIVEN_API FHaivenRestVerificationCriteria
 	FString AgeCategory;
 };
 
+/** Part of VerificationOptions. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestFacialAgeEstimationOptions
 {
@@ -69,6 +72,7 @@ struct HAIVEN_API FHaivenRestFacialAgeEstimationOptions
 	int64 PassIfOver = 0;
 };
 
+/** Part of AccessAgeVerificationRequest, AgeAppealRequest, AgeKeyVerificationRequest, and 7 more. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestVerificationOptions
 {
@@ -103,6 +107,7 @@ struct HAIVEN_API FHaivenRestVerificationOptions
 	bool SendEmail = false;
 };
 
+/** Part of AccessAgeVerificationRequest, AgeAppealRequest, CustomAgeVerificationRequest. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestVerificationSubject
 {
@@ -130,6 +135,7 @@ struct HAIVEN_API FHaivenRestVerificationSubject
 	FString Email;
 };
 
+/** Sent by POST /users/me/age-gate/verification/access-age-verification. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAccessAgeVerificationRequest
 {
@@ -157,6 +163,101 @@ struct HAIVEN_API FHaivenRestAccessAgeVerificationRequest
 	FHaivenRestVerificationSubject Subject;
 };
 
+/** Part of AccessInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestAccessCounts
+{
+	GENERATED_BODY()
+
+	/** Whether Owners is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasOwners = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Owners = 0;
+
+	/** Whether Purchased is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPurchased = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Purchased = 0;
+};
+
+/** Part of AccessInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestCountryAccess
+{
+	GENERATED_BODY()
+
+	/** Whether Country is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCountry = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Country;
+
+	/** Whether Owners is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasOwners = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Owners = 0;
+
+	/** Whether Purchased is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPurchased = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Purchased = 0;
+};
+
+/** Part of AppInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestAccessInsights
+{
+	GENERATED_BODY()
+
+	/** Whether ByCountry is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasByCountry = false;
+
+	/** ByCountry lists each country with at least 10 Owners, "" when unknown, most owners first, whose buyers and other owners are each none or at least 10; OtherCountries sums the rest. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestCountryAccess> ByCountry;
+
+	/** Whether Free is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasFree = false;
+
+	/** Free is whether the game is marked free, in which case nobody needs a grant and Owners is 0. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Free = false;
+
+	/** Whether OtherCountries is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasOtherCountries = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestAccessCounts OtherCountries;
+
+	/** Whether Owners is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasOwners = false;
+
+	/** Owners is players with an unrevoked grant of one of the game's access items; Purchased how many of those bought it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Owners = 0;
+
+	/** Whether Purchased is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPurchased = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Purchased = 0;
+};
+
+/** Part of AccountEntitlementsResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestEntitlementResponse
 {
@@ -169,12 +270,28 @@ struct HAIVEN_API FHaivenRestEntitlementResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Code;
 
+	/** Whether FounderNumber is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasFounderNumber = false;
+
+	/** FounderNumber is the account's "Founder No.", given in the order accounts became founders. Only the founder entitlement carries it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 FounderNumber = 0;
+
 	/** Whether Kind is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasKind = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Kind;
+
+	/** Whether Source is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSource = false;
+
+	/** Source is haiven for what Haiven gave the player, and game for an item a game defined or lists for access. A game may grant and spend only its own game records, by the rights its studio set. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Source;
 
 	/** Whether State is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -198,6 +315,7 @@ struct HAIVEN_API FHaivenRestEntitlementResponse
 	FString ValidTo;
 };
 
+/** Returned by GET /users/me/entitlements. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAccountEntitlementsResponse
 {
@@ -221,10 +339,28 @@ struct HAIVEN_API FHaivenRestAccountEntitlementsResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasProjectionVersion = false;
 
+	/** ProjectionVersion is the entitlement projection version the answer was read at. Only a web bearer gets it: it counts the whole account, so a game would learn of a purchase in another game. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	int64 ProjectionVersion = 0;
+
+	/** Whether Revision is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRevision = false;
+
+	/** Revision names the records of a game's answer and is also its ETag. A game compares it only for equality. A web bearer does not get it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Revision;
+
+	/** Whether Snapshot is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSnapshot = false;
+
+	/** Snapshot is the signed offline copy of a game's answer, a JWS with typ haiven-offline+jwt. It is left out while the deployment's offline entitlements snapshot is off, and for a web bearer. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Snapshot;
 };
 
+/** Part of UserSettingsData. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAccountSettings
 {
@@ -252,6 +388,7 @@ struct HAIVEN_API FHaivenRestAccountSettings
 	bool UseDisplayName = false;
 };
 
+/** Part of IssuedServerKeyResponse, ServerKeyResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestActorResponse
 {
@@ -273,6 +410,7 @@ struct HAIVEN_API FHaivenRestActorResponse
 	FString Type;
 };
 
+/** Sent by POST /users/me/age-gate/verification/age-appeal. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAgeAppealRequest
 {
@@ -307,6 +445,7 @@ struct HAIVEN_API FHaivenRestAgeAppealRequest
 	FHaivenRestVerificationSubject Subject;
 };
 
+/** Sent by POST /users/me/age-gate/check. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAgeCheckRequest
 {
@@ -327,6 +466,7 @@ struct HAIVEN_API FHaivenRestAgeCheckRequest
 	FString Jurisdiction;
 };
 
+/** Part of AgeCheckResponse, AgeGateStatus. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAgeGateChallengeInfo
 {
@@ -368,6 +508,7 @@ struct HAIVEN_API FHaivenRestAgeGateChallengeInfo
 	FString Url;
 };
 
+/** Returned by POST /users/me/age-gate/challenge/retry, POST /users/me/age-gate/check. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAgeCheckResponse
 {
@@ -395,6 +536,7 @@ struct HAIVEN_API FHaivenRestAgeCheckResponse
 	FHaivenRestAgeGateChallengeInfo PendingChallenge;
 };
 
+/** Returned by GET /age-gate/requirements. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAgeGateRequirementsResponse
 {
@@ -443,6 +585,7 @@ struct HAIVEN_API FHaivenRestAgeGateRequirementsResponse
 	bool ShouldDisplay = false;
 };
 
+/** Part of AgeGateStatus. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSessionInfo
 {
@@ -477,6 +620,7 @@ struct HAIVEN_API FHaivenRestSessionInfo
 	FString ManagedBy;
 };
 
+/** Returned by GET /users/me/age-gate. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAgeGateStatus
 {
@@ -542,6 +686,7 @@ struct HAIVEN_API FHaivenRestAgeGateStatus
 	FString VerifiedAt;
 };
 
+/** Sent by POST /users/me/age-gate/verification/age-key. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAgeKeyVerificationRequest
 {
@@ -569,6 +714,7 @@ struct HAIVEN_API FHaivenRestAgeKeyVerificationRequest
 	FString SubjectEmail;
 };
 
+/** Part of AnalyticsContext. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAnalyticsSDK
 {
@@ -589,6 +735,7 @@ struct HAIVEN_API FHaivenRestAnalyticsSDK
 	FString Version;
 };
 
+/** Part of IngestAnalyticsRequest, ReportTelemetryErrorRequest. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAnalyticsContext
 {
@@ -624,6 +771,7 @@ struct HAIVEN_API FHaivenRestAnalyticsContext
 	FHaivenRestAnalyticsSDK Sdk;
 };
 
+/** Part of IngestAnalyticsRequest. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAnalyticsEvent
 {
@@ -668,6 +816,7 @@ struct HAIVEN_API FHaivenRestAnalyticsEvent
 	FString Type;
 };
 
+/** Part of IngestAnalyticsResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAnalyticsRejection
 {
@@ -688,6 +837,7 @@ struct HAIVEN_API FHaivenRestAnalyticsRejection
 	FString Reason;
 };
 
+/** Returned by GET /announcements/{announcement_id}. Part of AnnouncementPage. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAnnouncement
 {
@@ -729,6 +879,14 @@ struct HAIVEN_API FHaivenRestAnnouncement
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString PublishedAt;
 
+	/** Whether Read is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRead = false;
+
+	/** Read is true once the caller has opened the post, and for posts published before they signed up. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Read = false;
+
 	/** Whether Title is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasTitle = false;
@@ -737,6 +895,7 @@ struct HAIVEN_API FHaivenRestAnnouncement
 	FString Title;
 };
 
+/** Returned by GET /announcements. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAnnouncementPage
 {
@@ -757,6 +916,7 @@ struct HAIVEN_API FHaivenRestAnnouncementPage
 	int64 Total = 0;
 };
 
+/** Returned by POST /studios/{studio_id}/apps, GET /studios/{studio_id}/apps/{app_id}, PUT /studios/{studio_id}/apps/{app_id}/official-community. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestApp
 {
@@ -839,6 +999,13 @@ struct HAIVEN_API FHaivenRestApp
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ReleaseDate;
 
+	/** Whether ReleaseKind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReleaseKind = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ReleaseKind;
+
 	/** Whether ShortDescription is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasShortDescription = false;
@@ -868,6 +1035,70 @@ struct HAIVEN_API FHaivenRestApp
 	FString UpdatedAt;
 };
 
+/** Part of AppCommunitiesResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestAppCommunityCard
+{
+	GENERATED_BODY()
+
+	/** Whether CoverUrl is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCoverUrl = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString CoverUrl;
+
+	/** Whether IconUrl is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIconUrl = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString IconUrl;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether IsOfficial is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIsOfficial = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool IsOfficial = false;
+
+	/** Whether MemberCount is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMemberCount = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 MemberCount = 0;
+
+	/** Whether Name is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Name;
+};
+
+/** Returned by GET /apps/{app_id}/communities. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestAppCommunitiesResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Communities is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCommunities = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestAppCommunityCard> Communities;
+};
+
+/** Part of AppImport. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestScreenShot
 {
@@ -895,6 +1126,7 @@ struct HAIVEN_API FHaivenRestScreenShot
 	FString PathThumbnail;
 };
 
+/** Part of AppImport. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestMovie
 {
@@ -950,6 +1182,7 @@ struct HAIVEN_API FHaivenRestMovie
 	FString Thumbnail;
 };
 
+/** Returned by GET /studios/apps/steam/import. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAppImport
 {
@@ -1019,6 +1252,427 @@ struct HAIVEN_API FHaivenRestAppImport
 	TArray<FHaivenRestMovie> Videos;
 };
 
+/** Part of MarkInsights, WishlistInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestCountryMarks
+{
+	GENERATED_BODY()
+
+	/** Whether Count is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCount = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Count = 0;
+
+	/** Whether Country is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCountry = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Country;
+};
+
+/** Part of MarkInsights, WishlistInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestDailyCount
+{
+	GENERATED_BODY()
+
+	/** Whether Count is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCount = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Count = 0;
+
+	/** Whether Day is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDay = false;
+
+	/** Day is a UTC calendar date. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Day;
+};
+
+/** Part of MarkInsights, WishlistInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestMarkCounts
+{
+	GENERATED_BODY()
+
+	/** Whether Count is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCount = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Count = 0;
+};
+
+/** Part of AppInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestMarkInsights
+{
+	GENERATED_BODY()
+
+	/** Whether ByCountry is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasByCountry = false;
+
+	/** ByCountry lists each country with at least 10 of Total, "" when unknown, most first; OtherCountries sums the rest. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestCountryMarks> ByCountry;
+
+	/** Whether Daily is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDaily = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestDailyCount> Daily;
+
+	/** Whether OtherCountries is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasOtherCountries = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestMarkCounts OtherCountries;
+
+	/** Whether Total is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasTotal = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Total = 0;
+};
+
+/** Part of PlayInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestCountryPlay
+{
+	GENERATED_BODY()
+
+	/** Whether Country is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCountry = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Country;
+
+	/** Whether Players is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPlayers = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Players = 0;
+};
+
+/** Part of PlayInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestPlayCounts
+{
+	GENERATED_BODY()
+
+	/** Whether Players is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPlayers = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Players = 0;
+};
+
+/** Part of AppInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestPlayInsights
+{
+	GENERATED_BODY()
+
+	/** Whether ActivePlayers7d is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasActivePlayers7d = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 ActivePlayers7d = 0;
+
+	/** Whether ByCountry is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasByCountry = false;
+
+	/** ByCountry lists each country with at least 10 Players, "" when unknown, most players first; OtherCountries sums the rest. Playtime is not split by country. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestCountryPlay> ByCountry;
+
+	/** Whether Launches is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLaunches = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Launches = 0;
+
+	/** Whether OtherCountries is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasOtherCountries = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestPlayCounts OtherCountries;
+
+	/** Whether Players is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPlayers = false;
+
+	/** Players is distinct signed-in players with a launch, session or playtime event in the window; ActivePlayers7d the same over the last seven days, or the window when it is shorter. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Players = 0;
+
+	/** Whether PlaytimeSeconds is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPlaytimeSeconds = false;
+
+	/** PlaytimeSeconds sums the playtime events, which is telemetry, never authoritative playtime. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 PlaytimeSeconds = 0;
+
+	/** Whether Sessions is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSessions = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Sessions = 0;
+};
+
+/** Part of ViewInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestCountryViews
+{
+	GENERATED_BODY()
+
+	/** Whether Country is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCountry = false;
+
+	/** Country is an ISO 3166-1 alpha-2 code, or "" for unknown. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Country;
+
+	/** Whether SignedIn is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSignedIn = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 SignedIn = 0;
+
+	/** Whether Views is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasViews = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Views = 0;
+};
+
+/** Part of ViewInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestDailyViews
+{
+	GENERATED_BODY()
+
+	/** Whether Day is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDay = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Day;
+
+	/** Whether SignedIn is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSignedIn = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 SignedIn = 0;
+
+	/** Whether UniqueViewers is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUniqueViewers = false;
+
+	/** UniqueViewers is the distinct signed-in players that day. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 UniqueViewers = 0;
+
+	/** Whether Views is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasViews = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Views = 0;
+};
+
+/** Part of ViewInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestViewCounts
+{
+	GENERATED_BODY()
+
+	/** Whether SignedIn is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSignedIn = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 SignedIn = 0;
+
+	/** Whether Views is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasViews = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Views = 0;
+};
+
+/** Part of AppInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestViewInsights
+{
+	GENERATED_BODY()
+
+	/** Whether ByCountry is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasByCountry = false;
+
+	/** ByCountry is the window's views by the viewer's country, most viewed first, for each country with at least 10 distinct signed-in viewers; OtherCountries sums the rest. A signed-in viewer's country is their jurisdiction; an anonymous viewer's is their IP address's, or "" when unknown. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestCountryViews> ByCountry;
+
+	/** Whether Daily is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDaily = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestDailyViews> Daily;
+
+	/** Whether OtherCountries is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasOtherCountries = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestViewCounts OtherCountries;
+
+	/** Whether SignedIn is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSignedIn = false;
+
+	/** SignedIn is the views by a signed-in player. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 SignedIn = 0;
+
+	/** Whether Total is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasTotal = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Total = 0;
+
+	/** Whether UniqueViewers is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUniqueViewers = false;
+
+	/** UniqueViewers is how many distinct signed-in players viewed the page in the window. It is not the sum of the days'. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 UniqueViewers = 0;
+};
+
+/** Part of AppInsights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestWishlistInsights
+{
+	GENERATED_BODY()
+
+	/** Whether ByCountry is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasByCountry = false;
+
+	/** ByCountry lists each country with at least 10 of Total, "" when unknown, most first; OtherCountries sums the rest. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestCountryMarks> ByCountry;
+
+	/** Whether Daily is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDaily = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestDailyCount> Daily;
+
+	/** Whether OtherCountries is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasOtherCountries = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestMarkCounts OtherCountries;
+
+	/** Whether Purchased is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPurchased = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Purchased = 0;
+
+	/** Whether Total is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasTotal = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Total = 0;
+};
+
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/insights. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestAppInsights
+{
+	GENERATED_BODY()
+
+	/** Whether Access is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAccess = false;
+
+	/** Access is who holds the game today, whatever the window. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestAccessInsights Access;
+
+	/** Whether Days is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDays = false;
+
+	/** Days is the window the daily series and the view and play counts cover, ending today. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Days = 0;
+
+	/** Whether Follows is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasFollows = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestMarkInsights Follows;
+
+	/** Whether Play is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPlay = false;
+
+	/** Play is what the game's SDK reported from production builds in the window, across every integration registered to the app. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestPlayInsights Play;
+
+	/** Whether Views is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasViews = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestViewInsights Views;
+
+	/** Whether Wishlist is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasWishlist = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestWishlistInsights Wishlist;
+};
+
+/** Part of AppMedia. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStoreArtItem
 {
@@ -1039,6 +1693,7 @@ struct HAIVEN_API FHaivenRestStoreArtItem
 	FString Id;
 };
 
+/** Part of AppMedia. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestScreenshotItem
 {
@@ -1066,6 +1721,7 @@ struct HAIVEN_API FHaivenRestScreenshotItem
 	FString Id;
 };
 
+/** Part of AppMedia. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestVideoItem
 {
@@ -1092,6 +1748,14 @@ struct HAIVEN_API FHaivenRestVideoItem
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Id;
 
+	/** Whether StreamUrl is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasStreamUrl = false;
+
+	/** StreamURL is the HLS playlist, or null until packaging is done. The player falls back to FullPath. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString StreamUrl;
+
 	/** Whether ThumbnailID is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasThumbnailID = false;
@@ -1114,6 +1778,7 @@ struct HAIVEN_API FHaivenRestVideoItem
 	FString VideoTitle;
 };
 
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/media. Part of StoreApp. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAppMedia
 {
@@ -1162,6 +1827,7 @@ struct HAIVEN_API FHaivenRestAppMedia
 	TArray<FHaivenRestVideoItem> Videos;
 };
 
+/** Returned by GET /apps/tags, GET /studios/{studio_id}/apps/{app_id}/tags. Part of FeaturedApp, StoreApp, StoreCard. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestTag
 {
@@ -1182,6 +1848,7 @@ struct HAIVEN_API FHaivenRestTag
 	FString Name;
 };
 
+/** Part of AppPage, Shelf. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStoreCard
 {
@@ -1239,6 +1906,14 @@ struct HAIVEN_API FHaivenRestStoreCard
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ReleaseDate;
 
+	/** Whether ReleaseKind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReleaseKind = false;
+
+	/** ReleaseKind says what ReleaseDate means: tba and coming_soon have no date, year and month are estimates dated the first of their period, and day is the launch date. Only a day that has passed means the game is out. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ReleaseKind;
+
 	/** Whether ShortDescription is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasShortDescription = false;
@@ -1254,6 +1929,7 @@ struct HAIVEN_API FHaivenRestStoreCard
 	TArray<FHaivenRestTag> Tags;
 };
 
+/** Returned by GET /apps, GET /users/me/follows, GET /users/me/games, and 1 more. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAppPage
 {
@@ -1275,6 +1951,7 @@ struct HAIVEN_API FHaivenRestAppPage
 	int64 Total = 0;
 };
 
+/** Sent by POST /apps/{app_id}/report. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAppReportRequest
 {
@@ -1295,6 +1972,7 @@ struct HAIVEN_API FHaivenRestAppReportRequest
 	FString Reason;
 };
 
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/review-key. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAppReviewKeyStatus
 {
@@ -1322,6 +2000,7 @@ struct HAIVEN_API FHaivenRestAppReviewKeyStatus
 	FString UpdatedAt;
 };
 
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/review. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAppReviewStatus
 {
@@ -1377,6 +2056,7 @@ struct HAIVEN_API FHaivenRestAppReviewStatus
 	FString Status;
 };
 
+/** Part of UserSettingsData. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAppearanceSettings
 {
@@ -1400,6 +2080,35 @@ struct HAIVEN_API FHaivenRestAppearanceSettings
 	FString Theme;
 };
 
+/** Part of ChannelAudience. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestAudienceSetting
+{
+	GENERATED_BODY()
+
+	/** Whether GroupIds is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasGroupIds = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> GroupIds;
+
+	/** Whether Mode is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMode = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Mode;
+
+	/** Whether RoleIds is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRoleIds = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> RoleIds;
+};
+
+/** Returned by POST /users/me/presence/availability. Sent by POST /users/me/presence/availability. Part of PresenceMessage. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAvailability
 {
@@ -1420,6 +2129,7 @@ struct HAIVEN_API FHaivenRestAvailability
 	FString State;
 };
 
+/** Part of AvatarFramesResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAvatarFrame
 {
@@ -1440,6 +2150,7 @@ struct HAIVEN_API FHaivenRestAvatarFrame
 	FString Url;
 };
 
+/** Returned by GET /avatar-frames. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAvatarFramesResponse
 {
@@ -1453,6 +2164,63 @@ struct HAIVEN_API FHaivenRestAvatarFramesResponse
 	TArray<FHaivenRestAvatarFrame> Frames;
 };
 
+/** Returned by GET /users/me/block. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestBlockedUser
+{
+	GENERATED_BODY()
+
+	/** Whether AvatarFrame is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAvatarFrame = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AvatarFrame;
+
+	/** Whether BlockedId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasBlockedId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString BlockedId;
+
+	/** Whether BlockerId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasBlockerId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString BlockerId;
+
+	/** Whether CreatedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCreatedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString CreatedAt;
+
+	/** Whether DisplayName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDisplayName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString DisplayName;
+
+	/** Whether ProfileImageUrl is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasProfileImageUrl = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ProfileImageUrl;
+
+	/** Whether Username is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUsername = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Username;
+};
+
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/builds. Part of GetBuildPlatformsByIDResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestBuild
 {
@@ -1522,6 +2290,7 @@ struct HAIVEN_API FHaivenRestBuild
 	FString Version;
 };
 
+/** Part of GetBuildPlatformsByIDResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestBuildPlatformResponse
 {
@@ -1563,6 +2332,7 @@ struct HAIVEN_API FHaivenRestBuildPlatformResponse
 	FString UpdatedAt;
 };
 
+/** Part of CatalogPage. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCatalogOffer
 {
@@ -1611,6 +2381,7 @@ struct HAIVEN_API FHaivenRestCatalogOffer
 	int64 Version = 0;
 };
 
+/** Returned by GET /catalog/offers. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCatalogPage
 {
@@ -1631,6 +2402,7 @@ struct HAIVEN_API FHaivenRestCatalogPage
 	TArray<FHaivenRestCatalogOffer> Offers;
 };
 
+/** Part of LoginResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestChallengeInfo
 {
@@ -1658,6 +2430,7 @@ struct HAIVEN_API FHaivenRestChallengeInfo
 	FString Session;
 };
 
+/** Sent by POST /users/me/password. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestChangePasswordRequest
 {
@@ -1678,10 +2451,19 @@ struct HAIVEN_API FHaivenRestChangePasswordRequest
 	FString Proposed;
 };
 
+/** Part of CommunitiesListResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestChannel
 {
 	GENERATED_BODY()
+
+	/** Whether CanSend is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCanSend = false;
+
+	/** CanSend is whether the reader may post here, so a client can disable the input. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool CanSend = false;
 
 	/** Whether HasUnread is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -1712,6 +2494,84 @@ struct HAIVEN_API FHaivenRestChannel
 	FString Name;
 };
 
+/** Returned by PUT /chat/communities/{community_id}/channels/{channel_id}/audience. Sent by PUT /chat/communities/{community_id}/channels/{channel_id}/audience. Part of ChannelResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestChannelAudience
+{
+	GENERATED_BODY()
+
+	/** Whether Send is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSend = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestAudienceSetting Send;
+
+	/** Whether View is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasView = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestAudienceSetting View;
+};
+
+/** Returned by GET /chat/communities/{community_id}/channels. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestChannelResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Audience is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAudience = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestChannelAudience Audience;
+
+	/** Whether CanSend is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCanSend = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool CanSend = false;
+
+	/** Whether Category is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCategory = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Category;
+
+	/** Whether ChannelType is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasChannelType = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ChannelType;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether Name is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Name;
+
+	/** Whether Position is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPosition = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Position = 0;
+};
+
+/** Sent by POST /users/me/rewards/claims. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestClaimRewardRequest
 {
@@ -1750,6 +2610,7 @@ struct HAIVEN_API FHaivenRestClaimRewardRequest
 	FString Status;
 };
 
+/** Part of CommunitiesListResponse, CommunityGroupMembersPage, CommunityJoinRequest, and 4 more. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSummary
 {
@@ -1791,10 +2652,27 @@ struct HAIVEN_API FHaivenRestSummary
 	FString Username;
 };
 
+/** Returned by GET /chat/communities, POST /chat/communities/discovery/{community_id}/preview, GET /chat/communities/{community_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCommunitiesListResponse
 {
 	GENERATED_BODY()
+
+	/** Whether ActiveNowCount is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasActiveNowCount = false;
+
+	/** ActiveNowCount is how many members are online, away or busy right now; invisible ones are left out. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 ActiveNowCount = 0;
+
+	/** Whether AppId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppId = false;
+
+	/** AppID is the game the community is about, or null. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AppId;
 
 	/** Whether Channels is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -1823,6 +2701,29 @@ struct HAIVEN_API FHaivenRestCommunitiesListResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Id;
+
+	/** Whether IsOfficial is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIsOfficial = false;
+
+	/** IsOfficial is true for the community a game points at as its official one (apps.official_community_id). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool IsOfficial = false;
+
+	/** Whether JoinPolicy is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasJoinPolicy = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString JoinPolicy;
+
+	/** Whether LastActiveAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLastActiveAt = false;
+
+	/** LastActiveAt is when a public channel last had a visible message; null if none has. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString LastActiveAt;
 
 	/** Whether MemberCount is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -1858,8 +2759,16 @@ struct HAIVEN_API FHaivenRestCommunitiesListResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString OwnerType;
+
+	/** Whether Visibility is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasVisibility = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Visibility;
 };
 
+/** Returned by GET /chat/communities/{community_id}/groups/{group_id}/members. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCommunityGroupMembersPage
 {
@@ -1887,6 +2796,35 @@ struct HAIVEN_API FHaivenRestCommunityGroupMembersPage
 	FString NextCursor;
 };
 
+/** Part of CommunityGroupSummary, GroupResponse, Pack, and 2 more. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestEmoji
+{
+	GENERATED_BODY()
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether ImageUrl is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasImageUrl = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ImageUrl;
+
+	/** Whether Name is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Name;
+};
+
+/** Part of ListCommunityMembersResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCommunityGroupSummary
 {
@@ -1898,6 +2836,14 @@ struct HAIVEN_API FHaivenRestCommunityGroupSummary
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Color;
+
+	/** Whether Icon is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIcon = false;
+
+	/** Icon is the group's emoji, or null when the group has none. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestEmoji Icon;
 
 	/** Whether Id is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -1914,6 +2860,63 @@ struct HAIVEN_API FHaivenRestCommunityGroupSummary
 	FString Name;
 };
 
+/** Part of CommunityJoinRequestsPage. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestCommunityJoinRequest
+{
+	GENERATED_BODY()
+
+	/** Whether CreatedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCreatedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString CreatedAt;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether User is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUser = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestSummary User;
+};
+
+/** Returned by GET /chat/communities/{community_id}/join-requests. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestCommunityJoinRequestsPage
+{
+	GENERATED_BODY()
+
+	/** Whether Count is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCount = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Count = 0;
+
+	/** Whether NextCursor is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasNextCursor = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString NextCursor;
+
+	/** Whether Requests is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRequests = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestCommunityJoinRequest> Requests;
+};
+
+/** Returned by POST /users/me/presence/status. Part of PresenceMessage. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStatus
 {
@@ -1923,8 +2926,9 @@ struct HAIVEN_API FHaivenRestStatus
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasEmoji = false;
 
+	/** Emoji is null when the status has none. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Emoji;
+	FHaivenRestEmoji Emoji;
 
 	/** Whether ExpiresAt is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -1941,6 +2945,7 @@ struct HAIVEN_API FHaivenRestStatus
 	FString Text;
 };
 
+/** Returned by GET /users/me/presence. Part of FriendListing, ListCommunityMembersResponse, PublicUserProfileResponse, and 1 more. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPresenceMessage
 {
@@ -1968,6 +2973,7 @@ struct HAIVEN_API FHaivenRestPresenceMessage
 	FString UserId;
 };
 
+/** Part of ListCommunityMembersResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCommunityRoleSummary
 {
@@ -1979,6 +2985,14 @@ struct HAIVEN_API FHaivenRestCommunityRoleSummary
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Color;
+
+	/** Whether Icon is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIcon = false;
+
+	/** Icon is one of the role editor's icons, or null when the role has none. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Icon;
 
 	/** Whether Id is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -1995,6 +3009,7 @@ struct HAIVEN_API FHaivenRestCommunityRoleSummary
 	FString Name;
 };
 
+/** Part of CommunityMembersPage. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestListCommunityMembersResponse
 {
@@ -2057,6 +3072,7 @@ struct HAIVEN_API FHaivenRestListCommunityMembersResponse
 	FString UserId;
 };
 
+/** Returned by GET /chat/communities/{community_id}/members. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCommunityMembersPage
 {
@@ -2084,10 +3100,40 @@ struct HAIVEN_API FHaivenRestCommunityMembersPage
 	FString NextCursor;
 };
 
+/** Sent by POST /chat/communities/{community_id}/report. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestCommunityReportRequest
+{
+	GENERATED_BODY()
+
+	/** Whether Details is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDetails = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Details;
+
+	/** Whether Reason is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReason = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Reason;
+};
+
+/** Returned by POST /chat/communities, PATCH /chat/communities/{community_id}, POST /studios/{studio_id}/apps/{app_id}/community, and 1 more. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCommunityResponse
 {
 	GENERATED_BODY()
+
+	/** Whether AppId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppId = false;
+
+	/** AppID is the game the community is about, or null. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AppId;
 
 	/** Whether CoverUrl is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -2110,6 +3156,21 @@ struct HAIVEN_API FHaivenRestCommunityResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Id;
 
+	/** Whether IsOfficial is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIsOfficial = false;
+
+	/** IsOfficial is true for the community a game points at as its official one (apps.official_community_id). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool IsOfficial = false;
+
+	/** Whether JoinPolicy is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasJoinPolicy = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString JoinPolicy;
+
 	/** Whether Name is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasName = false;
@@ -2123,8 +3184,16 @@ struct HAIVEN_API FHaivenRestCommunityResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString OwnerUserId;
+
+	/** Whether Visibility is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasVisibility = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Visibility;
 };
 
+/** Returned by GET /chat/communities/{community_id}/stats. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCommunityStatsResponse
 {
@@ -2144,6 +3213,13 @@ struct HAIVEN_API FHaivenRestCommunityStatsResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	double MessagesPerDay = 0.0;
 
+	/** Whether PreviousMessagesPerDay is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPreviousMessagesPerDay = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	double PreviousMessagesPerDay = 0.0;
+
 	/** Whether ReportsCount is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasReportsCount = false;
@@ -2152,6 +3228,56 @@ struct HAIVEN_API FHaivenRestCommunityStatsResponse
 	int64 ReportsCount = 0;
 };
 
+/** Part of CompletedUpload. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestUploadedPart
+{
+	GENERATED_BODY()
+
+	/** Whether Etag is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEtag = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Etag;
+
+	/** Whether PartNumber is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPartNumber = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 PartNumber = 0;
+};
+
+/** Part of CompleteAppMediaRequest. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestCompletedUpload
+{
+	GENERATED_BODY()
+
+	/** Whether MediaId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMediaId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString MediaId;
+
+	/** Whether Parts is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasParts = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestUploadedPart> Parts;
+
+	/** Whether UploadId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUploadId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString UploadId;
+};
+
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/media/complete. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCompleteAppMediaRequest
 {
@@ -2164,6 +3290,14 @@ struct HAIVEN_API FHaivenRestCompleteAppMediaRequest
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	TArray<FString> MediaIDs;
 
+	/** Whether Uploads is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUploads = false;
+
+	/** Uploads lists the videos sent in parts. Each is assembled and then promoted with MediaIDs, whether or not its id is listed there too. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestCompletedUpload> Uploads;
+
 	/** Whether VideoThumbnails is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasVideoThumbnails = false;
@@ -2172,6 +3306,7 @@ struct HAIVEN_API FHaivenRestCompleteAppMediaRequest
 	TArray<FString> VideoThumbnails;
 };
 
+/** Sent by POST /chat/communities/{community_id}/images/complete. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCompleteCommunityImageRequest
 {
@@ -2185,6 +3320,7 @@ struct HAIVEN_API FHaivenRestCompleteCommunityImageRequest
 	FString ImageId;
 };
 
+/** Sent by POST /studios/{studio_id}/images/complete. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCompleteStudioImageRequest
 {
@@ -2198,6 +3334,7 @@ struct HAIVEN_API FHaivenRestCompleteStudioImageRequest
 	FString ImageId;
 };
 
+/** Sent by POST /users/me/images/complete. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCompleteUserImageRequest
 {
@@ -2211,6 +3348,7 @@ struct HAIVEN_API FHaivenRestCompleteUserImageRequest
 	FString ImageId;
 };
 
+/** Sent by POST /auth/confirm-forgot-password. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestConfirmForgotPasswordRequest
 {
@@ -2239,6 +3377,7 @@ struct HAIVEN_API FHaivenRestConfirmForgotPasswordRequest
 	FString Username;
 };
 
+/** Sent by POST /auth/signup/confirm. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestConfirmValidationCodeRequest
 {
@@ -2266,6 +3405,7 @@ struct HAIVEN_API FHaivenRestConfirmValidationCodeRequest
 	FString Token;
 };
 
+/** Sent by POST /users/me/age-gate/verification/connect-id. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestConnectIDVerificationRequest
 {
@@ -2293,6 +3433,44 @@ struct HAIVEN_API FHaivenRestConnectIDVerificationRequest
 	FString SubjectEmail;
 };
 
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestConsumeItemResponse
+{
+	GENERATED_BODY()
+
+	/** Whether EventId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEventId = false;
+
+	/** EventID is the journal entry of the consumption. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString EventId;
+
+	/** Whether ItemRef is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasItemRef = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ItemRef;
+
+	/** Whether Remaining is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRemaining = false;
+
+	/** Remaining is the balance after the consumption. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Remaining = 0;
+
+	/** Whether Revision is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRevision = false;
+
+	/** Revision is the revision of the game's inventory after the consumption, the value the inventory read answers for the same records. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Revision;
+};
+
+/** Part of CreateAppMediaResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStoreArtItemResponse
 {
@@ -2334,6 +3512,7 @@ struct HAIVEN_API FHaivenRestStoreArtItemResponse
 	FString PresignedUrl;
 };
 
+/** Part of CreateAppMediaResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestScreenshotItemResponse
 {
@@ -2382,6 +3561,7 @@ struct HAIVEN_API FHaivenRestScreenshotItemResponse
 	FString PresignedUrl;
 };
 
+/** Part of CreateAppMediaResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestVideoItemResponse
 {
@@ -2422,6 +3602,20 @@ struct HAIVEN_API FHaivenRestVideoItemResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Id;
 
+	/** Whether PartSize is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPartSize = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 PartSize = 0;
+
+	/** Whether PartUrls is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPartUrls = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> PartUrls;
+
 	/** Whether PresignedUrl is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasPresignedUrl = false;
@@ -2456,8 +3650,16 @@ struct HAIVEN_API FHaivenRestVideoItemResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ThumbnailPresignedUrl;
+
+	/** Whether UploadId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUploadId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString UploadId;
 };
 
+/** Part of CreateAppMedia. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateAppMediaResponse
 {
@@ -2506,6 +3708,7 @@ struct HAIVEN_API FHaivenRestCreateAppMediaResponse
 	TArray<FHaivenRestVideoItemResponse> Videos;
 };
 
+/** Returned by POST /studios/{studio_id}/apps/{app_id}/media. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateAppMedia
 {
@@ -2526,6 +3729,7 @@ struct HAIVEN_API FHaivenRestCreateAppMedia
 	FHaivenRestCreateAppMediaResponse Media;
 };
 
+/** Part of CreateAppMediaRequest. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateStoreArtMedia
 {
@@ -2553,6 +3757,7 @@ struct HAIVEN_API FHaivenRestCreateStoreArtMedia
 	FString Id;
 };
 
+/** Part of CreateAppMediaRequest. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateScreenshotMedia
 {
@@ -2587,6 +3792,7 @@ struct HAIVEN_API FHaivenRestCreateScreenshotMedia
 	FString Id;
 };
 
+/** Part of CreateAppMediaRequest. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateVideoMedia
 {
@@ -2612,6 +3818,14 @@ struct HAIVEN_API FHaivenRestCreateVideoMedia
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString FileExt;
+
+	/** Whether FileSize is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasFileSize = false;
+
+	/** FileSize in bytes asks for a multipart upload. Without it the video gets one presigned PUT, as before. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 FileSize = 0;
 
 	/** Whether Id is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -2642,6 +3856,7 @@ struct HAIVEN_API FHaivenRestCreateVideoMedia
 	FString VideoTitle;
 };
 
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/media. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateAppMediaRequest
 {
@@ -2690,6 +3905,7 @@ struct HAIVEN_API FHaivenRestCreateAppMediaRequest
 	TArray<FHaivenRestCreateVideoMedia> Videos;
 };
 
+/** Sent by POST /studios/{studio_id}/apps. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateAppRequest
 {
@@ -2703,6 +3919,7 @@ struct HAIVEN_API FHaivenRestCreateAppRequest
 	FString Name;
 };
 
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/builds/{build_id}/platforms. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateBuildPlatformRequest
 {
@@ -2723,6 +3940,7 @@ struct HAIVEN_API FHaivenRestCreateBuildPlatformRequest
 	FString PlatformCode;
 };
 
+/** Part of CreateBuildPlatformResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPresignedUpload
 {
@@ -2743,6 +3961,7 @@ struct HAIVEN_API FHaivenRestPresignedUpload
 	FString PresignedUploadUrl;
 };
 
+/** Returned by POST /studios/{studio_id}/apps/{app_id}/builds/{build_id}/platforms. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateBuildPlatformResponse
 {
@@ -2770,6 +3989,7 @@ struct HAIVEN_API FHaivenRestCreateBuildPlatformResponse
 	FString PlatformCode;
 };
 
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/builds. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateBuildRequest
 {
@@ -2797,6 +4017,7 @@ struct HAIVEN_API FHaivenRestCreateBuildRequest
 	FString Version;
 };
 
+/** Sent by POST /chat/communities/{community_id}/channels. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateChannelRequest
 {
@@ -2824,6 +4045,7 @@ struct HAIVEN_API FHaivenRestCreateChannelRequest
 	int64 Position = 0;
 };
 
+/** Returned by POST /chat/communities/{community_id}/channels. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateChannelRow
 {
@@ -2872,6 +4094,7 @@ struct HAIVEN_API FHaivenRestCreateChannelRow
 	int64 Position = 0;
 };
 
+/** Sent by POST /chat/communities/{community_id}/images. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateCommunityImageRequest
 {
@@ -2899,6 +4122,7 @@ struct HAIVEN_API FHaivenRestCreateCommunityImageRequest
 	FString ImageType;
 };
 
+/** Sent by POST /chat/communities/{community_id}/invites. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateCommunityInviteRequest
 {
@@ -2933,10 +4157,26 @@ struct HAIVEN_API FHaivenRestCreateCommunityInviteRequest
 	int64 UsesAllowed = 0;
 };
 
+/** Sent by POST /chat/communities. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateCommunityRequest
 {
 	GENERATED_BODY()
+
+	/** Whether AppId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppId = false;
+
+	/** AppID is the published game the community is about, if any. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AppId;
+
+	/** Whether JoinPolicy is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasJoinPolicy = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString JoinPolicy;
 
 	/** Whether Name is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -2944,8 +4184,13 @@ struct HAIVEN_API FHaivenRestCreateCommunityRequest
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Name;
+
+	/** Visibility is required. JoinPolicy defaults to open for public and invite_only for private. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Visibility;
 };
 
+/** Returned by POST /studios/{studio_id}/apps/{app_id}/external-links, POST /studios/{studio_id}/external-links. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateExternalLinkRow
 {
@@ -2980,6 +4225,7 @@ struct HAIVEN_API FHaivenRestCreateExternalLinkRow
 	FString LinkType;
 };
 
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/external-links, POST /studios/{studio_id}/external-links. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateExternalLinks
 {
@@ -3007,6 +4253,7 @@ struct HAIVEN_API FHaivenRestCreateExternalLinks
 	FString Type;
 };
 
+/** Sent by POST /chat/communities/{community_id}/groups, PATCH /chat/communities/{community_id}/groups/{group_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateGroupRequest
 {
@@ -3019,6 +4266,14 @@ struct HAIVEN_API FHaivenRestCreateGroupRequest
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Color;
 
+	/** Whether Icon is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIcon = false;
+
+	/** Icon is the emoji shown beside the names of the group's members: a standard emoji's character, or the id of an emoji the editor owns. On update, leaving it out or sending null keeps the current one and "" removes it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Icon;
+
 	/** Whether Name is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasName = false;
@@ -3027,6 +4282,7 @@ struct HAIVEN_API FHaivenRestCreateGroupRequest
 	FString Name;
 };
 
+/** Sent by POST /auth/handoff. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateHandoffRequest
 {
@@ -3068,6 +4324,7 @@ struct HAIVEN_API FHaivenRestCreateHandoffRequest
 	FString State;
 };
 
+/** Returned by POST /auth/handoff. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateHandoffResponse
 {
@@ -3102,6 +4359,7 @@ struct HAIVEN_API FHaivenRestCreateHandoffResponse
 	FString State;
 };
 
+/** Returned by POST /chat/communities/{community_id}/images, POST /studios/{studio_id}/images, POST /users/me/images. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateImageItemResponse
 {
@@ -3143,6 +4401,54 @@ struct HAIVEN_API FHaivenRestCreateImageItemResponse
 	FString PresignedUrl;
 };
 
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/items. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestCreateItemRequest
+{
+	GENERATED_BODY()
+
+	/** Whether AssetRef is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAssetRef = false;
+
+	/** AssetRef is the item's image, at most 256 characters. It may be left empty. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AssetRef;
+
+	/** Whether Consumable is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasConsumable = false;
+
+	/** Consumable defaults to false. It cannot be changed later. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Consumable = false;
+
+	/** Whether ConsumeAccess is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasConsumeAccess = false;
+
+	/** ConsumeAccess defaults to server. client needs a consumable item. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ConsumeAccess;
+
+	/** DisplayName is the item's name, 1 to 128 characters. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString DisplayName;
+
+	/** Whether GrantAccess is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasGrantAccess = false;
+
+	/** GrantAccess defaults to server. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString GrantAccess;
+
+	/** Ref is game_item/ followed by lowercase letters, digits and underscores, at most 128 characters. Refs are unique across all games and cannot change. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Ref;
+};
+
+/** Sent by POST /games/{game_id}/sessions. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateRequest
 {
@@ -3216,6 +4522,7 @@ struct HAIVEN_API FHaivenRestCreateRequest
 	FString Visibility;
 };
 
+/** Returned by POST /games/{game_id}/sessions. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateResponse
 {
@@ -3264,6 +4571,7 @@ struct HAIVEN_API FHaivenRestCreateResponse
 	FString State;
 };
 
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/rewards. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateRewardRequest
 {
@@ -3294,6 +4602,7 @@ struct HAIVEN_API FHaivenRestCreateRewardRequest
 	FString RewardRef;
 };
 
+/** Sent by POST /permissions/{resource_id}/roles. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateRoleRequest
 {
@@ -3305,6 +4614,14 @@ struct HAIVEN_API FHaivenRestCreateRoleRequest
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Color;
+
+	/** Whether Icon is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIcon = false;
+
+	/** Icon is one of the role editor's icons (listed in docs/features/permissions.md), or null or "" for none. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Icon;
 
 	/** Whether Name is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -3321,6 +4638,7 @@ struct HAIVEN_API FHaivenRestCreateRoleRequest
 	TArray<FString> Permissions;
 };
 
+/** Sent by POST /studios/{studio_id}/images. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateStudioImageRequest
 {
@@ -3348,6 +4666,7 @@ struct HAIVEN_API FHaivenRestCreateStudioImageRequest
 	FString ImageType;
 };
 
+/** Sent by POST /studios/{studio_id}/invites. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateStudioInviteRequest
 {
@@ -3382,6 +4701,7 @@ struct HAIVEN_API FHaivenRestCreateStudioInviteRequest
 	int64 UsesAllowed = 0;
 };
 
+/** Sent by POST /studios. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateStudioRequest
 {
@@ -3416,6 +4736,7 @@ struct HAIVEN_API FHaivenRestCreateStudioRequest
 	FString WebsiteUrl;
 };
 
+/** Returned by POST /studios. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateStudioRow
 {
@@ -3464,6 +4785,7 @@ struct HAIVEN_API FHaivenRestCreateStudioRow
 	FString Slug;
 };
 
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/requirements. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateSystemRequirementsRequest
 {
@@ -3526,6 +4848,7 @@ struct HAIVEN_API FHaivenRestCreateSystemRequirementsRequest
 	FString Storage;
 };
 
+/** Sent by POST /users/me/images. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateUserImageRequest
 {
@@ -3553,6 +4876,7 @@ struct HAIVEN_API FHaivenRestCreateUserImageRequest
 	FString ImageType;
 };
 
+/** Sent by POST /users/me/age-gate/verification/credit-card. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreditCardVerificationRequest
 {
@@ -3580,6 +4904,7 @@ struct HAIVEN_API FHaivenRestCreditCardVerificationRequest
 	FString SubjectEmail;
 };
 
+/** Part of Standing. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestDocumentState
 {
@@ -3614,6 +4939,7 @@ struct HAIVEN_API FHaivenRestDocumentState
 	FString Url;
 };
 
+/** Part of CurrentUserSessionResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStanding
 {
@@ -3641,6 +4967,7 @@ struct HAIVEN_API FHaivenRestStanding
 	FHaivenRestDocumentState User;
 };
 
+/** Returned by GET /users/me, PATCH /users/me. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCurrentUserSessionResponse
 {
@@ -3698,6 +5025,7 @@ struct HAIVEN_API FHaivenRestCurrentUserSessionResponse
 	FString Username;
 };
 
+/** Sent by POST /users/me/age-gate/verification/custom. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCustomAgeVerificationRequest
 {
@@ -3732,6 +5060,25 @@ struct HAIVEN_API FHaivenRestCustomAgeVerificationRequest
 	FHaivenRestVerificationSubject Subject;
 };
 
+/** Part of MessageEvent, MessageResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestCustomEmoji
+{
+	GENERATED_BODY()
+
+	/** ID is the platform emoji's id, the one its <:name:id> token writes. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** ImageURL is where the emoji's image is drawn from. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ImageUrl;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Name;
+};
+
+/** Part of DM, DMListing. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestDMMember
 {
@@ -3759,6 +5106,7 @@ struct HAIVEN_API FHaivenRestDMMember
 	FHaivenRestSummary User;
 };
 
+/** Returned by POST /chat/me/{user_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestDM
 {
@@ -3786,6 +5134,51 @@ struct HAIVEN_API FHaivenRestDM
 	bool ReadOnly = false;
 };
 
+/** Returned by GET /chat/me. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestDMListing
+{
+	GENERATED_BODY()
+
+	/** Whether ChannelId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasChannelId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ChannelId;
+
+	/** Whether Friend is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasFriend = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestDMMember Friend;
+
+	/** Whether HasUnread is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasHasUnread = false;
+
+	/** HasUnread is whether the newest visible message is past the caller's read marker. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool HasUnread = false;
+
+	/** Whether LastMessageAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLastMessageAt = false;
+
+	/** LastMessageAt is when the newest visible message was sent; null before the first one. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString LastMessageAt;
+
+	/** Whether ReadOnly is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReadOnly = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool ReadOnly = false;
+};
+
+/** Returned by GET /permissions/definitions. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestDefinition
 {
@@ -3813,6 +5206,48 @@ struct HAIVEN_API FHaivenRestDefinition
 	FString Scope;
 };
 
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestDemoTemplateErrorResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Code is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCode = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Code;
+
+	/** Whether Message is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMessage = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Message;
+
+	/** Whether Reason is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReason = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Reason;
+
+	/** Whether RequestId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRequestId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString RequestId;
+
+	/** Whether Status is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasStatus = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Status = 0;
+};
+
+/** Returned by GET /studios. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestDeveloperStudioResponse
 {
@@ -3854,6 +5289,7 @@ struct HAIVEN_API FHaivenRestDeveloperStudioResponse
 	FString Slug;
 };
 
+/** Returned by GET /legal/{type}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestDocumentResponse
 {
@@ -3888,6 +5324,7 @@ struct HAIVEN_API FHaivenRestDocumentResponse
 	FString Version;
 };
 
+/** Sent by PATCH /chat/messages. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestEditMessageRequest
 {
@@ -3908,6 +5345,7 @@ struct HAIVEN_API FHaivenRestEditMessageRequest
 	FString MessageId;
 };
 
+/** Part of NotificationsSettings. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestEmailNotifications
 {
@@ -3935,6 +5373,84 @@ struct HAIVEN_API FHaivenRestEmailNotifications
 	bool WeeklyActiveSummary = false;
 };
 
+/** Part of RunResult. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestEngineSnapshot
+{
+	GENERATED_BODY()
+
+	/** Whether Adapter is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAdapter = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Adapter;
+
+	/** Whether Category is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCategory = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Category;
+
+	/** Whether Confidence is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasConfidence = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	double Confidence = 0.0;
+
+	/** Whether MatchedIndicators is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMatchedIndicators = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> MatchedIndicators;
+
+	/** Whether Mode is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMode = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Mode;
+
+	/** Whether Name is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Name;
+
+	/** Whether Rationale is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRationale = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Rationale;
+
+	/** Whether Severity is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSeverity = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Severity;
+
+	/** Whether SignalSummary is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSignalSummary = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString SignalSummary;
+
+	/** Whether Version is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasVersion = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Version;
+};
+
+/** Part of InviteResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestEntityInfo
 {
@@ -3967,6 +5483,14 @@ struct HAIVEN_API FHaivenRestEntityInfo
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Id;
+
+	/** Whether IsOfficial is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIsOfficial = false;
+
+	/** IsOfficial marks a game's official community, so an invite to an impostor can't pass for one. Studios never set it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool IsOfficial = false;
 
 	/** Whether MemberCount is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -4009,6 +5533,14 @@ struct HAIVEN_API FHaivenRestErrorResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Message;
 
+	/** Whether Reason is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReason = false;
+
+	/** Reason says which of the code's causes this response had. Only invalid_handoff_request sets it, and it is absent otherwise. Branch on code; use reason to name the fix, and accept a value you do not know. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Reason;
+
 	/** Whether RequestId is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasRequestId = false;
@@ -4024,6 +5556,7 @@ struct HAIVEN_API FHaivenRestErrorResponse
 	int64 Status = 0;
 };
 
+/** Part of EventsResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestEventResponse
 {
@@ -4109,6 +5642,7 @@ struct HAIVEN_API FHaivenRestEventResponse
 	FString Type;
 };
 
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/events. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestEventsResponse
 {
@@ -4130,6 +5664,7 @@ struct HAIVEN_API FHaivenRestEventsResponse
 	FString NextAfterEventId;
 };
 
+/** Part of GameChatBootstrap. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestGameChatChannel
 {
@@ -4150,6 +5685,7 @@ struct HAIVEN_API FHaivenRestGameChatChannel
 	FString Name;
 };
 
+/** Part of ExchangeHandoffResponse, HandoffCredential. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestGameChatBootstrap
 {
@@ -4184,6 +5720,7 @@ struct HAIVEN_API FHaivenRestGameChatBootstrap
 	FString State;
 };
 
+/** Returned by POST /auth/handoff/exchange. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestExchangeHandoffResponse
 {
@@ -4207,6 +5744,7 @@ struct HAIVEN_API FHaivenRestExchangeHandoffResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasExpiresIn = false;
 
+	/** ExpiresIn is the seconds left on the returned bearer. It is set for a web token and null for a game credential, which is durable and has no fixed expiry. Clients must accept both. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	int64 ExpiresIn = 0;
 
@@ -4218,6 +5756,7 @@ struct HAIVEN_API FHaivenRestExchangeHandoffResponse
 	FString TokenType;
 };
 
+/** Part of StoreApp. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestExternalLink
 {
@@ -4245,6 +5784,7 @@ struct HAIVEN_API FHaivenRestExternalLink
 	FString Type;
 };
 
+/** Sent by POST /users/me/age-gate/verification/facial-age-estimation. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestFacialAgeEstimationRequest
 {
@@ -4272,6 +5812,7 @@ struct HAIVEN_API FHaivenRestFacialAgeEstimationRequest
 	FString SubjectEmail;
 };
 
+/** Part of StoreFront. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestFeaturedApp
 {
@@ -4336,6 +5877,14 @@ struct HAIVEN_API FHaivenRestFeaturedApp
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ReleaseDate;
 
+	/** Whether ReleaseKind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReleaseKind = false;
+
+	/** ReleaseKind says what ReleaseDate means: tba and coming_soon have no date, year and month are estimates dated the first of their period, and day is the launch date. Only a day that has passed means the game is out. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ReleaseKind;
+
 	/** Whether ShortDescription is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasShortDescription = false;
@@ -4351,6 +5900,7 @@ struct HAIVEN_API FHaivenRestFeaturedApp
 	TArray<FHaivenRestTag> Tags;
 };
 
+/** Sent by POST /auth/sso/result. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestFederatedResultRequest
 {
@@ -4373,10 +5923,19 @@ struct HAIVEN_API FHaivenRestFederatedResultRequest
 	FString Verifier;
 };
 
+/** Returned by POST /auth/sso/result. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestFederatedResultResponse
 {
 	GENERATED_BODY()
+
+	/** Whether AccessToken is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAccessToken = false;
+
+	/** AccessToken and RefreshToken are set for a signed_in outcome. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AccessToken;
 
 	/** Whether ContinuationToken is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -4397,7 +5956,7 @@ struct HAIVEN_API FHaivenRestFederatedResultResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasOutcome = false;
 
-	/** Outcome says what the client does next. - signed_in: the callback signed the player in and set the refresh cookie. - signup: a new player, who finishes with POST /auth/signup. - link_required: the email belongs to a password account. POST /auth/login with that account's password links the provider and signs in. */
+	/** Outcome says what the client does next. - signed_in: the player is signed in. AccessToken and RefreshToken are set, and the refresh cookie with them, as POST /auth/login does. - signup: a new player, who finishes with POST /auth/signup. - link_required: the email belongs to a password account. POST /auth/login with that account's password links the provider and signs in. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Outcome;
 
@@ -4408,8 +5967,56 @@ struct HAIVEN_API FHaivenRestFederatedResultResponse
 	/** Provider and Email are the provider's and the email it gave, for a signup or link_required outcome. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Provider;
+
+	/** Whether RefreshToken is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRefreshToken = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString RefreshToken;
 };
 
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestFeedbackRequest
+{
+	GENERATED_BODY()
+
+	/** Whether Label is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLabel = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Label;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestFeedbackResult
+{
+	GENERATED_BODY()
+
+	/** Whether Label is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLabel = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Label;
+
+	/** Whether RunId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRunId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString RunId;
+
+	/** Whether Saved is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSaved = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Saved = false;
+};
+
+/** Part of UserFeedbackRequest. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestFeedbackScreenshot
 {
@@ -4430,6 +6037,65 @@ struct HAIVEN_API FHaivenRestFeedbackScreenshot
 	FString RawContent;
 };
 
+/** Part of Reaction. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestReactor
+{
+	GENERATED_BODY()
+
+	/** Whether DisplayName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDisplayName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString DisplayName;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+};
+
+/** Part of MessageResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestReaction
+{
+	GENERATED_BODY()
+
+	/** Whether Count is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCount = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Count = 0;
+
+	/** Whether Emoji is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEmoji = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestEmoji Emoji;
+
+	/** Whether Me is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMe = false;
+
+	/** Me is whether the reader reacted with this emoji. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Me = false;
+
+	/** Whether Users is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUsers = false;
+
+	/** Users is the first people to react with this emoji, oldest first, at most ten. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestReactor> Users;
+};
+
+/** Part of FetchMessagesResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestMessageResponse
 {
@@ -4470,6 +6136,14 @@ struct HAIVEN_API FHaivenRestMessageResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString CreatedAt;
 
+	/** Whether CustomEmoji is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCustomEmoji = false;
+
+	/** CustomEmoji is the platform emoji Content writes as <:name:id>. A token whose id is not here names an emoji that no longer exists. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestCustomEmoji> CustomEmoji;
+
 	/** Whether Id is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasId = false;
@@ -4491,6 +6165,14 @@ struct HAIVEN_API FHaivenRestMessageResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ParentMessageId;
+
+	/** Whether Reactions is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReactions = false;
+
+	/** Reactions is each emoji on the message as the reader sees it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestReaction> Reactions;
 
 	/** Whether ReplyCount is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -4514,6 +6196,7 @@ struct HAIVEN_API FHaivenRestMessageResponse
 	TArray<FString> UserReplyIds;
 };
 
+/** Returned by GET /chat/channels/{channel_id}/messages. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestFetchMessagesResponse
 {
@@ -4541,6 +6224,7 @@ struct HAIVEN_API FHaivenRestFetchMessagesResponse
 	FString NextCursor;
 };
 
+/** Sent by POST /auth/forgot-password. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestForgotPasswordRequest
 {
@@ -4554,6 +6238,92 @@ struct HAIVEN_API FHaivenRestForgotPasswordRequest
 	FString Username;
 };
 
+/** Returned by GET /users/me/friends. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestFriendListing
+{
+	GENERATED_BODY()
+
+	/** Whether AvatarFrame is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAvatarFrame = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AvatarFrame;
+
+	/** Whether CreatedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCreatedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString CreatedAt;
+
+	/** Whether DisplayName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDisplayName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString DisplayName;
+
+	/** Whether Favorite is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasFavorite = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Favorite = false;
+
+	/** Whether FriendId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasFriendId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString FriendId;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether LastSeenAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLastSeenAt = false;
+
+	/** LastSeenAt is when the friend last appeared to go offline. It is null while they show as online, away or busy, when their presence can't be read, and for anyone who hasn't gone offline since it started being kept. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString LastSeenAt;
+
+	/** Whether Presence is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPresence = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestPresenceMessage Presence;
+
+	/** Whether ProfileImageUrl is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasProfileImageUrl = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ProfileImageUrl;
+
+	/** Whether SortOrder is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSortOrder = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 SortOrder = 0;
+
+	/** Whether Username is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUsername = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Username;
+};
+
+/** Sent by PATCH /users/me/friends/{relationship_id}/settings. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestFriendOptions
 {
@@ -4574,6 +6344,7 @@ struct HAIVEN_API FHaivenRestFriendOptions
 	int64 SortOrder = 0;
 };
 
+/** Returned by GET /users/me/friends/requests, GET /users/me/friends/requests/pending. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestFriendRequest
 {
@@ -4629,6 +6400,7 @@ struct HAIVEN_API FHaivenRestFriendRequest
 	FString Username;
 };
 
+/** Returned by GET /games/{game_id}/access. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestGameAccessResponse
 {
@@ -4675,6 +6447,7 @@ struct HAIVEN_API FHaivenRestGameAccessResponse
 	FString ValidTo;
 };
 
+/** Part of GameCredentialsResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestGameCredentialResponse
 {
@@ -4693,14 +6466,6 @@ struct HAIVEN_API FHaivenRestGameCredentialResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ExpiresAt;
-
-	/** Whether GameId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasGameId = false;
-
-	/** GameID is the game's public App ID. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 GameId = 0;
 
 	/** Whether GameTitle is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -4729,8 +6494,17 @@ struct HAIVEN_API FHaivenRestGameCredentialResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString RevokedAt;
+
+	/** Whether SignedOutAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSignedOutAt = false;
+
+	/** SignedOutAt is when the account logged out of its games, for a credential issued before then: the game is signed out, not live. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString SignedOutAt;
 };
 
+/** Returned by GET /users/me/game-credentials. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestGameCredentialsResponse
 {
@@ -4744,6 +6518,7 @@ struct HAIVEN_API FHaivenRestGameCredentialsResponse
 	TArray<FHaivenRestGameCredentialResponse> Items;
 };
 
+/** Returned by POST /users/me/age-gate/challenge/generate-otp. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestGenerateOTPResponse
 {
@@ -4764,6 +6539,43 @@ struct HAIVEN_API FHaivenRestGenerateOTPResponse
 	FString Otp;
 };
 
+/** Part of InstallResponse, InstalledTemplateResponse, SyncResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestGeneratedSettings
+{
+	GENERATED_BODY()
+
+	/** Whether Missing is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMissing = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> Missing;
+
+	/** Whether Path is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPath = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Path;
+
+	/** Whether SchemaVersion is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSchemaVersion = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 SchemaVersion = 0;
+
+	/** Whether Values is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasValues = false;
+
+	/** Raw JSON text. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Values;
+};
+
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/builds/{build_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestGetBuildPlatformsByIDResponse
 {
@@ -4784,6 +6596,44 @@ struct HAIVEN_API FHaivenRestGetBuildPlatformsByIDResponse
 	TArray<FHaivenRestBuildPlatformResponse> Platforms;
 };
 
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestGrantItemResponse
+{
+	GENERATED_BODY()
+
+	/** Whether EventId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEventId = false;
+
+	/** EventID names the grant: the journal entry of a consumable, the grant of a durable item, or the request itself when the player already held it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString EventId;
+
+	/** Whether ItemRef is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasItemRef = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ItemRef;
+
+	/** Whether Quantity is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasQuantity = false;
+
+	/** Quantity is the balance after the grant, or 1 for a durable item. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Quantity = 0;
+
+	/** Whether Revision is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRevision = false;
+
+	/** Revision is the revision of the game's inventory after the grant, the value the inventory read answers for the same records. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Revision;
+};
+
+/** Returned by GET /chat/communities/{community_id}/groups, POST /chat/communities/{community_id}/groups, PATCH /chat/communities/{community_id}/groups/{group_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestGroupResponse
 {
@@ -4810,6 +6660,14 @@ struct HAIVEN_API FHaivenRestGroupResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString CreatedAt;
 
+	/** Whether Icon is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIcon = false;
+
+	/** Icon is the group's emoji, or null when the group has none. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestEmoji Icon;
+
 	/** Whether Id is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasId = false;
@@ -4832,6 +6690,7 @@ struct HAIVEN_API FHaivenRestGroupResponse
 	FString UpdatedAt;
 };
 
+/** Returned by GET /auth/handoff/credential. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestHandoffCredential
 {
@@ -4855,6 +6714,7 @@ struct HAIVEN_API FHaivenRestHandoffCredential
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasExpiresAt = false;
 
+	/** ExpiresAt is when the returned bearer expires. It is set for a web token and null for a game credential, which is durable and has no fixed expiry. Clients must accept both. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ExpiresAt;
 
@@ -4866,6 +6726,7 @@ struct HAIVEN_API FHaivenRestHandoffCredential
 	FString TokenType;
 };
 
+/** Returned by GET /auth/handoff/config. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestHandoffEntry
 {
@@ -4914,6 +6775,7 @@ struct HAIVEN_API FHaivenRestHandoffEntry
 	FString RedirectUri;
 };
 
+/** Part of SDKHealthResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestHealthReportResponse
 {
@@ -4949,6 +6811,7 @@ struct HAIVEN_API FHaivenRestHealthReportResponse
 	FString ReceivedAt;
 };
 
+/** Sent by POST /users/me/age-gate/verification/id. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestIDVerificationRequest
 {
@@ -4976,6 +6839,7 @@ struct HAIVEN_API FHaivenRestIDVerificationRequest
 	FString SubjectEmail;
 };
 
+/** Sent by POST /sdk/analytics/events. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestIngestAnalyticsRequest
 {
@@ -4996,6 +6860,7 @@ struct HAIVEN_API FHaivenRestIngestAnalyticsRequest
 	TArray<FHaivenRestAnalyticsEvent> Events;
 };
 
+/** Returned by POST /sdk/analytics/events. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestIngestAnalyticsResponse
 {
@@ -5026,6 +6891,313 @@ struct HAIVEN_API FHaivenRestIngestAnalyticsResponse
 };
 
 USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestInstallRequest
+{
+	GENERATED_BODY()
+
+	/** Whether AppName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AppName;
+
+	/** Whether Environment is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEnvironment = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Environment;
+
+	/** Whether ManifestDigest is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasManifestDigest = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ManifestDigest;
+
+	/** Whether SdkRelease is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSdkRelease = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString SdkRelease;
+};
+
+/** Part of InstallResponse, InstalledTemplateResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestInstalledApp
+{
+	GENERATED_BODY()
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether Name is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Name;
+
+	/** Whether Status is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasStatus = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Status;
+};
+
+/** Part of InstallResponse, InstalledTemplateResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestInstalledCommunity
+{
+	GENERATED_BODY()
+
+	/** Whether ChannelId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasChannelId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ChannelId;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+};
+
+/** Part of InstallResponse, InstalledTemplateResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestInstalledIntegration
+{
+	GENERATED_BODY()
+
+	/** Whether DisplayName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDisplayName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString DisplayName;
+
+	/** Whether Environment is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEnvironment = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Environment;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether LoginConfigured is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLoginConfigured = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool LoginConfigured = false;
+
+	/** Whether RedirectUris is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRedirectUris = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> RedirectUris;
+};
+
+/** Part of InstallResponse, InstalledTemplateResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestInstalledReward
+{
+	GENERATED_BODY()
+
+	/** Whether Active is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasActive = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Active = false;
+
+	/** Whether DisplayName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDisplayName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString DisplayName;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether RewardRef is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRewardRef = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString RewardRef;
+};
+
+/** Part of InstallResponse, InstalledTemplateResponse, SyncResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestInstalledTemplate
+{
+	GENERATED_BODY()
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether ManifestDigest is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasManifestDigest = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ManifestDigest;
+
+	/** Whether SdkRelease is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSdkRelease = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString SdkRelease;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestInstallResponse
+{
+	GENERATED_BODY()
+
+	/** Whether App is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasApp = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestInstalledApp App;
+
+	/** Whether Community is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCommunity = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestInstalledCommunity Community;
+
+	/** Whether Integration is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIntegration = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestInstalledIntegration Integration;
+
+	/** Whether Rewards is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRewards = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestInstalledReward> Rewards;
+
+	/** Whether Settings is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSettings = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestGeneratedSettings Settings;
+
+	/** Whether Template is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasTemplate = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestInstalledTemplate Template;
+};
+
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/demo-template. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestInstalledTemplateResponse
+{
+	GENERATED_BODY()
+
+	/** Whether App is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasApp = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestInstalledApp App;
+
+	/** Whether Community is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCommunity = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestInstalledCommunity Community;
+
+	/** Whether InstalledAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasInstalledAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString InstalledAt;
+
+	/** Whether Integration is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIntegration = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestInstalledIntegration Integration;
+
+	/** Whether PinnedRelease is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPinnedRelease = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString PinnedRelease;
+
+	/** Whether Rewards is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRewards = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestInstalledReward> Rewards;
+
+	/** Whether Settings is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSettings = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestGeneratedSettings Settings;
+
+	/** Whether SyncedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSyncedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString SyncedAt;
+
+	/** Whether Template is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasTemplate = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestInstalledTemplate Template;
+};
+
+/** Part of IntegrationHealthResponse. */
+USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSDKHealthResponse
 {
 	GENERATED_BODY()
@@ -5038,11 +7210,19 @@ struct HAIVEN_API FHaivenRestSDKHealthResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	int64 Events24h = 0;
 
+	/** Whether LastConnectedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLastConnectedAt = false;
+
+	/** LastConnectedAt is when a game session last authenticated over the realtime socket with this build, accurate to the minute; null when none did within the retention. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString LastConnectedAt;
+
 	/** Whether LastSeenAt is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasLastSeenAt = false;
 
-	/** LastSeenAt is when Haiven last received an event from this build. */
+	/** LastSeenAt is when Haiven last received an event from this build, or last recorded one of its game sessions authenticating over the realtime socket. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString LastSeenAt;
 
@@ -5058,6 +7238,7 @@ struct HAIVEN_API FHaivenRestSDKHealthResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasPlatform = false;
 
+	/** Platform, SDKName and SDKVersion are empty for a game connection whose auth frame did not declare them. Platform is also empty when the frame declared a value outside the analytics platforms, and SDKName and SDKVersion both are when it declared either over 64 characters. A bare token declares none. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Platform;
 
@@ -5083,6 +7264,7 @@ struct HAIVEN_API FHaivenRestSDKHealthResponse
 	int64 Sessions24h = 0;
 };
 
+/** Part of IntegrationHealthResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestServerKeyUseResponse
 {
@@ -5118,6 +7300,7 @@ struct HAIVEN_API FHaivenRestServerKeyUseResponse
 	FString Prefix;
 };
 
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/health. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestIntegrationHealthResponse
 {
@@ -5127,7 +7310,7 @@ struct HAIVEN_API FHaivenRestIntegrationHealthResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasSdks = false;
 
-	/** SDKs is one entry per platform, SDK and SDK version seen in the retained events, most recently seen first. */
+	/** SDKs is one entry per platform, SDK and SDK version seen in the retained events or game connections, most recently seen first. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	TArray<FHaivenRestSDKHealthResponse> Sdks;
 
@@ -5139,6 +7322,7 @@ struct HAIVEN_API FHaivenRestIntegrationHealthResponse
 	TArray<FHaivenRestServerKeyUseResponse> ServerKeys;
 };
 
+/** Returned by POST /studios/{studio_id}/apps/{app_id}/integrations, PUT /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/redirect-uris, PUT /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/web-origins. Part of IntegrationsResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestIntegrationResponse
 {
@@ -5187,6 +7371,14 @@ struct HAIVEN_API FHaivenRestIntegrationResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool LoginConfigured = false;
 
+	/** Whether OperatorManaged is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasOperatorManaged = false;
+
+	/** OperatorManaged is true when GAME_AUTH_INTEGRATIONS names the id. A studio cannot replace that id's redirect URIs or web origins. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool OperatorManaged = false;
+
 	/** Whether RedirectUris is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasRedirectUris = false;
@@ -5194,8 +7386,17 @@ struct HAIVEN_API FHaivenRestIntegrationResponse
 	/** RedirectURIs are the redirect URIs the studio lets the login handoff complete to. Operator config for the id, when there is any, is not listed. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	TArray<FString> RedirectUris;
+
+	/** Whether WebOrigins is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasWebOrigins = false;
+
+	/** WebOrigins are the browser origins that may open this integration's WebSocket. Operator config for the id, when there is any, is not listed. Empty, never null. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> WebOrigins;
 };
 
+/** Part of IntegrationSetupResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestLoginSetupResponse
 {
@@ -5242,6 +7443,7 @@ struct HAIVEN_API FHaivenRestLoginSetupResponse
 	TArray<FString> InstructionsIds;
 };
 
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/setup. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestIntegrationSetupResponse
 {
@@ -5300,6 +7502,7 @@ struct HAIVEN_API FHaivenRestIntegrationSetupResponse
 	FString ServerKeyHeader;
 };
 
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestIntegrationsResponse
 {
@@ -5313,6 +7516,7 @@ struct HAIVEN_API FHaivenRestIntegrationsResponse
 	TArray<FHaivenRestIntegrationResponse> Integrations;
 };
 
+/** Returned by GET /users/me/interests, PATCH /users/me/interests. Sent by PATCH /users/me/interests. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestInterests
 {
@@ -5347,6 +7551,90 @@ struct HAIVEN_API FHaivenRestInterests
 	bool Play = false;
 };
 
+/** Part of InventoryResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestInventoryItemResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Consumable is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasConsumable = false;
+
+	/** Consumable is whether quantity is a balance the game spends. A durable item has quantity 1. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Consumable = false;
+
+	/** Whether ConsumeAccess is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasConsumeAccess = false;
+
+	/** ConsumeAccess is who may spend a consumable: the game client, or only the game server. Only a game credential gets it, on a consumable; the SDK spends a consumable offline only when its snapshot says client. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ConsumeAccess;
+
+	/** Whether Kind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasKind = false;
+
+	/** Kind is the item's kind, such as avatar_frame or game_item. Only a web bearer gets it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Kind;
+
+	/** Whether Quantity is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasQuantity = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Quantity = 0;
+
+	/** Whether Ref is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRef = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Ref;
+
+	/** Whether Source is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSource = false;
+
+	/** Source is haiven for what Haiven gave the player, and game for an item a game defined or lists for access. A game may grant and spend only its own game items, by the rights its studio set. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Source;
+};
+
+/** Returned by GET /users/me/inventory. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestInventoryResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Items is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasItems = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestInventoryItemResponse> Items;
+
+	/** Whether Revision is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRevision = false;
+
+	/** Revision names the records of a game's answer and is also its ETag. A game compares it only for equality. A web bearer does not get it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Revision;
+
+	/** Whether Snapshot is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSnapshot = false;
+
+	/** Snapshot is the signed offline copy of a game's answer, a JWS with typ haiven-offline+jwt. It is left out while the deployment's offline inventory snapshot is off, and for a web bearer. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Snapshot;
+};
+
+/** Sent by POST /games/{game_id}/sessions/{session_id}/invites. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestInviteRequest
 {
@@ -5360,6 +7648,7 @@ struct HAIVEN_API FHaivenRestInviteRequest
 	FString UserId;
 };
 
+/** Part of InviteResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUserInfo
 {
@@ -5401,6 +7690,7 @@ struct HAIVEN_API FHaivenRestUserInfo
 	FString Username;
 };
 
+/** Returned by GET /chat/communities/{community_id}/invites, POST /chat/communities/{community_id}/invites, GET /invites/{code}, and 3 more. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestInviteResponse
 {
@@ -5448,6 +7738,13 @@ struct HAIVEN_API FHaivenRestInviteResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ExpiresAt;
 
+	/** Whether IssuedByPlatform is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIssuedByPlatform = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool IssuedByPlatform = false;
+
 	/** Whether Studio is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasStudio = false;
@@ -5477,6 +7774,7 @@ struct HAIVEN_API FHaivenRestInviteResponse
 	int64 UsesAllowed = 0;
 };
 
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/server-keys. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestIssueServerKeyRequest
 {
@@ -5491,6 +7789,7 @@ struct HAIVEN_API FHaivenRestIssueServerKeyRequest
 	FString Label;
 };
 
+/** Returned by POST /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/server-keys. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestIssuedServerKeyResponse
 {
@@ -5571,6 +7870,114 @@ struct HAIVEN_API FHaivenRestIssuedServerKeyResponse
 };
 
 USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestItemQuantityRequest
+{
+	GENERATED_BODY()
+
+	/** Quantity is how many to grant or spend, 1 to 1000000. A grant of a durable item takes 1. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Quantity = 0;
+};
+
+/** Returned by POST /studios/{studio_id}/apps/{app_id}/items, PATCH /studios/{studio_id}/apps/{app_id}/items/{item_id}. Part of ItemsResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestItemResponse
+{
+	GENERATED_BODY()
+
+	/** Whether AssetRef is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAssetRef = false;
+
+	/** AssetRef is the item's image; empty when none was set. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AssetRef;
+
+	/** Whether Consumable is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasConsumable = false;
+
+	/** Consumable is whether the item has a balance the game spends. It never changes. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Consumable = false;
+
+	/** Whether ConsumeAccess is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasConsumeAccess = false;
+
+	/** ConsumeAccess is who may spend the item: the game client, or only the game server. Only a consumable item can be client. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ConsumeAccess;
+
+	/** Whether CreatedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCreatedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString CreatedAt;
+
+	/** Whether DisplayName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDisplayName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString DisplayName;
+
+	/** Whether GrantAccess is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasGrantAccess = false;
+
+	/** GrantAccess is who may grant the item: the game client, or only the game server. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString GrantAccess;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether Kind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasKind = false;
+
+	/** Kind is game_item for every item a studio defines. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Kind;
+
+	/** Whether Ref is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRef = false;
+
+	/** Ref is the identifier the game grants and spends the item by. It never changes. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Ref;
+
+	/** Whether UpdatedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUpdatedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString UpdatedAt;
+};
+
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/items. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestItemsResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Items is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasItems = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestItemResponse> Items;
+};
+
+/** Sent by POST /games/{game_id}/sessions/{session_id}/members. */
+USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestJoinRequest
 {
 	GENERATED_BODY()
@@ -5605,6 +8012,7 @@ struct HAIVEN_API FHaivenRestJoinRequest
 	FString ResumeToken;
 };
 
+/** Returned by POST /games/{game_id}/sessions/{session_id}/members. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestJoinResponse
 {
@@ -5660,6 +8068,7 @@ struct HAIVEN_API FHaivenRestJoinResponse
 	FString State;
 };
 
+/** Sent by POST /users/me/age-gate/verification/jurisdiction-appeal. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestJurisdictionAppealRequest
 {
@@ -5680,158 +8089,22 @@ struct HAIVEN_API FHaivenRestJurisdictionAppealRequest
 	FHaivenRestVerificationOptions Options;
 };
 
+/** Returned by GET /public/offline/keys. */
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestListAppsByStudioRow
+struct HAIVEN_API FHaivenRestKeysResponse
 {
 	GENERATED_BODY()
 
-	/** Whether AutoPublish is present. */
+	/** Whether KeySet is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAutoPublish = false;
+	bool bHasKeySet = false;
 
+	/** KeySet is a JWS signed by a Haiven root key over the public signing keys, or null when both offline snapshots are off. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool AutoPublish = false;
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether IsEarlyAccess is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIsEarlyAccess = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool IsEarlyAccess = false;
-
-	/** Whether LongDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLongDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LongDescription;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether PublicId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublicId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 PublicId = 0;
-
-	/** Whether PublishedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublishedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PublishedAt;
-
-	/** Whether Publishers is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublishers = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> Publishers;
-
-	/** Whether ReleaseDate is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseDate = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseDate;
-
-	/** Whether SdkEnabled is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSdkEnabled = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool SdkEnabled = false;
-
-	/** Whether ShortDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasShortDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ShortDescription;
-
-	/** Whether Status is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStatus = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Status;
-
-	/** Whether SteamId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSteamId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 SteamId = 0;
-
-	/** Whether UpdatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedAt;
+	FString KeySet;
 };
 
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestListCommunityChannelsRow
-{
-	GENERATED_BODY()
-
-	/** Whether Category is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCategory = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Category;
-
-	/** Whether ChannelType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasChannelType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ChannelType;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether Position is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPosition = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Position = 0;
-};
-
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/external-links, GET /studios/{studio_id}/external-links. Part of StudioProfileResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestListExternalLinks
 {
@@ -5866,6 +8139,49 @@ struct HAIVEN_API FHaivenRestListExternalLinks
 	FString LinkType;
 };
 
+/** Part of ListResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestPack
+{
+	GENERATED_BODY()
+
+	/** Whether Emoji is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEmoji = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestEmoji> Emoji;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether Name is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Name;
+};
+
+/** Returned by GET /users/me/emoji. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestListResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Packs is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPacks = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestPack> Packs;
+};
+
+/** Part of ListSessionsResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSessionResponse
 {
@@ -5928,6 +8244,7 @@ struct HAIVEN_API FHaivenRestSessionResponse
 	FString UserAgent;
 };
 
+/** Returned by GET /users/me/sessions. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestListSessionsResponse
 {
@@ -5941,6 +8258,7 @@ struct HAIVEN_API FHaivenRestListSessionsResponse
 	TArray<FHaivenRestSessionResponse> Sessions;
 };
 
+/** Part of ListStudioMemberResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStudioRoleSummary
 {
@@ -5968,6 +8286,7 @@ struct HAIVEN_API FHaivenRestStudioRoleSummary
 	FString Name;
 };
 
+/** Returned by GET /studios/{studio_id}/members. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestListStudioMemberResponse
 {
@@ -6030,6 +8349,7 @@ struct HAIVEN_API FHaivenRestListStudioMemberResponse
 	FString Username;
 };
 
+/** Part of SessionList. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestListedSession
 {
@@ -6092,6 +8412,7 @@ struct HAIVEN_API FHaivenRestListedSession
 	FString Visibility;
 };
 
+/** Sent by POST /auth/login. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestLoginRequest
 {
@@ -6128,6 +8449,7 @@ struct HAIVEN_API FHaivenRestLoginRequest
 	FString Username;
 };
 
+/** Returned by POST /auth/challenge, POST /auth/login, POST /auth/refresh. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestLoginResponse
 {
@@ -6155,6 +8477,7 @@ struct HAIVEN_API FHaivenRestLoginResponse
 	FString RefreshToken;
 };
 
+/** Sent by PATCH /studios/{studio_id}/apps/{app_id}/media/order. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestMediaOrderUpdate
 {
@@ -6175,6 +8498,7 @@ struct HAIVEN_API FHaivenRestMediaOrderUpdate
 	FString Id;
 };
 
+/** Returned by DELETE /chat/messages/{message_id}. Part of MessageSubmission. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestMessageEvent
 {
@@ -6222,6 +8546,14 @@ struct HAIVEN_API FHaivenRestMessageEvent
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString CreatedAt;
 
+	/** Whether CustomEmoji is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCustomEmoji = false;
+
+	/** CustomEmoji is the platform emoji Content writes as <:name:id>. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestCustomEmoji> CustomEmoji;
+
 	/** Whether Id is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasId = false;
@@ -6244,6 +8576,7 @@ struct HAIVEN_API FHaivenRestMessageEvent
 	FString UpdatedAt;
 };
 
+/** Sent by POST /chat/messages/{message_id}/report. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestMessageReportRequest
 {
@@ -6264,6 +8597,7 @@ struct HAIVEN_API FHaivenRestMessageReportRequest
 	FString Reason;
 };
 
+/** Returned by POST /chat/messages, PATCH /chat/messages. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestMessageSubmission
 {
@@ -6284,6 +8618,7 @@ struct HAIVEN_API FHaivenRestMessageSubmission
 	FString ModerationState;
 };
 
+/** Returned by GET /motd. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestMotd
 {
@@ -6334,6 +8669,7 @@ struct HAIVEN_API FHaivenRestMotd
 	FString Url;
 };
 
+/** Returned by GET /notifications/unread. Part of OnLoadResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestNotification
 {
@@ -6410,6 +8746,7 @@ struct HAIVEN_API FHaivenRestNotification
 	FString Variety;
 };
 
+/** Part of NotificationsSettings. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPushNotifications
 {
@@ -6458,6 +8795,7 @@ struct HAIVEN_API FHaivenRestPushNotifications
 	bool Messages = false;
 };
 
+/** Part of UserSettingsData. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestNotificationsSettings
 {
@@ -6478,6 +8816,21 @@ struct HAIVEN_API FHaivenRestNotificationsSettings
 	FHaivenRestPushNotifications PushNotifications;
 };
 
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/community. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestOfficialCommunityRequest
+{
+	GENERATED_BODY()
+
+	/** Whether Name is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Name;
+};
+
+/** Returned by GET /notifications. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestOnLoadResponse
 {
@@ -6498,6 +8851,7 @@ struct HAIVEN_API FHaivenRestOnLoadResponse
 	TArray<FHaivenRestNotification> Unread;
 };
 
+/** Returned by POST /users/me/age-gate/parent-link/cancel. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestParentLinkCancelResponse
 {
@@ -6511,6 +8865,7 @@ struct HAIVEN_API FHaivenRestParentLinkCancelResponse
 	bool Cancelled = false;
 };
 
+/** Sent by POST /users/me/age-gate/parent-link/invite. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestParentLinkInviteRequest
 {
@@ -6538,6 +8893,7 @@ struct HAIVEN_API FHaivenRestParentLinkInviteRequest
 	FString PlayerName;
 };
 
+/** Returned by POST /users/me/age-gate/parent-link/invite. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestParentLinkInviteResponse
 {
@@ -6551,6 +8907,7 @@ struct HAIVEN_API FHaivenRestParentLinkInviteResponse
 	bool Sent = false;
 };
 
+/** Returned by GET /users/me/age-gate/parent-link/status. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestParentLinkStatus
 {
@@ -6564,6 +8921,7 @@ struct HAIVEN_API FHaivenRestParentLinkStatus
 	FString Status;
 };
 
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/requirements, POST /studios/{studio_id}/apps/{app_id}/requirements, PATCH /studios/{studio_id}/apps/{app_id}/requirements. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPlatformRequirement
 {
@@ -6654,6 +9012,7 @@ struct HAIVEN_API FHaivenRestPlatformRequirement
 	FString UpdatedAt;
 };
 
+/** Part of RewardEligibilityResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPlayerStatus
 {
@@ -6684,12 +9043,14 @@ struct HAIVEN_API FHaivenRestPlayerStatus
 	FString Tier;
 };
 
+/** Part of UserSettingsData. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPreferenceSettings
 {
 	GENERATED_BODY()
 };
 
+/** Part of PrivacySettings. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestProfile
 {
@@ -6752,6 +9113,7 @@ struct HAIVEN_API FHaivenRestProfile
 	bool ShowOnlineStatus = false;
 };
 
+/** Part of UserSettingsData. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPrivacySettings
 {
@@ -6765,6 +9127,7 @@ struct HAIVEN_API FHaivenRestPrivacySettings
 	FHaivenRestProfile Profile;
 };
 
+/** Part of PublicUserProfileResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestProfileStudio
 {
@@ -6799,10 +9162,27 @@ struct HAIVEN_API FHaivenRestProfileStudio
 	FString Slug;
 };
 
+/** Returned by GET /chat/communities/discovery. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPublicCommunitiesListResponse
 {
 	GENERATED_BODY()
+
+	/** Whether ActiveNowCount is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasActiveNowCount = false;
+
+	/** ActiveNowCount is how many members are online, away or busy right now; invisible ones are left out. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 ActiveNowCount = 0;
+
+	/** Whether AppId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppId = false;
+
+	/** AppID is the game the community is about, or null. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AppId;
 
 	/** Whether CoverUrl is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -6832,6 +9212,38 @@ struct HAIVEN_API FHaivenRestPublicCommunitiesListResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Id;
 
+	/** Whether IsOfficial is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIsOfficial = false;
+
+	/** IsOfficial is true for the community a game points at as its official one (apps.official_community_id). */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool IsOfficial = false;
+
+	/** Whether JoinPolicy is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasJoinPolicy = false;
+
+	/** JoinPolicy is invite_only for a community that can be neither joined nor previewed from here. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString JoinPolicy;
+
+	/** Whether JoinRequested is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasJoinRequested = false;
+
+	/** JoinRequested is true once the caller has asked to join, until they may ask again. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool JoinRequested = false;
+
+	/** Whether LastActiveAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLastActiveAt = false;
+
+	/** LastActiveAt is when a public channel last had a visible message; null if none has. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString LastActiveAt;
+
 	/** Whether MemberCount is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasMemberCount = false;
@@ -6847,6 +9259,7 @@ struct HAIVEN_API FHaivenRestPublicCommunitiesListResponse
 	FString Name;
 };
 
+/** Part of PublicStudioApp. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPublicStudioAppTag
 {
@@ -6867,6 +9280,7 @@ struct HAIVEN_API FHaivenRestPublicStudioAppTag
 	FString Name;
 };
 
+/** Part of StudioProfileResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPublicStudioApp
 {
@@ -6907,6 +9321,13 @@ struct HAIVEN_API FHaivenRestPublicStudioApp
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ReleaseDate;
 
+	/** Whether ReleaseKind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReleaseKind = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ReleaseKind;
+
 	/** Whether ShortDescription is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasShortDescription = false;
@@ -6929,6 +9350,7 @@ struct HAIVEN_API FHaivenRestPublicStudioApp
 	TArray<FHaivenRestPublicStudioAppTag> Tags;
 };
 
+/** Returned by GET /public/users/{username}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPublicUserProfileResponse
 {
@@ -7026,6 +9448,7 @@ struct HAIVEN_API FHaivenRestPublicUserProfileResponse
 	FString Visibility;
 };
 
+/** Returned by POST /subscriptions/me/purchases, POST /subscriptions/me/purchases/{purchase_intent_id}/pay. Part of SubscriptionState. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestPurchase
 {
@@ -7095,6 +9518,7 @@ struct HAIVEN_API FHaivenRestPurchase
 	FString State;
 };
 
+/** Returned by GET /studios/{studio_id}/referrals, GET /users/me/referrals. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestReferralResponse
 {
@@ -7108,6 +9532,7 @@ struct HAIVEN_API FHaivenRestReferralResponse
 	FString Code;
 };
 
+/** Sent by POST /auth/logout, POST /auth/refresh. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRefreshRequest
 {
@@ -7121,6 +9546,7 @@ struct HAIVEN_API FHaivenRestRefreshRequest
 	FString RefreshToken;
 };
 
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/integrations. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRegisterAppIntegrationRequest
 {
@@ -7148,6 +9574,7 @@ struct HAIVEN_API FHaivenRestRegisterAppIntegrationRequest
 	FString Id;
 };
 
+/** Returned by DELETE /users/me/friends/{relationship_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRemovedFriend
 {
@@ -7161,6 +9588,50 @@ struct HAIVEN_API FHaivenRestRemovedFriend
 	FString FriendId;
 };
 
+/** Sent by POST /studios/{studio_id}/apps/{app_id}/media/parts. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestRenewAppMediaPartsRequest
+{
+	GENERATED_BODY()
+
+	/** Whether MediaId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMediaId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString MediaId;
+
+	/** Whether PartNumbers is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPartNumbers = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<int64> PartNumbers;
+
+	/** Whether UploadId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUploadId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString UploadId;
+};
+
+/** Returned by POST /studios/{studio_id}/apps/{app_id}/media/parts. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestRenewAppMediaPartsResponse
+{
+	GENERATED_BODY()
+
+	/** Whether PartUrls is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPartUrls = false;
+
+	/** PartURLs has one URL per requested part number, in the same order. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> PartUrls;
+};
+
+/** Sent by POST /users/me/report. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestReportRequest
 {
@@ -7188,26 +9659,20 @@ struct HAIVEN_API FHaivenRestReportRequest
 	FString ReportedId;
 };
 
+/** Part of ReportTelemetryErrorRequest. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestTelemetryAnnotation
 {
 	GENERATED_BODY()
 
-	/** Whether Context is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasContext = false;
-
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Context;
-
-	/** Whether Provenance is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasProvenance = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Provenance;
 };
 
+/** Part of ReportTelemetryErrorRequest. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestTelemetryError
 {
@@ -7242,6 +9707,7 @@ struct HAIVEN_API FHaivenRestTelemetryError
 	FString Type;
 };
 
+/** Sent by POST /sdk/telemetry/errors. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestReportTelemetryErrorRequest
 {
@@ -7290,6 +9756,7 @@ struct HAIVEN_API FHaivenRestReportTelemetryErrorRequest
 	FString SessionId;
 };
 
+/** Returned by POST /sdk/telemetry/errors. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestReportTelemetryErrorResponse
 {
@@ -7310,6 +9777,7 @@ struct HAIVEN_API FHaivenRestReportTelemetryErrorResponse
 	bool Duplicate = false;
 };
 
+/** Part of SystemRequirements. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRequirements
 {
@@ -7358,6 +9826,7 @@ struct HAIVEN_API FHaivenRestRequirements
 	FString Storage;
 };
 
+/** Sent by POST /auth/signup/resend-code. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestResendConfirmationCodeRequest
 {
@@ -7378,6 +9847,7 @@ struct HAIVEN_API FHaivenRestResendConfirmationCodeRequest
 	FString Secret;
 };
 
+/** Returned by POST /auth/signup/resend-code. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestResendConfirmationCodeResponse
 {
@@ -7391,6 +9861,7 @@ struct HAIVEN_API FHaivenRestResendConfirmationCodeResponse
 	FString Secret;
 };
 
+/** Sent by POST /subscriptions/me/purchases. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestReservePurchaseRequest
 {
@@ -7404,6 +9875,7 @@ struct HAIVEN_API FHaivenRestReservePurchaseRequest
 	int64 PurchaseRevision = 0;
 };
 
+/** Sent by POST /auth/challenge. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRespondToChallengeRequest
 {
@@ -7446,6 +9918,7 @@ struct HAIVEN_API FHaivenRestRespondToChallengeRequest
 	FString Username;
 };
 
+/** Returned by POST /integrations/rewards/claims, POST /integrations/rewards/claims/{claim_id}/confirm, POST /users/me/rewards/claims. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRewardClaimResponse
 {
@@ -7504,6 +9977,7 @@ struct HAIVEN_API FHaivenRestRewardClaimResponse
 	FString Status;
 };
 
+/** Returned by GET /users/me/rewards/eligibility. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRewardEligibilityResponse
 {
@@ -7536,7 +10010,7 @@ struct HAIVEN_API FHaivenRestRewardEligibilityResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasProjectionVersion = false;
 
-	/** ProjectionVersion is the entitlement projection version this answer was read at, the same counter GET /users/me/entitlements returns. */
+	/** ProjectionVersion is the entitlement projection version this answer was read at, the same counter GET /users/me/entitlements returns. A game credential does not get it: it counts the whole account, so a game would learn of a purchase in another game. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	int64 ProjectionVersion = 0;
 
@@ -7557,6 +10031,7 @@ struct HAIVEN_API FHaivenRestRewardEligibilityResponse
 	FString SubscriptionValidTo;
 };
 
+/** Returned by POST /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/rewards, PATCH /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/rewards/{reward_id}. Part of RewardsResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRewardResponse
 {
@@ -7628,6 +10103,7 @@ struct HAIVEN_API FHaivenRestRewardResponse
 	FString UpdatedBy;
 };
 
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/rewards. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRewardsResponse
 {
@@ -7641,6 +10117,7 @@ struct HAIVEN_API FHaivenRestRewardsResponse
 	TArray<FHaivenRestRewardResponse> Rewards;
 };
 
+/** Returned by GET /permissions/{resource_id}/roles, POST /permissions/{resource_id}/roles, PATCH /permissions/{resource_id}/roles/{role_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRole
 {
@@ -7673,6 +10150,13 @@ struct HAIVEN_API FHaivenRestRole
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString CreatedAt;
+
+	/** Whether Icon is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIcon = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Icon;
 
 	/** Whether Id is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -7717,6 +10201,7 @@ struct HAIVEN_API FHaivenRestRole
 	FString UpdatedAt;
 };
 
+/** Part of Roster. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRosterMember
 {
@@ -7751,6 +10236,7 @@ struct HAIVEN_API FHaivenRestRosterMember
 	FString UserId;
 };
 
+/** Returned by GET /games/{game_id}/sessions/{session_id}, PATCH /games/{game_id}/sessions/{session_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRoster
 {
@@ -7835,6 +10321,104 @@ struct HAIVEN_API FHaivenRestRoster
 };
 
 USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestRunResult
+{
+	GENERATED_BODY()
+
+	/** Whether Action is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAction = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Action;
+
+	/** Whether Confidence is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasConfidence = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	double Confidence = 0.0;
+
+	/** Whether DetailsAvailable is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDetailsAvailable = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool DetailsAvailable = false;
+
+	/** Whether DurationMs is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDurationMs = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 DurationMs = 0;
+
+	/** Whether Engines is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEngines = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestEngineSnapshot> Engines;
+
+	/** Whether ErrorCode is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasErrorCode = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ErrorCode;
+
+	/** Whether FusedSeverity is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasFusedSeverity = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString FusedSeverity;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether MatchedRuleId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMatchedRuleId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString MatchedRuleId;
+
+	/** Whether PolicySeverity is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPolicySeverity = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString PolicySeverity;
+
+	/** Whether ReasonCodes is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReasonCodes = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> ReasonCodes;
+
+	/** Whether ReviewRequired is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReviewRequired = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool ReviewRequired = false;
+
+	/** Whether Status is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasStatus = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Status;
+};
+
+/** Returned by POST /chat/communities/{community_id}/images/complete, POST /studios/{studio_id}/images/complete, POST /users/me/images/complete. */
+USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestScanning
 {
 	GENERATED_BODY()
@@ -7847,6 +10431,7 @@ struct HAIVEN_API FHaivenRestScanning
 	FString Status;
 };
 
+/** Returned by GET /search, GET /store/search, GET /username-taken. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSearchMatchResponse
 {
@@ -7881,6 +10466,7 @@ struct HAIVEN_API FHaivenRestSearchMatchResponse
 	int64 QueryMS = 0;
 };
 
+/** Sent by POST /users/me/age-gate/challenge/send-email. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSendChallengeEmailRequest
 {
@@ -7901,6 +10487,7 @@ struct HAIVEN_API FHaivenRestSendChallengeEmailRequest
 	FString Locale;
 };
 
+/** Sent by POST /chat/messages. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSendMessageRequest
 {
@@ -7935,6 +10522,7 @@ struct HAIVEN_API FHaivenRestSendMessageRequest
 	FString ParentMessageId;
 };
 
+/** Sent by POST /integrations/rewards/claims. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestServerClaimRewardRequest
 {
@@ -7969,6 +10557,7 @@ struct HAIVEN_API FHaivenRestServerClaimRewardRequest
 	FString UserId;
 };
 
+/** Part of ServerKeysResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestServerKeyResponse
 {
@@ -8040,6 +10629,7 @@ struct HAIVEN_API FHaivenRestServerKeyResponse
 	FHaivenRestActorResponse RevokedBy;
 };
 
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/server-keys. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestServerKeysResponse
 {
@@ -8053,6 +10643,7 @@ struct HAIVEN_API FHaivenRestServerKeysResponse
 	TArray<FHaivenRestServerKeyResponse> Keys;
 };
 
+/** Returned by GET /games/{game_id}/sessions. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSessionList
 {
@@ -8074,6 +10665,7 @@ struct HAIVEN_API FHaivenRestSessionList
 	TArray<FHaivenRestListedSession> Items;
 };
 
+/** Sent by PUT /studios/{studio_id}/apps/{app_id}/official-community. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSetAppOfficialCommunityRequest
 {
@@ -8087,6 +10679,7 @@ struct HAIVEN_API FHaivenRestSetAppOfficialCommunityRequest
 	FString CommunityId;
 };
 
+/** Sent by PUT /studios/{studio_id}/apps/{app_id}/review-key. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSetAppReviewKeyRequest
 {
@@ -8107,6 +10700,7 @@ struct HAIVEN_API FHaivenRestSetAppReviewKeyRequest
 	FString RedemptionUrl;
 };
 
+/** Sent by PUT /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/redirect-uris. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSetRedirectURIsRequest
 {
@@ -8121,6 +10715,36 @@ struct HAIVEN_API FHaivenRestSetRedirectURIsRequest
 	TArray<FString> RedirectUris;
 };
 
+/** Sent by POST /users/me/presence/status. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestSetStatusRequest
+{
+	GENERATED_BODY()
+
+	/** Whether Emoji is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEmoji = false;
+
+	/** Emoji is a standard emoji's character or the id of an emoji the user owns. Empty for none. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Emoji;
+
+	/** Whether ExpiresAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasExpiresAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ExpiresAt;
+
+	/** Whether Text is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasText = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Text;
+};
+
+/** Sent by POST /users/me/sign-in-methods/password. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSetUpPasswordRequest
 {
@@ -8142,6 +10766,22 @@ struct HAIVEN_API FHaivenRestSetUpPasswordRequest
 	FString Password;
 };
 
+/** Sent by PUT /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/web-origins. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestSetWebOriginsRequest
+{
+	GENERATED_BODY()
+
+	/** Whether WebOrigins is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasWebOrigins = false;
+
+	/** WebOrigins are exact origins, at most 10: HTTPS with a host, or HTTP to localhost or 127.0.0.1 with an optional port. No userinfo, path, query, fragment, or wildcard. An empty list removes them all. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> WebOrigins;
+};
+
+/** Part of StoreFront. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestShelf
 {
@@ -8166,7 +10806,7 @@ struct HAIVEN_API FHaivenRestShelf
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasKey = false;
 
-	/** Key names what the shelf is: new_releases (newest first), early_access, or tag (the apps carrying TagID). The same list, paged, is GET /apps with sort=new and the matching filter. */
+	/** Key names what the shelf is: new_releases (released apps, newest first), early_access, or tag (the apps carrying TagID). The same list, paged, is GET /apps with sort=new and the matching filter. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Key;
 
@@ -8185,6 +10825,7 @@ struct HAIVEN_API FHaivenRestShelf
 	FString Title;
 };
 
+/** Part of SignInMethodsResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSignInIdentity
 {
@@ -8205,6 +10846,7 @@ struct HAIVEN_API FHaivenRestSignInIdentity
 	FString Provider;
 };
 
+/** Returned by GET /users/me/sign-in-methods. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSignInMethodsResponse
 {
@@ -8227,6 +10869,7 @@ struct HAIVEN_API FHaivenRestSignInMethodsResponse
 	TArray<FHaivenRestSignInIdentity> Identities;
 };
 
+/** Part of SignupResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSignupChallengeInfo
 {
@@ -8268,6 +10911,7 @@ struct HAIVEN_API FHaivenRestSignupChallengeInfo
 	FString Url;
 };
 
+/** Sent by POST /auth/signup. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSignupRequest
 {
@@ -8318,6 +10962,14 @@ struct HAIVEN_API FHaivenRestSignupRequest
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Jurisdiction;
 
+	/** Whether JurisdictionConfirmed is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasJurisdictionConfirmed = false;
+
+	/** JurisdictionConfirmed answers a jurisdiction_mismatch: the player has confirmed the jurisdiction despite their IP's country. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool JurisdictionConfirmed = false;
+
 	/** Whether MarketingOptIn is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasMarketingOptIn = false;
@@ -8354,6 +11006,7 @@ struct HAIVEN_API FHaivenRestSignupRequest
 	FString Username;
 };
 
+/** Returned by POST /auth/signup. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSignupResponse
 {
@@ -8375,6 +11028,7 @@ struct HAIVEN_API FHaivenRestSignupResponse
 	FString Username;
 };
 
+/** Returned by POST /users/me/sign-in-methods/sso/{provider}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStartFederatedLinkResponse
 {
@@ -8388,6 +11042,7 @@ struct HAIVEN_API FHaivenRestStartFederatedLinkResponse
 	FString RedirectUrl;
 };
 
+/** Part of StoreApp. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStoreStudio
 {
@@ -8415,6 +11070,7 @@ struct HAIVEN_API FHaivenRestStoreStudio
 	FString Slug;
 };
 
+/** Part of StoreApp. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSystemRequirements
 {
@@ -8435,6 +11091,7 @@ struct HAIVEN_API FHaivenRestSystemRequirements
 	FHaivenRestRequirements Recommended;
 };
 
+/** Returned by GET /apps/{app_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStoreApp
 {
@@ -8463,6 +11120,14 @@ struct HAIVEN_API FHaivenRestStoreApp
 	/** Featured is whether the app is in the store's hero right now. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool Featured = false;
+
+	/** Whether Following is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasFollowing = false;
+
+	/** Following is whether the caller follows the app for its news. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Following = false;
 
 	/** Whether Id is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -8528,6 +11193,14 @@ struct HAIVEN_API FHaivenRestStoreApp
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ReleaseDate;
 
+	/** Whether ReleaseKind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReleaseKind = false;
+
+	/** ReleaseKind says what ReleaseDate means: tba and coming_soon have no date, year and month are estimates dated the first of their period, and day is the launch date. Only a day that has passed means the game is out. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ReleaseKind;
+
 	/** Whether ShortDescription is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasShortDescription = false;
@@ -8567,11 +11240,20 @@ struct HAIVEN_API FHaivenRestStoreApp
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasUnlisted = false;
 
-	/** Unlisted apps are not yet published. No list, shelf or search shows them, but anyone given the page's URL can open it. */
+	/** Unlisted apps are not yet published. No list, shelf or search shows them, and only operator-allowlisted drafts have a public page. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool Unlisted = false;
+
+	/** Whether Wishlisted is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasWishlisted = false;
+
+	/** Wishlisted is whether the app is on the caller's wishlist. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Wishlisted = false;
 };
 
+/** Returned by GET /store. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStoreFront
 {
@@ -8601,6 +11283,7 @@ struct HAIVEN_API FHaivenRestStoreFront
 	TArray<FHaivenRestShelf> Shelves;
 };
 
+/** Returned by GET /studios/{studio_id}/apps/{app_id}/header. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStudioAppHeader
 {
@@ -8671,6 +11354,158 @@ struct HAIVEN_API FHaivenRestStudioAppHeader
 	FString Version;
 };
 
+/** Returned by GET /studios/{studio_id}/apps. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestStudioAppResponse
+{
+	GENERATED_BODY()
+
+	/** Whether AutoPublish is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAutoPublish = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool AutoPublish = false;
+
+	/** Whether CreatedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCreatedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString CreatedAt;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether IsEarlyAccess is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIsEarlyAccess = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool IsEarlyAccess = false;
+
+	/** Whether LongDescription is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLongDescription = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString LongDescription;
+
+	/** Whether Name is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Name;
+
+	/** Whether PublicId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPublicId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 PublicId = 0;
+
+	/** Whether PublishedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPublishedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString PublishedAt;
+
+	/** Whether Publishers is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPublishers = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> Publishers;
+
+	/** Whether ReleaseDate is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReleaseDate = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ReleaseDate;
+
+	/** Whether ReleaseKind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReleaseKind = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ReleaseKind;
+
+	/** Whether SdkEnabled is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSdkEnabled = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool SdkEnabled = false;
+
+	/** Whether ShortDescription is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasShortDescription = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ShortDescription;
+
+	/** Whether Status is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasStatus = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Status;
+
+	/** Whether SteamId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSteamId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 SteamId = 0;
+
+	/** Whether TemplateId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasTemplateId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString TemplateId;
+
+	/** Whether UpdatedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUpdatedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString UpdatedAt;
+};
+
+/** Sent by POST /studios/{studio_id}/community. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestStudioCommunityRequest
+{
+	GENERATED_BODY()
+
+	/** Whether JoinPolicy is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasJoinPolicy = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString JoinPolicy;
+
+	/** Whether Name is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Name;
+
+	/** Visibility is required. JoinPolicy defaults to open for public and invite_only for private. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Visibility;
+};
+
+/** Part of StudioProfileResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStudioMemberResponse
 {
@@ -8705,6 +11540,7 @@ struct HAIVEN_API FHaivenRestStudioMemberResponse
 	FString Username;
 };
 
+/** Returned by GET /public/studios/{slug}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStudioProfileResponse
 {
@@ -8774,6 +11610,7 @@ struct HAIVEN_API FHaivenRestStudioProfileResponse
 	FString ProfileImageUrl;
 };
 
+/** Returned by GET /studios/{studio_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStudioResponse
 {
@@ -8858,6 +11695,27 @@ struct HAIVEN_API FHaivenRestStudioResponse
 };
 
 USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestSubmitRequest
+{
+	GENERATED_BODY()
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether Message is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMessage = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Message;
+};
+
+/** Returned by GET /subscriptions/me. */
+USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSubscriptionState
 {
 	GENERATED_BODY()
@@ -8891,6 +11749,228 @@ struct HAIVEN_API FHaivenRestSubscriptionState
 	FString Status;
 };
 
+/** Part of SyncReport. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestSyncItem
+{
+	GENERATED_BODY()
+
+	/** Whether Kind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasKind = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Kind;
+
+	/** Whether Reason is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReason = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Reason;
+
+	/** Whether Ref is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRef = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Ref;
+};
+
+/** Part of SyncResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestSyncReport
+{
+	GENERATED_BODY()
+
+	/** Whether Created is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCreated = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestSyncItem> Created;
+
+	/** Whether Dropped is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDropped = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestSyncItem> Dropped;
+
+	/** Whether Kept is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasKept = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestSyncItem> Kept;
+
+	/** Whether Skipped is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSkipped = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestSyncItem> Skipped;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestSyncRequest
+{
+	GENERATED_BODY()
+
+	/** Whether ManifestDigest is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasManifestDigest = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ManifestDigest;
+
+	/** Whether SdkRelease is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSdkRelease = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString SdkRelease;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestSyncResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Report is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReport = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestSyncReport Report;
+
+	/** Whether Settings is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSettings = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestGeneratedSettings Settings;
+
+	/** Whether Template is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasTemplate = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestInstalledTemplate Template;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestTemplateAppReviewErrorResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Code is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCode = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Code;
+
+	/** Whether Message is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMessage = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Message;
+
+	/** Whether Reason is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReason = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Reason;
+
+	/** Whether RequestId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRequestId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString RequestId;
+
+	/** Whether Status is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasStatus = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Status = 0;
+};
+
+/** Part of TemplateList. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestTemplateSummary
+{
+	GENERATED_BODY()
+
+	/** Whether AppDefaultName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppDefaultName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AppDefaultName;
+
+	/** Whether DisplayName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDisplayName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString DisplayName;
+
+	/** Whether Engine is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEngine = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Engine;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether InstalledAppId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasInstalledAppId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString InstalledAppId;
+
+	/** Whether ManifestDigest is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasManifestDigest = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ManifestDigest;
+};
+
+/** Returned by GET /studios/{studio_id}/demo-templates. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestTemplateList
+{
+	GENERATED_BODY()
+
+	/** Whether SdkRelease is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSdkRelease = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString SdkRelease;
+
+	/** Whether Templates is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasTemplates = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestTemplateSummary> Templates;
+};
+
+/** Sent by POST /users/me/age-gate/verification/trusted-adult. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestTrustedAdultVerificationRequest
 {
@@ -8911,6 +11991,7 @@ struct HAIVEN_API FHaivenRestTrustedAdultVerificationRequest
 	FString SubjectEmail;
 };
 
+/** Returned by GET /announcements/unread. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUnreadCount
 {
@@ -8924,6 +12005,7 @@ struct HAIVEN_API FHaivenRestUnreadCount
 	int64 Count = 0;
 };
 
+/** Sent by PATCH /studios/{studio_id}/apps/{app_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateAppRequest
 {
@@ -8933,7 +12015,7 @@ struct HAIVEN_API FHaivenRestUpdateAppRequest
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasAutoPublish = false;
 
-	/** AutoPublish takes the app live on its release date once it is approved. */
+	/** AutoPublish takes the app live on its release day once it is approved. It needs a day release; leaving the day kind clears it. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool AutoPublish = false;
 
@@ -8972,6 +12054,14 @@ struct HAIVEN_API FHaivenRestUpdateAppRequest
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ReleaseDate;
 
+	/** Whether ReleaseKind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReleaseKind = false;
+
+	/** ReleaseKind and ReleaseDate change together. tba and coming_soon carry no date; year and month are estimates and keep the first of their period, in UTC; day is the launch date. A date sent on its own is a day. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ReleaseKind;
+
 	/** Whether ShortDescription is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasShortDescription = false;
@@ -8987,6 +12077,7 @@ struct HAIVEN_API FHaivenRestUpdateAppRequest
 	int64 SteamId = 0;
 };
 
+/** Returned by PATCH /studios/{studio_id}/apps/{app_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateAppRow
 {
@@ -9041,6 +12132,13 @@ struct HAIVEN_API FHaivenRestUpdateAppRow
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ReleaseDate;
 
+	/** Whether ReleaseKind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReleaseKind = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ReleaseKind;
+
 	/** Whether ShortDescription is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasShortDescription = false;
@@ -9063,6 +12161,7 @@ struct HAIVEN_API FHaivenRestUpdateAppRow
 	int64 SteamId = 0;
 };
 
+/** Sent by PATCH /chat/communities/{community_id}/channels/{channel_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateChannelRequest
 {
@@ -9090,6 +12189,7 @@ struct HAIVEN_API FHaivenRestUpdateChannelRequest
 	int64 Position = 0;
 };
 
+/** Returned by PATCH /chat/communities/{community_id}/channels/{channel_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateChannelRow
 {
@@ -9138,10 +12238,26 @@ struct HAIVEN_API FHaivenRestUpdateChannelRow
 	int64 Position = 0;
 };
 
+/** Sent by PATCH /chat/communities/{community_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateCommunityRequest
 {
 	GENERATED_BODY()
+
+	/** Whether AppId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppId = false;
+
+	/** AppID links a player's community to a published game, and null unlinks it. Leaving it out keeps the link. A studio's community, or any game's official community, is linked through the studio routes, never here. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AppId;
+
+	/** Whether JoinPolicy is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasJoinPolicy = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString JoinPolicy;
 
 	/** Whether Name is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -9149,8 +12265,17 @@ struct HAIVEN_API FHaivenRestUpdateCommunityRequest
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Name;
+
+	/** Whether Visibility is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasVisibility = false;
+
+	/** Visibility and JoinPolicy can be changed by the owner alone. Private without a join policy makes the community invite only. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Visibility;
 };
 
+/** Returned by PATCH /studios/{studio_id}/apps/{app_id}/external-links, PATCH /studios/{studio_id}/external-links. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateExternalLinkRow
 {
@@ -9185,6 +12310,7 @@ struct HAIVEN_API FHaivenRestUpdateExternalLinkRow
 	FString LinkType;
 };
 
+/** Sent by PATCH /studios/{studio_id}/apps/{app_id}/external-links, PATCH /studios/{studio_id}/external-links. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateExternalLinks
 {
@@ -9219,6 +12345,42 @@ struct HAIVEN_API FHaivenRestUpdateExternalLinks
 	FString Type;
 };
 
+/** Sent by PATCH /studios/{studio_id}/apps/{app_id}/items/{item_id}. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestUpdateItemRequest
+{
+	GENERATED_BODY()
+
+	/** Whether AssetRef is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAssetRef = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AssetRef;
+
+	/** Whether ConsumeAccess is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasConsumeAccess = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ConsumeAccess;
+
+	/** Whether DisplayName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDisplayName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString DisplayName;
+
+	/** Whether GrantAccess is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasGrantAccess = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString GrantAccess;
+};
+
+/** Sent by PATCH /games/{game_id}/sessions/{session_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateRequest
 {
@@ -9246,6 +12408,7 @@ struct HAIVEN_API FHaivenRestUpdateRequest
 	FString Visibility;
 };
 
+/** Sent by PATCH /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/rewards/{reward_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateRewardRequest
 {
@@ -9266,6 +12429,7 @@ struct HAIVEN_API FHaivenRestUpdateRewardRequest
 	FString DisplayName;
 };
 
+/** Sent by PATCH /permissions/{resource_id}/roles/{role_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateRoleRequest
 {
@@ -9277,6 +12441,14 @@ struct HAIVEN_API FHaivenRestUpdateRoleRequest
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Color;
+
+	/** Whether Icon is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasIcon = false;
+
+	/** Icon replaces the role's icon; "" removes it, and null or absent leaves it as it is. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Icon;
 
 	/** Whether Name is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -9293,6 +12465,7 @@ struct HAIVEN_API FHaivenRestUpdateRoleRequest
 	TArray<FString> Permissions;
 };
 
+/** Sent by PATCH /studios/{studio_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateStudioRequest
 {
@@ -9320,6 +12493,7 @@ struct HAIVEN_API FHaivenRestUpdateStudioRequest
 	FString WebsiteUrl;
 };
 
+/** Returned by PATCH /studios/{studio_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateStudioRow
 {
@@ -9347,6 +12521,7 @@ struct HAIVEN_API FHaivenRestUpdateStudioRow
 	FString Name;
 };
 
+/** Sent by PATCH /studios/{studio_id}/apps/{app_id}/requirements. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateSystemRequirementsRequest
 {
@@ -9402,6 +12577,7 @@ struct HAIVEN_API FHaivenRestUpdateSystemRequirementsRequest
 	FString Storage;
 };
 
+/** Sent by PATCH /users/me/profile. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateUserProfileRequest
 {
@@ -9436,6 +12612,7 @@ struct HAIVEN_API FHaivenRestUpdateUserProfileRequest
 	FString Visibility;
 };
 
+/** Returned by PATCH /users/me/profile. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateUserProfileResponse
 {
@@ -9477,6 +12654,7 @@ struct HAIVEN_API FHaivenRestUpdateUserProfileResponse
 	FString Visibility;
 };
 
+/** Sent by PATCH /users/me. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateUserRequest
 {
@@ -9490,6 +12668,7 @@ struct HAIVEN_API FHaivenRestUpdateUserRequest
 	FString DisplayName;
 };
 
+/** Returned by POST /users/me/block/{user_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUserBlock
 {
@@ -9517,6 +12696,7 @@ struct HAIVEN_API FHaivenRestUserBlock
 	FString CreatedAt;
 };
 
+/** Sent by POST /users/me/feedback. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUserFeedbackRequest
 {
@@ -9558,6 +12738,7 @@ struct HAIVEN_API FHaivenRestUserFeedbackRequest
 	FString Title;
 };
 
+/** Returned by PATCH /users/me/friends/{relationship_id}/settings. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUserFriendSetting
 {
@@ -9592,6 +12773,7 @@ struct HAIVEN_API FHaivenRestUserFriendSetting
 	FString UserId;
 };
 
+/** Returned by GET /users/me/profile. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUserProfileResponse
 {
@@ -9703,6 +12885,7 @@ struct HAIVEN_API FHaivenRestUserProfileResponse
 	FString Visibility;
 };
 
+/** Returned by POST /users/me/friends/requests/{user_id}, POST /users/me/friends/{relationship_id}/requests/accept. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUserRelationship
 {
@@ -9779,6 +12962,7 @@ struct HAIVEN_API FHaivenRestUserRelationship
 	FString Username;
 };
 
+/** Returned by GET /users/me/settings. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUserSettingsData
 {
@@ -9820,6 +13004,7 @@ struct HAIVEN_API FHaivenRestUserSettingsData
 	FHaivenRestPrivacySettings Privacy;
 };
 
+/** Sent by POST /auth/signup/validate-email. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestValidateEmailRequest
 {
@@ -9833,6 +13018,7 @@ struct HAIVEN_API FHaivenRestValidateEmailRequest
 	FString Email;
 };
 
+/** Returned by POST /auth/signup/validate-email. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestValidateEmailResponse
 {
@@ -9846,6 +13032,7 @@ struct HAIVEN_API FHaivenRestValidateEmailResponse
 	FString Secret;
 };
 
+/** Returned by POST /users/me/age-gate/verification/access-age-verification, POST /users/me/age-gate/verification/age-appeal, POST /users/me/age-gate/verification/age-key, and 7 more. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestVerificationHandleResponse
 {
@@ -9866,6 +13053,7 @@ struct HAIVEN_API FHaivenRestVerificationHandleResponse
 	FString Url;
 };
 
+/** Returned by POST /hooks/{name}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestWebhookResponse
 {
@@ -9886,6 +13074,7 @@ struct HAIVEN_API FHaivenRestWebhookResponse
 	FString Status;
 };
 
+/** Returned by POST /users/me/age-gate/widgets/age-gate, POST /users/me/age-gate/widgets/direct-notices, POST /users/me/age-gate/widgets/e2e. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestWidgetURLResponse
 {

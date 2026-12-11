@@ -12,569 +12,635 @@
 #include "Blueprint/HaivenBlueprintTypes.h"
 #include "HaivenBlueprintContracts.generated.h"
 
+/** Blueprint nodes that parse and write every contract type and map each open vocabulary. */
 UCLASS()
 class HAIVEN_API UHaivenBlueprintContracts : public UBlueprintFunctionLibrary
 {
 	GENERATED_BODY()
 
 public:
-	/** Parses AccountIdentityLinkFailedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses AccountIdentityLinkFailed JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseAccountIdentityLinkFailedV0(const FString& Json, FHaivenAccountIdentityLinkFailedV0& Value, FString& Error);
+	static bool ParseAccountIdentityLinkFailed(const FString& Json, FHaivenAccountIdentityLinkFailed& Value, FString& Error);
 
-	/** Writes AccountIdentityLinkFailedV0 as JSON, such as a request body or payload. */
+	/** Writes AccountIdentityLinkFailed as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString AccountIdentityLinkFailedV0ToJson(const FHaivenAccountIdentityLinkFailedV0& Value);
+	static FString AccountIdentityLinkFailedToJson(const FHaivenAccountIdentityLinkFailed& Value);
 
-	/** Parses AccountIdentityLinkedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses AccountIdentityLinked JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseAccountIdentityLinkedV0(const FString& Json, FHaivenAccountIdentityLinkedV0& Value, FString& Error);
+	static bool ParseAccountIdentityLinked(const FString& Json, FHaivenAccountIdentityLinked& Value, FString& Error);
 
-	/** Writes AccountIdentityLinkedV0 as JSON, such as a request body or payload. */
+	/** Writes AccountIdentityLinked as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString AccountIdentityLinkedV0ToJson(const FHaivenAccountIdentityLinkedV0& Value);
+	static FString AccountIdentityLinkedToJson(const FHaivenAccountIdentityLinked& Value);
 
-	/** Parses AgegateUpdatedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses AgegateUpdated JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseAgegateUpdatedV0(const FString& Json, FHaivenAgegateUpdatedV0& Value, FString& Error);
+	static bool ParseAgegateUpdated(const FString& Json, FHaivenAgegateUpdated& Value, FString& Error);
 
-	/** Writes AgegateUpdatedV0 as JSON, such as a request body or payload. */
+	/** Writes AgegateUpdated as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString AgegateUpdatedV0ToJson(const FHaivenAgegateUpdatedV0& Value);
+	static FString AgegateUpdatedToJson(const FHaivenAgegateUpdated& Value);
 
-	/** Parses ChatChannelV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatChannelRemoved JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseChatChannelV0(const FString& Json, FHaivenChatChannelV0& Value, FString& Error);
+	static bool ParseChatChannelRemoved(const FString& Json, FHaivenChatChannelRemoved& Value, FString& Error);
 
-	/** Writes ChatChannelV0 as JSON, such as a request body or payload. */
+	/** Writes ChatChannelRemoved as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ChatChannelV0ToJson(const FHaivenChatChannelV0& Value);
+	static FString ChatChannelRemovedToJson(const FHaivenChatChannelRemoved& Value);
 
-	/** Parses ChatCommunityDeletedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatChannel JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseChatCommunityDeletedV0(const FString& Json, FHaivenChatCommunityDeletedV0& Value, FString& Error);
+	static bool ParseChatChannel(const FString& Json, FHaivenChatChannel& Value, FString& Error);
 
-	/** Writes ChatCommunityDeletedV0 as JSON, such as a request body or payload. */
+	/** Writes ChatChannel as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ChatCommunityDeletedV0ToJson(const FHaivenChatCommunityDeletedV0& Value);
+	static FString ChatChannelToJson(const FHaivenChatChannel& Value);
 
-	/** Parses ChatCommunityMemberV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatCommunityDeleted JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseChatCommunityMemberV0(const FString& Json, FHaivenChatCommunityMemberV0& Value, FString& Error);
+	static bool ParseChatCommunityDeleted(const FString& Json, FHaivenChatCommunityDeleted& Value, FString& Error);
 
-	/** Writes ChatCommunityMemberV0 as JSON, such as a request body or payload. */
+	/** Writes ChatCommunityDeleted as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ChatCommunityMemberV0ToJson(const FHaivenChatCommunityMemberV0& Value);
+	static FString ChatCommunityDeletedToJson(const FHaivenChatCommunityDeleted& Value);
 
-	/** Parses ChatCommunityUpdateV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatCommunityMember JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseChatCommunityUpdateV0(const FString& Json, FHaivenChatCommunityUpdateV0& Value, FString& Error);
+	static bool ParseChatCommunityMember(const FString& Json, FHaivenChatCommunityMember& Value, FString& Error);
 
-	/** Writes ChatCommunityUpdateV0 as JSON, such as a request body or payload. */
+	/** Writes ChatCommunityMember as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ChatCommunityUpdateV0ToJson(const FHaivenChatCommunityUpdateV0& Value);
+	static FString ChatCommunityMemberToJson(const FHaivenChatCommunityMember& Value);
 
-	/** Parses ChatDmV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatCommunityUpdate JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseChatDmV0(const FString& Json, FHaivenChatDmV0& Value, FString& Error);
+	static bool ParseChatCommunityUpdate(const FString& Json, FHaivenChatCommunityUpdate& Value, FString& Error);
 
-	/** Writes ChatDmV0 as JSON, such as a request body or payload. */
+	/** Writes ChatCommunityUpdate as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ChatDmV0ToJson(const FHaivenChatDmV0& Value);
+	static FString ChatCommunityUpdateToJson(const FHaivenChatCommunityUpdate& Value);
 
-	/** Parses ChatEditRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatDm JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseChatEditRequestV0(const FString& Json, FHaivenChatEditRequestV0& Value, FString& Error);
+	static bool ParseChatDm(const FString& Json, FHaivenChatDm& Value, FString& Error);
 
-	/** Writes ChatEditRequestV0 as JSON, such as a request body or payload. */
+	/** Writes ChatDm as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ChatEditRequestV0ToJson(const FHaivenChatEditRequestV0& Value);
+	static FString ChatDmToJson(const FHaivenChatDm& Value);
 
-	/** Parses ChatMessageModeratedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatEditRequest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseChatMessageModeratedV0(const FString& Json, FHaivenChatMessageModeratedV0& Value, FString& Error);
+	static bool ParseChatEditRequest(const FString& Json, FHaivenChatEditRequest& Value, FString& Error);
 
-	/** Writes ChatMessageModeratedV0 as JSON, such as a request body or payload. */
+	/** Writes ChatEditRequest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ChatMessageModeratedV0ToJson(const FHaivenChatMessageModeratedV0& Value);
+	static FString ChatEditRequestToJson(const FHaivenChatEditRequest& Value);
 
-	/** Parses ChatMessageSubmissionV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatMessageModerated JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseChatMessageSubmissionV0(const FString& Json, FHaivenChatMessageSubmissionV0& Value, FString& Error);
+	static bool ParseChatMessageModerated(const FString& Json, FHaivenChatMessageModerated& Value, FString& Error);
 
-	/** Writes ChatMessageSubmissionV0 as JSON, such as a request body or payload. */
+	/** Writes ChatMessageModerated as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ChatMessageSubmissionV0ToJson(const FHaivenChatMessageSubmissionV0& Value);
+	static FString ChatMessageModeratedToJson(const FHaivenChatMessageModerated& Value);
 
-	/** Parses ChatMessageV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatMessageReaction JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseChatMessageV0(const FString& Json, FHaivenChatMessageV0& Value, FString& Error);
+	static bool ParseChatMessageReaction(const FString& Json, FHaivenChatMessageReaction& Value, FString& Error);
 
-	/** Writes ChatMessageV0 as JSON, such as a request body or payload. */
+	/** Writes ChatMessageReaction as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ChatMessageV0ToJson(const FHaivenChatMessageV0& Value);
+	static FString ChatMessageReactionToJson(const FHaivenChatMessageReaction& Value);
 
-	/** Parses ChatSendRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatMessageSubmission JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseChatSendRequestV0(const FString& Json, FHaivenChatSendRequestV0& Value, FString& Error);
+	static bool ParseChatMessageSubmission(const FString& Json, FHaivenChatMessageSubmission& Value, FString& Error);
 
-	/** Writes ChatSendRequestV0 as JSON, such as a request body or payload. */
+	/** Writes ChatMessageSubmission as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ChatSendRequestV0ToJson(const FHaivenChatSendRequestV0& Value);
+	static FString ChatMessageSubmissionToJson(const FHaivenChatMessageSubmission& Value);
 
-	/** Parses ChatTypingV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatMessage JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseChatTypingV0(const FString& Json, FHaivenChatTypingV0& Value, FString& Error);
+	static bool ParseChatMessage(const FString& Json, FHaivenChatMessage& Value, FString& Error);
 
-	/** Writes ChatTypingV0 as JSON, such as a request body or payload. */
+	/** Writes ChatMessage as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ChatTypingV0ToJson(const FHaivenChatTypingV0& Value);
+	static FString ChatMessageToJson(const FHaivenChatMessage& Value);
 
-	/** Parses ContentSafetyInputV1 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatSendRequest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseContentSafetyInputV1(const FString& Json, FHaivenContentSafetyInputV1& Value, FString& Error);
+	static bool ParseChatSendRequest(const FString& Json, FHaivenChatSendRequest& Value, FString& Error);
 
-	/** Writes ContentSafetyInputV1 as JSON, such as a request body or payload. */
+	/** Writes ChatSendRequest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString ContentSafetyInputV1ToJson(const FHaivenContentSafetyInputV1& Value);
+	static FString ChatSendRequestToJson(const FHaivenChatSendRequest& Value);
 
-	/** Parses EntitlementsUpdatedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ChatTyping JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseEntitlementsUpdatedV0(const FString& Json, FHaivenEntitlementsUpdatedV0& Value, FString& Error);
+	static bool ParseChatTyping(const FString& Json, FHaivenChatTyping& Value, FString& Error);
 
-	/** Writes EntitlementsUpdatedV0 as JSON, such as a request body or payload. */
+	/** Writes ChatTyping as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString EntitlementsUpdatedV0ToJson(const FHaivenEntitlementsUpdatedV0& Value);
+	static FString ChatTypingToJson(const FHaivenChatTyping& Value);
 
-	/** Parses FriendRelationshipV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ContentSafetyInput JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseFriendRelationshipV0(const FString& Json, FHaivenFriendRelationshipV0& Value, FString& Error);
+	static bool ParseContentSafetyInput(const FString& Json, FHaivenContentSafetyInput& Value, FString& Error);
 
-	/** Writes FriendRelationshipV0 as JSON, such as a request body or payload. */
+	/** Writes ContentSafetyInput as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString FriendRelationshipV0ToJson(const FHaivenFriendRelationshipV0& Value);
+	static FString ContentSafetyInputToJson(const FHaivenContentSafetyInput& Value);
 
-	/** Parses FriendRemovedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses EntitlementsUpdated JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseFriendRemovedV0(const FString& Json, FHaivenFriendRemovedV0& Value, FString& Error);
+	static bool ParseEntitlementsUpdated(const FString& Json, FHaivenEntitlementsUpdated& Value, FString& Error);
 
-	/** Writes FriendRemovedV0 as JSON, such as a request body or payload. */
+	/** Writes EntitlementsUpdated as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString FriendRemovedV0ToJson(const FHaivenFriendRemovedV0& Value);
+	static FString EntitlementsUpdatedToJson(const FHaivenEntitlementsUpdated& Value);
 
-	/** Parses FriendRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses ErrorGuidance JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseFriendRequestV0(const FString& Json, FHaivenFriendRequestV0& Value, FString& Error);
+	static bool ParseErrorGuidance(const FString& Json, FHaivenErrorGuidance& Value, FString& Error);
 
-	/** Writes FriendRequestV0 as JSON, such as a request body or payload. */
+	/** Writes ErrorGuidance as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString FriendRequestV0ToJson(const FHaivenFriendRequestV0& Value);
+	static FString ErrorGuidanceToJson(const FHaivenErrorGuidance& Value);
 
-	/** Parses LocalSafetyAssessmentV1 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses FriendRelationship JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseLocalSafetyAssessmentV1(const FString& Json, FHaivenLocalSafetyAssessmentV1& Value, FString& Error);
+	static bool ParseFriendRelationship(const FString& Json, FHaivenFriendRelationship& Value, FString& Error);
 
-	/** Writes LocalSafetyAssessmentV1 as JSON, such as a request body or payload. */
+	/** Writes FriendRelationship as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString LocalSafetyAssessmentV1ToJson(const FHaivenLocalSafetyAssessmentV1& Value);
+	static FString FriendRelationshipToJson(const FHaivenFriendRelationship& Value);
 
-	/** Parses MotdV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses FriendRemoved JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseMotdV0(const FString& Json, FHaivenMotdV0& Value, FString& Error);
+	static bool ParseFriendRemoved(const FString& Json, FHaivenFriendRemoved& Value, FString& Error);
 
-	/** Writes MotdV0 as JSON, such as a request body or payload. */
+	/** Writes FriendRemoved as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString MotdV0ToJson(const FHaivenMotdV0& Value);
+	static FString FriendRemovedToJson(const FHaivenFriendRemoved& Value);
 
-	/** Parses NotificationDeleteV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses FriendRequest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseNotificationDeleteV0(const FString& Json, FHaivenNotificationDeleteV0& Value, FString& Error);
+	static bool ParseFriendRequest(const FString& Json, FHaivenFriendRequest& Value, FString& Error);
 
-	/** Writes NotificationDeleteV0 as JSON, such as a request body or payload. */
+	/** Writes FriendRequest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString NotificationDeleteV0ToJson(const FHaivenNotificationDeleteV0& Value);
+	static FString FriendRequestToJson(const FHaivenFriendRequest& Value);
 
-	/** Parses NotificationGetRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses LocalSafetyAssessment JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseNotificationGetRequestV0(const FString& Json, FHaivenNotificationGetRequestV0& Value, FString& Error);
+	static bool ParseLocalSafetyAssessment(const FString& Json, FHaivenLocalSafetyAssessment& Value, FString& Error);
 
-	/** Writes NotificationGetRequestV0 as JSON, such as a request body or payload. */
+	/** Writes LocalSafetyAssessment as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString NotificationGetRequestV0ToJson(const FHaivenNotificationGetRequestV0& Value);
+	static FString LocalSafetyAssessmentToJson(const FHaivenLocalSafetyAssessment& Value);
 
-	/** Parses NotificationListV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses Motd JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseNotificationListV0(const FString& Json, TArray<FHaivenNotificationListV0Item>& Value, FString& Error);
+	static bool ParseMotd(const FString& Json, FHaivenMotd& Value, FString& Error);
 
-	/** Writes NotificationListV0 as JSON, such as a request body or payload. */
+	/** Writes Motd as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString NotificationListV0ToJson(const TArray<FHaivenNotificationListV0Item>& Value);
+	static FString MotdToJson(const FHaivenMotd& Value);
 
-	/** Parses NotificationReadRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses NotificationDelete JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseNotificationReadRequestV0(const FString& Json, FHaivenNotificationReadRequestV0& Value, FString& Error);
+	static bool ParseNotificationDelete(const FString& Json, FHaivenNotificationDelete& Value, FString& Error);
 
-	/** Writes NotificationReadRequestV0 as JSON, such as a request body or payload. */
+	/** Writes NotificationDelete as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString NotificationReadRequestV0ToJson(const FHaivenNotificationReadRequestV0& Value);
+	static FString NotificationDeleteToJson(const FHaivenNotificationDelete& Value);
 
-	/** Parses NotificationUpdateRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses NotificationGetRequest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseNotificationUpdateRequestV0(const FString& Json, FHaivenNotificationUpdateRequestV0& Value, FString& Error);
+	static bool ParseNotificationGetRequest(const FString& Json, FHaivenNotificationGetRequest& Value, FString& Error);
 
-	/** Writes NotificationUpdateRequestV0 as JSON, such as a request body or payload. */
+	/** Writes NotificationGetRequest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString NotificationUpdateRequestV0ToJson(const FHaivenNotificationUpdateRequestV0& Value);
+	static FString NotificationGetRequestToJson(const FHaivenNotificationGetRequest& Value);
 
-	/** Parses NotificationV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses NotificationList JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseNotificationV0(const FString& Json, FHaivenNotificationV0& Value, FString& Error);
+	static bool ParseNotificationList(const FString& Json, TArray<FHaivenNotificationListItem>& Value, FString& Error);
 
-	/** Writes NotificationV0 as JSON, such as a request body or payload. */
+	/** Writes NotificationList as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString NotificationV0ToJson(const FHaivenNotificationV0& Value);
+	static FString NotificationListToJson(const TArray<FHaivenNotificationListItem>& Value);
 
-	/** Parses P2pIceServersReplyV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses NotificationReadRequest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseP2pIceServersReplyV0(const FString& Json, FHaivenP2pIceServersReplyV0& Value, FString& Error);
+	static bool ParseNotificationReadRequest(const FString& Json, FHaivenNotificationReadRequest& Value, FString& Error);
 
-	/** Writes P2pIceServersReplyV0 as JSON, such as a request body or payload. */
+	/** Writes NotificationReadRequest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString P2pIceServersReplyV0ToJson(const FHaivenP2pIceServersReplyV0& Value);
+	static FString NotificationReadRequestToJson(const FHaivenNotificationReadRequest& Value);
 
-	/** Parses P2pSignalAckEventV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses NotificationUpdateRequest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseP2pSignalAckEventV0(const FString& Json, FHaivenP2pSignalAckEventV0& Value, FString& Error);
+	static bool ParseNotificationUpdateRequest(const FString& Json, FHaivenNotificationUpdateRequest& Value, FString& Error);
 
-	/** Writes P2pSignalAckEventV0 as JSON, such as a request body or payload. */
+	/** Writes NotificationUpdateRequest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString P2pSignalAckEventV0ToJson(const FHaivenP2pSignalAckEventV0& Value);
+	static FString NotificationUpdateRequestToJson(const FHaivenNotificationUpdateRequest& Value);
 
-	/** Parses P2pSignalAckV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses Notification JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseP2pSignalAckV0(const FString& Json, FHaivenP2pSignalAckV0& Value, FString& Error);
+	static bool ParseNotification(const FString& Json, FHaivenNotification& Value, FString& Error);
 
-	/** Writes P2pSignalAckV0 as JSON, such as a request body or payload. */
+	/** Writes Notification as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString P2pSignalAckV0ToJson(const FHaivenP2pSignalAckV0& Value);
+	static FString NotificationToJson(const FHaivenNotification& Value);
 
-	/** Parses P2pSignalReceivedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses OfflineEntitlementsSnapshot JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseP2pSignalReceivedV0(const FString& Json, FHaivenP2pSignalReceivedV0& Value, FString& Error);
+	static bool ParseOfflineEntitlementsSnapshot(const FString& Json, FHaivenOfflineEntitlementsSnapshot& Value, FString& Error);
 
-	/** Writes P2pSignalReceivedV0 as JSON, such as a request body or payload. */
+	/** Writes OfflineEntitlementsSnapshot as JSON. Returns empty if no wire ID is available
+	 * and the snapshot has no valid environment ID. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString P2pSignalReceivedV0ToJson(const FHaivenP2pSignalReceivedV0& Value);
+	static FString OfflineEntitlementsSnapshotToJson(const FHaivenOfflineEntitlementsSnapshot& Value);
 
-	/** Parses P2pSignalV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses OfflineInventorySnapshot JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseP2pSignalV0(const FString& Json, FHaivenP2pSignalV0& Value, FString& Error);
+	static bool ParseOfflineInventorySnapshot(const FString& Json, FHaivenOfflineInventorySnapshot& Value, FString& Error);
 
-	/** Writes P2pSignalV0 as JSON, such as a request body or payload. */
+	/** Writes OfflineInventorySnapshot as JSON. Returns empty if no wire ID is available
+	 * and the snapshot has no valid environment ID. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString P2pSignalV0ToJson(const FHaivenP2pSignalV0& Value);
+	static FString OfflineInventorySnapshotToJson(const FHaivenOfflineInventorySnapshot& Value);
 
-	/** Parses PresenceV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses OfflineKeySet JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParsePresenceV0(const FString& Json, FHaivenPresenceV0& Value, FString& Error);
+	static bool ParseOfflineKeySet(const FString& Json, FHaivenOfflineKeySet& Value, FString& Error);
 
-	/** Writes PresenceV0 as JSON, such as a request body or payload. */
+	/** Writes OfflineKeySet as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString PresenceV0ToJson(const FHaivenPresenceV0& Value);
+	static FString OfflineKeySetToJson(const FHaivenOfflineKeySet& Value);
 
-	/** Parses SafetyBundleManifestV1 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses P2pIceServersReply JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseSafetyBundleManifestV1(const FString& Json, FHaivenSafetyBundleManifestV1& Value, FString& Error);
+	static bool ParseP2pIceServersReply(const FString& Json, FHaivenP2pIceServersReply& Value, FString& Error);
 
-	/** Writes SafetyBundleManifestV1 as JSON, such as a request body or payload. */
+	/** Writes P2pIceServersReply as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString SafetyBundleManifestV1ToJson(const FHaivenSafetyBundleManifestV1& Value);
+	static FString P2pIceServersReplyToJson(const FHaivenP2pIceServersReply& Value);
 
-	/** Parses SessionClosedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses P2pSignalAckEvent JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseSessionClosedV0(const FString& Json, FHaivenSessionClosedV0& Value, FString& Error);
+	static bool ParseP2pSignalAckEvent(const FString& Json, FHaivenP2pSignalAckEvent& Value, FString& Error);
 
-	/** Writes SessionClosedV0 as JSON, such as a request body or payload. */
+	/** Writes P2pSignalAckEvent as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString SessionClosedV0ToJson(const FHaivenSessionClosedV0& Value);
+	static FString P2pSignalAckEventToJson(const FHaivenP2pSignalAckEvent& Value);
 
-	/** Parses SessionMemberJoinedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses P2pSignalAck JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseSessionMemberJoinedV0(const FString& Json, FHaivenSessionMemberJoinedV0& Value, FString& Error);
+	static bool ParseP2pSignalAck(const FString& Json, FHaivenP2pSignalAck& Value, FString& Error);
 
-	/** Writes SessionMemberJoinedV0 as JSON, such as a request body or payload. */
+	/** Writes P2pSignalAck as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString SessionMemberJoinedV0ToJson(const FHaivenSessionMemberJoinedV0& Value);
+	static FString P2pSignalAckToJson(const FHaivenP2pSignalAck& Value);
 
-	/** Parses SessionMemberLeftV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses P2pSignalReceived JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseSessionMemberLeftV0(const FString& Json, FHaivenSessionMemberLeftV0& Value, FString& Error);
+	static bool ParseP2pSignalReceived(const FString& Json, FHaivenP2pSignalReceived& Value, FString& Error);
 
-	/** Writes SessionMemberLeftV0 as JSON, such as a request body or payload. */
+	/** Writes P2pSignalReceived as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString SessionMemberLeftV0ToJson(const FHaivenSessionMemberLeftV0& Value);
+	static FString P2pSignalReceivedToJson(const FHaivenP2pSignalReceived& Value);
 
-	/** Parses SessionPeerConnectedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses P2pSignal JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseSessionPeerConnectedV0(const FString& Json, FHaivenSessionPeerConnectedV0& Value, FString& Error);
+	static bool ParseP2pSignal(const FString& Json, FHaivenP2pSignal& Value, FString& Error);
 
-	/** Writes SessionPeerConnectedV0 as JSON, such as a request body or payload. */
+	/** Writes P2pSignal as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString SessionPeerConnectedV0ToJson(const FHaivenSessionPeerConnectedV0& Value);
+	static FString P2pSignalToJson(const FHaivenP2pSignal& Value);
 
-	/** Parses SessionResumeReplyV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses Presence JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseSessionResumeReplyV0(const FString& Json, FHaivenSessionResumeReplyV0& Value, FString& Error);
+	static bool ParsePresence(const FString& Json, FHaivenPresence& Value, FString& Error);
 
-	/** Writes SessionResumeReplyV0 as JSON, such as a request body or payload. */
+	/** Writes Presence as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString SessionResumeReplyV0ToJson(const FHaivenSessionResumeReplyV0& Value);
+	static FString PresenceToJson(const FHaivenPresence& Value);
 
-	/** Parses SessionResumeRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses SafetyBundleManifest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseSessionResumeRequestV0(const FString& Json, FHaivenSessionResumeRequestV0& Value, FString& Error);
+	static bool ParseSafetyBundleManifest(const FString& Json, FHaivenSafetyBundleManifest& Value, FString& Error);
 
-	/** Writes SessionResumeRequestV0 as JSON, such as a request body or payload. */
+	/** Writes SafetyBundleManifest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString SessionResumeRequestV0ToJson(const FHaivenSessionResumeRequestV0& Value);
+	static FString SafetyBundleManifestToJson(const FHaivenSafetyBundleManifest& Value);
 
-	/** Parses SessionUpdatedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses SessionClosed JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseSessionUpdatedV0(const FString& Json, FHaivenSessionUpdatedV0& Value, FString& Error);
+	static bool ParseSessionClosed(const FString& Json, FHaivenSessionClosed& Value, FString& Error);
 
-	/** Writes SessionUpdatedV0 as JSON, such as a request body or payload. */
+	/** Writes SessionClosed as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString SessionUpdatedV0ToJson(const FHaivenSessionUpdatedV0& Value);
+	static FString SessionClosedToJson(const FHaivenSessionClosed& Value);
 
-	/** Parses WsAuthExpiredDroppedV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses SessionMemberJoined JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsAuthExpiredDroppedV0(const FString& Json, FHaivenWsAuthExpiredDroppedV0& Value, FString& Error);
+	static bool ParseSessionMemberJoined(const FString& Json, FHaivenSessionMemberJoined& Value, FString& Error);
 
-	/** Writes WsAuthExpiredDroppedV0 as JSON, such as a request body or payload. */
+	/** Writes SessionMemberJoined as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsAuthExpiredDroppedV0ToJson(const FHaivenWsAuthExpiredDroppedV0& Value);
+	static FString SessionMemberJoinedToJson(const FHaivenSessionMemberJoined& Value);
 
-	/** Parses WsAuthRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses SessionMemberLeft JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsAuthRequestV0(const FString& Json, FHaivenWsAuthRequestV0& Value, FString& Error);
+	static bool ParseSessionMemberLeft(const FString& Json, FHaivenSessionMemberLeft& Value, FString& Error);
 
-	/** Writes WsAuthRequestV0 as JSON, such as a request body or payload. */
+	/** Writes SessionMemberLeft as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsAuthRequestV0ToJson(const FHaivenWsAuthRequestV0& Value);
+	static FString SessionMemberLeftToJson(const FHaivenSessionMemberLeft& Value);
 
-	/** Parses WsChatChannelEventV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses SessionPeerConnected JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsChatChannelEventV0(const FString& Json, FHaivenWsChatChannelEventV0& Value, FString& Error);
+	static bool ParseSessionPeerConnected(const FString& Json, FHaivenSessionPeerConnected& Value, FString& Error);
 
-	/** Writes WsChatChannelEventV0 as JSON, such as a request body or payload. */
+	/** Writes SessionPeerConnected as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsChatChannelEventV0ToJson(const FHaivenWsChatChannelEventV0& Value);
+	static FString SessionPeerConnectedToJson(const FHaivenSessionPeerConnected& Value);
 
-	/** Parses WsChatDmEventV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses SessionResumeReply JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsChatDmEventV0(const FString& Json, FHaivenWsChatDmEventV0& Value, FString& Error);
+	static bool ParseSessionResumeReply(const FString& Json, FHaivenSessionResumeReply& Value, FString& Error);
 
-	/** Writes WsChatDmEventV0 as JSON, such as a request body or payload. */
+	/** Writes SessionResumeReply as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsChatDmEventV0ToJson(const FHaivenWsChatDmEventV0& Value);
+	static FString SessionResumeReplyToJson(const FHaivenSessionResumeReply& Value);
 
-	/** Parses WsChatEditRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses SessionResumeRequest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsChatEditRequestV0(const FString& Json, FHaivenWsChatEditRequestV0& Value, FString& Error);
+	static bool ParseSessionResumeRequest(const FString& Json, FHaivenSessionResumeRequest& Value, FString& Error);
 
-	/** Writes WsChatEditRequestV0 as JSON, such as a request body or payload. */
+	/** Writes SessionResumeRequest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsChatEditRequestV0ToJson(const FHaivenWsChatEditRequestV0& Value);
+	static FString SessionResumeRequestToJson(const FHaivenSessionResumeRequest& Value);
 
-	/** Parses WsChatMemberEventV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses SessionUpdated JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsChatMemberEventV0(const FString& Json, FHaivenWsChatMemberEventV0& Value, FString& Error);
+	static bool ParseSessionUpdated(const FString& Json, FHaivenSessionUpdated& Value, FString& Error);
 
-	/** Writes WsChatMemberEventV0 as JSON, such as a request body or payload. */
+	/** Writes SessionUpdated as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsChatMemberEventV0ToJson(const FHaivenWsChatMemberEventV0& Value);
+	static FString SessionUpdatedToJson(const FHaivenSessionUpdated& Value);
 
-	/** Parses WsChatMessageEventV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses SetupManifest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsChatMessageEventV0(const FString& Json, FHaivenWsChatMessageEventV0& Value, FString& Error);
+	static bool ParseSetupManifest(const FString& Json, FHaivenSetupManifest& Value, FString& Error);
 
-	/** Writes WsChatMessageEventV0 as JSON, such as a request body or payload. */
+	/** Writes SetupManifest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsChatMessageEventV0ToJson(const FHaivenWsChatMessageEventV0& Value);
+	static FString SetupManifestToJson(const FHaivenSetupManifest& Value);
 
-	/** Parses WsChatSendRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsAuthExpiredDropped JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsChatSendRequestV0(const FString& Json, FHaivenWsChatSendRequestV0& Value, FString& Error);
+	static bool ParseWsAuthExpiredDropped(const FString& Json, FHaivenWsAuthExpiredDropped& Value, FString& Error);
 
-	/** Writes WsChatSendRequestV0 as JSON, such as a request body or payload. */
+	/** Writes WsAuthExpiredDropped as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsChatSendRequestV0ToJson(const FHaivenWsChatSendRequestV0& Value);
+	static FString WsAuthExpiredDroppedToJson(const FHaivenWsAuthExpiredDropped& Value);
 
-	/** Parses WsChatServerEventV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsAuthRequest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsChatServerEventV0(const FString& Json, FHaivenWsChatServerEventV0& Value, FString& Error);
+	static bool ParseWsAuthRequest(const FString& Json, FHaivenWsAuthRequest& Value, FString& Error);
 
-	/** Writes WsChatServerEventV0 as JSON, such as a request body or payload. */
+	/** Writes WsAuthRequest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsChatServerEventV0ToJson(const FHaivenWsChatServerEventV0& Value);
+	static FString WsAuthRequestToJson(const FHaivenWsAuthRequest& Value);
 
-	/** Parses WsChatTypingEventV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsChatChannelEvent JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsChatTypingEventV0(const FString& Json, FHaivenWsChatTypingEventV0& Value, FString& Error);
+	static bool ParseWsChatChannelEvent(const FString& Json, FHaivenWsChatChannelEvent& Value, FString& Error);
 
-	/** Writes WsChatTypingEventV0 as JSON, such as a request body or payload. */
+	/** Writes WsChatChannelEvent as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsChatTypingEventV0ToJson(const FHaivenWsChatTypingEventV0& Value);
+	static FString WsChatChannelEventToJson(const FHaivenWsChatChannelEvent& Value);
 
-	/** Parses WsChatTypingRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsChatDmEvent JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsChatTypingRequestV0(const FString& Json, FHaivenWsChatTypingRequestV0& Value, FString& Error);
+	static bool ParseWsChatDmEvent(const FString& Json, FHaivenWsChatDmEvent& Value, FString& Error);
 
-	/** Writes WsChatTypingRequestV0 as JSON, such as a request body or payload. */
+	/** Writes WsChatDmEvent as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsChatTypingRequestV0ToJson(const FHaivenWsChatTypingRequestV0& Value);
+	static FString WsChatDmEventToJson(const FHaivenWsChatDmEvent& Value);
 
-	/** Parses WsClientFrameV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsChatEditRequest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsClientFrameV0(const FString& Json, FHaivenWsClientFrameV0& Value, FString& Error);
+	static bool ParseWsChatEditRequest(const FString& Json, FHaivenWsChatEditRequest& Value, FString& Error);
 
-	/** Writes WsClientFrameV0 as JSON, such as a request body or payload. */
+	/** Writes WsChatEditRequest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsClientFrameV0ToJson(const FHaivenWsClientFrameV0& Value);
+	static FString WsChatEditRequestToJson(const FHaivenWsChatEditRequest& Value);
 
-	/** Parses WsDroppedFramesV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsChatMemberEvent JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsDroppedFramesV0(const FString& Json, FHaivenWsDroppedFramesV0& Value, FString& Error);
+	static bool ParseWsChatMemberEvent(const FString& Json, FHaivenWsChatMemberEvent& Value, FString& Error);
 
-	/** Writes WsDroppedFramesV0 as JSON, such as a request body or payload. */
+	/** Writes WsChatMemberEvent as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsDroppedFramesV0ToJson(const FHaivenWsDroppedFramesV0& Value);
+	static FString WsChatMemberEventToJson(const FHaivenWsChatMemberEvent& Value);
 
-	/** Parses WsHandshakeV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsChatMessageEvent JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsHandshakeV0(const FString& Json, FHaivenWsHandshakeV0& Value, FString& Error);
+	static bool ParseWsChatMessageEvent(const FString& Json, FHaivenWsChatMessageEvent& Value, FString& Error);
 
-	/** Writes WsHandshakeV0 as JSON, such as a request body or payload. */
+	/** Writes WsChatMessageEvent as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsHandshakeV0ToJson(const FHaivenWsHandshakeV0& Value);
+	static FString WsChatMessageEventToJson(const FHaivenWsChatMessageEvent& Value);
 
-	/** Parses WsNotificationGetRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsChatSendRequest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsNotificationGetRequestV0(const FString& Json, FHaivenWsNotificationGetRequestV0& Value, FString& Error);
+	static bool ParseWsChatSendRequest(const FString& Json, FHaivenWsChatSendRequest& Value, FString& Error);
 
-	/** Writes WsNotificationGetRequestV0 as JSON, such as a request body or payload. */
+	/** Writes WsChatSendRequest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsNotificationGetRequestV0ToJson(const FHaivenWsNotificationGetRequestV0& Value);
+	static FString WsChatSendRequestToJson(const FHaivenWsChatSendRequest& Value);
 
-	/** Parses WsNotificationReadRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsChatServerEvent JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsNotificationReadRequestV0(const FString& Json, FHaivenWsNotificationReadRequestV0& Value, FString& Error);
+	static bool ParseWsChatServerEvent(const FString& Json, FHaivenWsChatServerEvent& Value, FString& Error);
 
-	/** Writes WsNotificationReadRequestV0 as JSON, such as a request body or payload. */
+	/** Writes WsChatServerEvent as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsNotificationReadRequestV0ToJson(const FHaivenWsNotificationReadRequestV0& Value);
+	static FString WsChatServerEventToJson(const FHaivenWsChatServerEvent& Value);
 
-	/** Parses WsNotificationUpdateRequestV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsChatTypingEvent JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsNotificationUpdateRequestV0(const FString& Json, FHaivenWsNotificationUpdateRequestV0& Value, FString& Error);
+	static bool ParseWsChatTypingEvent(const FString& Json, FHaivenWsChatTypingEvent& Value, FString& Error);
 
-	/** Writes WsNotificationUpdateRequestV0 as JSON, such as a request body or payload. */
+	/** Writes WsChatTypingEvent as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsNotificationUpdateRequestV0ToJson(const FHaivenWsNotificationUpdateRequestV0& Value);
+	static FString WsChatTypingEventToJson(const FHaivenWsChatTypingEvent& Value);
 
-	/** Parses WsNotificationV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsChatTypingRequest JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsNotificationV0(const FString& Json, FHaivenWsNotificationV0& Value, FString& Error);
+	static bool ParseWsChatTypingRequest(const FString& Json, FHaivenWsChatTypingRequest& Value, FString& Error);
 
-	/** Writes WsNotificationV0 as JSON, such as a request body or payload. */
+	/** Writes WsChatTypingRequest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsNotificationV0ToJson(const FHaivenWsNotificationV0& Value);
+	static FString WsChatTypingRequestToJson(const FHaivenWsChatTypingRequest& Value);
 
-	/** Parses WsPresenceEventV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsClientFrame JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsPresenceEventV0(const FString& Json, FHaivenWsPresenceEventV0& Value, FString& Error);
+	static bool ParseWsClientFrame(const FString& Json, FHaivenWsClientFrame& Value, FString& Error);
 
-	/** Writes WsPresenceEventV0 as JSON, such as a request body or payload. */
+	/** Writes WsClientFrame as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsPresenceEventV0ToJson(const FHaivenWsPresenceEventV0& Value);
+	static FString WsClientFrameToJson(const FHaivenWsClientFrame& Value);
 
-	/** Parses WsServerEventV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsDroppedFrames JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsServerEventV0(const FString& Json, FHaivenWsServerEventV0& Value, FString& Error);
+	static bool ParseWsDroppedFrames(const FString& Json, FHaivenWsDroppedFrames& Value, FString& Error);
 
-	/** Writes WsServerEventV0 as JSON, such as a request body or payload. */
+	/** Writes WsDroppedFrames as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsServerEventV0ToJson(const FHaivenWsServerEventV0& Value);
+	static FString WsDroppedFramesToJson(const FHaivenWsDroppedFrames& Value);
 
-	/** Parses WsServerReplyV0 JSON, such as a realtime reply's payload. False, with Error
+	/** Parses WsHandshake JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
-	static bool ParseWsServerReplyV0(const FString& Json, FHaivenWsServerReplyV0& Value, FString& Error);
+	static bool ParseWsHandshake(const FString& Json, FHaivenWsHandshake& Value, FString& Error);
 
-	/** Writes WsServerReplyV0 as JSON, such as a request body or payload. */
+	/** Writes WsHandshake as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
-	static FString WsServerReplyV0ToJson(const FHaivenWsServerReplyV0& Value);
+	static FString WsHandshakeToJson(const FHaivenWsHandshake& Value);
+
+	/** Parses WsNotificationGetRequest JSON, such as a realtime reply's payload. False, with Error
+	 * naming the field, when the JSON does not match the contract. */
+	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
+	static bool ParseWsNotificationGetRequest(const FString& Json, FHaivenWsNotificationGetRequest& Value, FString& Error);
+
+	/** Writes WsNotificationGetRequest as JSON, such as a request body or payload. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
+	static FString WsNotificationGetRequestToJson(const FHaivenWsNotificationGetRequest& Value);
+
+	/** Parses WsNotificationReadRequest JSON, such as a realtime reply's payload. False, with Error
+	 * naming the field, when the JSON does not match the contract. */
+	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
+	static bool ParseWsNotificationReadRequest(const FString& Json, FHaivenWsNotificationReadRequest& Value, FString& Error);
+
+	/** Writes WsNotificationReadRequest as JSON, such as a request body or payload. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
+	static FString WsNotificationReadRequestToJson(const FHaivenWsNotificationReadRequest& Value);
+
+	/** Parses WsNotificationUpdateRequest JSON, such as a realtime reply's payload. False, with Error
+	 * naming the field, when the JSON does not match the contract. */
+	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
+	static bool ParseWsNotificationUpdateRequest(const FString& Json, FHaivenWsNotificationUpdateRequest& Value, FString& Error);
+
+	/** Writes WsNotificationUpdateRequest as JSON, such as a request body or payload. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
+	static FString WsNotificationUpdateRequestToJson(const FHaivenWsNotificationUpdateRequest& Value);
+
+	/** Parses WsNotification JSON, such as a realtime reply's payload. False, with Error
+	 * naming the field, when the JSON does not match the contract. */
+	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
+	static bool ParseWsNotification(const FString& Json, FHaivenWsNotification& Value, FString& Error);
+
+	/** Writes WsNotification as JSON, such as a request body or payload. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
+	static FString WsNotificationToJson(const FHaivenWsNotification& Value);
+
+	/** Parses WsPresenceEvent JSON, such as a realtime reply's payload. False, with Error
+	 * naming the field, when the JSON does not match the contract. */
+	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
+	static bool ParseWsPresenceEvent(const FString& Json, FHaivenWsPresenceEvent& Value, FString& Error);
+
+	/** Writes WsPresenceEvent as JSON, such as a request body or payload. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
+	static FString WsPresenceEventToJson(const FHaivenWsPresenceEvent& Value);
+
+	/** Parses WsServerEvent JSON, such as a realtime reply's payload. False, with Error
+	 * naming the field, when the JSON does not match the contract. */
+	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
+	static bool ParseWsServerEvent(const FString& Json, FHaivenWsServerEvent& Value, FString& Error);
+
+	/** Writes WsServerEvent as JSON, such as a request body or payload. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
+	static FString WsServerEventToJson(const FHaivenWsServerEvent& Value);
+
+	/** Parses WsServerReply JSON, such as a realtime reply's payload. False, with Error
+	 * naming the field, when the JSON does not match the contract. */
+	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
+	static bool ParseWsServerReply(const FString& Json, FHaivenWsServerReply& Value, FString& Error);
+
+	/** Writes WsServerReply as JSON, such as a request body or payload. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
+	static FString WsServerReplyToJson(const FHaivenWsServerReply& Value);
 
 	/** The ErrorCode a wire value names, or Unrecognized for one this build predates. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Vocabulary")
@@ -591,6 +657,14 @@ public:
 	/** The wire value of a MessageType; empty for Unrecognized. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Vocabulary")
 	static FString MessageTypeToString(EHaivenMessageType Value);
+
+	/** The SdkErrorCode a wire value names, or Unrecognized for one this build predates. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Vocabulary")
+	static EHaivenSdkErrorCode ToSdkErrorCode(const FString& Value);
+
+	/** The wire value of a SdkErrorCode; empty for Unrecognized. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Vocabulary")
+	static FString SdkErrorCodeToString(EHaivenSdkErrorCode Value);
 
 	/** The WsErrorCode a wire value names, or Unrecognized for one this build predates. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Vocabulary")

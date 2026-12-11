@@ -62,8 +62,8 @@ void FHaivenChat::HandleReply(const Haiven::FServerFrame& Frame, const std::stri
 	std::optional<std::string> MessageId;
 	if (Frame.Success.value_or(false))
 	{
-		Haiven::WsServerReplyV0 Reply;
-		Haiven::ChatMessageSubmissionV0 Submission;
+		Haiven::Contracts::V0::WsServerReply Reply;
+		Haiven::Contracts::V0::ChatMessageSubmission Submission;
 		std::string Problem;
 		if (Haiven::ContractsJson::FromJson(Json, Reply, Problem) && Reply.Payload.has_value()
 			&& Haiven::ContractsJson::FromJson(*Reply.Payload, Submission, Problem))
@@ -73,6 +73,19 @@ void FHaivenChat::HandleReply(const Haiven::FServerFrame& Frame, const std::stri
 		}
 	}
 	Core.HandleReply(Frame, ModerationState, MessageId);
+}
+
+void FHaivenChat::HandleEvent(const Haiven::FServerFrame& Frame, const std::string& Json)
+{
+	if (Frame.Type != "chat.message.moderated") return;
+	Haiven::Contracts::V0::WsServerEvent Event;
+	Haiven::Contracts::V0::ChatMessageModerated Moderated;
+	std::string Problem;
+	if (Haiven::ContractsJson::FromJson(Json, Event, Problem) && Event.Payload.has_value()
+		&& Haiven::ContractsJson::FromJson(*Event.Payload, Moderated, Problem))
+	{
+		Core.HandleModerated(Moderated.ClientMessageId, Moderated.MessageId, Moderated.ModerationState);
+	}
 }
 
 void FHaivenChat::HandleClosed()
@@ -92,6 +105,33 @@ bool FHaivenChat::Send(const FString& ChannelId, const FString& Content, const T
 		: std::nullopt;
 	OutMessage = ToBlueprint(Core.Send(HaivenChatDetail::ToUtf8(ChannelId), HaivenChatDetail::ToUtf8(Content), Parent));
 	return true;
+}
+
+void FHaivenChat::SendTyping(const FString& ChannelId)
+{
+	if (!ChannelId.IsEmpty()) Core.SendTyping(HaivenChatDetail::ToUtf8(ChannelId));
+}
+
+bool FHaivenChat::SetActiveChannel(const FString& ChannelId, FString& OutError)
+{
+	if (ChannelId.IsEmpty())
+	{
+		OutError = TEXT("A chat channel id is required.");
+		return false;
+	}
+	Core.SetActiveChannel(HaivenChatDetail::ToUtf8(ChannelId));
+	return true;
+}
+
+void FHaivenChat::ClearActiveChannel(const FString& ChannelId)
+{
+	Core.ClearActiveChannel(HaivenChatDetail::ToUtf8(ChannelId));
+}
+
+FString FHaivenChat::GetActiveChannelId() const
+{
+	const std::optional<std::string>& Active = Core.ActiveChannelId();
+	return Active.has_value() ? HaivenChatDetail::FromUtf8(*Active) : FString();
 }
 
 TArray<FHaivenOutgoingChatMessage> FHaivenChat::Outbox() const

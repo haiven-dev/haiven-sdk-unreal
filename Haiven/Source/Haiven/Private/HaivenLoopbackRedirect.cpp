@@ -121,8 +121,10 @@ namespace
 TSharedPtr<FHaivenLoopbackReceiver> FHaivenLoopbackReceiver::Start(
 	const Haiven::LoopbackRedirect::FEndpoint& Endpoint,
 	FOnCallback OnCallback,
-	FString& OutError)
+	FString& OutError,
+	EStartFailure& OutFailure)
 {
+	OutFailure = EStartFailure::None;
 	TSharedRef<FHaivenLoopbackReceiver> Receiver = MakeShareable(new FHaivenLoopbackReceiver());
 	Receiver->Endpoint = Endpoint;
 	Receiver->Callback = MoveTemp(OnCallback);
@@ -135,6 +137,7 @@ TSharedPtr<FHaivenLoopbackReceiver> FHaivenLoopbackReceiver::Start(
 	if (!Receiver->Router.IsValid())
 	{
 		OutError = FString::Printf(TEXT("Could not listen on loopback port %u; another program may be using it."), Endpoint.Port);
+		OutFailure = EStartFailure::PortInUse;
 		return nullptr;
 	}
 	TWeakPtr<FHaivenLoopbackReceiver> Weak = Receiver;
@@ -149,6 +152,7 @@ TSharedPtr<FHaivenLoopbackReceiver> FHaivenLoopbackReceiver::Start(
 	if (!Receiver->Route.IsValid())
 	{
 		OutError = FString::Printf(TEXT("The loopback path %s on port %u is already in use in this process."), *Endpoint.Path, Endpoint.Port);
+		OutFailure = EStartFailure::PortInUse;
 		return nullptr;
 	}
 	return Receiver;

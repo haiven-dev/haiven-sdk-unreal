@@ -1,7 +1,11 @@
 #include "HaivenSubsystem.h"
 
 #include "Async/Async.h"
+#include "HaivenConfig.h"
+#include "HaivenErrorConvert.h"
 #include "HaivenFrames.h"
+#include "HaivenRestApi.h"
+#include "Misc/ConfigCacheIni.h"
 #include "HttpModule.h"
 #include "IWebSocket.h"
 #include "Interfaces/IHttpRequest.h"
@@ -12,6 +16,17 @@
 // others, and an anonymous helper of the same name there would collide.
 namespace HaivenNetworkingDetail
 {
+	/** Who hands the game the error of the realtime frame being received. */
+	enum class EFrameErrorOwner : uint8
+	{
+		/** No one else: the subsystem raises it. */
+		Unowned,
+		/** An auth.expired notice, which the session recovers from by itself. */
+		Expiry,
+		/** A reply's request, or OnAuthenticationFailed for auth.failure. */
+		Owned,
+	};
+
 	std::string ToUtf8(const FString& Value)
 	{
 		FTCHARToUTF8 Converted(*Value);
@@ -93,8 +108,103 @@ namespace
 
 void UHaivenSubsystem::Configure(const FHaivenClientOptions& InOptions)
 {
+	FHaivenError Error;
+	TryConfigure(InOptions, Error);
+}
+
+bool UHaivenSubsystem::TryConfigure(const FHaivenClientOptions& InOptions, FHaivenError& Error)
+{
+	Error = FHaivenError();
+	if (InOptions.Environment.IsEmpty() && InOptions.IntegrationId.IsEmpty())
+	{
+		// Explicit URLs only: used exactly as given, as before presets existed.
+		ClientOptions = InOptions;
+		ClientOptions.BaseUrl.RemoveFromEnd(TEXT("/"));
+		ResolvedConfig = FHaivenResolvedConfig();
+		bHasResolvedConfig = false;
+		return true;
+	}
+
+	using HaivenNetworkingDetail::FromUtf8;
+	using HaivenNetworkingDetail::ToUtf8;
+	Haiven::FConfig Config;
+	Config.Environment = ToUtf8(InOptions.Environment);
+	Config.IntegrationId = ToUtf8(InOptions.IntegrationId);
+	Config.RedirectUri = ToUtf8(InOptions.RedirectUrl);
+	Config.AppId = ToUtf8(InOptions.AppId);
+	// BaseUrl is the override: it moves every derived URL to its origin.
+	Config.ApiBaseUrl = ToUtf8(InOptions.BaseUrl);
+	Haiven::FResolvedConfig Resolved;
+	Haiven::FError Refused;
+	if (!Haiven::ResolveConfig(Config, Resolved, Refused))
+	{
+		Error = HaivenErrors::FromCpp(Refused, InOptions.Environment);
+		RecordFailure(EHaivenHealthArea::Http, Error.Message, Error);
+		return false;
+	}
+
+	ResolvedConfig.Environment = FromUtf8(Resolved.Environment);
+	ResolvedConfig.IntegrationId = FromUtf8(Resolved.IntegrationId);
+	ResolvedConfig.RedirectUrl = FromUtf8(Resolved.RedirectUri);
+	ResolvedConfig.RestUrl = FromUtf8(Resolved.RestUrl);
+	// An explicit realtime URL still wins, for a deployment that terminates the
+	// socket somewhere else.
+	ResolvedConfig.RealtimeUrl = InOptions.RealtimeUrl.IsEmpty() ? FromUtf8(Resolved.RealtimeUrl) : InOptions.RealtimeUrl;
+	ResolvedConfig.SignInUrl = FromUtf8(Resolved.SignInUrl);
+	ResolvedConfig.ExchangeUrl = FromUtf8(Resolved.ExchangeUrl);
+	bHasResolvedConfig = true;
 	ClientOptions = InOptions;
-	ClientOptions.BaseUrl.RemoveFromEnd(TEXT("/"));
+	ClientOptions.BaseUrl = ResolvedConfig.RestUrl;
+	ClientOptions.RealtimeUrl = ResolvedConfig.RealtimeUrl;
+	return true;
+}
+
+bool UHaivenSubsystem::ConfigureFromProjectSettings(FHaivenError& Error)
+{
+	static const TCHAR* const Section = TEXT("/Script/Haiven.HaivenSettings");
+	// Keeps the reconnect settings; the file names the URLs, or the preset derives them.
+	FHaivenClientOptions Options = ClientOptions;
+	Options.BaseUrl.Reset();
+	Options.RealtimeUrl.Reset();
+	const TPair<const TCHAR*, FString*> Keys[] = {
+		{TEXT("environment"), &Options.Environment},
+		{TEXT("integration_id"), &Options.IntegrationId},
+		{TEXT("redirect_uri"), &Options.RedirectUrl},
+		{TEXT("app_id"), &Options.AppId},
+		{TEXT("api_base_url"), &Options.BaseUrl},
+	};
+	bool bFound = false;
+	for (const TPair<const TCHAR*, FString*>& Key : Keys)
+	{
+		FString Value;
+		const bool bHas = GConfig != nullptr && GConfig->GetString(Section, Key.Key, Value, GGameIni);
+		bFound = bFound || bHas;
+		*Key.Value = bHas ? Value : FString();
+	}
+	if (!bFound)
+	{
+		Error = MakeError(EHaivenErrorSurface::Sdk, TEXT("config_missing_integration_id"),
+			TEXT("Config/DefaultGame.ini has no [/Script/Haiven.HaivenSettings] section."));
+		return false;
+	}
+	return TryConfigure(Options, Error);
+}
+
+bool UHaivenSubsystem::GetResolvedConfig(FHaivenResolvedConfig& Config) const
+{
+	if (!bHasResolvedConfig) return false;
+	Config = ResolvedConfig;
+	return true;
+}
+
+FHaivenGuidance UHaivenSubsystem::GetErrorGuidance(EHaivenErrorSurface Surface, const FString& Code, const FString& Reason) const
+{
+	return HaivenErrors::GuidanceFor(Surface, Code, Reason, GetDocsEnvironment());
+}
+
+FHaivenError UHaivenSubsystem::MakeError(EHaivenErrorSurface Surface, const FString& Code, const FString& Message) const
+{
+	return HaivenErrors::Make(Surface, Code, Message, GetDocsEnvironment());
 }
 
 void UHaivenSubsystem::SetAccessToken(const FString& AccessToken, FDateTime ExpiresAtUtc)
@@ -163,15 +273,27 @@ FGuid UHaivenSubsystem::RequestInternal(
 	FHaivenHttpComplete Completion)
 {
 	const FGuid Handle = FGuid::NewGuid();
-	const FString Url = ResolveHttpUrl(Path);
+	// A game route names its game, which the environment id starts with.
+	Haiven::Rest::FRestRequest Bound;
+	Bound.Path = HaivenNetworkingDetail::ToUtf8(Path);
+	const FString EnvironmentId = bHasResolvedConfig ? ResolvedConfig.IntegrationId : ClientOptions.IntegrationId;
+	const bool bBound = Haiven::Rest::BindEnvironmentId(Bound, HaivenNetworkingDetail::ToUtf8(EnvironmentId));
+	const FString Url = bBound ? ResolveHttpUrl(HaivenNetworkingDetail::FromUtf8(Bound.Path)) : FString();
 	FString Token;
-	if (Url.IsEmpty() || (bAuthenticated && !GetAccessToken(Token)))
+	if (!bBound || Url.IsEmpty() || (bAuthenticated && !GetAccessToken(Token)))
 	{
 		FHaivenHttpResult Result;
-		Result.Error = Url.IsEmpty()
+		Result.Error = !bBound
+			? TEXT("This request needs the environment id from Studio, such as 100427-k3f9x2m7q4wd. Configure Haiven with it.")
+			: Url.IsEmpty()
 			? TEXT("Haiven is not configured with an absolute base URL.")
 			: TEXT("No unexpired Haiven access token is available.");
-		RecordFailure(EHaivenHealthArea::Http, Result.Error);
+		// No SDK code names a request made with no environment id or no usable
+		// access token yet, so those refusals keep an empty code and get the
+		// unknown-code guidance, as an uncoded sign-in failure does.
+		Result.Failure = MakeError(
+			EHaivenErrorSurface::Sdk, bBound && Url.IsEmpty() ? FString(TEXT("config_invalid_base_url")) : FString(), Result.Error);
+		RecordFailure(EHaivenHealthArea::Http, Result.Error, Result.Failure);
 		DispatchToGameThread([Completion = MoveTemp(Completion), Result]() mutable
 		{
 			Completion.ExecuteIfBound(Result);
@@ -184,7 +306,7 @@ FGuid UHaivenSubsystem::RequestInternal(
 	HttpRequest->SetVerb(Method.ToUpper());
 	HttpRequest->SetHeader(TEXT("Accept"), TEXT("application/json"));
 	if (bAuthenticated) HttpRequest->SetHeader(TEXT("Authorization"), TEXT("Bearer ") + Token);
-	HttpRequest->SetHeader(TEXT("X-Haiven-SDK"), TEXT("unreal/0.1.0-preview.1"));  // x-release-please-version
+	HttpRequest->SetHeader(TEXT("X-Haiven-SDK"), TEXT("unreal/0.1.0-preview.2"));  // x-release-please-version
 	if (!ClientOptions.AppId.IsEmpty()) HttpRequest->SetHeader(TEXT("X-Haiven-App-ID"), ClientOptions.AppId);
 	if (!BodyJson.IsEmpty())
 	{
@@ -227,7 +349,8 @@ FGuid UHaivenSubsystem::RequestInternal(
 		HttpRequests.RemoveAndCopyValue(Handle, Failed);
 		FHaivenHttpResult Result;
 		Result.Error = TEXT("The Haiven HTTP request could not be started.");
-		RecordFailure(EHaivenHealthArea::Http, Result.Error);
+		Result.Failure = MakeError(EHaivenErrorSurface::Sdk, TEXT("transport_unreachable"), Result.Error);
+		RecordFailure(EHaivenHealthArea::Http, Result.Error, Result.Failure);
 		DispatchToGameThread([Completion = MoveTemp(Failed.Completion), Result]() mutable
 		{
 			Completion.ExecuteIfBound(Result);
@@ -253,7 +376,14 @@ void UHaivenSubsystem::CompleteHttpRequest(
 	}
 	FPendingHttp PendingRequest;
 	if (!HttpRequests.RemoveAndCopyValue(Handle, PendingRequest)) return;
-	if (!Result.bSucceeded) RecordFailure(EHaivenHealthArea::Http, Result.Error);
+	// Every failure the caller receives carries its code and guidance: the error
+	// envelope's code, else the HTTP status, else transport_unreachable.
+	FHaivenHttpResult Delivered = Result;
+	if (!Delivered.bSucceeded)
+	{
+		Delivered.Failure = HaivenErrors::FromHttp(Delivered.StatusCode, Delivered.Body, Delivered.Error, GetDocsEnvironment());
+		RecordFailure(EHaivenHealthArea::Http, Delivered.Error, Delivered.Failure);
+	}
 	if (PendingRequest.bAuthenticated
 		&& Haiven::FCredentialLifecycle::ForHttpStatus(Result.StatusCode) == Haiven::ECredentialAction::Clear)
 	{
@@ -262,7 +392,7 @@ void UHaivenSubsystem::CompleteHttpRequest(
 		// expiry signal as realtime to start a new handoff after the bearer is gone.
 		OnAuthExpired.Broadcast();
 	}
-	PendingRequest.Completion.ExecuteIfBound(Result);
+	PendingRequest.Completion.ExecuteIfBound(Delivered);
 }
 
 TArray<FHaivenHttpComplete> UHaivenSubsystem::InvalidateAuthenticatedHttpRequests()
@@ -437,8 +567,28 @@ void UHaivenSubsystem::BindRealtimeSession()
 			break;
 		}
 	};
-	RealtimeSession->OnFrame = [WeakThis](const Haiven::FServerFrame& Frame, const std::string& Json)
+	// Whether the frame being received has an owner for its error: a reply's
+	// error reaches its request, and auth.failure's reaches OnAuthenticationFailed.
+	// The session raises OnFrame before OnError for the same frame.
+	using HaivenNetworkingDetail::EFrameErrorOwner;
+	const TSharedRef<EFrameErrorOwner> FrameErrorOwner = MakeShared<EFrameErrorOwner>(EFrameErrorOwner::Unowned);
+	RealtimeSession->OnFrame = [WeakThis, FrameErrorOwner](const Haiven::FServerFrame& Frame, const std::string& Json)
 	{
+		// The session routes the auth types before replies, and so does this. A
+		// reply is owned only when HandleRealtimeReply will deliver its Failure,
+		// that is when its request is in RealtimeRequests; a chat send, a request
+		// sent without a completion, or a server-initiated reply has no carrier.
+		// A chat send's outbox entry keeps only the bare code, with no guidance,
+		// so it does not count as one.
+		*FrameErrorOwner = EFrameErrorOwner::Unowned;
+		if (Frame.Type == Haiven::AuthExpiredType) *FrameErrorOwner = EFrameErrorOwner::Expiry;
+		else if (Frame.Type == Haiven::AuthFailureType) *FrameErrorOwner = EFrameErrorOwner::Owned;
+		else if (Frame.Type != Haiven::AuthSuccessType && Frame.Type != Haiven::AuthExpiredDroppedType
+			&& Haiven::IsReply(Frame) && !Haiven::Succeeded(Frame) && Frame.RequestId.has_value() && WeakThis.IsValid()
+			&& WeakThis->RealtimeRequests.Contains(HaivenNetworkingDetail::FromUtf8(*Frame.RequestId)))
+		{
+			*FrameErrorOwner = EFrameErrorOwner::Owned;
+		}
 		if (!WeakThis.IsValid()) return;
 		const FString Type = HaivenNetworkingDetail::FromUtf8(Frame.Type);
 		WeakThis->RecordRealtimeFrame(EHaivenRealtimeFrameDirection::Received, Type);
@@ -460,6 +610,7 @@ void UHaivenSubsystem::BindRealtimeSession()
 			// Domain state is applied before the raw event reaches gameplay. That also
 			// invalidates any older REST snapshot so it cannot overwrite this event.
 			WeakThis->HandleIdentityRealtimeEvent(Frame, Json);
+			if (WeakThis->Chat) WeakThis->Chat->HandleEvent(Frame, Json);
 			WeakThis->OnRealtimeEvent.Broadcast(HaivenNetworkingDetail::FromUtf8(Frame.Type), HaivenNetworkingDetail::FromUtf8(Json));
 		});
 	};
@@ -482,8 +633,11 @@ void UHaivenSubsystem::BindRealtimeSession()
 		if (!WeakThis.IsValid()) return;
 		if (WeakThis->RealtimeGeneration == Generation) WeakThis->bRealtimeAuthRefused = true;
 		const FString Error = TEXT("auth.failure: ") + HaivenNetworkingDetail::FromUtf8(Code);
-		WeakThis->RecordFailure(EHaivenHealthArea::Realtime, Error);
+		const FHaivenError Detail = HaivenErrors::Make(
+			EHaivenErrorSurface::Ws, HaivenNetworkingDetail::FromUtf8(Code), Error, WeakThis->GetDocsEnvironment());
+		WeakThis->RecordFailure(EHaivenHealthArea::Realtime, Error, Detail);
 		WeakThis->OnRealtimeError.Broadcast(Error);
+		if (WeakThis.IsValid()) WeakThis->OnRealtimeFailedWithError.Broadcast(Detail);
 	};
 	RealtimeSession->OnCredentialActionRequired = [WeakThis](Haiven::ECredentialAction Action)
 	{
@@ -502,6 +656,34 @@ void UHaivenSubsystem::BindRealtimeSession()
 		default:
 			break;
 		}
+	};
+	RealtimeSession->OnError = [WeakThis, FrameErrorOwner](const Haiven::FError& Error)
+	{
+		if (!WeakThis.IsValid()) return;
+		const FHaivenError Detail = HaivenErrors::FromCpp(Error, WeakThis->GetDocsEnvironment());
+		if (Error.Surface == haiven::wire::Surface::WsClose)
+		{
+			// A close the server gave a reason for has no other carrier.
+			WeakThis->RecordFailure(EHaivenHealthArea::Realtime, Detail.Message, Detail);
+			WeakThis->OnRealtimeClosedWithError.Broadcast(Detail);
+			return;
+		}
+		// A registered reply's error already reaches its request's Failure, and
+		// auth.failure's reaches OnRealtimeFailedWithError above; raising them
+		// here would fire twice.
+		if (*FrameErrorOwner == EFrameErrorOwner::Owned) return;
+		// Any other error, such as auth.expired with expired_token or a refused
+		// chat.send, has no other carrier. The session recovers from an expiry by itself, so that one is
+		// logged, not recorded as the health snapshot's last failure.
+		if (*FrameErrorOwner == EFrameErrorOwner::Expiry)
+		{
+			UE_LOG(LogHaiven, Log, TEXT("Realtime: %s"), *HaivenErrors::Describe(Detail));
+		}
+		else
+		{
+			WeakThis->RecordFailure(EHaivenHealthArea::Realtime, Detail.Message, Detail);
+		}
+		if (WeakThis.IsValid()) WeakThis->OnRealtimeFailedWithError.Broadcast(Detail);
 	};
 	RealtimeSession->OnClosed = [WeakThis](int Code, const std::string& Reason)
 	{
@@ -750,6 +932,9 @@ void UHaivenSubsystem::CancelRealtimeRequest(const FString& RequestId)
 {
 	FHaivenRealtimeComplete Completion;
 	if (!RealtimeRequests.RemoveAndCopyValue(RequestId, Completion)) return;
+	// The game has stopped waiting: a frame still queued is dropped, and one
+	// already written is never resent by an expiry or a loss report.
+	if (RealtimeSession) RealtimeSession->Abandon(HaivenNetworkingDetail::ToUtf8(RequestId));
 	FHaivenRealtimeReply Result = FailedRealtimeReply(TEXT("cancelled"));
 	Result.RequestId = RequestId;
 	DispatchToGameThread([Completion = MoveTemp(Completion), Result]() mutable
@@ -805,8 +990,10 @@ void UHaivenSubsystem::HandleSocketError(uint64 Generation, const FString& Error
 		TUniquePtr<Haiven::FSessionCore> Session = MoveTemp(RealtimeSession);
 		TSharedPtr<IWebSocket> Socket = MoveTemp(RealtimeSocket);
 		++RealtimeDropCount;
-		RecordFailure(EHaivenHealthArea::Realtime, Error);
+		const FHaivenError Detail = MakeError(EHaivenErrorSurface::Sdk, TEXT("transport_unreachable"), Error);
+		RecordFailure(EHaivenHealthArea::Realtime, Error, Detail);
 		OnRealtimeError.Broadcast(Error);
+		OnRealtimeFailedWithError.Broadcast(Detail);
 		if (Session) Session->Closed(1006, HaivenNetworkingDetail::ToUtf8(Error));
 		RetireRealtimeSession(MoveTemp(Session));
 		SetRealtimeState(EHaivenRealtimeState::Disconnected);
@@ -865,7 +1052,16 @@ void UHaivenSubsystem::HandleRealtimeReply(const Haiven::FServerFrame& Frame, co
 	if (!Result.bSucceeded)
 	{
 		if (Result.Error.IsEmpty()) Result.Error = TEXT("Haiven realtime request failed.");
-		RecordFailure(EHaivenHealthArea::Realtime, Result.Error);
+		if (Frame.Error.has_value())
+		{
+			Result.Failure = HaivenErrors::Make(
+				EHaivenErrorSurface::Ws, Result.Error, Result.Type + TEXT(" was refused."), GetDocsEnvironment());
+			RecordFailure(EHaivenHealthArea::Realtime, Result.Error, Result.Failure);
+		}
+		else
+		{
+			RecordFailure(EHaivenHealthArea::Realtime, Result.Error);
+		}
 	}
 	Completion.ExecuteIfBound(Result);
 }

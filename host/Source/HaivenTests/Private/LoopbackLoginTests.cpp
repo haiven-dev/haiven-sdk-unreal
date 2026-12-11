@@ -359,4 +359,154 @@ bool FHaivenLoopbackLogin::RunTest(const FString& Parameters)
 	}));
 	return true;
 }
+
+// The documented desktop sign-in: a configured environment, integration and
+// redirect, and empty login options. The listener must bind the configured
+// redirect, and the authorization URL must name the same one.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FHaivenLoopbackLoginFromConfig,
+	"Haiven.Auth.LoopbackLoginFromConfig",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FHaivenLoopbackLoginFromConfig::RunTest(const FString& Parameters)
+{
+	using namespace HaivenLoopbackLoginDetail;
+	const uint32 Port = FreeLoopbackPort(29400);
+	if (!TestTrue(TEXT("a free loopback port"), Port != 0)) return false;
+	const FString Redirect = FString::Printf(TEXT("http://127.0.0.1:%u/haiven/config-test"), Port);
+
+	TStrongObjectPtr<UGameInstance> GameInstance(NewObject<UGameInstance>());
+	TStrongObjectPtr<UHaivenSubsystem> Subsystem(NewObject<UHaivenSubsystem>(GameInstance.Get()));
+	int32 Launches = 0;
+	FString Launched;
+	Subsystem->SetLoginUrlLauncher([&Launches, &Launched](const FString& Url, FString&)
+	{
+		++Launches;
+		Launched = Url;
+		return true;
+	});
+
+	// Without a configuration, empty options name no redirect and are refused.
+	FHaivenGameLoginOptions Empty;
+	FString Url;
+	FString Error;
+	AddExpectedMessage(TEXT("loopback redirect"), ELogVerbosity::Warning, EAutomationExpectedMessageFlags::Contains, 1);
+	TestFalse(TEXT("unconfigured empty options are refused"), Subsystem->BeginLoopbackGameLogin(Empty, Url, Error));
+	TestEqual(TEXT("an unconfigured refusal never opens the browser"), Launches, 0);
+
+	FHaivenClientOptions Options;
+	Options.Environment = TEXT("sandbox");
+	Options.IntegrationId = TEXT("loopback-config-test");
+	Options.RedirectUrl = Redirect;
+	FHaivenError Refused;
+	if (!TestTrue(TEXT("the configuration is accepted"), Subsystem->TryConfigure(Options, Refused))) return false;
+
+	Error.Reset();
+	TestTrue(TEXT("empty options start a loopback login from the configuration"),
+		Subsystem->BeginLoopbackGameLogin(Empty, Url, Error));
+	TestTrue(TEXT("no error is reported"), Error.IsEmpty());
+	TestEqual(TEXT("the browser opens once"), Launches, 1);
+	TestEqual(TEXT("the authorization URL names the configured redirect"),
+		QueryValue(Url, TEXT("redirect_uri")),
+		FString::Printf(TEXT("http%%3A%%2F%%2F127.0.0.1%%3A%u%%2Fhaiven%%2Fconfig-test"), Port));
+	TestEqual(TEXT("the authorization URL names the configured integration"),
+		QueryValue(Url, TEXT("integration_id")), FString(TEXT("loopback-config-test")));
+	TestTrue(TEXT("the login is in progress"), Subsystem->IsGameLoginInProgress());
+
+	// A second login on the same redirect in this process (two PIE clients, say)
+	// cannot listen there, and says so with redirect_port_in_use and its guidance.
+	TStrongObjectPtr<UHaivenSubsystem> Second(NewObject<UHaivenSubsystem>(GameInstance.Get()));
+	Second->SetLoginUrlLauncher([](const FString&, FString&) { return true; });
+	FHaivenError SecondRefused;
+	if (TestTrue(TEXT("the second subsystem is configured"), Second->TryConfigure(Options, SecondRefused)))
+	{
+		AddExpectedMessage(TEXT("redirect_port_in_use"), ELogVerbosity::Warning, EAutomationExpectedMessageFlags::Contains, 1);
+		FString SecondUrl;
+		FString SecondError;
+		TestFalse(TEXT("a redirect already in use is refused"), Second->BeginLoopbackGameLogin(Empty, SecondUrl, SecondError));
+		TestFalse(TEXT("the refusal explains itself"), SecondError.IsEmpty());
+		TestEqual(TEXT("the refusal is a login failure"), Second->GetHealth().LastErrorArea, EHaivenHealthArea::Login);
+		TestFalse(TEXT("the refused login is not in progress"), Second->IsGameLoginInProgress());
+	}
+
+	// A request with another state proves the listener is on the configured
+	// redirect; it is refused without ending the login.
+	const TSharedRef<FBrowserReply> Stray = MakeShared<FBrowserReply>();
+	Browse(Redirect + TEXT("?code=forged&state=not-this-login"), Stray);
+	const double Deadline = FPlatformTime::Seconds() + 20.0;
+	ADD_LATENT_AUTOMATION_COMMAND(FFunctionLatentCommand([this, GameInstance, Subsystem, Stray, Deadline]() -> bool
+	{
+		if (!Stray->bDone && FPlatformTime::Seconds() <= Deadline) return false;
+		TestTrue(TEXT("the configured redirect answered"), Stray->bDone);
+		TestEqual(TEXT("the configured redirect is listening and refuses another state"), Stray->Status, 400);
+		TestTrue(TEXT("a refused request does not end the login"), Subsystem->IsGameLoginInProgress());
+		Subsystem->CancelGameLogin();
+		TestFalse(TEXT("cancelling ends the login"), Subsystem->IsGameLoginInProgress());
+		return true;
+	}));
+	return true;
+}
+
+// The Sign In With Haiven node with empty options after a configured loopback
+// redirect, such as Studio's default in DefaultGame.ini. The node must take the
+// loopback path, so a listener answers on the configured redirect.
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FHaivenSignInNodeFromConfig,
+	"Haiven.Auth.SignInNodeFromConfig",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FHaivenSignInNodeFromConfig::RunTest(const FString& Parameters)
+{
+	using namespace HaivenLoopbackLoginDetail;
+	const uint32 Port = FreeLoopbackPort(29600);
+	if (!TestTrue(TEXT("a free loopback port"), Port != 0)) return false;
+	const FString Redirect = FString::Printf(TEXT("http://127.0.0.1:%u/haiven/node-config-test"), Port);
+
+	TStrongObjectPtr<UGameInstance> GameInstance(NewObject<UGameInstance>());
+	TStrongObjectPtr<UHaivenSubsystem> Subsystem(NewObject<UHaivenSubsystem>(GameInstance.Get()));
+	int32 Launches = 0;
+	FString Launched;
+	Subsystem->SetLoginUrlLauncher([&Launches, &Launched](const FString& Url, FString&)
+	{
+		++Launches;
+		Launched = Url;
+		return true;
+	});
+	FHaivenClientOptions Options;
+	Options.Environment = TEXT("sandbox");
+	Options.IntegrationId = TEXT("node-config-test");
+	Options.RedirectUrl = Redirect;
+	FHaivenError Refused;
+	if (!TestTrue(TEXT("the configuration is accepted"), Subsystem->TryConfigure(Options, Refused))) return false;
+	TestEqual(TEXT("empty options resolve to the configured redirect"),
+		Subsystem->GetGameLoginRedirect(FHaivenGameLoginOptions()), Redirect);
+
+	// No world here; registering the action with a game instance may warn.
+	AddExpectedMessage(TEXT("world context"), ELogVerbosity::Warning, EAutomationExpectedMessageFlags::Contains, 0);
+	FHaivenGameLoginOptions Empty;
+	TStrongObjectPtr<UHaivenSignInAsyncAction> Action(UHaivenSignInAsyncAction::SignInWithHaiven(nullptr, Subsystem.Get(), Empty));
+	Action->Activate();
+	TestEqual(TEXT("the node opens the browser once"), Launches, 1);
+	TestTrue(TEXT("the node starts a login"), Subsystem->IsGameLoginInProgress());
+	TestEqual(TEXT("the authorization URL names the configured redirect"),
+		QueryValue(Launched, TEXT("redirect_uri")),
+		FString::Printf(TEXT("http%%3A%%2F%%2F127.0.0.1%%3A%u%%2Fhaiven%%2Fnode-config-test"), Port));
+
+	// A listener answers on the configured redirect: a request with another state
+	// is refused with 400, not connection refused, and the login goes on.
+	const TSharedRef<FBrowserReply> Stray = MakeShared<FBrowserReply>();
+	Browse(Redirect + TEXT("?code=forged&state=not-this-login"), Stray);
+	const double Deadline = FPlatformTime::Seconds() + 20.0;
+	ADD_LATENT_AUTOMATION_COMMAND(FFunctionLatentCommand([this, GameInstance, Subsystem, Action, Stray, Deadline]() -> bool
+	{
+		if (!Stray->bDone && FPlatformTime::Seconds() <= Deadline) return false;
+		TestTrue(TEXT("the configured redirect answered"), Stray->bDone);
+		TestEqual(TEXT("the node's loopback listener refuses another state"), Stray->Status, 400);
+		TestTrue(TEXT("a refused request does not end the node's login"), Subsystem->IsGameLoginInProgress());
+		Action->Cancel();
+		TestFalse(TEXT("cancelling the node ends the login"), Subsystem->IsGameLoginInProgress());
+		return true;
+	}));
+	return true;
+}
 #endif

@@ -110,6 +110,23 @@ bool FHaivenChatBridge::RunTest(const FString& Parameters)
 	TestTrue(TEXT("a success whose payload does not decode is held, never visible"),
 		Chat.Outbox()[2].State == EHaivenOutgoingChatState::Held && !Chat.Outbox()[2].bHasMessageId);
 
+	// chat.message.moderated: a later decision on a held message reaches only its author.
+	First->Session.OnEvent = [&Chat](const Haiven::FServerFrame& Frame, const std::string& Json) { Chat.HandleEvent(Frame, Json); };
+	const std::string HeldId = TCHAR_TO_UTF8(*Chat.Outbox()[1].MessageId);
+	TestTrue(TEXT("a chat.message.moderated event parses"), First->Deliver(
+		R"({"type":"chat.message.moderated","payload":{"messageId":")" + HeldId
+		+ R"(","channelId":"ch-1","clientMessageId":"cm-2","moderationState":"allowed"}})"));
+	TestTrue(TEXT("a moderated allowed decision moves the held message to accepted, through OnChanged"),
+		Chat.Outbox()[1].State == EHaivenOutgoingChatState::Accepted && Chat.Outbox()[1].ModerationState == TEXT("allowed")
+		&& Changes.Last().ClientMessageId == TEXT("cm-2") && Changes.Last().State == EHaivenOutgoingChatState::Accepted);
+	First->Deliver(R"({"type":"chat.message.moderated","payload":{"messageId":")" + HeldId
+		+ R"(","channelId":"ch-1","moderationState":"blocked"}})");
+	TestTrue(TEXT("a moderated blocked decision, matched by message id, removes it"),
+		Chat.Outbox()[1].State == EHaivenOutgoingChatState::Removed && Chat.Outbox()[1].ModerationState == TEXT("blocked"));
+	First->Deliver(R"({"type":"chat.message.moderated","payload":{"clientMessageId":"cm-3","moderationState":"allowed"}})");
+	TestTrue(TEXT("a moderated event that does not decode changes nothing"),
+		Chat.Outbox()[2].State == EHaivenOutgoingChatState::Held);
+
 	Chat.Send(TEXT("ch-1"), TEXT("cut off"), TOptional<FString>(), Message, Error);
 	const FString Lost = Message.ClientMessageId;
 	First->Session.Closed(1006, "network");

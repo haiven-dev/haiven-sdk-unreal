@@ -91,6 +91,13 @@ namespace Haiven
 		/** Erases the credential in memory and in the credential store. */
 		void ClearCredential();
 
+		/**
+		 * The SDK error code for the last Begin, ConsumeCallback or
+		 * StoreExchangeResponse that failed, such as `state_mismatch`; empty after
+		 * a success or for a failure no SDK code describes.
+		 */
+		FString GetLastErrorCode() const;
+
 		/** Saves every stored credential in Store as well; null returns to memory-only. */
 		void SetCredentialStore(TSharedPtr<IHandoffCredentialStore> Store);
 

@@ -2,6 +2,7 @@
 
 #include "Async/Async.h"
 #include "HaivenAnalytics.h"
+#include "HaivenErrorConvert.h"
 #include "HaivenHandoff.h"
 #include "HaivenLoopbackReceiver.h"
 #include "HaivenLoopbackRedirect.h"
@@ -49,6 +50,10 @@ void UHaivenSubsystem::Initialize(FSubsystemCollectionBase& Collection)
 	Rewards = MakeUnique<FHaivenRewards>();
 	Rewards->UseSavedClaimsFile(FPaths::Combine(FPaths::ProjectSavedDir(), TEXT("Haiven"), TEXT("reward-claims.json")));
 	ResetIdentity();
+	// The config file Studio downloads configures the game with no code. A
+	// project without the section configures itself with Configure, as before.
+	FHaivenError Ignored;
+	ConfigureFromProjectSettings(Ignored);
 }
 
 void UHaivenSubsystem::Deinitialize()
@@ -85,23 +90,35 @@ bool UHaivenSubsystem::BeginGameLogin(const FHaivenGameLoginOptions& Options, FS
 bool UHaivenSubsystem::BeginLoopbackGameLogin(const FHaivenGameLoginOptions& Options, FString& AuthorizationUrl, FString& Error)
 {
 	CancelGameLogin();
+	// The listener and the transaction use one redirect: the given one, else the
+	// configured one, so empty options work here as they do for BeginGameLogin.
+	FHaivenGameLoginOptions Effective = Options;
+	Effective.RedirectUrl = GetGameLoginRedirect(Options);
 	Haiven::LoopbackRedirect::FEndpoint Endpoint;
-	if (!Haiven::LoopbackRedirect::Parse(Options.RedirectUrl, Endpoint, Error))
+	if (!Haiven::LoopbackRedirect::Parse(Effective.RedirectUrl, Endpoint, Error))
 	{
 		RecordFailure(EHaivenHealthArea::Login, Error);
 		return false;
 	}
 	TWeakObjectPtr<UHaivenSubsystem> WeakThis(this);
+	FHaivenLoopbackReceiver::EStartFailure StartFailure = FHaivenLoopbackReceiver::EStartFailure::None;
 	LoopbackReceiver = FHaivenLoopbackReceiver::Start(Endpoint, [WeakThis](const FString& CallbackUrl)
 	{
 		return WeakThis.IsValid() && WeakThis->ConsumeLoopbackCallback(CallbackUrl);
-	}, Error);
+	}, Error, StartFailure);
 	if (!LoopbackReceiver.IsValid())
 	{
-		RecordFailure(EHaivenHealthArea::Login, Error);
+		if (StartFailure == FHaivenLoopbackReceiver::EStartFailure::PortInUse)
+		{
+			RecordFailure(EHaivenHealthArea::Login, Error, MakeError(EHaivenErrorSurface::Sdk, TEXT("redirect_port_in_use"), Error));
+		}
+		else
+		{
+			RecordFailure(EHaivenHealthArea::Login, Error);
+		}
 		return false;
 	}
-	if (!BeginGameLoginTransaction(Options, AuthorizationUrl, Error))
+	if (!BeginGameLoginTransaction(Effective, AuthorizationUrl, Error))
 	{
 		StopLoopbackReceiver();
 		return false;
@@ -115,11 +132,17 @@ bool UHaivenSubsystem::BeginLoopbackGameLogin(const FHaivenGameLoginOptions& Opt
 			LoopbackDeadline.Reset();
 			if (!Handoff || !Handoff->HasPendingTransaction()) return false;
 			CancelGameLogin();
-			BroadcastFailureOnGameThread(TEXT("The sign-in was not completed in time. Start again to continue."));
+			const FString Message = TEXT("The sign-in was not completed in time. Start again to continue.");
+			BroadcastFailureOnGameThread(Message, MakeError(EHaivenErrorSurface::Sdk, TEXT("login_timeout"), Message));
 			return false;
 		}),
 		FMath::Max(1.0f, Options.TransactionLifetimeSeconds));
 	return true;
+}
+
+FString UHaivenSubsystem::GetGameLoginRedirect(const FHaivenGameLoginOptions& Options) const
+{
+	return Options.RedirectUrl.IsEmpty() && bHasResolvedConfig ? ResolvedConfig.RedirectUrl : Options.RedirectUrl;
 }
 
 bool UHaivenSubsystem::BeginGameLoginTransaction(const FHaivenGameLoginOptions& Options, FString& AuthorizationUrl, FString& Error)
@@ -134,18 +157,23 @@ bool UHaivenSubsystem::BeginGameLoginTransaction(const FHaivenGameLoginOptions& 
 		return false;
 	}
 
+	// Empty options come from the configured environment and integration.
+	const auto Configured = [this](const FString& Given, const FString& Resolved)
+	{
+		return Given.IsEmpty() && bHasResolvedConfig ? Resolved : Given;
+	};
 	Haiven::FHandoffConfig Config;
-	Config.EntryUrl = Options.EntryUrl;
-	Config.ExchangeUrl = Options.ExchangeUrl;
-	Config.IntegrationId = Options.IntegrationId;
-	Config.RedirectUrl = Options.RedirectUrl;
+	Config.EntryUrl = Configured(Options.EntryUrl, ResolvedConfig.SignInUrl);
+	Config.ExchangeUrl = Configured(Options.ExchangeUrl, ResolvedConfig.ExchangeUrl);
+	Config.IntegrationId = Configured(Options.IntegrationId, ResolvedConfig.IntegrationId);
+	Config.RedirectUrl = GetGameLoginRedirect(Options);
 	Config.InstructionsId = Options.InstructionsId;
 	Config.ScreenHint = Options.ScreenHint;
 	Config.TransactionLifetime = FTimespan::FromSeconds(Options.TransactionLifetimeSeconds);
 	FString State;
 	if (!Handoff->Begin(Config, StateEntropy, VerifierEntropy, FDateTime::UtcNow(), AuthorizationUrl, State, Error))
 	{
-		RecordFailure(EHaivenHealthArea::Login, Error);
+		RecordFailure(EHaivenHealthArea::Login, Error, HandoffFailure(Error));
 		return false;
 	}
 
@@ -214,7 +242,7 @@ bool UHaivenSubsystem::ConsumeGameLoginCallback(const FString& CallbackUrl, bool
 			UE_LOG(LogHaiven, Log, TEXT("Ignored a loopback request that does not belong to the current game login."));
 			return false;
 		}
-		BroadcastFailureOnGameThread(Error);
+		BroadcastFailureOnGameThread(Error, HandoffFailure(Error));
 		// The transaction was consumed: the browser did reach this login.
 		return true;
 	}
@@ -245,7 +273,8 @@ bool UHaivenSubsystem::ConsumeGameLoginCallback(const FString& CallbackUrl, bool
 	if (!ActiveRequest->ProcessRequest())
 	{
 		ActiveRequest.Reset();
-		BroadcastFailureOnGameThread(TEXT("The handoff exchange request could not be started."));
+		const FString Message = TEXT("The handoff exchange request could not be started.");
+		BroadcastFailureOnGameThread(Message, MakeError(EHaivenErrorSurface::Sdk, TEXT("transport_unreachable"), Message));
 	}
 	return true;
 }
@@ -454,7 +483,12 @@ void UHaivenSubsystem::FinishExchange(bool bTransportSucceeded, int32 StatusCode
 	ActiveRequest.Reset();
 	if (!bTransportSucceeded || StatusCode < 200 || StatusCode >= 300)
 	{
-		BroadcastFailureOnGameThread(FString::Printf(TEXT("Handoff exchange failed with HTTP %d: %s"), StatusCode, *TransportError));
+		// The refusal's code and reason (an unregistered redirect, an expired
+		// code) are what say how to fix it; the body is never logged.
+		const FString Message = FString::Printf(TEXT("Handoff exchange failed with HTTP %d: %s"), StatusCode, *TransportError);
+		FHaivenError Detail = HaivenErrors::FromHttp(bTransportSucceeded ? StatusCode : 0, Body, TransportError, GetDocsEnvironment());
+		Detail.Message = Message;
+		BroadcastFailureOnGameThread(Message, Detail);
 		return;
 	}
 
@@ -462,7 +496,7 @@ void UHaivenSubsystem::FinishExchange(bool bTransportSucceeded, int32 StatusCode
 	FString Error;
 	if (!Handoff || !Handoff->StoreExchangeResponse(Body, FDateTime::UtcNow(), Credential, Error))
 	{
-		BroadcastFailureOnGameThread(Error);
+		BroadcastFailureOnGameThread(Error, HandoffFailure(Error));
 		return;
 	}
 	ActivateGameCredential(Credential);
@@ -496,13 +530,26 @@ void UHaivenSubsystem::ActivateGameCredential(const Haiven::FHandoffCredential& 
 
 void UHaivenSubsystem::BroadcastFailureOnGameThread(const FString& Error)
 {
+	BroadcastFailureOnGameThread(Error, MakeError(EHaivenErrorSurface::Sdk, FString(), Error));
+}
+
+void UHaivenSubsystem::BroadcastFailureOnGameThread(const FString& Error, const FHaivenError& Detail)
+{
 	TWeakObjectPtr<UHaivenSubsystem> WeakThis(this);
-	AsyncTask(ENamedThreads::GameThread, [WeakThis, Error]()
+	AsyncTask(ENamedThreads::GameThread, [WeakThis, Error, Detail]()
 	{
 		if (!WeakThis.IsValid()) return;
-		WeakThis->RecordFailure(EHaivenHealthArea::Login, Error);
+		WeakThis->RecordFailure(EHaivenHealthArea::Login, Error, Detail);
 		WeakThis->OnGameLoginFailed.Broadcast(Error);
+		if (WeakThis.IsValid()) WeakThis->OnGameLoginFailedWithError.Broadcast(Detail);
 	});
+}
+
+FHaivenError UHaivenSubsystem::HandoffFailure(const FString& Error) const
+{
+	// An empty code is a failure no SDK code describes; it gets the
+	// unknown-code guidance, like any code this build does not know.
+	return MakeError(EHaivenErrorSurface::Sdk, Handoff ? Handoff->GetLastErrorCode() : FString(), Error);
 }
 
 void UHaivenSubsystem::RecordFailure(EHaivenHealthArea Area, const FString& Error)
@@ -511,6 +558,16 @@ void UHaivenSubsystem::RecordFailure(EHaivenHealthArea Area, const FString& Erro
 	LastError = Error;
 	LastErrorAtUtc = FDateTime::UtcNow();
 	UE_LOG(LogHaiven, Warning, TEXT("%s: %s"), *UEnum::GetDisplayValueAsText(Area).ToString(), *Error);
+}
+
+void UHaivenSubsystem::RecordFailure(EHaivenHealthArea Area, const FString& Error, const FHaivenError& Detail)
+{
+	// The health snapshot keeps the same text as before; the log line adds the
+	// code, the next step and the docs link.
+	LastErrorArea = Area;
+	LastError = Error;
+	LastErrorAtUtc = FDateTime::UtcNow();
+	UE_LOG(LogHaiven, Warning, TEXT("%s: %s"), *UEnum::GetDisplayValueAsText(Area).ToString(), *HaivenErrors::Describe(Detail));
 }
 
 void UHaivenSubsystem::RecordRealtimeFrame(EHaivenRealtimeFrameDirection Direction, const FString& Type)

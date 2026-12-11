@@ -19,9 +19,11 @@ class UHaivenSubsystem;
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAgeGateRequirementsResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAgeGateRequirementsResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAnnouncementPageCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAnnouncementPage&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestUnreadCountCompleted, const FHaivenHttpResult&, Result, const FHaivenRestUnreadCount&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAnnouncementCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAnnouncement&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAppPageCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAppPage&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestTagListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestTag>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestStoreAppCompleted, const FHaivenHttpResult&, Result, const FHaivenRestStoreApp&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAppCommunitiesResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAppCommunitiesResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestLoginResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestLoginResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCreateHandoffResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestCreateHandoffResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestHandoffEntryCompleted, const FHaivenHttpResult&, Result, const FHaivenRestHandoffEntry&, Payload);
@@ -37,9 +39,10 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCommunitiesListResponseL
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCommunityResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestCommunityResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestPublicCommunitiesListResponseListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestPublicCommunitiesListResponse>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCommunitiesListResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestCommunitiesListResponse&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestListCommunityChannelsRowListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestListCommunityChannelsRow>&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestChannelResponseListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestChannelResponse>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCreateChannelRowCompleted, const FHaivenHttpResult&, Result, const FHaivenRestCreateChannelRow&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestUpdateChannelRowCompleted, const FHaivenHttpResult&, Result, const FHaivenRestUpdateChannelRow&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestChannelAudienceCompleted, const FHaivenHttpResult&, Result, const FHaivenRestChannelAudience&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestGroupResponseListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestGroupResponse>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestGroupResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestGroupResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCommunityGroupMembersPageCompleted, const FHaivenHttpResult&, Result, const FHaivenRestCommunityGroupMembersPage&, Payload);
@@ -47,9 +50,10 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCreateImageItemResponseC
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestScanningCompleted, const FHaivenHttpResult&, Result, const FHaivenRestScanning&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestInviteResponseListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestInviteResponse>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestInviteResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestInviteResponse&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCommunityJoinRequestsPageCompleted, const FHaivenHttpResult&, Result, const FHaivenRestCommunityJoinRequestsPage&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCommunityMembersPageCompleted, const FHaivenHttpResult&, Result, const FHaivenRestCommunityMembersPage&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCommunityStatsResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestCommunityStatsResponse&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestDMListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestDM>&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestDMListingListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestDMListing>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestDMCompleted, const FHaivenHttpResult&, Result, const FHaivenRestDM&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestMessageSubmissionCompleted, const FHaivenHttpResult&, Result, const FHaivenRestMessageSubmission&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestMessageEventCompleted, const FHaivenHttpResult&, Result, const FHaivenRestMessageEvent&, Payload);
@@ -67,6 +71,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestNotificationListComplete
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestDefinitionListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestDefinition>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestRoleListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestRole>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestRoleCompleted, const FHaivenHttpResult&, Result, const FHaivenRestRole&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestKeysResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestKeysResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestStudioProfileResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestStudioProfileResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestPublicUserProfileResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestPublicUserProfileResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestIngestAnalyticsResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestIngestAnalyticsResponse&, Payload);
@@ -78,16 +83,18 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCreateStudioRowCompleted
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAppImportCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAppImport&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestStudioResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestStudioResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestUpdateStudioRowCompleted, const FHaivenHttpResult&, Result, const FHaivenRestUpdateStudioRow&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestListAppsByStudioRowListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestListAppsByStudioRow>&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestStudioAppResponseListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestStudioAppResponse>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAppCompleted, const FHaivenHttpResult&, Result, const FHaivenRestApp&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestUpdateAppRowCompleted, const FHaivenHttpResult&, Result, const FHaivenRestUpdateAppRow&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestBuildListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestBuild>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestGetBuildPlatformsByIDResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestGetBuildPlatformsByIDResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCreateBuildPlatformResponseListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestCreateBuildPlatformResponse>&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestInstalledTemplateResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestInstalledTemplateResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestListExternalLinksListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestListExternalLinks>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCreateExternalLinkRowListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestCreateExternalLinkRow>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestUpdateExternalLinkRowListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestUpdateExternalLinkRow>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestStudioAppHeaderCompleted, const FHaivenHttpResult&, Result, const FHaivenRestStudioAppHeader&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAppInsightsCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAppInsights&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestIntegrationsResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestIntegrationsResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestIntegrationResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestIntegrationResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestEventsResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestEventsResponse&, Payload);
@@ -97,11 +104,15 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestRewardResponseCompleted,
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestServerKeysResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestServerKeysResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestIssuedServerKeyResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestIssuedServerKeyResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestIntegrationSetupResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestIntegrationSetupResponse&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestItemsResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestItemsResponse&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestItemResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestItemResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAppMediaCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAppMedia&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestCreateAppMediaCompleted, const FHaivenHttpResult&, Result, const FHaivenRestCreateAppMedia&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestRenewAppMediaPartsResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestRenewAppMediaPartsResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestPlatformRequirementListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestPlatformRequirement>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAppReviewStatusCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAppReviewStatus&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAppReviewKeyStatusCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAppReviewKeyStatus&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestTemplateListCompleted, const FHaivenHttpResult&, Result, const FHaivenRestTemplateList&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestListStudioMemberResponseListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestListStudioMemberResponse>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestReferralResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestReferralResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestSubscriptionStateCompleted, const FHaivenHttpResult&, Result, const FHaivenRestSubscriptionState&, Payload);
@@ -115,16 +126,18 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestParentLinkInviteResponse
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestParentLinkStatusCompleted, const FHaivenHttpResult&, Result, const FHaivenRestParentLinkStatus&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestVerificationHandleResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestVerificationHandleResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestWidgetURLResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestWidgetURLResponse&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestUserBlockListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestUserBlock>&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestBlockedUserListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestBlockedUser>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestUserBlockCompleted, const FHaivenHttpResult&, Result, const FHaivenRestUserBlock&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestListResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestListResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAccountEntitlementsResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAccountEntitlementsResponse&, Payload);
-DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestUserRelationshipListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestUserRelationship>&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestFriendListingListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestFriendListing>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestFriendRequestListCompleted, const FHaivenHttpResult&, Result, const TArray<FHaivenRestFriendRequest>&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestUserRelationshipCompleted, const FHaivenHttpResult&, Result, const FHaivenRestUserRelationship&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestRemovedFriendCompleted, const FHaivenHttpResult&, Result, const FHaivenRestRemovedFriend&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestUserFriendSettingCompleted, const FHaivenHttpResult&, Result, const FHaivenRestUserFriendSetting&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestGameCredentialsResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestGameCredentialsResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestInterestsCompleted, const FHaivenHttpResult&, Result, const FHaivenRestInterests&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestInventoryResponseCompleted, const FHaivenHttpResult&, Result, const FHaivenRestInventoryResponse&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestPresenceMessageCompleted, const FHaivenHttpResult&, Result, const FHaivenRestPresenceMessage&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestAvailabilityCompleted, const FHaivenHttpResult&, Result, const FHaivenRestAvailability&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_TwoParams(FHaivenRestStatusCompleted, const FHaivenHttpResult&, Result, const FHaivenRestStatus&, Payload);
@@ -201,38 +214,6 @@ private:
 };
 
 UCLASS()
-class HAIVEN_API UHaivenRestPostAnnouncementsLastReadAnnouncementIdAsyncAction : public UBlueprintAsyncActionBase
-{
-	GENERATED_BODY()
-
-public:
-	/** POST /announcements/last-read/{announcement_id} -- Mark announcements read */
-	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
-	static UHaivenRestPostAnnouncementsLastReadAnnouncementIdAsyncAction* RestPostAnnouncementsLastReadAnnouncementId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& AnnouncementId);
-
-	virtual void Activate() override;
-
-	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
-	void Cancel();
-
-	UPROPERTY(BlueprintAssignable)
-	FHaivenHttpAsyncOutput Completed;
-
-	UPROPERTY(BlueprintAssignable)
-	FHaivenHttpAsyncOutput Failed;
-
-private:
-	void Finish(const FHaivenHttpResult& Result);
-
-	UPROPERTY()
-	TObjectPtr<UHaivenSubsystem> Owner;
-	FString Method;
-	FString Path;
-	FString Body;
-	FGuid Handle;
-};
-
-UCLASS()
 class HAIVEN_API UHaivenRestGetAnnouncementsUnreadAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
@@ -265,14 +246,78 @@ private:
 };
 
 UCLASS()
+class HAIVEN_API UHaivenRestGetAnnouncementsAnnouncementIdAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /announcements/{announcement_id} -- Announcement */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestGetAnnouncementsAnnouncementIdAsyncAction* RestGetAnnouncementsAnnouncementId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& AnnouncementId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestAnnouncementCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPostAnnouncementsAnnouncementIdReadAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** POST /announcements/{announcement_id}/read -- Mark an announcement read */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPostAnnouncementsAnnouncementIdReadAsyncAction* RestPostAnnouncementsAnnouncementIdRead(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& AnnouncementId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
 class HAIVEN_API UHaivenRestGetAppsAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 
 public:
 	/** GET /apps -- Browse and search the store */
-	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasQ,Q,bHasTag,Tag,bHasPlatform,Platform,bHasEarlyAccess,EarlyAccess,bHasSort,Sort,bHasLimit,Limit,bHasOffset,Offset"), Category = "Haiven|REST")
-	static UHaivenRestGetAppsAsyncAction* RestGetApps(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasQ, const FString& Q, bool bHasTag, const TArray<FString>& Tag, bool bHasPlatform, const FString& Platform, bool bHasEarlyAccess, bool EarlyAccess, bool bHasSort, const FString& Sort, bool bHasLimit, int64 Limit, bool bHasOffset, int64 Offset);
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasQ,Q,bHasTag,Tag,bHasPlatform,Platform,bHasEarlyAccess,EarlyAccess,bHasSort,Sort,bHasLimit,Limit,bHasOffset,Offset,bHasReleased,Released"), Category = "Haiven|REST")
+	static UHaivenRestGetAppsAsyncAction* RestGetApps(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasQ, const FString& Q, bool bHasTag, const TArray<FString>& Tag, bool bHasPlatform, const FString& Platform, bool bHasEarlyAccess, bool EarlyAccess, bool bHasSort, const FString& Sort, bool bHasLimit, int64 Limit, bool bHasOffset, int64 Offset, bool bHasReleased, bool Released);
 
 	virtual void Activate() override;
 
@@ -361,6 +406,102 @@ private:
 };
 
 UCLASS()
+class HAIVEN_API UHaivenRestGetAppsAppIdCommunitiesAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /apps/{app_id}/communities -- Store page community snapshot */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasLimit,Limit"), Category = "Haiven|REST")
+	static UHaivenRestGetAppsAppIdCommunitiesAsyncAction* RestGetAppsAppIdCommunities(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& AppId, bool bHasLimit, int64 Limit);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestAppCommunitiesResponseCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPutAppsAppIdFollowAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** PUT /apps/{app_id}/follow -- Follow a game */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPutAppsAppIdFollowAsyncAction* RestPutAppsAppIdFollow(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& AppId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestDeleteAppsAppIdFollowAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** DELETE /apps/{app_id}/follow -- Unfollow a game */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestDeleteAppsAppIdFollowAsyncAction* RestDeleteAppsAppIdFollow(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& AppId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
 class HAIVEN_API UHaivenRestPostAppsAppIdReportAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
@@ -369,6 +510,70 @@ public:
 	/** POST /apps/{app_id}/report -- Report App */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
 	static UHaivenRestPostAppsAppIdReportAsyncAction* RestPostAppsAppIdReport(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& AppId, const FHaivenRestAppReportRequest& Body);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPutAppsAppIdWishlistAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** PUT /apps/{app_id}/wishlist -- Put a game on my wishlist */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPutAppsAppIdWishlistAsyncAction* RestPutAppsAppIdWishlist(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& AppId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestDeleteAppsAppIdWishlistAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** DELETE /apps/{app_id}/wishlist -- Take a game off my wishlist */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestDeleteAppsAppIdWishlistAsyncAction* RestDeleteAppsAppIdWishlist(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& AppId);
 
 	virtual void Activate() override;
 
@@ -1039,8 +1244,8 @@ class HAIVEN_API UHaivenRestGetChatCommunitiesDiscoveryAsyncAction : public UBlu
 
 public:
 	/** GET /chat/communities/discovery -- Community Discovery */
-	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasBeforeCommunityId,BeforeCommunityId,bHasLimit,Limit"), Category = "Haiven|REST")
-	static UHaivenRestGetChatCommunitiesDiscoveryAsyncAction* RestGetChatCommunitiesDiscovery(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasBeforeCommunityId, const FString& BeforeCommunityId, bool bHasLimit, int64 Limit);
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasBeforeCommunityId,BeforeCommunityId,bHasLimit,Limit,bHasQuery,Query"), Category = "Haiven|REST")
+	static UHaivenRestGetChatCommunitiesDiscoveryAsyncAction* RestGetChatCommunitiesDiscovery(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasBeforeCommunityId, const FString& BeforeCommunityId, bool bHasLimit, int64 Limit, bool bHasQuery, const FString& Query);
 
 	virtual void Activate() override;
 
@@ -1240,7 +1445,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenRestListCommunityChannelsRowListCompleted Completed;
+	FHaivenRestChannelResponseListCompleted Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Failed;
@@ -1305,6 +1510,38 @@ public:
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenRestUpdateChannelRowCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPutChatCommunitiesCommunityIdChannelsChannelIdAudienceAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** PUT /chat/communities/{community_id}/channels/{channel_id}/audience -- Set who can see and post in a channel */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPutChatCommunitiesCommunityIdChannelsChannelIdAudienceAsyncAction* RestPutChatCommunitiesCommunityIdChannelsChannelIdAudience(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& CommunityId, const FString& ChannelId, const FHaivenRestChannelAudience& Body);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestChannelAudienceCompleted Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Failed;
@@ -1737,6 +1974,134 @@ private:
 };
 
 UCLASS()
+class HAIVEN_API UHaivenRestGetChatCommunitiesCommunityIdJoinRequestsAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /chat/communities/{community_id}/join-requests -- List community join requests */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasAfterRequestId,AfterRequestId,bHasLimit,Limit"), Category = "Haiven|REST")
+	static UHaivenRestGetChatCommunitiesCommunityIdJoinRequestsAsyncAction* RestGetChatCommunitiesCommunityIdJoinRequests(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& CommunityId, bool bHasAfterRequestId, const FString& AfterRequestId, bool bHasLimit, int64 Limit);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestCommunityJoinRequestsPageCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPostChatCommunitiesCommunityIdJoinRequestsAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** POST /chat/communities/{community_id}/join-requests -- Request to join community */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPostChatCommunitiesCommunityIdJoinRequestsAsyncAction* RestPostChatCommunitiesCommunityIdJoinRequests(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& CommunityId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPostChatCommunitiesCommunityIdJoinRequestsRequestIdApproveAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** POST /chat/communities/{community_id}/join-requests/{request_id}/approve -- Approve community join request */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPostChatCommunitiesCommunityIdJoinRequestsRequestIdApproveAsyncAction* RestPostChatCommunitiesCommunityIdJoinRequestsRequestIdApprove(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& CommunityId, const FString& RequestId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPostChatCommunitiesCommunityIdJoinRequestsRequestIdDenyAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** POST /chat/communities/{community_id}/join-requests/{request_id}/deny -- Deny community join request */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPostChatCommunitiesCommunityIdJoinRequestsRequestIdDenyAsyncAction* RestPostChatCommunitiesCommunityIdJoinRequestsRequestIdDeny(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& CommunityId, const FString& RequestId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
 class HAIVEN_API UHaivenRestGetChatCommunitiesCommunityIdMembersAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
@@ -1777,6 +2142,38 @@ public:
 	/** DELETE /chat/communities/{community_id}/members/{member_id} -- Remove community member */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
 	static UHaivenRestDeleteChatCommunitiesCommunityIdMembersMemberIdAsyncAction* RestDeleteChatCommunitiesCommunityIdMembersMemberId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& CommunityId, const FString& MemberId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPostChatCommunitiesCommunityIdReportAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** POST /chat/communities/{community_id}/report -- Report Community */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPostChatCommunitiesCommunityIdReportAsyncAction* RestPostChatCommunitiesCommunityIdReport(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& CommunityId, const FHaivenRestCommunityReportRequest& Body);
 
 	virtual void Activate() override;
 
@@ -1848,7 +2245,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenRestDMListCompleted Completed;
+	FHaivenRestDMListingListCompleted Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Failed;
@@ -2025,6 +2422,70 @@ private:
 };
 
 UCLASS()
+class HAIVEN_API UHaivenRestPutChatMessagesMessageIdReactionsEmojiAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** PUT /chat/messages/{message_id}/reactions/{emoji} -- Add my reaction to a message */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPutChatMessagesMessageIdReactionsEmojiAsyncAction* RestPutChatMessagesMessageIdReactionsEmoji(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& MessageId, const FString& Emoji);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestDeleteChatMessagesMessageIdReactionsEmojiAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** DELETE /chat/messages/{message_id}/reactions/{emoji} -- Remove my reaction from a message */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestDeleteChatMessagesMessageIdReactionsEmojiAsyncAction* RestDeleteChatMessagesMessageIdReactionsEmoji(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& MessageId, const FString& Emoji);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
 class HAIVEN_API UHaivenRestPostChatMessagesMessageIdReportAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
@@ -2057,14 +2518,14 @@ private:
 };
 
 UCLASS()
-class HAIVEN_API UHaivenRestGetGamesGameIdAccessAsyncAction : public UBlueprintAsyncActionBase
+class HAIVEN_API UHaivenRestGetGamesAccessAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 
 public:
 	/** GET /games/{game_id}/access -- Get my access to a game */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
-	static UHaivenRestGetGamesGameIdAccessAsyncAction* RestGetGamesGameIdAccess(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, int64 GameId);
+	static UHaivenRestGetGamesAccessAsyncAction* RestGetGamesAccess(UObject* WorldContextObject, UHaivenSubsystem* Subsystem);
 
 	virtual void Activate() override;
 
@@ -2089,14 +2550,14 @@ private:
 };
 
 UCLASS()
-class HAIVEN_API UHaivenRestGetGamesGameIdSessionsAsyncAction : public UBlueprintAsyncActionBase
+class HAIVEN_API UHaivenRestGetGamesSessionsAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 
 public:
 	/** GET /games/{game_id}/sessions -- List sessions I can join */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasCursor,Cursor,bHasLimit,Limit"), Category = "Haiven|REST")
-	static UHaivenRestGetGamesGameIdSessionsAsyncAction* RestGetGamesGameIdSessions(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, int64 GameId, bool bHasCursor, const FString& Cursor, bool bHasLimit, int64 Limit);
+	static UHaivenRestGetGamesSessionsAsyncAction* RestGetGamesSessions(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasCursor, const FString& Cursor, bool bHasLimit, int64 Limit);
 
 	virtual void Activate() override;
 
@@ -2121,14 +2582,14 @@ private:
 };
 
 UCLASS()
-class HAIVEN_API UHaivenRestPostGamesGameIdSessionsAsyncAction : public UBlueprintAsyncActionBase
+class HAIVEN_API UHaivenRestPostGamesSessionsAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 
 public:
 	/** POST /games/{game_id}/sessions -- Create a peer-to-peer session */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
-	static UHaivenRestPostGamesGameIdSessionsAsyncAction* RestPostGamesGameIdSessions(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, int64 GameId, const FHaivenRestCreateRequest& Body);
+	static UHaivenRestPostGamesSessionsAsyncAction* RestPostGamesSessions(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestCreateRequest& Body);
 
 	virtual void Activate() override;
 
@@ -2153,14 +2614,14 @@ private:
 };
 
 UCLASS()
-class HAIVEN_API UHaivenRestGetGamesGameIdSessionsSessionIdAsyncAction : public UBlueprintAsyncActionBase
+class HAIVEN_API UHaivenRestGetGamesSessionsSessionIdAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 
 public:
 	/** GET /games/{game_id}/sessions/{session_id} -- Get a session's roster */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
-	static UHaivenRestGetGamesGameIdSessionsSessionIdAsyncAction* RestGetGamesGameIdSessionsSessionId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, int64 GameId, const FString& SessionId);
+	static UHaivenRestGetGamesSessionsSessionIdAsyncAction* RestGetGamesSessionsSessionId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& SessionId);
 
 	virtual void Activate() override;
 
@@ -2185,14 +2646,14 @@ private:
 };
 
 UCLASS()
-class HAIVEN_API UHaivenRestPatchGamesGameIdSessionsSessionIdAsyncAction : public UBlueprintAsyncActionBase
+class HAIVEN_API UHaivenRestPatchGamesSessionsSessionIdAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 
 public:
 	/** PATCH /games/{game_id}/sessions/{session_id} -- Update a session */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
-	static UHaivenRestPatchGamesGameIdSessionsSessionIdAsyncAction* RestPatchGamesGameIdSessionsSessionId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, int64 GameId, const FString& SessionId, const FHaivenRestUpdateRequest& Body);
+	static UHaivenRestPatchGamesSessionsSessionIdAsyncAction* RestPatchGamesSessionsSessionId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& SessionId, const FHaivenRestUpdateRequest& Body);
 
 	virtual void Activate() override;
 
@@ -2217,14 +2678,14 @@ private:
 };
 
 UCLASS()
-class HAIVEN_API UHaivenRestPostGamesGameIdSessionsSessionIdInvitesAsyncAction : public UBlueprintAsyncActionBase
+class HAIVEN_API UHaivenRestPostGamesSessionsSessionIdInvitesAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 
 public:
 	/** POST /games/{game_id}/sessions/{session_id}/invites -- Invite a friend to a session */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
-	static UHaivenRestPostGamesGameIdSessionsSessionIdInvitesAsyncAction* RestPostGamesGameIdSessionsSessionIdInvites(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, int64 GameId, const FString& SessionId, const FHaivenRestInviteRequest& Body);
+	static UHaivenRestPostGamesSessionsSessionIdInvitesAsyncAction* RestPostGamesSessionsSessionIdInvites(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& SessionId, const FHaivenRestInviteRequest& Body);
 
 	virtual void Activate() override;
 
@@ -2249,14 +2710,14 @@ private:
 };
 
 UCLASS()
-class HAIVEN_API UHaivenRestPostGamesGameIdSessionsSessionIdMembersAsyncAction : public UBlueprintAsyncActionBase
+class HAIVEN_API UHaivenRestPostGamesSessionsSessionIdMembersAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 
 public:
 	/** POST /games/{game_id}/sessions/{session_id}/members -- Join a peer-to-peer session */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
-	static UHaivenRestPostGamesGameIdSessionsSessionIdMembersAsyncAction* RestPostGamesGameIdSessionsSessionIdMembers(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, int64 GameId, const FString& SessionId, const FHaivenRestJoinRequest& Body);
+	static UHaivenRestPostGamesSessionsSessionIdMembersAsyncAction* RestPostGamesSessionsSessionIdMembers(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& SessionId, const FHaivenRestJoinRequest& Body);
 
 	virtual void Activate() override;
 
@@ -2281,14 +2742,14 @@ private:
 };
 
 UCLASS()
-class HAIVEN_API UHaivenRestDeleteGamesGameIdSessionsSessionIdMembersMeAsyncAction : public UBlueprintAsyncActionBase
+class HAIVEN_API UHaivenRestDeleteGamesSessionsSessionIdMembersMeAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 
 public:
 	/** DELETE /games/{game_id}/sessions/{session_id}/members/me -- Leave a session */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
-	static UHaivenRestDeleteGamesGameIdSessionsSessionIdMembersMeAsyncAction* RestDeleteGamesGameIdSessionsSessionIdMembersMe(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, int64 GameId, const FString& SessionId);
+	static UHaivenRestDeleteGamesSessionsSessionIdMembersMeAsyncAction* RestDeleteGamesSessionsSessionIdMembersMe(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& SessionId);
 
 	virtual void Activate() override;
 
@@ -2313,14 +2774,14 @@ private:
 };
 
 UCLASS()
-class HAIVEN_API UHaivenRestDeleteGamesGameIdSessionsSessionIdMembersUserIdAsyncAction : public UBlueprintAsyncActionBase
+class HAIVEN_API UHaivenRestDeleteGamesSessionsSessionIdMembersUserIdAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 
 public:
 	/** DELETE /games/{game_id}/sessions/{session_id}/members/{user_id} -- Kick a member */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
-	static UHaivenRestDeleteGamesGameIdSessionsSessionIdMembersUserIdAsyncAction* RestDeleteGamesGameIdSessionsSessionIdMembersUserId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, int64 GameId, const FString& SessionId, const FString& UserId);
+	static UHaivenRestDeleteGamesSessionsSessionIdMembersUserIdAsyncAction* RestDeleteGamesSessionsSessionIdMembersUserId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& SessionId, const FString& UserId);
 
 	virtual void Activate() override;
 
@@ -2985,6 +3446,38 @@ private:
 };
 
 UCLASS()
+class HAIVEN_API UHaivenRestGetPublicOfflineKeysAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /public/offline/keys -- Get the offline snapshot keys */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestGetPublicOfflineKeysAsyncAction* RestGetPublicOfflineKeys(UObject* WorldContextObject, UHaivenSubsystem* Subsystem);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestKeysResponseCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
 class HAIVEN_API UHaivenRestGetPublicStudiosSlugAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
@@ -3384,7 +3877,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenRestListAppsByStudioRowListCompleted Completed;
+	FHaivenRestStudioAppResponseListCompleted Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Failed;
@@ -3657,6 +4150,70 @@ private:
 };
 
 UCLASS()
+class HAIVEN_API UHaivenRestPostStudiosStudioIdAppsAppIdCommunityAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** POST /studios/{studio_id}/apps/{app_id}/community -- Create a game's official community */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPostStudiosStudioIdAppsAppIdCommunityAsyncAction* RestPostStudiosStudioIdAppsAppIdCommunity(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestOfficialCommunityRequest& Body);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestCommunityResponseCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestGetStudiosStudioIdAppsAppIdDemoTemplateAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /studios/{studio_id}/apps/{app_id}/demo-template -- Read an installed SDK demo template */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestGetStudiosStudioIdAppsAppIdDemoTemplateAsyncAction* RestGetStudiosStudioIdAppsAppIdDemoTemplate(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestInstalledTemplateResponseCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
 class HAIVEN_API UHaivenRestGetStudiosStudioIdAppsAppIdExternalLinksAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
@@ -3801,6 +4358,38 @@ public:
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenRestStudioAppHeaderCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestGetStudiosStudioIdAppsAppIdInsightsAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /studios/{studio_id}/apps/{app_id}/insights -- A game's wishlists, follows, store page views, play and ownership */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasDays,Days"), Category = "Haiven|REST")
+	static UHaivenRestGetStudiosStudioIdAppsAppIdInsightsAsyncAction* RestGetStudiosStudioIdAppsAppIdInsights(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, bool bHasDays, int64 Days);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestAppInsightsCompleted Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Failed;
@@ -4233,6 +4822,134 @@ private:
 };
 
 UCLASS()
+class HAIVEN_API UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOriginsAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** PUT /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/web-origins -- Set an integration's web origins */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOriginsAsyncAction* RestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOrigins(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FHaivenRestSetWebOriginsRequest& Body);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestIntegrationResponseCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestGetStudiosStudioIdAppsAppIdItemsAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /studios/{studio_id}/apps/{app_id}/items -- List an app's items */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestGetStudiosStudioIdAppsAppIdItemsAsyncAction* RestGetStudiosStudioIdAppsAppIdItems(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestItemsResponseCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPostStudiosStudioIdAppsAppIdItemsAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** POST /studios/{studio_id}/apps/{app_id}/items -- Define an item */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPostStudiosStudioIdAppsAppIdItemsAsyncAction* RestPostStudiosStudioIdAppsAppIdItems(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestCreateItemRequest& Body);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestItemResponseCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPatchStudiosStudioIdAppsAppIdItemsItemIdAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** PATCH /studios/{studio_id}/apps/{app_id}/items/{item_id} -- Change an item */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPatchStudiosStudioIdAppsAppIdItemsItemIdAsyncAction* RestPatchStudiosStudioIdAppsAppIdItemsItemId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& ItemId, const FHaivenRestUpdateItemRequest& Body);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestItemResponseCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
 class HAIVEN_API UHaivenRestGetStudiosStudioIdAppsAppIdMediaAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
@@ -4377,6 +5094,38 @@ public:
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPostStudiosStudioIdAppsAppIdMediaPartsAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** POST /studios/{studio_id}/apps/{app_id}/media/parts -- Renew part upload URLs */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPostStudiosStudioIdAppsAppIdMediaPartsAsyncAction* RestPostStudiosStudioIdAppsAppIdMediaParts(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestRenewAppMediaPartsRequest& Body);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestRenewAppMediaPartsResponseCompleted Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Failed;
@@ -4825,6 +5574,70 @@ public:
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPostStudiosStudioIdCommunityAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** POST /studios/{studio_id}/community -- Create the studio community */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPostStudiosStudioIdCommunityAsyncAction* RestPostStudiosStudioIdCommunity(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FHaivenRestStudioCommunityRequest& Body);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestCommunityResponseCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestGetStudiosStudioIdDemoTemplatesAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /studios/{studio_id}/demo-templates -- List installable SDK demo templates */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestGetStudiosStudioIdDemoTemplatesAsyncAction* RestGetStudiosStudioIdDemoTemplates(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestTemplateListCompleted Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Failed;
@@ -6072,7 +6885,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenRestUserBlockListCompleted Completed;
+	FHaivenRestBlockedUserListCompleted Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Failed;
@@ -6153,6 +6966,38 @@ private:
 };
 
 UCLASS()
+class HAIVEN_API UHaivenRestGetUsersMeEmojiAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /users/me/emoji -- List the emoji I own */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestGetUsersMeEmojiAsyncAction* RestGetUsersMeEmoji(UObject* WorldContextObject, UHaivenSubsystem* Subsystem);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestListResponseCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
 class HAIVEN_API UHaivenRestGetUsersMeEntitlementsAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
@@ -6217,6 +7062,38 @@ private:
 };
 
 UCLASS()
+class HAIVEN_API UHaivenRestGetUsersMeFollowsAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /users/me/follows -- The games I follow */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasLimit,Limit,bHasOffset,Offset"), Category = "Haiven|REST")
+	static UHaivenRestGetUsersMeFollowsAsyncAction* RestGetUsersMeFollows(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasLimit, int64 Limit, bool bHasOffset, int64 Offset);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestAppPageCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
 class HAIVEN_API UHaivenRestGetUsersMeFriendsAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
@@ -6232,7 +7109,7 @@ public:
 	void Cancel();
 
 	UPROPERTY(BlueprintAssignable)
-	FHaivenRestUserRelationshipListCompleted Completed;
+	FHaivenRestFriendListingListCompleted Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Failed;
@@ -6510,9 +7387,41 @@ class HAIVEN_API UHaivenRestDeleteUsersMeGameCredentialsAsyncAction : public UBl
 	GENERATED_BODY()
 
 public:
-	/** DELETE /users/me/game-credentials -- Disconnect a game */
+	/** DELETE /users/me/game-credentials -- Sign out of all games by integration (deprecated) */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
 	static UHaivenRestDeleteUsersMeGameCredentialsAsyncAction* RestDeleteUsersMeGameCredentials(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& IntegrationId);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestPostUsersMeGameCredentialsSignOutAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** POST /users/me/game-credentials/sign-out -- Sign out of all games */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestPostUsersMeGameCredentialsSignOutAsyncAction* RestPostUsersMeGameCredentialsSignOut(UObject* WorldContextObject, UHaivenSubsystem* Subsystem);
 
 	virtual void Activate() override;
 
@@ -6542,7 +7451,7 @@ class HAIVEN_API UHaivenRestDeleteUsersMeGameCredentialsCredentialIdAsyncAction 
 	GENERATED_BODY()
 
 public:
-	/** DELETE /users/me/game-credentials/{credential_id} -- Revoke one game credential */
+	/** DELETE /users/me/game-credentials/{credential_id} -- Sign out of all games by a legacy credential (deprecated) */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
 	static UHaivenRestDeleteUsersMeGameCredentialsCredentialIdAsyncAction* RestDeleteUsersMeGameCredentialsCredentialId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& CredentialId);
 
@@ -6553,6 +7462,38 @@ public:
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestGetUsersMeGamesAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /users/me/games -- My game library */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasQ,Q,bHasTag,Tag,bHasPlatform,Platform,bHasSort,Sort,bHasLimit,Limit,bHasOffset,Offset"), Category = "Haiven|REST")
+	static UHaivenRestGetUsersMeGamesAsyncAction* RestGetUsersMeGames(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasQ, const FString& Q, bool bHasTag, const TArray<FString>& Tag, bool bHasPlatform, const FString& Platform, bool bHasSort, const FString& Sort, bool bHasLimit, int64 Limit, bool bHasOffset, int64 Offset);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestAppPageCompleted Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Failed;
@@ -6681,6 +7622,38 @@ public:
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenRestInterestsCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
+class HAIVEN_API UHaivenRestGetUsersMeInventoryAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /users/me/inventory -- Get my inventory */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
+	static UHaivenRestGetUsersMeInventoryAsyncAction* RestGetUsersMeInventory(UObject* WorldContextObject, UHaivenSubsystem* Subsystem);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestInventoryResponseCompleted Completed;
 
 	UPROPERTY(BlueprintAssignable)
 	FHaivenHttpAsyncOutput Failed;
@@ -6896,7 +7869,7 @@ class HAIVEN_API UHaivenRestPostUsersMePresenceStatusAsyncAction : public UBluep
 public:
 	/** POST /users/me/presence/status -- Set User Status */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
-	static UHaivenRestPostUsersMePresenceStatusAsyncAction* RestPostUsersMePresenceStatus(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestStatus& Body);
+	static UHaivenRestPostUsersMePresenceStatusAsyncAction* RestPostUsersMePresenceStatus(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestSetStatusRequest& Body);
 
 	virtual void Activate() override;
 
@@ -7465,14 +8438,46 @@ private:
 };
 
 UCLASS()
+class HAIVEN_API UHaivenRestGetUsersMeWishlistAsyncAction : public UBlueprintAsyncActionBase
+{
+	GENERATED_BODY()
+
+public:
+	/** GET /users/me/wishlist -- My wishlist */
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasLimit,Limit,bHasOffset,Offset"), Category = "Haiven|REST")
+	static UHaivenRestGetUsersMeWishlistAsyncAction* RestGetUsersMeWishlist(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasLimit, int64 Limit, bool bHasOffset, int64 Offset);
+
+	virtual void Activate() override;
+
+	UFUNCTION(BlueprintCallable, Category = "Haiven|REST")
+	void Cancel();
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenRestAppPageCompleted Completed;
+
+	UPROPERTY(BlueprintAssignable)
+	FHaivenHttpAsyncOutput Failed;
+
+private:
+	void Finish(const FHaivenHttpResult& Result);
+
+	UPROPERTY()
+	TObjectPtr<UHaivenSubsystem> Owner;
+	FString Method;
+	FString Path;
+	FString Body;
+	FGuid Handle;
+};
+
+UCLASS()
 class HAIVEN_API UHaivenRestGetWsAsyncAction : public UBlueprintAsyncActionBase
 {
 	GENERATED_BODY()
 
 public:
 	/** GET /ws -- Establish WebSocket Connection */
-	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|REST")
-	static UHaivenRestGetWsAsyncAction* RestGetWs(UObject* WorldContextObject, UHaivenSubsystem* Subsystem);
+	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject", AdvancedDisplay = "bHasIntegrationId,IntegrationId"), Category = "Haiven|REST")
+	static UHaivenRestGetWsAsyncAction* RestGetWs(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasIntegrationId, const FString& IntegrationId);
 
 	virtual void Activate() override;
 

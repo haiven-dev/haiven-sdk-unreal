@@ -1,6 +1,7 @@
 #include "HaivenSubsystem.h"
 
 #include "Async/Async.h"
+#include "Blueprint/HaivenBlueprintConvert.h"
 #include "HaivenRestApi.h"
 
 #include <string>
@@ -23,21 +24,6 @@ namespace HaivenIdentitySubsystemDetail
 
 namespace
 {
-	FHaivenMotd ToUnreal(const Haiven::MotdV0& Value)
-	{
-		FHaivenMotd Result;
-		Result.Id = HaivenIdentitySubsystemDetail::FromUtf8(Value.Id);
-		Result.bHasTitle = Value.Title.has_value();
-		if (Value.Title) Result.Title = HaivenIdentitySubsystemDetail::FromUtf8(*Value.Title);
-		Result.Body = HaivenIdentitySubsystemDetail::FromUtf8(Value.Body);
-		Result.bHasUrl = Value.Url.has_value();
-		if (Value.Url) Result.Url = HaivenIdentitySubsystemDetail::FromUtf8(*Value.Url);
-		Result.StartsAt = HaivenIdentitySubsystemDetail::FromUtf8(Value.StartsAt);
-		Result.bHasEndsAt = Value.EndsAt.has_value();
-		if (Value.EndsAt) Result.EndsAt = HaivenIdentitySubsystemDetail::FromUtf8(*Value.EndsAt);
-		return Result;
-	}
-
 	FHaivenSignInMethods ToUnreal(const Haiven::FSignInMethods& Value)
 	{
 		FHaivenSignInMethods Result;
@@ -239,9 +225,9 @@ void UHaivenSubsystem::LoadMotd(const FString& IntegrationId)
 				WeakThis->OnMotdLoadFailed.Broadcast();
 				return;
 			}
-			if (const Haiven::MotdV0* Visible = WeakThis->Identity->GetVisibleMotd())
+			if (const Haiven::Contracts::V0::Motd* Visible = WeakThis->Identity->GetVisibleMotd())
 			{
-				const FHaivenMotd Message = ToUnreal(*Visible);
+				const FHaivenMotd Message = Haiven::Blueprint::FromCpp(*Visible);
 				WeakThis->OnMotdChanged.Broadcast(true, Message);
 			}
 			else
@@ -342,9 +328,9 @@ void UHaivenSubsystem::UnlinkIdentity(const FString& Provider)
 bool UHaivenSubsystem::GetCurrentMotd(FHaivenMotd& Message) const
 {
 	if (!IsInGameThread() || !Identity) return false;
-	const Haiven::MotdV0* Visible = Identity->GetVisibleMotd();
+	const Haiven::Contracts::V0::Motd* Visible = Identity->GetVisibleMotd();
 	if (Visible == nullptr) return false;
-	Message = ToUnreal(*Visible);
+	Message = Haiven::Blueprint::FromCpp(*Visible);
 	return true;
 }
 
@@ -376,8 +362,8 @@ void UHaivenSubsystem::HandleIdentityRealtimeEvent(const Haiven::FServerFrame& F
 	}
 	if (Event.Kind == Haiven::EIdentityEventKind::Motd && Event.bChanged)
 	{
-		if (const Haiven::MotdV0* Visible = Identity->GetVisibleMotd())
-			OnMotdChanged.Broadcast(true, ToUnreal(*Visible));
+		if (const Haiven::Contracts::V0::Motd* Visible = Identity->GetVisibleMotd())
+			OnMotdChanged.Broadcast(true, Haiven::Blueprint::FromCpp(*Visible));
 		else
 			OnMotdChanged.Broadcast(false, FHaivenMotd());
 	}

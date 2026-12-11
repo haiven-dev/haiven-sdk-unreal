@@ -11,6 +11,7 @@
 #include "Kismet/BlueprintFunctionLibrary.h"
 #include "HaivenBlueprintRest.generated.h"
 
+/** One Blueprint node per REST operation, returning the request for the Send Rest Request node. */
 UCLASS()
 class HAIVEN_API UHaivenRestRequests : public UBlueprintFunctionLibrary
 {
@@ -42,21 +43,9 @@ public:
 	static FHaivenRestRequest GetAnnouncements(bool bHasCategory, const FString& Category, bool bHasLimit, int64 Limit, bool bHasOffset, int64 Offset);
 
 	/**
-	 * POST /announcements/last-read/{announcement_id} -- Mark announcements read
-	 *
-	 * Moves the caller's read position up to a published announcement, normally the newest one they were shown, so it and everything older stop counting as unread. The position never moves back: naming an older post changes nothing. Answers 404 for a post that does not exist or is not published.
-	 *
-	 * Tags: announcements.
-	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 404 Not Found: resource_not_found. 500 Internal Server Error: internal_error.
-	 */
-	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest PostAnnouncementsLastReadAnnouncementId(const FString& AnnouncementId);
-
-	/**
 	 * GET /announcements/unread -- Unread announcement count
 	 *
-	 * How many announcements were published after the caller's read position, for a badge. Before a user has read any, posts published before they signed up do not count.
+	 * How many announcements published since the caller signed up they have not opened, for a badge.
 	 *
 	 * Tags: announcements.
 	 *
@@ -66,16 +55,40 @@ public:
 	static FHaivenRestRequest GetAnnouncementsUnread();
 
 	/**
+	 * GET /announcements/{announcement_id} -- Announcement
+	 *
+	 * One published announcement, for a page or a shared link. Answers 404 for a draft, a post scheduled for later or an unknown id. Viewing it does not mark it read.
+	 *
+	 * Tags: announcements.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 404 Not Found: resource_not_found. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest GetAnnouncementsAnnouncementId(const FString& AnnouncementId);
+
+	/**
+	 * POST /announcements/{announcement_id}/read -- Mark an announcement read
+	 *
+	 * Records that the caller opened a published announcement, so it stops counting as unread. Other posts are not affected. Marking a post read again changes nothing. Answers 404 for a draft, a post scheduled for later or an unknown id.
+	 *
+	 * Tags: announcements.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 404 Not Found: resource_not_found. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PostAnnouncementsAnnouncementIdRead(const FString& AnnouncementId);
+
+	/**
 	 * GET /apps -- Browse and search the store
 	 *
-	 * The store catalog: published apps, filtered and sorted. Every filter is optional; `tag` may repeat and matches apps carrying every tag given. `sort` defaults to `relevance` with `q` and `new` without. Public.
+	 * The store catalog: published apps, filtered and sorted. Every filter is optional; `tag` may repeat and matches apps carrying every tag given. `released` is whether the game is out: a `day` release that has passed. `sort` defaults to `relevance` with `q` and `new` without; `new` is newest to go live first. Public.
 	 *
 	 * Tags: store.
 	 *
 	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 500 Internal Server Error: internal_error.
 	 */
-	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasQ,Q,bHasTag,Tag,bHasPlatform,Platform,bHasEarlyAccess,EarlyAccess,bHasSort,Sort,bHasLimit,Limit,bHasOffset,Offset"))
-	static FHaivenRestRequest GetApps(bool bHasQ, const FString& Q, bool bHasTag, const TArray<FString>& Tag, bool bHasPlatform, const FString& Platform, bool bHasEarlyAccess, bool EarlyAccess, bool bHasSort, const FString& Sort, bool bHasLimit, int64 Limit, bool bHasOffset, int64 Offset);
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasQ,Q,bHasTag,Tag,bHasPlatform,Platform,bHasEarlyAccess,EarlyAccess,bHasSort,Sort,bHasLimit,Limit,bHasOffset,Offset,bHasReleased,Released"))
+	static FHaivenRestRequest GetApps(bool bHasQ, const FString& Q, bool bHasTag, const TArray<FString>& Tag, bool bHasPlatform, const FString& Platform, bool bHasEarlyAccess, bool EarlyAccess, bool bHasSort, const FString& Sort, bool bHasLimit, int64 Limit, bool bHasOffset, int64 Offset, bool bHasReleased, bool Released);
 
 	/**
 	 * GET /apps/tags -- Get all tags in the database
@@ -92,14 +105,50 @@ public:
 	/**
 	 * GET /apps/{app_id} -- An app's store page
 	 *
-	 * An app's store page, by its UUID. Public. A published or archived app's page, or an unlisted one's: an app that is not yet published is in no list, shelf or search, but its page opens for anyone with its URL, and says unlisted: true. A rejected app has no page.
+	 * An app's store page, by its UUID. Public. Published and archived apps have pages. A draft app has a page only while its UUID is operator-allowlisted; it remains absent from lists, shelves and search. A rejected app has no page. A signed-in caller also learns whether it is on their wishlist and whether they follow it. The read counts as a page view.
 	 *
 	 * Tags: store.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 404 no app with a page has this id: resource_not_found. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 a bearer was sent and refused: unauthorized. 403 the bearer is a game credential or the account is consent-locked: forbidden. 404 no app with a page has this id: resource_not_found. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest GetAppsAppId(const FString& AppId);
+
+	/**
+	 * GET /apps/{app_id}/communities -- Store page community snapshot
+	 *
+	 * Returns the live communities about a published game for its store page: the official community first, then players' communities by member count. Any app that is not published is a 404.
+	 *
+	 * Tags: app.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_app_id, invalid_limit. 404 Not Found: resource_not_found. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasLimit,Limit"))
+	static FHaivenRestRequest GetAppsAppIdCommunities(const FString& AppId, bool bHasLimit, int64 Limit);
+
+	/**
+	 * PUT /apps/{app_id}/follow -- Follow a game
+	 *
+	 * Follows the app for its news. Answers 204 whether or not the caller already followed it.
+	 *
+	 * Tags: store.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 404 no published or archived app has this id: resource_not_found. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PutAppsAppIdFollow(const FString& AppId);
+
+	/**
+	 * DELETE /apps/{app_id}/follow -- Unfollow a game
+	 *
+	 * Stops following the app. Answers 204 whether or not the caller followed it.
+	 *
+	 * Tags: store.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest DeleteAppsAppIdFollow(const FString& AppId);
 
 	/**
 	 * POST /apps/{app_id}/report -- Report App
@@ -112,6 +161,30 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostAppsAppIdReport(const FString& AppId, const FString& BodyJson);
+
+	/**
+	 * PUT /apps/{app_id}/wishlist -- Put a game on my wishlist
+	 *
+	 * Adds the app to the caller's wishlist. Answers 204 whether or not it was already there.
+	 *
+	 * Tags: store.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 404 no published or archived app has this id: resource_not_found. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PutAppsAppIdWishlist(const FString& AppId);
+
+	/**
+	 * DELETE /apps/{app_id}/wishlist -- Take a game off my wishlist
+	 *
+	 * Removes the app from the caller's wishlist. Answers 204 whether or not it was there.
+	 *
+	 * Tags: store.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest DeleteAppsAppIdWishlist(const FString& AppId);
 
 	/**
 	 * GET /auth/callback -- Complete Cognito SSO federation A browser navigation: open the base URL plus Path rather than sending it.
@@ -188,7 +261,7 @@ public:
 	/**
 	 * GET /auth/handoff/credential -- Read the current handoff credential
 	 *
-	 * Returns the bearer a game receives for the configured integration: the caller's own access token and its expiry, or, where the deployment opts in, a new revocable game credential. It never returns a refresh credential.
+	 * Returns the bearer a game receives for the configured integration: the caller's own access token and its expiry, or, where the deployment opts in, a new revocable game credential. A game credential is durable, with no fixed expiry, so its expiresAt is null; a web bearer has one. Clients must accept both. It never returns a refresh credential.
 	 *
 	 * Tags: auth.
 	 *
@@ -224,7 +297,7 @@ public:
 	/**
 	 * POST /auth/logout -- Logout user
 	 *
-	 * Ends the single session the presented refresh token belongs to. Other sessions the user has open are left signed in; use the session endpoints to see or end those.
+	 * Ends the single session the presented refresh token belongs to, and signs the account out of every game it has connected so far, whichever browser approved it. Other browser sessions the user has open are left signed in; use the session endpoints to see or end those.
 	 *
 	 * Tags: auth.
 	 *
@@ -252,7 +325,7 @@ public:
 	 *
 	 * Tags: auth.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, email_required, email_invalid, password_required, password_invalid, username_invalid, date_of_birth_required, date_of_birth_invalid, jurisdiction_required, jurisdiction_invalid. 403 Forbidden: forbidden. 409 Conflict: email_exists, user_exists, email_registered_with_sso, email_registered_with_password, identity_already_linked. 500 Internal Server Error: internal_error, user_creation_failed. 503 Age assurance (k-ID) unavailable: age_assurance_unavailable.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, email_required, email_invalid, password_required, password_invalid, username_invalid, date_of_birth_required, date_of_birth_invalid, jurisdiction_required, jurisdiction_invalid. 403 Forbidden: forbidden. 409 Conflict: email_exists, user_exists, email_registered_with_sso, email_registered_with_password, identity_already_linked, jurisdiction_mismatch. 500 Internal Server Error: internal_error, user_creation_failed. 503 Age assurance (k-ID) unavailable: age_assurance_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostAuthSignup(const FString& BodyJson);
@@ -308,7 +381,7 @@ public:
 	/**
 	 * POST /auth/sso/result -- Redeem an SSO sign-in's outcome
 	 *
-	 * The completion page calls this with the code the callback put in its URL and the verifier whose S256 hash started the sign-in. A code is redeemed once, within 5 minutes; an unknown, used or expired code, or the wrong verifier, answers federation_state_invalid. A failed sign-in answers with the error the callback hit: the same status, code and request id. Otherwise it answers how the sign-in ended, and for a signup or link_required outcome the continuation token for the next step.
+	 * The client calls this with the code the callback put in its URL and the verifier whose S256 hash started the sign-in. A code is redeemed once, within 5 minutes; an unknown, used or expired code, or the wrong verifier, answers federation_state_invalid. A failed sign-in answers with the error the callback hit: the same status, code and request id. Otherwise it answers how the sign-in ended, for a signup or link_required outcome the continuation token for the next step, and for a signed_in outcome the tokens, in the body and the refresh cookie as POST /auth/login answers them.
 	 *
 	 * Tags: auth.
 	 *
@@ -320,14 +393,14 @@ public:
 	/**
 	 * GET /auth/sso/{provider} -- Begin Cognito SSO federation A browser navigation: open the base URL plus Path rather than sending it.
 	 *
-	 * Redirects to Cognito's hosted authorize endpoint for the named provider (google or apple), sending the browser straight to that provider. code_challenge is the S256 hash of a secret the client keeps: only the client presenting that secret can redeem the sign-in's outcome at POST /auth/sso/result. With prompt=select_account, and where Cognito's sign-out is configured, the browser first goes through Cognito's /logout to clear Cognito's own session, which returns it to GET /auth/sso/continue. Answers federation_unavailable when SSO is not configured for this environment.
+	 * Redirects to Cognito's hosted authorize endpoint for the named provider (google or apple), sending the browser straight to that provider. code_challenge is the S256 hash of a secret the client keeps: only the client presenting that secret can redeem the sign-in's outcome at POST /auth/sso/result. With prompt=select_account, and where Cognito's sign-out is configured, the browser first goes through Cognito's /logout to clear Cognito's own session, which returns it to GET /auth/sso/continue. Answers federation_unavailable when SSO is not configured for this environment. client=mobile and client=desktop return to the HTTPS mobile completion page (FEDERATION_MOBILE_COMPLETION_URL) instead of the web one; for desktop the page is given client=desktop, and client_state when sent, alongside the code, on success and failure alike. client_state is only accepted with client=desktop.
 	 *
 	 * Tags: auth.
 	 *
 	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, unsupported_pkce, federation_provider_invalid. 503 Service Unavailable: federation_unavailable.
 	 */
-	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasPrompt,Prompt"))
-	static FHaivenRestRequest GetAuthSsoProviderUrl(const FString& Provider, const FString& CodeChallenge, const FString& CodeChallengeMethod, bool bHasPrompt, const FString& Prompt);
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasPrompt,Prompt,bHasClient,Client,bHasClientState,ClientState"))
+	static FHaivenRestRequest GetAuthSsoProviderUrl(const FString& Provider, const FString& CodeChallenge, const FString& CodeChallengeMethod, bool bHasPrompt, const FString& Prompt, bool bHasClient, const FString& Client, bool bHasClientState, const FString& ClientState);
 
 	/**
 	 * GET /avatar-frames -- Avatar frame catalog
@@ -368,11 +441,11 @@ public:
 	/**
 	 * GET /chat/channels/{channel_id}/messages -- Get channel messages
 	 *
-	 * Returns a paginated list of messages for the requested channel. **NOTE:** If a parentMessageId is not provided this will only return top level messages.
+	 * Returns a paginated list of messages for the requested channel. **NOTE:** If a parentMessageId is not provided this will only return top level messages. A game credential reads only a session channel of its own app, and a child in that session also needs the age permission for the session's visibility, as on the socket.
 	 *
 	 * Tags: chat.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_channel_id, invalid_before_message_id, invalid_parent_message_id, invalid_limit. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden, not_channel_member. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_channel_id, invalid_before_message_id, invalid_parent_message_id, invalid_limit. 401 Unauthorized: unauthorized. 403 not_channel_member, or forbidden for a child in a game session without the age permission: forbidden, not_channel_member. 500 Internal Server Error: internal_error. 503 auth_unavailable: a child's age permission could not be checked: auth_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasBeforeMessageId,BeforeMessageId,bHasParentMessageId,ParentMessageId,bHasLimit,Limit,bHasAfterMessageId,AfterMessageId"))
 	static FHaivenRestRequest GetChatChannelsChannelIdMessages(const FString& ChannelId, bool bHasBeforeMessageId, const FString& BeforeMessageId, bool bHasParentMessageId, const FString& ParentMessageId, bool bHasLimit, int64 Limit, bool bHasAfterMessageId, const FString& AfterMessageId);
@@ -392,11 +465,11 @@ public:
 	/**
 	 * POST /chat/communities -- Create new chat community
 	 *
-	 * Creates and returns a new chat community
+	 * Creates and returns a new chat community owned by the caller. Visibility is required; a public community is open unless joinPolicy says invite_only, and private with open is 400. With `appId` it is a player's community about that game, which must be published, and its name cannot contain "official".
 	 *
 	 * Tags: chat.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, invalid_community_name. 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, invalid_community_name, invalid_visibility, invalid_join_policy, app_not_published, official_name_reserved. 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostChatCommunities(const FString& BodyJson);
@@ -404,14 +477,14 @@ public:
 	/**
 	 * GET /chat/communities/discovery -- Community Discovery
 	 *
-	 * Used to discover public accessible communities. The official community of a game that is not yet published is unlisted, like the game: it is joinable by id but left out here.
+	 * Used to discover public accessible communities. The official community of a game that is not yet published is unlisted, like the game: it is joinable by id but left out here. A private community is never listed; an invite-only one is listed with joinPolicy invite_only and cannot be previewed or joined from here.
 	 *
 	 * Tags: chat.
 	 *
 	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
 	 */
-	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasBeforeCommunityId,BeforeCommunityId,bHasLimit,Limit"))
-	static FHaivenRestRequest GetChatCommunitiesDiscovery(bool bHasBeforeCommunityId, const FString& BeforeCommunityId, bool bHasLimit, int64 Limit);
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasBeforeCommunityId,BeforeCommunityId,bHasLimit,Limit,bHasQuery,Query"))
+	static FHaivenRestRequest GetChatCommunitiesDiscovery(bool bHasBeforeCommunityId, const FString& BeforeCommunityId, bool bHasLimit, int64 Limit, bool bHasQuery, const FString& Query);
 
 	/**
 	 * POST /chat/communities/discovery/{community_id}/end-preview -- Community Discovery End Preview
@@ -428,11 +501,11 @@ public:
 	/**
 	 * POST /chat/communities/discovery/{community_id}/preview -- Community Discovery Preview
 	 *
-	 * Used to preview a public accessible community.
+	 * Used to preview a public, open community. An invite-only community is 403 and a private one is 404, the same as one that does not exist.
 	 *
 	 * Tags: chat.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_community_id. 401 Unauthorized: unauthorized. 403 The community is invite only: community_invite_only. 404 Not Found: resource_not_found. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostChatCommunitiesDiscoveryCommunityIdPreview(const FString& CommunityId);
@@ -452,11 +525,11 @@ public:
 	/**
 	 * PATCH /chat/communities/{community_id} -- Update chat community
 	 *
-	 * Updates and returns an existing chat community
+	 * Updates and returns an existing chat community. The name and `appId` take community.edit. Visibility and join policy are the owner's alone: anyone else gets 403. Private without a join policy makes the community invite only, and private with open is 400. A game's official community stays public and open (409). `appId` links a player's community to a published game and null unlinks it; it is refused on a studio's community and on a game's official community. A player's community linked to a game cannot have "official" in its name.
 	 *
 	 * Tags: chat.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, invalid_community_id, invalid_community_name. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, invalid_community_id, invalid_community_name, invalid_visibility, invalid_join_policy, invalid_app_id, app_not_published, official_name_reserved, bad_request. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 409 The community is a game's official community, which stays public and open: official_community_must_stay_public. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PatchChatCommunitiesCommunityId(const FString& CommunityId, const FString& BodyJson);
@@ -476,7 +549,7 @@ public:
 	/**
 	 * GET /chat/communities/{community_id}/channels -- Get community channels
 	 *
-	 * Returns the channels for the given community
+	 * Returns the channels of the community the caller can see, each with canSend. A caller with community.manage_channels also gets each channel's audience.
 	 *
 	 * Tags: chat.
 	 *
@@ -510,6 +583,18 @@ public:
 	static FHaivenRestRequest PatchChatCommunitiesCommunityIdChannelsChannelId(const FString& CommunityId, const FString& ChannelId, const FString& BodyJson);
 
 	/**
+	 * PUT /chat/communities/{community_id}/channels/{channel_id}/audience -- Set who can see and post in a channel
+	 *
+	 * Replaces the channel's view and send settings. Each is everyone, or listed: only the given roles and groups of the community, and the owner. The everyone role can't be listed. Needs community.manage_channels and sight of the channel; a manager who can't see it gets 404. Online members who gain or lose sight of the channel are sent chat.channel or chat.channel.removed.
+	 *
+	 * Tags: chat.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, invalid_community_id, invalid_channel_id, invalid_channel_audience. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: resource_not_found. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PutChatCommunitiesCommunityIdChannelsChannelIdAudience(const FString& CommunityId, const FString& ChannelId, const FString& BodyJson);
+
+	/**
 	 * GET /chat/communities/{community_id}/groups -- Get community groups
 	 *
 	 * Returns an array of groups for the community
@@ -528,7 +613,7 @@ public:
 	 *
 	 * Tags: chat.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, invalid_community_id, invalid_group_name. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, invalid_community_id, invalid_group_name, invalid_emoji. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden, emoji_not_owned. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostChatCommunitiesCommunityIdGroups(const FString& CommunityId, const FString& BodyJson);
@@ -540,7 +625,7 @@ public:
 	 *
 	 * Tags: chat.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, invalid_community_id, invalid_group_id, invalid_group_name. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: resource_not_found. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, invalid_community_id, invalid_group_id, invalid_group_name, invalid_emoji. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden, emoji_not_owned. 404 Not Found: resource_not_found. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PatchChatCommunitiesCommunityIdGroupsGroupId(const FString& CommunityId, const FString& GroupId, const FString& BodyJson);
@@ -612,7 +697,7 @@ public:
 	 *
 	 * Tags: chat.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, invalid_community_id. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: resource_not_found. 409 Conflict: resource_already_exists. 422 Unprocessable Entity: media_rejected. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, invalid_community_id. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: resource_not_found. 409 Conflict: upload_missing, upload_content_type_mismatch. 422 Unprocessable Entity: media_rejected. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostChatCommunitiesCommunityIdImagesComplete(const FString& CommunityId, const FString& BodyJson);
@@ -656,14 +741,62 @@ public:
 	/**
 	 * POST /chat/communities/{community_id}/join -- Join community
 	 *
-	 * Adds calling user as a member to the community **NOTE:** This is will only work for public communities that allow all users to join
+	 * Adds calling user as a member to the community. Only a public, open community can be joined here; the others are joined through an invite.
 	 *
 	 * Tags: chat.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_community_id. 401 Unauthorized: unauthorized. 404 Not Found: resource_not_found. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_community_id. 401 Unauthorized: unauthorized. 403 The community is invite only: community_invite_only. 404 The community does not exist, is archived, or is private: resource_not_found. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostChatCommunitiesCommunityIdJoin(const FString& CommunityId);
+
+	/**
+	 * GET /chat/communities/{community_id}/join-requests -- List community join requests
+	 *
+	 * Returns a page of the community's pending join requests, oldest first, to its owner alone. Requesters the owner cannot interact with are left out. Pass the `nextCursor` from a response back as `afterRequestId` to get the following page; a null `nextCursor` is the end of the list.
+	 *
+	 * Tags: chat.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_community_id, bad_request, invalid_limit. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasAfterRequestId,AfterRequestId,bHasLimit,Limit"))
+	static FHaivenRestRequest GetChatCommunitiesCommunityIdJoinRequests(const FString& CommunityId, bool bHasAfterRequestId, const FString& AfterRequestId, bool bHasLimit, int64 Limit);
+
+	/**
+	 * POST /chat/communities/{community_id}/join-requests -- Request to join community
+	 *
+	 * Asks the owner of a public, invite-only community to let the caller in, and notifies them. An open community is joined instead (409), and a private one is 404, the same as one that does not exist. A player has one request per community. Asking again while it waits, or within 24 hours after the owner denied it, is 409 join_request_pending either way: the player is never told of a deny.
+	 *
+	 * Tags: chat.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_community_id. 401 Unauthorized: unauthorized. 404 The community does not exist, is archived, or is private: resource_not_found. 409 The community is open, the caller is a member, or a request is pending: community_open, already_community_member, join_request_pending. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PostChatCommunitiesCommunityIdJoinRequests(const FString& CommunityId);
+
+	/**
+	 * POST /chat/communities/{community_id}/join-requests/{request_id}/approve -- Approve community join request
+	 *
+	 * Joins the requester to the community, as accepting an invite would. Only the owner may approve.
+	 *
+	 * Tags: chat.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_community_id, bad_request. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 No pending request with this id in the community: request_not_found. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PostChatCommunitiesCommunityIdJoinRequestsRequestIdApprove(const FString& CommunityId, const FString& RequestId);
+
+	/**
+	 * POST /chat/communities/{community_id}/join-requests/{request_id}/deny -- Deny community join request
+	 *
+	 * Refuses the request without telling the requester, who may ask again 24 hours later. Only the owner may deny.
+	 *
+	 * Tags: chat.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_community_id, bad_request. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 No pending request with this id in the community: request_not_found. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PostChatCommunitiesCommunityIdJoinRequestsRequestIdDeny(const FString& CommunityId, const FString& RequestId);
 
 	/**
 	 * GET /chat/communities/{community_id}/members -- Get community members
@@ -690,9 +823,21 @@ public:
 	static FHaivenRestRequest DeleteChatCommunitiesCommunityIdMembersMemberId(const FString& CommunityId, const FString& MemberId);
 
 	/**
+	 * POST /chat/communities/{community_id}/report -- Report Community
+	 *
+	 * Reports a community to Haiven, with the same reasons as a player or message. The caller can report the same community once per hour, and can't report one they own. **NOTE:** The community's owner is not notified.
+	 *
+	 * Tags: chat.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 404 Not Found: resource_not_found. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PostChatCommunitiesCommunityIdReport(const FString& CommunityId, const FString& BodyJson);
+
+	/**
 	 * GET /chat/communities/{community_id}/stats -- Get community stats
 	 *
-	 * Returns the community's activity summary: open reports, message rate and last activity. Restricted to callers holding community.view_insights, which is the owner unless a role has been granted it. messagesPerDay is the mean over the trailing seven days; lastActiveAt is null for a community with no visible messages.
+	 * Returns the community's activity summary: open reports, message rate and last activity. Restricted to callers holding community.view_insights, which is the owner unless a role has been granted it. messagesPerDay is the mean over the trailing seven days and previousMessagesPerDay the mean over the seven days before; lastActiveAt is null for a community with no visible messages.
 	 *
 	 * Tags: chat.
 	 *
@@ -744,7 +889,7 @@ public:
 	 *
 	 * Tags: chat.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, content_required, invalid_channel_id, invalid_parent_message_id. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden, not_channel_member. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, content_required, invalid_channel_id, invalid_parent_message_id, invalid_emoji. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden, not_channel_member, emoji_not_owned. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostChatMessages(const FString& BodyJson);
@@ -756,7 +901,7 @@ public:
 	 *
 	 * Tags: chat.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, content_required, invalid_message_id. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden, not_message_author. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: failed_to_decode_json, content_required, invalid_message_id, invalid_emoji. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden, not_message_author, emoji_not_owned. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PatchChatMessages(const FString& BodyJson);
@@ -774,9 +919,33 @@ public:
 	static FHaivenRestRequest DeleteChatMessagesMessageId(const FString& MessageId);
 
 	/**
+	 * PUT /chat/messages/{message_id}/reactions/{emoji} -- Add my reaction to a message
+	 *
+	 * Adds the caller's reaction with one emoji. The caller must be able to send in the message's channel. Adding the same reaction twice is not an error. A message holds up to 20 different emoji.
+	 *
+	 * Tags: chat.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_message_id, invalid_emoji. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden, not_channel_member, emoji_not_owned. 404 Not Found: message_not_found. 409 Conflict: reaction_limit_reached. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PutChatMessagesMessageIdReactionsEmoji(const FString& MessageId, const FString& Emoji);
+
+	/**
+	 * DELETE /chat/messages/{message_id}/reactions/{emoji} -- Remove my reaction from a message
+	 *
+	 * Removes the caller's reaction with one emoji. It succeeds whether or not the reaction existed.
+	 *
+	 * Tags: chat.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_message_id, invalid_emoji. 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest DeleteChatMessagesMessageIdReactionsEmoji(const FString& MessageId, const FString& Emoji);
+
+	/**
 	 * POST /chat/messages/{message_id}/report -- Report Message
 	 *
-	 * Reports a chat message to Haiven. The reported author and a snapshot of the message are resolved server-side, so only the reason and details are accepted from the caller. The caller must be a member of the message's channel and can report a given message only once. **NOTE:** The author of the reported message is not notified.
+	 * Reports a chat message to Haiven. The reported author and a snapshot of the message are resolved server-side, so only the reason and details are accepted from the caller. The caller must be a current member of the message's channel or, on a session channel, a former participant of that session reporting a message created during their participation. A game credential may report only a message in a session channel of its own app; any other message answers 403 message_not_accessible. A caller can report a given message only once. **NOTE:** The author of the reported message is not notified.
 	 *
 	 * Tags: chat.
 	 *
@@ -795,7 +964,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: resource_not_found. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: auth_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest GetGamesGameIdAccess(int64 GameId);
+	static FHaivenRestRequest GetGamesAccess();
 
 	/**
 	 * GET /games/{game_id}/sessions -- List sessions I can join
@@ -807,7 +976,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: session_not_found. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: auth_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasCursor,Cursor,bHasLimit,Limit"))
-	static FHaivenRestRequest GetGamesGameIdSessions(int64 GameId, bool bHasCursor, const FString& Cursor, bool bHasLimit, int64 Limit);
+	static FHaivenRestRequest GetGamesSessions(bool bHasCursor, const FString& Cursor, bool bHasLimit, int64 Limit);
 
 	/**
 	 * POST /games/{game_id}/sessions -- Create a peer-to-peer session
@@ -819,7 +988,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden, age_verification_required, parental_consent_required, jurisdiction_prohibited, own_age_verification_required, child_lite_access_available, game_access_required. 404 Not Found: session_not_found. 409 Conflict: connection_not_bound, already_in_session. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: auth_unavailable, relay_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest PostGamesGameIdSessions(int64 GameId, const FString& BodyJson);
+	static FHaivenRestRequest PostGamesSessions(const FString& BodyJson);
 
 	/**
 	 * GET /games/{game_id}/sessions/{session_id} -- Get a session's roster
@@ -831,7 +1000,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: session_not_found. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: auth_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest GetGamesGameIdSessionsSessionId(int64 GameId, const FString& SessionId);
+	static FHaivenRestRequest GetGamesSessionsSessionId(const FString& SessionId);
 
 	/**
 	 * PATCH /games/{game_id}/sessions/{session_id} -- Update a session
@@ -843,7 +1012,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: session_not_found. 409 Conflict: session_update_refused. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: auth_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest PatchGamesGameIdSessionsSessionId(int64 GameId, const FString& SessionId, const FString& BodyJson);
+	static FHaivenRestRequest PatchGamesSessionsSessionId(const FString& SessionId, const FString& BodyJson);
 
 	/**
 	 * POST /games/{game_id}/sessions/{session_id}/invites -- Invite a friend to a session
@@ -855,7 +1024,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: session_not_found, resource_not_found. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: auth_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest PostGamesGameIdSessionsSessionIdInvites(int64 GameId, const FString& SessionId, const FString& BodyJson);
+	static FHaivenRestRequest PostGamesSessionsSessionIdInvites(const FString& SessionId, const FString& BodyJson);
 
 	/**
 	 * POST /games/{game_id}/sessions/{session_id}/members -- Join a peer-to-peer session
@@ -867,7 +1036,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden, age_verification_required, parental_consent_required, jurisdiction_prohibited, own_age_verification_required, child_lite_access_available, kicked_from_session, game_access_required. 404 Not Found: session_not_found. 409 Conflict: connection_not_bound, already_in_session, session_locked, session_full. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: auth_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest PostGamesGameIdSessionsSessionIdMembers(int64 GameId, const FString& SessionId, const FString& BodyJson);
+	static FHaivenRestRequest PostGamesSessionsSessionIdMembers(const FString& SessionId, const FString& BodyJson);
 
 	/**
 	 * DELETE /games/{game_id}/sessions/{session_id}/members/me -- Leave a session
@@ -879,7 +1048,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: session_not_found. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: auth_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest DeleteGamesGameIdSessionsSessionIdMembersMe(int64 GameId, const FString& SessionId);
+	static FHaivenRestRequest DeleteGamesSessionsSessionIdMembersMe(const FString& SessionId);
 
 	/**
 	 * DELETE /games/{game_id}/sessions/{session_id}/members/{user_id} -- Kick a member
@@ -891,7 +1060,7 @@ public:
 	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: session_not_found. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: auth_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest DeleteGamesGameIdSessionsSessionIdMembersUserId(int64 GameId, const FString& SessionId, const FString& UserId);
+	static FHaivenRestRequest DeleteGamesSessionsSessionIdMembersUserId(const FString& SessionId, const FString& UserId);
 
 	/**
 	 * POST /hooks/kid -- k-ID webhook receiver
@@ -1086,7 +1255,7 @@ public:
 	/**
 	 * PATCH /permissions/{resource_id}/roles/{role_id} -- Update a role
 	 *
-	 * Updates the name and/or permissions of an existing role.
+	 * Updates the name, color, icon and/or permissions of an existing role. The everyone role takes only permissions, color and icon.
 	 *
 	 * Tags: permissions.
 	 *
@@ -1132,6 +1301,18 @@ public:
 	static FHaivenRestRequest DeletePermissionsResourceIdRolesRoleIdMembersUserId(const FString& ResourceId, const FString& RoleId, const FString& UserId, const FString& Scope);
 
 	/**
+	 * GET /public/offline/keys -- Get the offline snapshot keys
+	 *
+	 * Returns the key set that verifies signed offline snapshots: a JWS with typ haiven-offline-keys+jwt, signed by a root key built into the SDK, over the public signing keys. keySet is null when both offline snapshots are off. Caches may keep the answer for an hour (Cache-Control: public, max-age=3600). The route takes no credential. 429 rate_limited carries Retry-After in seconds.
+	 *
+	 * Tags: public.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest GetPublicOfflineKeys();
+
+	/**
 	 * GET /public/studios/{slug} -- Gets Public studio profile
 	 *
 	 * Returns a publice studio profile using the provided studio slug
@@ -1170,7 +1351,7 @@ public:
 	/**
 	 * POST /sdk/telemetry/errors -- Report an SDK error
 	 *
-	 * Stores one bounded, retry-safe SDK error report. Stack traces and arbitrary metadata are not accepted. Message and annotated context are optional and should never contain secrets. Annotations identify their provenance as user or agent. A bearer token is optional; when present it must be valid and attributes the report to its account. A game credential is accepted for its own runtime.integrationId only; another one answers 403 forbidden.
+	 * Stores one bounded, retry-safe SDK error report. Stack traces and arbitrary metadata are not accepted. Message is optional. Each annotation requires provenance and context, and neither should contain secrets. Annotations identify their provenance as user or agent. A bearer token is optional; when present it must be valid and attributes the report to its account. A game credential is accepted for its own runtime.integrationId only; another one answers 403 forbidden.
 	 *
 	 * Tags: telemetry.
 	 *
@@ -1242,7 +1423,7 @@ public:
 	 *
 	 * Tags: studio.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 404 Steam has no app with this id: resource_not_found. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: steam_id_required, bad_request. 404 Steam has no app with this id: steam_app_not_found. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest GetStudiosAppsSteamImport(int64 SteamID);
@@ -1290,7 +1471,7 @@ public:
 	 *
 	 * Tags: studio.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: studio_id_required, failed_to_decode_json, invalid_app_name. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostStudiosStudioIdApps(const FString& StudioId, const FString& BodyJson);
@@ -1310,11 +1491,11 @@ public:
 	/**
 	 * PATCH /studios/{studio_id}/apps/{app_id} -- Update existing app
 	 *
-	 * Updates app information. With `autoPublish`, an approved app goes live on its `releaseDate` (on approval, if that has passed); without a release date it waits to be published by hand.
+	 * Updates app information. `releaseKind` and `releaseDate` set what the store says about the launch: `tba` and `coming_soon` take no date, `year` and `month` are estimates kept to the first of their period in UTC, and `day` is the launch date; a `releaseDate` sent alone is a day. With `autoPublish`, an approved app goes live on its release day (on approval, if that has passed). `autoPublish` needs a `day` release: switching it on without one is refused, and changing the kind away from a day clears it.
 	 *
 	 * Tags: studio.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: app_id_required, studio_id_required, failed_to_decode_json, invalid_app_name. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PatchStudiosStudioIdAppsAppId(const FString& StudioId, const FString& AppId, const FString& BodyJson);
@@ -1380,6 +1561,28 @@ public:
 	static FHaivenRestRequest PostStudiosStudioIdAppsAppIdBuildsBuildIdPlatforms(const FString& StudioId, const FString& AppId, const FString& BuildId, const FString& BodyJson);
 
 	/**
+	 * POST /studios/{studio_id}/apps/{app_id}/community -- Create a game's official community
+	 *
+	 * Creates the game's official community, owned by the studio, with the caller as its first member and four text channels under Main: General, Announcements, Events and Changelog. It also becomes the app's official community, the one the game handoff enrolls players into. The app must be the studio's and approved or published; it stays out of discovery and the store page until the game is published. A game has one: a second is a 409 while the first is live. Only the studio owner may create it.
+	 *
+	 * Tags: studio.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: studio_id_required, app_id_required, failed_to_decode_json, invalid_community_name. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 The app is not the studio's: resource_not_found. 409 The game already has an official community, or is not approved yet: resource_already_exists, app_not_approved. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PostStudiosStudioIdAppsAppIdCommunity(const FString& StudioId, const FString& AppId, const FString& BodyJson);
+
+	/**
+	 * GET /studios/{studio_id}/apps/{app_id}/demo-template -- Read an installed SDK demo template
+	 *
+	 * Tags: studio.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest GetStudiosStudioIdAppsAppIdDemoTemplate(const FString& StudioId, const FString& AppId);
+
+	/**
 	 * GET /studios/{studio_id}/apps/{app_id}/external-links -- Get apps external links
 	 *
 	 * Returns external links for the Studios app
@@ -1440,6 +1643,18 @@ public:
 	static FHaivenRestRequest GetStudiosStudioIdAppsAppIdHeader(const FString& StudioId, const FString& AppId);
 
 	/**
+	 * GET /studios/{studio_id}/apps/{app_id}/insights -- A game's wishlists, follows, store page views, play and ownership
+	 *
+	 * What the API records about one of the studio's games: how many players wishlist and follow it, its store page views, what its SDK reported from production builds, and who holds it, each split by the players' country: a country is named only when at least 10 players stand behind its numbers, and the rest are summed together. Playtime is not split. Daily series and counts cover the last `days` days, today included.
+	 *
+	 * Tags: studios.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasDays,Days"))
+	static FHaivenRestRequest GetStudiosStudioIdAppsAppIdInsights(const FString& StudioId, const FString& AppId, bool bHasDays, int64 Days);
+
+	/**
 	 * GET /studios/{studio_id}/apps/{app_id}/integrations -- List an app's launch integrations
 	 *
 	 * Lists the launch integrations registered to the studio's app, by environment. The caller needs app.view_sdk.
@@ -1478,7 +1693,7 @@ public:
 	/**
 	 * GET /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/health -- Get an integration's health
 	 *
-	 * Reports, per platform, SDK and SDK version seen in the retained events, when Haiven last heard from it, its events and sessions in the last 24 hours and its latest sdk.health report, and when each active game server key last authenticated. The caller needs app.view_sdk.
+	 * Reports, per platform, SDK and SDK version seen in the retained events or game connections, when Haiven last heard from it, its events and sessions in the last 24 hours, its latest sdk.health report and when a game session last authenticated over the realtime socket with it, and when each active game server key last authenticated. The caller needs app.view_sdk.
 	 *
 	 * Tags: studio.
 	 *
@@ -1596,6 +1811,54 @@ public:
 	static FHaivenRestRequest GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetup(const FString& StudioId, const FString& AppId, const FString& IntegrationId);
 
 	/**
+	 * PUT /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/web-origins -- Set an integration's web origins
+	 *
+	 * Replaces the browser origins that may open the WebSocket for a launch integration registered to the studio's app. The caller needs app.manage_integrations. A cross-origin page connects with wss://`<api-host>`/v0/ws?integration_id=<public id> when its Origin is one of these. An integration the operator configures is refused with 409. An empty list clears the studio's origins.
+	 *
+	 * Tags: studio.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 The integration is not registered to the app: resource_not_found. 409 The operator configures the integration: resource_already_exists. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOrigins(const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FString& BodyJson);
+
+	/**
+	 * GET /studios/{studio_id}/apps/{app_id}/items -- List an app's items
+	 *
+	 * Lists the items the studio defined for its game, by ref. The caller needs app.view_sdk.
+	 *
+	 * Tags: studio.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_studio_id, invalid_app_id. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest GetStudiosStudioIdAppsAppIdItems(const FString& StudioId, const FString& AppId);
+
+	/**
+	 * POST /studios/{studio_id}/apps/{app_id}/items -- Define an item
+	 *
+	 * Defines an item of the studio's game that the game grants to players and, for a consumable, spends. The studio is the item's seller. A ref is permanent and unique across all games, and a ref a game lists for access is taken as well. A client consume right needs a consumable item. The caller needs app.manage_items.
+	 *
+	 * Tags: studio.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_studio_id, invalid_app_id, bad_request. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 409 The ref is taken, by this game or another, or listed for game access: resource_already_exists. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PostStudiosStudioIdAppsAppIdItems(const FString& StudioId, const FString& AppId, const FString& BodyJson);
+
+	/**
+	 * PATCH /studios/{studio_id}/apps/{app_id}/items/{item_id} -- Change an item
+	 *
+	 * Changes an item's name, image or access rights. The ref, the app and consumable cannot change, and a body that names them is refused. A client consume right needs a consumable item, and a client grant right is refused for an item listed for game access. The caller needs app.manage_items.
+	 *
+	 * Tags: studio.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: invalid_studio_id, invalid_app_id, bad_request. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 The item is not one of the app's items: resource_not_found. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PatchStudiosStudioIdAppsAppIdItemsItemId(const FString& StudioId, const FString& AppId, const FString& ItemId, const FString& BodyJson);
+
+	/**
 	 * GET /studios/{studio_id}/apps/{app_id}/media -- Get media for app
 	 *
 	 * Returns all the app media for the given app
@@ -1614,7 +1877,7 @@ public:
 	 *
 	 * Tags: studio.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json, image_fields_required, unsupported_content_type, media_too_large. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostStudiosStudioIdAppsAppIdMedia(const FString& StudioId, const FString& AppId, const FString& BodyJson);
@@ -1638,7 +1901,7 @@ public:
 	 *
 	 * Tags: studio.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json, media_too_large. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 409 Conflict: upload_missing, upload_content_type_mismatch. 422 Unprocessable Entity: media_rejected. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostStudiosStudioIdAppsAppIdMediaComplete(const FString& StudioId, const FString& AppId, const FString& BodyJson);
@@ -1656,13 +1919,25 @@ public:
 	static FHaivenRestRequest PatchStudiosStudioIdAppsAppIdMediaOrder(const FString& StudioId, const FString& AppId, const FString& BodyJson);
 
 	/**
-	 * PUT /studios/{studio_id}/apps/{app_id}/official-community -- Bind an app's official community
+	 * POST /studios/{studio_id}/apps/{app_id}/media/parts -- Renew part upload URLs
 	 *
-	 * Makes a chat community the app's official community: the one players join when they sign in from the game. The caller needs app.edit, and the community must be owned by the caller or by the studio. An app's official community is set once: sending the community it already has answers 200 and changes nothing, and a different one is a 409. A community is official for one app at most.
+	 * Signs fresh URLs for parts of a video's multipart upload, for a browser whose part upload was refused because its URL expired
 	 *
 	 * Tags: studio.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 The caller may not edit the app, or the community is not the caller's or the studio's: forbidden. 404 The app is not the studio's, or the community does not exist: resource_not_found. 409 The app has a different official community, or the community is another app's: resource_already_exists. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: resource_not_found. 409 Conflict: upload_missing. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PostStudiosStudioIdAppsAppIdMediaParts(const FString& StudioId, const FString& AppId, const FString& BodyJson);
+
+	/**
+	 * PUT /studios/{studio_id}/apps/{app_id}/official-community -- Bind an app's official community
+	 *
+	 * Makes a chat community the app's official community: the one players join when they sign in from the game. Only the studio owner may bind one, the game must be approved or published, and the community must be owned by the studio. An app's official community is set once: sending the community it already has answers 200 and changes nothing, and a different one is a 409. A community is official for one app at most.
+	 *
+	 * Tags: studio.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 The caller is not the studio owner, or the community is not the studio's: forbidden. 404 The app is not the studio's, or the community does not exist: resource_not_found. 409 The app is not approved yet, has a different official community, the community is another app's, or it is private or invite only: official_community_must_stay_public, app_not_approved. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PutStudiosStudioIdAppsAppIdOfficialCommunity(const FString& StudioId, const FString& AppId, const FString& BodyJson);
@@ -1770,7 +2045,7 @@ public:
 	 *
 	 * Tags: studio.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 the app is not this studio's: resource_not_found. 409 the app is not a draft or rejected app: resource_already_exists. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 the app is not this studio's: resource_not_found. 409 the app is not a draft or rejected app. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostStudiosStudioIdAppsAppIdReviewSubmit(const FString& StudioId, const FString& AppId);
@@ -1822,6 +2097,28 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest DeleteStudiosStudioIdAppsAppIdTags(const FString& StudioId, const FString& AppId, const FString& BodyJson);
+
+	/**
+	 * POST /studios/{studio_id}/community -- Create the studio community
+	 *
+	 * Creates the studio's own community, owned by the studio, with the caller as its first member. It starts with no channels. Visibility is required, as on POST /chat/communities. A studio has one: a second is a 409 while the first is live. Only the studio owner may create it.
+	 *
+	 * Tags: studio.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: studio_id_required, failed_to_decode_json, invalid_community_name, invalid_visibility, invalid_join_policy. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 409 Conflict: resource_already_exists. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest PostStudiosStudioIdCommunity(const FString& StudioId, const FString& BodyJson);
+
+	/**
+	 * GET /studios/{studio_id}/demo-templates -- List installable SDK demo templates
+	 *
+	 * Tags: studio.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 403 Forbidden: forbidden.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest GetStudiosStudioIdDemoTemplates(const FString& StudioId);
 
 	/**
 	 * GET /studios/{studio_id}/external-links -- Get studios external links
@@ -1890,7 +2187,7 @@ public:
 	 *
 	 * Tags: studio.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 409 Conflict: upload_missing, upload_content_type_mismatch. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostStudiosStudioIdImagesComplete(const FString& StudioId, const FString& BodyJson);
@@ -1938,7 +2235,7 @@ public:
 	 *
 	 * Tags: studio.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: community_id_required, member_id_required, cannot_remove_owner. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 a member leaving a studio that does not exist: resource_not_found. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest DeleteStudiosStudioIdMembersMemberId(const FString& StudioId, const FString& MemberId);
@@ -2258,7 +2555,7 @@ public:
 	/**
 	 * GET /users/me/block -- List My blocked users
 	 *
-	 * Returns a list of users the calling user has blocked
+	 * Returns the users the calling user has blocked, newest first, with each one's username, display name, profile image and avatar frame.
 	 *
 	 * Tags: users.
 	 *
@@ -2282,7 +2579,7 @@ public:
 	/**
 	 * PUT /users/me/disable -- Disables the users account
 	 *
-	 * This can only be done by the user for now
+	 * Disables the signed-in account and signs it out of every game it has connected.
 	 *
 	 * Tags: users.
 	 *
@@ -2292,13 +2589,25 @@ public:
 	static FHaivenRestRequest PutUsersMeDisable();
 
 	/**
+	 * GET /users/me/emoji -- List the emoji I own
+	 *
+	 * Returns the emoji packs the user owns. Standard emoji are not listed.
+	 *
+	 * Tags: emoji.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest GetUsersMeEmoji();
+
+	/**
 	 * GET /users/me/entitlements -- Get my entitlements
 	 *
-	 * Returns the authenticated account's active item, subscription and founder entitlements from one versioned projection snapshot. The response never contains payment-provider, billing, ledger, or source-operation identifiers.
+	 * Returns the authenticated account's active item, subscription and founder entitlements, read in one statement. Every record carries source: haiven for what Haiven gave the player, game for an item a game defined or lists for access. A web bearer gets the whole account and projectionVersion. A game credential gets Haiven's records and its own game's, never another game's, and no projectionVersion. A game's answer carries revision, the first 16 hex characters of the SHA-256 of its records ordered by code, which is also the ETag, with Cache-Control: private, no-cache. A request whose If-None-Match names it answers 304 with no body. snapshot, the signed offline copy of the records, is present while the deployment's offline entitlements snapshot is on. The response never contains payment-provider, billing, ledger, or source-operation identifiers. 401 means the bearer was refused and the player must sign in again; 503 auth_unavailable means the bearer verified but the account could not be read, and the client retries. 429 rate_limited carries Retry-After in seconds.
 	 *
 	 * Tags: users, entitlements.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: auth_unavailable.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest GetUsersMeEntitlements();
@@ -2306,7 +2615,7 @@ public:
 	/**
 	 * POST /users/me/feedback -- Feedback for the current user
 	 *
-	 * Processes feedback from the current user about the Haiven platform. **NOTE:** The total request body can be no larger than 40MB and all screenshots cannot exceed 30MB
+	 * Processes feedback from the current user about the Haiven platform. **NOTE:** The total request body can be no larger than 40MB and all screenshots cannot exceed 30MB Feedback with the child_safety category is emailed to the moderation inbox instead of support, or to support when no moderation inbox is set.
 	 *
 	 * Tags: users.
 	 *
@@ -2314,6 +2623,18 @@ public:
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostUsersMeFeedback(const FString& BodyJson);
+
+	/**
+	 * GET /users/me/follows -- The games I follow
+	 *
+	 * The games the caller follows as store cards, newest follow first.
+	 *
+	 * Tags: users.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasLimit,Limit,bHasOffset,Offset"))
+	static FHaivenRestRequest GetUsersMeFollows(bool bHasLimit, int64 Limit, bool bHasOffset, int64 Offset);
 
 	/**
 	 * GET /users/me/friends -- List My Friends
@@ -2414,38 +2735,65 @@ public:
 	/**
 	 * GET /users/me/game-credentials -- List my connected games
 	 *
-	 * Lists the game credentials issued to the caller in the last 30 days, newest first, at most 100, revoked and expired ones included. A game credential cannot call this route.
+	 * Deprecated: a game credential issued now is stateless and has no record, so it is never listed. Lists only credentials issued before then: every live one plus at most 100 issued in the last 30 days, newest first, each with its finite expiresAt. The list empties as those expire; the route goes with them. A game credential cannot call this route.
+	 *
+	 * Tags: users.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: internal_error.
+	 * @deprecated Deprecated.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest GetUsersMeGameCredentials();
+
+	/**
+	 * DELETE /users/me/game-credentials -- Sign out of all games by integration (deprecated)
+	 *
+	 * Deprecated, because disconnecting one game now signs out of all of them: use POST /users/me/game-credentials/sign-out. This signs the caller out of all games, as that route does, whichever integration it names.
+	 *
+	 * Tags: users.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: internal_error.
+	 * @deprecated Deprecated.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest DeleteUsersMeGameCredentials(const FString& IntegrationId);
+
+	/**
+	 * POST /users/me/game-credentials/sign-out -- Sign out of all games
+	 *
+	 * Ends every game credential the caller has been issued so far, on every device, and closes the game sockets they opened. It advances the account's game logout watermark, as website logout does, without ending the web session. A game can get a new credential through the login handoff afterwards. A game credential cannot call this route.
 	 *
 	 * Tags: users.
 	 *
 	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest GetUsersMeGameCredentials();
+	static FHaivenRestRequest PostUsersMeGameCredentialsSignOut();
 
 	/**
-	 * DELETE /users/me/game-credentials -- Disconnect a game
+	 * DELETE /users/me/game-credentials/{credential_id} -- Sign out of all games by a legacy credential (deprecated)
 	 *
-	 * Revokes every live game credential the caller holds for one launch integration and closes the game sockets they opened. Each login handoff issues a new credential, so this is what disconnects a game.
-	 *
-	 * Tags: users.
-	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: internal_error.
-	 */
-	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest DeleteUsersMeGameCredentials(const FString& IntegrationId);
-
-	/**
-	 * DELETE /users/me/game-credentials/{credential_id} -- Revoke one game credential
-	 *
-	 * Revokes one of the caller's game credentials at once and closes the game sockets it opened. Revoking one that is already revoked or expired succeeds. The game can still get a new credential through the login handoff while the caller's web session is active.
+	 * Deprecated, because one credential can no longer be revoked alone: use POST /users/me/game-credentials/sign-out. When credential_id is one of the caller's credentials issued before game credentials became stateless, this signs the caller out of all games, as that route does. Any other ID is not found. A game can get a new credential through the login handoff while the caller's web session is active.
 	 *
 	 * Tags: users.
 	 *
 	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 403 Forbidden: forbidden. 404 Not Found: resource_not_found. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: internal_error.
+	 * @deprecated Deprecated.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest DeleteUsersMeGameCredentialsCredentialId(const FString& CredentialId);
+
+	/**
+	 * GET /users/me/games -- My game library
+	 *
+	 * The games the caller holds, as store cards: every game with a store page that they hold an unrevoked grant for, bought or given. A game with no access items needs no grant, so a free one is not listed. Filters match the catalog's: `tag` may repeat and matches games carrying every tag given. `sort` is `recent` (newest to join the library first, the default) or `name`.
+	 *
+	 * Tags: users.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasQ,Q,bHasTag,Tag,bHasPlatform,Platform,bHasSort,Sort,bHasLimit,Limit,bHasOffset,Offset"))
+	static FHaivenRestRequest GetUsersMeGames(bool bHasQ, const FString& Q, bool bHasTag, const TArray<FString>& Tag, bool bHasPlatform, const FString& Platform, bool bHasSort, const FString& Sort, bool bHasLimit, int64 Limit, bool bHasOffset, int64 Offset);
 
 	/**
 	 * POST /users/me/images -- Create user image
@@ -2466,7 +2814,7 @@ public:
 	 *
 	 * Tags: users.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 409 Conflict: upload_missing, upload_content_type_mismatch. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostUsersMeImagesComplete(const FString& BodyJson);
@@ -2496,6 +2844,18 @@ public:
 	static FHaivenRestRequest PatchUsersMeInterests(const FString& BodyJson);
 
 	/**
+	 * GET /users/me/inventory -- Get my inventory
+	 *
+	 * Returns the items the authenticated account holds, read in one statement: each durable item once with quantity 1, and each consumable whose balance is above zero. Every record carries source: haiven for what Haiven gave the player, game for an item a game defined or lists for access. A web bearer gets every item with its kind, and gameId on a game's item. A game credential gets Haiven's items and its own game's, never another game's, and consumeAccess on each consumable. A game's answer carries revision, the first 16 hex characters of the SHA-256 of its records ordered by ref, which is also the ETag, with Cache-Control: private, no-cache. A request whose If-None-Match names it answers 304 with no body. snapshot, the signed offline copy of the records, is present while the deployment's offline inventory snapshot is on. 401 means the bearer was refused and the player must sign in again; 503 auth_unavailable means the bearer verified but the account could not be read, and the client retries. 429 rate_limited carries Retry-After in seconds.
+	 *
+	 * Tags: users, inventory.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 401 Unauthorized: unauthorized. 429 Too Many Requests: rate_limited. 500 Internal Server Error: internal_error. 503 Service Unavailable: auth_unavailable.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
+	static FHaivenRestRequest GetUsersMeInventory();
+
+	/**
 	 * GET /users/me/invites -- Get User Invites
 	 *
 	 * Returns all active invites targeted at the current user
@@ -2522,7 +2882,7 @@ public:
 	/**
 	 * POST /users/me/password -- Change current user password
 	 *
-	 * Allows current user only to change their password. Every other session the user has is ended; the one making the request stays signed in.
+	 * Allows current user only to change their password. Every other session the user has is ended; the one making the request stays signed in. Every game the account has connected is signed out.
 	 *
 	 * Tags: users.
 	 *
@@ -2574,7 +2934,7 @@ public:
 	 *
 	 * Tags: users.
 	 *
-	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 500 Internal Server Error: internal_error.
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 403 Forbidden: emoji_not_owned. 500 Internal Server Error: internal_error.
 	 */
 	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
 	static FHaivenRestRequest PostUsersMePresenceStatus(const FString& BodyJson);
@@ -2654,7 +3014,7 @@ public:
 	/**
 	 * GET /users/me/rewards/eligibility -- Get my subscriber-reward eligibility
 	 *
-	 * Returns whether the authenticated account may receive subscriber rewards, and the statuses games may see, read from the same versioned entitlement projection as GET /users/me/entitlements. A status such as founder does not make an account eligible; statuses report it separately. statuses[].code is an open vocabulary: a client keeps working when a code it does not know appears. A game branches on eligible or basis, never on a subscription product code. The route is on the game credential route list: it takes a game credential, and a web bearer only where the deployment allows one on game routes (development and sandbox); elsewhere a web bearer answers 403 forbidden.
+	 * Returns whether the authenticated account may receive subscriber rewards, and the statuses games may see, read from the same versioned entitlement projection as GET /users/me/entitlements. A status such as founder does not make an account eligible; statuses report it separately. statuses[].code is an open vocabulary: a client keeps working when a code it does not know appears. A game branches on eligible or basis, never on a subscription product code. The route is on the game credential route list: it takes a game credential, and a web bearer only where the deployment allows one on game routes (development and sandbox); elsewhere a web bearer answers 403 forbidden. projectionVersion is left out of the answer to a game credential.
 	 *
 	 * Tags: users, rewards.
 	 *
@@ -2690,7 +3050,7 @@ public:
 	/**
 	 * DELETE /users/me/sessions/{session_id} -- End one session
 	 *
-	 * Ends a single session by id, revoking its refresh token. A session id that is not the caller's reports as not found. Ending the session the request was made from also clears the caller's refresh cookie.
+	 * Ends a single session by id, revoking its refresh token, and signs the account out of every game it has connected so far. A session id that is not the caller's reports as not found. Ending the session the request was made from also clears the caller's refresh cookie.
 	 *
 	 * Tags: users.
 	 *
@@ -2784,12 +3144,24 @@ public:
 	static FHaivenRestRequest PostUsersMeUnblockUserId(const FString& UserId);
 
 	/**
+	 * GET /users/me/wishlist -- My wishlist
+	 *
+	 * The caller's wishlist as store cards, newest addition first.
+	 *
+	 * Tags: users.
+	 *
+	 * Error codes (open: an unlisted code is still possible): 400 Bad Request: bad_request, failed_to_decode_json. 401 Unauthorized: unauthorized. 500 Internal Server Error: internal_error.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasLimit,Limit,bHasOffset,Offset"))
+	static FHaivenRestRequest GetUsersMeWishlist(bool bHasLimit, int64 Limit, bool bHasOffset, int64 Offset);
+
+	/**
 	 * GET /ws -- Establish WebSocket Connection
 	 *
-	 * Upgrade the connection to a WebSocket hub. Clients should connect using `wss://haiven.gg/v0/ws` and a documented surface-major subprotocol.
+	 * Upgrade the connection to a WebSocket hub. Clients should connect using `wss://haiven.gg/v0/ws` and a documented surface-major subprotocol. A page on another origin also sends `integration_id`, the public launch integration id whose stored web origins include that page. Same-host and empty Origin need no integration id. Listed origins are exact; a wildcard is ignored.
 	 *
 	 * Tags: websocket.
 	 */
-	UFUNCTION(BlueprintPure, Category = "Haiven|REST")
-	static FHaivenRestRequest GetWs();
+	UFUNCTION(BlueprintPure, Category = "Haiven|REST", meta = (AdvancedDisplay = "bHasIntegrationId,IntegrationId"))
+	static FHaivenRestRequest GetWs(bool bHasIntegrationId, const FString& IntegrationId);
 };

@@ -3,6 +3,9 @@
 // Blueprint mirrors of the C++ SDK's contract types (Contracts/*.h), one
 // USTRUCT per struct, with the same member names. An optional member is
 // bHas<Member> plus the value; an unconstrained member stays raw JSON text.
+// No mirror carries the contract major: that is the C++ namespace
+// (Haiven::Contracts::V0), which UHT does not see. UHT names are global,
+// so no hand-written plugin struct takes a mirror's name.
 // UHaivenBlueprintContracts parses and writes them; Haiven::Blueprint::FromCpp
 // and ToCpp convert to and from the C++ structs.
 
@@ -28,6 +31,7 @@ enum class EHaivenErrorCode : uint8
 	ResourceNotFound UMETA(DisplayName = "resource_not_found"),
 	ResourceAlreadyExists UMETA(DisplayName = "resource_already_exists"),
 	MediaRejected UMETA(DisplayName = "media_rejected"),
+	MediaTooLarge UMETA(DisplayName = "media_too_large"),
 	InvalidFormRequest UMETA(DisplayName = "invalid_form_request"),
 	MessageNotFound UMETA(DisplayName = "message_not_found"),
 	RateLimited UMETA(DisplayName = "rate_limited"),
@@ -108,6 +112,9 @@ enum class EHaivenErrorCode : uint8
 	UnknownAvailability UMETA(DisplayName = "unknown_availability"),
 	InvalidStatusEmoji UMETA(DisplayName = "invalid_status_emoji"),
 	StatusTextTooLong UMETA(DisplayName = "status_text_too_long"),
+	InvalidEmoji UMETA(DisplayName = "invalid_emoji"),
+	EmojiNotOwned UMETA(DisplayName = "emoji_not_owned"),
+	ReactionLimitReached UMETA(DisplayName = "reaction_limit_reached"),
 	BioTooLong UMETA(DisplayName = "bio_too_long"),
 	HeadlineTooLong UMETA(DisplayName = "headline_too_long"),
 	InvalidVisibility UMETA(DisplayName = "invalid_visibility"),
@@ -159,7 +166,6 @@ enum class EHaivenErrorCode : uint8
 	RewardNotEligible UMETA(DisplayName = "reward_not_eligible"),
 	RewardAlreadyClaimed UMETA(DisplayName = "reward_already_claimed"),
 	RewardClaimConflict UMETA(DisplayName = "reward_claim_conflict"),
-	RefundInProgress UMETA(DisplayName = "refund_in_progress"),
 	AppInReview UMETA(DisplayName = "app_in_review"),
 	EmailRegisteredWithSso UMETA(DisplayName = "email_registered_with_sso"),
 	EmailRegisteredWithPassword UMETA(DisplayName = "email_registered_with_password"),
@@ -169,6 +175,7 @@ enum class EHaivenErrorCode : uint8
 	LastSignInMethod UMETA(DisplayName = "last_sign_in_method"),
 	JurisdictionRequired UMETA(DisplayName = "jurisdiction_required"),
 	JurisdictionInvalid UMETA(DisplayName = "jurisdiction_invalid"),
+	JurisdictionMismatch UMETA(DisplayName = "jurisdiction_mismatch"),
 	AgeAssuranceUnavailable UMETA(DisplayName = "age_assurance_unavailable"),
 	AgeVerificationRequired UMETA(DisplayName = "age_verification_required"),
 	ParentalConsentRequired UMETA(DisplayName = "parental_consent_required"),
@@ -189,6 +196,7 @@ enum class EHaivenErrorCode : uint8
 	EmailSendFailed UMETA(DisplayName = "email_send_failed"),
 	SteamAppNotFound UMETA(DisplayName = "steam_app_not_found"),
 	InvalidAppName UMETA(DisplayName = "invalid_app_name"),
+	ReleaseDayRequired UMETA(DisplayName = "release_day_required"),
 	ClientClosedRequest UMETA(DisplayName = "client_closed_request"),
 	SessionNotFound UMETA(DisplayName = "session_not_found"),
 	SessionFull UMETA(DisplayName = "session_full"),
@@ -199,6 +207,26 @@ enum class EHaivenErrorCode : uint8
 	SessionUpdateRefused UMETA(DisplayName = "session_update_refused"),
 	GameAccessRequired UMETA(DisplayName = "game_access_required"),
 	RelayUnavailable UMETA(DisplayName = "relay_unavailable"),
+	InvalidJoinPolicy UMETA(DisplayName = "invalid_join_policy"),
+	CommunityInviteOnly UMETA(DisplayName = "community_invite_only"),
+	OfficialCommunityMustStayPublic UMETA(DisplayName = "official_community_must_stay_public"),
+	CommunityOpen UMETA(DisplayName = "community_open"),
+	AlreadyCommunityMember UMETA(DisplayName = "already_community_member"),
+	JoinRequestPending UMETA(DisplayName = "join_request_pending"),
+	AppNotPublished UMETA(DisplayName = "app_not_published"),
+	AppNotApproved UMETA(DisplayName = "app_not_approved"),
+	OfficialNameReserved UMETA(DisplayName = "official_name_reserved"),
+	InvalidChannelAudience UMETA(DisplayName = "invalid_channel_audience"),
+	StudioOwnerChanged UMETA(DisplayName = "studio_owner_changed"),
+	OwnerNotEligible UMETA(DisplayName = "owner_not_eligible"),
+	InvalidReason UMETA(DisplayName = "invalid_reason"),
+	LastSuperAdmin UMETA(DisplayName = "last_super_admin"),
+	AdminStudioInvitesDisabled UMETA(DisplayName = "admin_studio_invites_disabled"),
+	UploadMissing UMETA(DisplayName = "upload_missing"),
+	UploadContentTypeMismatch UMETA(DisplayName = "upload_content_type_mismatch"),
+	InsufficientGameItems UMETA(DisplayName = "insufficient_game_items"),
+	IdempotencyConflict UMETA(DisplayName = "idempotency_conflict"),
+	ItemNotConsumable UMETA(DisplayName = "item_not_consumable"),
 };
 
 /** The MessageType vocabulary as an enum to switch on. A projection only: the
@@ -223,6 +251,7 @@ enum class EHaivenMessageType : uint8
 	ChatMessageUpdated UMETA(DisplayName = "chat.message.updated"),
 	ChatMessageDeleted UMETA(DisplayName = "chat.message.deleted"),
 	ChatMessageModerated UMETA(DisplayName = "chat.message.moderated"),
+	ChatMessageReaction UMETA(DisplayName = "chat.message.reaction"),
 	ChatDmNew UMETA(DisplayName = "chat.dm.new"),
 	ChatDmLeft UMETA(DisplayName = "chat.dm.left"),
 	ChatCommunityUpdated UMETA(DisplayName = "chat.community.updated"),
@@ -232,6 +261,7 @@ enum class EHaivenMessageType : uint8
 	ChatChannel UMETA(DisplayName = "chat.channel"),
 	ChatChannelUpdated UMETA(DisplayName = "chat.channel.updated"),
 	ChatChannelDeleted UMETA(DisplayName = "chat.channel.deleted"),
+	ChatChannelRemoved UMETA(DisplayName = "chat.channel.removed"),
 	NotificationsUpdate UMETA(DisplayName = "notifications.update"),
 	NotificationsRead UMETA(DisplayName = "notifications.read"),
 	NotificationsGet UMETA(DisplayName = "notifications.get"),
@@ -258,6 +288,29 @@ enum class EHaivenMessageType : uint8
 	P2pSignalReceived UMETA(DisplayName = "p2p.signal.received"),
 	P2pSignalAck UMETA(DisplayName = "p2p.signal.ack"),
 	P2pIceServers UMETA(DisplayName = "p2p.ice.servers"),
+};
+
+/** The SdkErrorCode vocabulary as an enum to switch on. A projection only: the
+ * wire string stays the stored value, and a value this build predates is
+ * Unrecognized rather than an error. */
+UENUM(BlueprintType)
+enum class EHaivenSdkErrorCode : uint8
+{
+	Unrecognized,
+	ConfigMissingIntegrationId UMETA(DisplayName = "config_missing_integration_id"),
+	ConfigInvalidBaseUrl UMETA(DisplayName = "config_invalid_base_url"),
+	ConfigEnvironmentUnknown UMETA(DisplayName = "config_environment_unknown"),
+	EnvironmentNotAvailable UMETA(DisplayName = "environment_not_available"),
+	RedirectUriLocalhost UMETA(DisplayName = "redirect_uri_localhost"),
+	RedirectPortInUse UMETA(DisplayName = "redirect_port_in_use"),
+	LoginCancelled UMETA(DisplayName = "login_cancelled"),
+	LoginTimeout UMETA(DisplayName = "login_timeout"),
+	CallbackNotDelivered UMETA(DisplayName = "callback_not_delivered"),
+	StateMismatch UMETA(DisplayName = "state_mismatch"),
+	InvalidCredential UMETA(DisplayName = "invalid_credential"),
+	RealtimeOpenedBeforeConnect UMETA(DisplayName = "realtime_opened_before_connect"),
+	MainThreadRequired UMETA(DisplayName = "main_thread_required"),
+	TransportUnreachable UMETA(DisplayName = "transport_unreachable"),
 };
 
 /** The WsErrorCode vocabulary as an enum to switch on. A projection only: the
@@ -323,6 +376,8 @@ enum class EHaivenWsErrorCode : uint8
 	UnknownAvailability UMETA(DisplayName = "unknown_availability"),
 	InvalidStatusEmoji UMETA(DisplayName = "invalid_status_emoji"),
 	StatusTextTooLong UMETA(DisplayName = "status_text_too_long"),
+	InvalidEmoji UMETA(DisplayName = "invalid_emoji"),
+	EmojiNotOwned UMETA(DisplayName = "emoji_not_owned"),
 	AgeAssuranceUnavailable UMETA(DisplayName = "age_assurance_unavailable"),
 	AgeVerificationRequired UMETA(DisplayName = "age_verification_required"),
 	ParentalConsentRequired UMETA(DisplayName = "parental_consent_required"),
@@ -337,7 +392,7 @@ enum class EHaivenWsErrorCode : uint8
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenAccountIdentityLinkFailedV0
+struct HAIVEN_API FHaivenAccountIdentityLinkFailed
 {
 	GENERATED_BODY()
 
@@ -351,7 +406,7 @@ struct HAIVEN_API FHaivenAccountIdentityLinkFailedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenAccountIdentityLinkedV0
+struct HAIVEN_API FHaivenAccountIdentityLinked
 {
 	GENERATED_BODY()
 
@@ -365,7 +420,7 @@ struct HAIVEN_API FHaivenAccountIdentityLinkedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenAgegateUpdatedV0
+struct HAIVEN_API FHaivenAgegateUpdated
 {
 	GENERATED_BODY()
 
@@ -403,7 +458,21 @@ struct HAIVEN_API FHaivenAgegateUpdatedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatChannelV0
+struct HAIVEN_API FHaivenChatChannelRemoved
+{
+	GENERATED_BODY()
+
+	/** The chat community identifier. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString CommunityId;
+
+	/** The chat channel identifier. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ChannelId;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenChatChannel
 {
 	GENERATED_BODY()
 
@@ -430,10 +499,18 @@ struct HAIVEN_API FHaivenChatChannelV0
 	/** The display order of the channel within its category. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	int64 Position = 0;
+
+	/** Whether CanSend is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasCanSend = false;
+
+	/** Whether the recipient may post in this channel. Set only on an event sent to one user: chat.channel when the channel becomes theirs to see and chat.channel.updated when their right to post in it changes. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool CanSend = false;
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatCommunityDeletedV0
+struct HAIVEN_API FHaivenChatCommunityDeleted
 {
 	GENERATED_BODY()
 
@@ -443,7 +520,7 @@ struct HAIVEN_API FHaivenChatCommunityDeletedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatCommunityMemberV0User
+struct HAIVEN_API FHaivenChatCommunityMemberUser
 {
 	GENERATED_BODY()
 
@@ -477,7 +554,7 @@ struct HAIVEN_API FHaivenChatCommunityMemberV0User
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatCommunityMemberV0
+struct HAIVEN_API FHaivenChatCommunityMember
 {
 	GENERATED_BODY()
 
@@ -495,7 +572,7 @@ struct HAIVEN_API FHaivenChatCommunityMemberV0
 
 	/** The user summary for this chat participant. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenChatCommunityMemberV0User User;
+	FHaivenChatCommunityMemberUser User;
 
 	/** The number of active members in the community after this membership change. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -503,7 +580,7 @@ struct HAIVEN_API FHaivenChatCommunityMemberV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatCommunityUpdateV0
+struct HAIVEN_API FHaivenChatCommunityUpdate
 {
 	GENERATED_BODY()
 
@@ -525,7 +602,7 @@ struct HAIVEN_API FHaivenChatCommunityUpdateV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatDmV0FriendUser
+struct HAIVEN_API FHaivenChatDmFriendUser
 {
 	GENERATED_BODY()
 
@@ -559,7 +636,7 @@ struct HAIVEN_API FHaivenChatDmV0FriendUser
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatDmV0Friend
+struct HAIVEN_API FHaivenChatDmFriend
 {
 	GENERATED_BODY()
 
@@ -573,7 +650,7 @@ struct HAIVEN_API FHaivenChatDmV0Friend
 
 	/** The user summary for this chat participant. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenChatDmV0FriendUser User;
+	FHaivenChatDmFriendUser User;
 
 	/** The time the user left the direct-message channel, or null while active. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -581,7 +658,7 @@ struct HAIVEN_API FHaivenChatDmV0Friend
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatDmV0
+struct HAIVEN_API FHaivenChatDm
 {
 	GENERATED_BODY()
 
@@ -591,7 +668,7 @@ struct HAIVEN_API FHaivenChatDmV0
 
 	/** The other participant in the direct-message channel. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenChatDmV0Friend Friend;
+	FHaivenChatDmFriend Friend;
 
 	/** Whether the direct-message channel is read-only because its members are no longer friends; its history stays readable but sends are refused. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -599,7 +676,7 @@ struct HAIVEN_API FHaivenChatDmV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatEditRequestV0
+struct HAIVEN_API FHaivenChatEditRequest
 {
 	GENERATED_BODY()
 
@@ -613,7 +690,7 @@ struct HAIVEN_API FHaivenChatEditRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatMessageModeratedV0
+struct HAIVEN_API FHaivenChatMessageModerated
 {
 	GENERATED_BODY()
 
@@ -647,7 +724,91 @@ struct HAIVEN_API FHaivenChatMessageModeratedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatMessageSubmissionV0MessageAuthor
+struct HAIVEN_API FHaivenChatMessageReactionUser
+{
+	GENERATED_BODY()
+
+	/** The stable identifier of this value. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Id;
+
+	/** The member name shown to other users. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString DisplayName;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenChatMessageReactionEmoji
+{
+	GENERATED_BODY()
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasId = false;
+
+	/** The stable identifier of this value. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Id;
+
+	/** The human-readable name of this value. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Name;
+
+	/** Whether ImageUrl is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasImageUrl = false;
+
+	/** The URL of the emoji's image, or null for a standard emoji, which is drawn from its character. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ImageUrl;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenChatMessageReaction
+{
+	GENERATED_BODY()
+
+	/** The chat channel identifier. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ChannelId;
+
+	/** The chat message identifier. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString MessageId;
+
+	/** The emoji of the reaction. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FHaivenChatMessageReactionEmoji Emoji;
+
+	/** The player who added or removed the reaction. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FHaivenChatMessageReactionUser User;
+
+	/** Whether the player added the reaction; false when they removed it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool Added = false;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenChatMessageSubmissionMessageCustomEmojiItem
+{
+	GENERATED_BODY()
+
+	/** The id of the platform emoji. It is the id its <:name:id> token writes. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Id;
+
+	/** The human-readable name of this value. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Name;
+
+	/** The URL of the emoji's image. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ImageUrl;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenChatMessageSubmissionMessageAuthor
 {
 	GENERATED_BODY()
 
@@ -681,7 +842,7 @@ struct HAIVEN_API FHaivenChatMessageSubmissionV0MessageAuthor
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatMessageSubmissionV0Message
+struct HAIVEN_API FHaivenChatMessageSubmissionMessage
 {
 	GENERATED_BODY()
 
@@ -699,7 +860,7 @@ struct HAIVEN_API FHaivenChatMessageSubmissionV0Message
 
 	/** The message author's user summary at the time the message is sent. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenChatMessageSubmissionV0MessageAuthor Author;
+	FHaivenChatMessageSubmissionMessageAuthor Author;
 
 	/** The chat channel identifier. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -733,6 +894,14 @@ struct HAIVEN_API FHaivenChatMessageSubmissionV0Message
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Content;
 
+	/** Whether CustomEmoji is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasCustomEmoji = false;
+
+	/** The platform emoji the content writes as <:name:id>, so a client can draw them without another request. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenChatMessageSubmissionMessageCustomEmojiItem> CustomEmoji;
+
 	/** Whether CreatedAt is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	bool bHasCreatedAt = false;
@@ -751,13 +920,13 @@ struct HAIVEN_API FHaivenChatMessageSubmissionV0Message
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatMessageSubmissionV0
+struct HAIVEN_API FHaivenChatMessageSubmission
 {
 	GENERATED_BODY()
 
 	/** The accepted chat message projection. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenChatMessageSubmissionV0Message Message;
+	FHaivenChatMessageSubmissionMessage Message;
 
 	/** The server-side safety state governing message visibility. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -765,7 +934,25 @@ struct HAIVEN_API FHaivenChatMessageSubmissionV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatMessageV0Author
+struct HAIVEN_API FHaivenChatMessageCustomEmojiItem
+{
+	GENERATED_BODY()
+
+	/** The id of the platform emoji. It is the id its <:name:id> token writes. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Id;
+
+	/** The human-readable name of this value. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Name;
+
+	/** The URL of the emoji's image. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ImageUrl;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenChatMessageAuthor
 {
 	GENERATED_BODY()
 
@@ -799,7 +986,7 @@ struct HAIVEN_API FHaivenChatMessageV0Author
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatMessageV0
+struct HAIVEN_API FHaivenChatMessage
 {
 	GENERATED_BODY()
 
@@ -817,7 +1004,7 @@ struct HAIVEN_API FHaivenChatMessageV0
 
 	/** The message author's user summary at the time the message is sent. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenChatMessageV0Author Author;
+	FHaivenChatMessageAuthor Author;
 
 	/** The chat channel identifier. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -851,6 +1038,14 @@ struct HAIVEN_API FHaivenChatMessageV0
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Content;
 
+	/** Whether CustomEmoji is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasCustomEmoji = false;
+
+	/** The platform emoji the content writes as <:name:id>, so a client can draw them without another request. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenChatMessageCustomEmojiItem> CustomEmoji;
+
 	/** Whether CreatedAt is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	bool bHasCreatedAt = false;
@@ -869,7 +1064,7 @@ struct HAIVEN_API FHaivenChatMessageV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatSendRequestV0
+struct HAIVEN_API FHaivenChatSendRequest
 {
 	GENERATED_BODY()
 
@@ -899,7 +1094,7 @@ struct HAIVEN_API FHaivenChatSendRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenChatTypingV0
+struct HAIVEN_API FHaivenChatTyping
 {
 	GENERATED_BODY()
 
@@ -921,7 +1116,7 @@ struct HAIVEN_API FHaivenChatTypingV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenContentSafetyInputV1
+struct HAIVEN_API FHaivenContentSafetyInput
 {
 	GENERATED_BODY()
 
@@ -951,7 +1146,7 @@ struct HAIVEN_API FHaivenContentSafetyInputV1
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenEntitlementsUpdatedV0
+struct HAIVEN_API FHaivenEntitlementsUpdated
 {
 	GENERATED_BODY()
 
@@ -961,13 +1156,193 @@ struct HAIVEN_API FHaivenEntitlementsUpdatedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenFriendRelationshipV0PresenceStatus
+struct HAIVEN_API FHaivenErrorGuidanceMapItem
+{
+	GENERATED_BODY()
+
+	/** Where a code was observed. rest is the error envelope code of an HTTP response, ws the error field of a WebSocket reply, ws-close a socket close written as close-code:reason, sdk a client-side code from sdk-error-code, and http-status the status of an HTTP failure that carried no error envelope. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Surface;
+
+	/** The code as the surface carries it: a snake_case code, close-code:reason for ws-close, or a three-digit status for http-status. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Code;
+
+	/** Whether Reason is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasReason = false;
+
+	/** The additive reason a refusal carried. A mapping with a reason is more specific than the one for the same code without it; a client that receives an unlisted reason uses the mapping without one. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Reason;
+
+	/** A stable guidance id: an area and a slug joined by a dot, or the fallback id unknown-code. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Guidance;
+
+	/** Whether the pair has a bespoke mapping or inherits its category's guidance. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Via;
+
+	/** Whether Category is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasCategory = false;
+
+	/** The category the pair belongs to, present when via is category. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Category;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenErrorGuidanceRecordsItemTombstone
+{
+	GENERATED_BODY()
+
+	/** Why the record was withdrawn. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Reason;
+
+	/** Whether ReplacedBy is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasReplacedBy = false;
+
+	/** The record that took over, when there is one. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ReplacedBy;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenErrorGuidanceRecordsItem
+{
+	GENERATED_BODY()
+
+	/** A stable guidance id: an area and a slug joined by a dot, or the fallback id unknown-code. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Id;
+
+	/** One sentence saying what happened, for a developer. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString What;
+
+	/** The usual reasons it happens. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Cause;
+
+	/** The single most useful thing to do next. It never contains a token, key or secret. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString NextStep;
+
+	/** What kind of step resolves the error: change configuration, sign the player in again, retry later, report it to Haiven, or wait for something outside the game. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Action;
+
+	/** The docs path and anchor that explain this record. A client prefixes it with the docs origin of the configured environment from the setup manifest. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Docs;
+
+	/** Whether Cli is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasCli = false;
+
+	/** A haiven CLI command that diagnoses or fixes the error, when there is one. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Cli;
+
+	/** Whether Studio is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasStudio = false;
+
+	/** The Studio anchor id where the developer fixes the error, when there is one. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Studio;
+
+	/** Whether Tombstone is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasTombstone = false;
+
+	/** Present when the record is withdrawn. Its id stays reserved and is never reused. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FHaivenErrorGuidanceRecordsItemTombstone Tombstone;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenErrorGuidanceCategoriesItem
+{
+	GENERATED_BODY()
+
+	/** The category name. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Id;
+
+	/** The guidance id every code in this category resolves to unless it has a bespoke mapping. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Guidance;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenErrorGuidance
+{
+	GENERATED_BODY()
+
+	/** Whether GuidanceVersion is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasGuidanceVersion = false;
+
+	/** The guidance line this table belongs to. Raw JSON text. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString GuidanceVersion;
+
+	/** The guidance id a client uses for any surface and code pair the map does not list, including codes minted after it was built. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Fallback;
+
+	/** The coarse categories that give a code without a bespoke record its guidance. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenErrorGuidanceCategoriesItem> Categories;
+
+	/** Every guidance record, active or tombstoned, in authored order. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenErrorGuidanceRecordsItem> Records;
+
+	/** Every known surface and code pair with the guidance id it resolves to. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenErrorGuidanceMapItem> Map;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenFriendRelationshipPresenceStatusEmoji
+{
+	GENERATED_BODY()
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasId = false;
+
+	/** The stable identifier of this value. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Id;
+
+	/** The human-readable name of this value. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Name;
+
+	/** Whether ImageUrl is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasImageUrl = false;
+
+	/** The URL of the emoji's image, or null for a standard emoji, which is drawn from its character. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ImageUrl;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenFriendRelationshipPresenceStatus
 {
 	GENERATED_BODY()
 
 	/** The emoji associated with the user's status. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FString Emoji;
+	FHaivenFriendRelationshipPresenceStatusEmoji Emoji;
 
 	/** The text associated with the user's status. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -979,7 +1354,7 @@ struct HAIVEN_API FHaivenFriendRelationshipV0PresenceStatus
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenFriendRelationshipV0PresenceAvailability
+struct HAIVEN_API FHaivenFriendRelationshipPresenceAvailability
 {
 	GENERATED_BODY()
 
@@ -993,7 +1368,7 @@ struct HAIVEN_API FHaivenFriendRelationshipV0PresenceAvailability
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenFriendRelationshipV0Presence
+struct HAIVEN_API FHaivenFriendRelationshipPresence
 {
 	GENERATED_BODY()
 
@@ -1003,15 +1378,15 @@ struct HAIVEN_API FHaivenFriendRelationshipV0Presence
 
 	/** The user's current availability state. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenFriendRelationshipV0PresenceAvailability Availability;
+	FHaivenFriendRelationshipPresenceAvailability Availability;
 
 	/** The user's current custom status. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenFriendRelationshipV0PresenceStatus Status;
+	FHaivenFriendRelationshipPresenceStatus Status;
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenFriendRelationshipV0
+struct HAIVEN_API FHaivenFriendRelationship
 {
 	GENERATED_BODY()
 
@@ -1053,11 +1428,11 @@ struct HAIVEN_API FHaivenFriendRelationshipV0
 
 	/** The friend's current availability and status. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenFriendRelationshipV0Presence Presence;
+	FHaivenFriendRelationshipPresence Presence;
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenFriendRemovedV0
+struct HAIVEN_API FHaivenFriendRemoved
 {
 	GENERATED_BODY()
 
@@ -1067,7 +1442,7 @@ struct HAIVEN_API FHaivenFriendRemovedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenFriendRequestV0
+struct HAIVEN_API FHaivenFriendRequest
 {
 	GENERATED_BODY()
 
@@ -1101,7 +1476,7 @@ struct HAIVEN_API FHaivenFriendRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenLocalSafetyAssessmentV1
+struct HAIVEN_API FHaivenLocalSafetyAssessment
 {
 	GENERATED_BODY()
 
@@ -1139,7 +1514,7 @@ struct HAIVEN_API FHaivenLocalSafetyAssessmentV1
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenMotdV0
+struct HAIVEN_API FHaivenMotd
 {
 	GENERATED_BODY()
 
@@ -1181,7 +1556,7 @@ struct HAIVEN_API FHaivenMotdV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenNotificationDeleteV0
+struct HAIVEN_API FHaivenNotificationDelete
 {
 	GENERATED_BODY()
 
@@ -1191,7 +1566,7 @@ struct HAIVEN_API FHaivenNotificationDeleteV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenNotificationGetRequestV0
+struct HAIVEN_API FHaivenNotificationGetRequest
 {
 	GENERATED_BODY()
 
@@ -1201,7 +1576,7 @@ struct HAIVEN_API FHaivenNotificationGetRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenNotificationListV0Item
+struct HAIVEN_API FHaivenNotificationListItem
 {
 	GENERATED_BODY()
 
@@ -1247,7 +1622,7 @@ struct HAIVEN_API FHaivenNotificationListV0Item
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenNotificationReadRequestV0
+struct HAIVEN_API FHaivenNotificationReadRequest
 {
 	GENERATED_BODY()
 
@@ -1257,7 +1632,7 @@ struct HAIVEN_API FHaivenNotificationReadRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenNotificationUpdateRequestV0
+struct HAIVEN_API FHaivenNotificationUpdateRequest
 {
 	GENERATED_BODY()
 
@@ -1283,7 +1658,7 @@ struct HAIVEN_API FHaivenNotificationUpdateRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenNotificationV0
+struct HAIVEN_API FHaivenNotification
 {
 	GENERATED_BODY()
 
@@ -1329,7 +1704,273 @@ struct HAIVEN_API FHaivenNotificationV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenP2pIceServersReplyV0IceServersItem
+struct HAIVEN_API FHaivenOfflineEntitlementsSnapshotEntitlementsItem
+{
+	GENERATED_BODY()
+
+	/** The entitlement's code, such as avatar_frame/founder_champion. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Code;
+
+	/** The entitlement kind: item, subscription or founder. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Kind;
+
+	/** haiven for what Haiven gave the player, game for an item this game defined or lists for access. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Source;
+
+	/** The entitlement state. active is the only state today. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString State;
+
+	/** When the entitlement started. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ValidFrom;
+
+	/** Whether ValidTo is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasValidTo = false;
+
+	/** When the entitlement ends; null when it does not. A subscription ends offline at this time. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ValidTo;
+
+	/** Whether FounderNumber is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasFounderNumber = false;
+
+	/** The account's Founder No.; only the founder entitlement carries it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 FounderNumber = 0;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenOfflineEntitlementsSnapshot
+{
+	GENERATED_BODY()
+
+	/** The deployment's game credential issuer. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Iss;
+
+	/** Always haiven-offline. A game credential carries the API's audience instead. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Aud;
+
+	/** The player's account id. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Sub;
+
+	/** The integration of the game credential the snapshot was signed for. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString IntegrationId;
+
+	/** The id (jti) of that game credential. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString CredentialId;
+
+	/** When the snapshot was signed in seconds since the Unix epoch. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 Iat = 0;
+
+	/** How old the snapshot gets before the SDK reads a fresh one. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 RefreshAfterSeconds = 0;
+
+	/** Which records the snapshot holds. The SDK does not use a snapshot whose domain it does not know. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Domain;
+
+	/** The payload version. The SDK does not use a snapshot whose version is higher than it knows. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 SchemaVersion = 0;
+
+	/** The revision of the records: the ETag of the answer the snapshot came in. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Revision;
+
+	/** The rule for durable records offline: none and display unlock nothing and provisional_use unlocks content until the next read. The SDK reads an unknown rule as none. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString OfflineUse;
+
+	/** When the records were read. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString AsOf;
+
+	/** The entitlement records of the answer in its order. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenOfflineEntitlementsSnapshotEntitlementsItem> Entitlements;
+
+private:
+	friend struct FHaivenBlueprintWireFields;
+	/** Keeps the required wire value when the Blueprint value is copied. */
+	UPROPERTY()
+	int64 GameId = 0;
+	/** Distinguishes an explicit wire value of zero from a new snapshot. */
+	UPROPERTY()
+	bool bHasGameId = false;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenOfflineInventorySnapshotItemsItem
+{
+	GENERATED_BODY()
+
+	/** The item reference, such as game_item/zr_neon_skin. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Ref;
+
+	/** Whether Kind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasKind = false;
+
+	/** The item kind. Absent in a snapshot: only a web bearer's answer carries it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Kind;
+
+	/** haiven for what Haiven gave the player, game for an item this game defined or lists for access. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Source;
+
+	/** Whether quantity is a balance the game spends. A durable item has quantity 1. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool Consumable = false;
+
+	/** How many units the player holds. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 Quantity = 0;
+
+	/** Whether ConsumeAccess is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasConsumeAccess = false;
+
+	/** Who may spend the consumable: client or server. The SDK spends offline only when it is client. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ConsumeAccess;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenOfflineInventorySnapshot
+{
+	GENERATED_BODY()
+
+	/** The deployment's game credential issuer. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Iss;
+
+	/** Always haiven-offline. A game credential carries the API's audience instead. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Aud;
+
+	/** The player's account id. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Sub;
+
+	/** The integration of the game credential the snapshot was signed for. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString IntegrationId;
+
+	/** The id (jti) of that game credential. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString CredentialId;
+
+	/** When the snapshot was signed in seconds since the Unix epoch. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 Iat = 0;
+
+	/** How old the snapshot gets before the SDK reads a fresh one. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 RefreshAfterSeconds = 0;
+
+	/** Which records the snapshot holds. The SDK does not use a snapshot whose domain it does not know. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Domain;
+
+	/** The payload version. The SDK does not use a snapshot whose version is higher than it knows. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 SchemaVersion = 0;
+
+	/** The revision of the records: the ETag of the answer the snapshot came in. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Revision;
+
+	/** The rule for durable records offline: none and display unlock nothing and provisional_use unlocks content until the next read. The SDK reads an unknown rule as none. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString OfflineUse;
+
+	/** Until when in seconds since the Unix epoch the game may spend consumables from this snapshot. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 ConsumableUseUntil = 0;
+
+	/** The item records of the answer in its order. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenOfflineInventorySnapshotItemsItem> Items;
+
+private:
+	friend struct FHaivenBlueprintWireFields;
+	/** Keeps the required wire value when the Blueprint value is copied. */
+	UPROPERTY()
+	int64 GameId = 0;
+	/** Distinguishes an explicit wire value of zero from a new snapshot. */
+	UPROPERTY()
+	bool bHasGameId = false;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenOfflineKeySetKeysItem
+{
+	GENERATED_BODY()
+
+	/** The key type, always EC. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Kty;
+
+	/** The curve, always P-256. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Crv;
+
+	/** The signing algorithm, always ES256. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Alg;
+
+	/** The key use, always sig. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Use;
+
+	/** The kid in the header of the snapshots this key signs. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Kid;
+
+	/** The x coordinate in base64url. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString X;
+
+	/** The y coordinate in base64url. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Y;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenOfflineKeySet
+{
+	GENERATED_BODY()
+
+	/** The deployment's game credential issuer. The SDK checks it against its environment. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Iss;
+
+	/** Of two key sets signed by one root key the SDK keeps the higher version. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 Version = 0;
+
+	/** The public half of every key that signs snapshots. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenOfflineKeySetKeysItem> Keys;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenP2pIceServersReplyIceServersItem
 {
 	GENERATED_BODY()
 
@@ -1355,7 +1996,7 @@ struct HAIVEN_API FHaivenP2pIceServersReplyV0IceServersItem
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenP2pIceServersReplyV0
+struct HAIVEN_API FHaivenP2pIceServersReply
 {
 	GENERATED_BODY()
 
@@ -1381,11 +2022,11 @@ struct HAIVEN_API FHaivenP2pIceServersReplyV0
 
 	/** Servers to pass to RTCPeerConnection. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	TArray<FHaivenP2pIceServersReplyV0IceServersItem> IceServers;
+	TArray<FHaivenP2pIceServersReplyIceServersItem> IceServers;
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenP2pSignalAckEventV0
+struct HAIVEN_API FHaivenP2pSignalAckEvent
 {
 	GENERATED_BODY()
 
@@ -1407,7 +2048,7 @@ struct HAIVEN_API FHaivenP2pSignalAckEventV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenP2pSignalAckV0
+struct HAIVEN_API FHaivenP2pSignalAck
 {
 	GENERATED_BODY()
 
@@ -1429,7 +2070,7 @@ struct HAIVEN_API FHaivenP2pSignalAckV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenP2pSignalReceivedV0
+struct HAIVEN_API FHaivenP2pSignalReceived
 {
 	GENERATED_BODY()
 
@@ -1455,7 +2096,7 @@ struct HAIVEN_API FHaivenP2pSignalReceivedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenP2pSignalV0
+struct HAIVEN_API FHaivenP2pSignal
 {
 	GENERATED_BODY()
 
@@ -1481,13 +2122,39 @@ struct HAIVEN_API FHaivenP2pSignalV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenPresenceV0Status
+struct HAIVEN_API FHaivenPresenceStatusEmoji
+{
+	GENERATED_BODY()
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasId = false;
+
+	/** The stable identifier of this value. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Id;
+
+	/** The human-readable name of this value. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Name;
+
+	/** Whether ImageUrl is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasImageUrl = false;
+
+	/** The URL of the emoji's image, or null for a standard emoji, which is drawn from its character. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ImageUrl;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenPresenceStatus
 {
 	GENERATED_BODY()
 
 	/** The emoji associated with the user's status. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FString Emoji;
+	FHaivenPresenceStatusEmoji Emoji;
 
 	/** The text associated with the user's status. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -1499,7 +2166,7 @@ struct HAIVEN_API FHaivenPresenceV0Status
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenPresenceV0Availability
+struct HAIVEN_API FHaivenPresenceAvailability
 {
 	GENERATED_BODY()
 
@@ -1513,7 +2180,7 @@ struct HAIVEN_API FHaivenPresenceV0Availability
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenPresenceV0
+struct HAIVEN_API FHaivenPresence
 {
 	GENERATED_BODY()
 
@@ -1523,15 +2190,15 @@ struct HAIVEN_API FHaivenPresenceV0
 
 	/** The user's current availability state. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenPresenceV0Availability Availability;
+	FHaivenPresenceAvailability Availability;
 
 	/** The user's current custom status. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenPresenceV0Status Status;
+	FHaivenPresenceStatus Status;
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenSafetyBundleManifestV1
+struct HAIVEN_API FHaivenSafetyBundleManifest
 {
 	GENERATED_BODY()
 
@@ -1597,7 +2264,7 @@ struct HAIVEN_API FHaivenSafetyBundleManifestV1
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenSessionClosedV0
+struct HAIVEN_API FHaivenSessionClosed
 {
 	GENERATED_BODY()
 
@@ -1611,7 +2278,7 @@ struct HAIVEN_API FHaivenSessionClosedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenSessionMemberJoinedV0
+struct HAIVEN_API FHaivenSessionMemberJoined
 {
 	GENERATED_BODY()
 
@@ -1629,7 +2296,7 @@ struct HAIVEN_API FHaivenSessionMemberJoinedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenSessionMemberLeftV0
+struct HAIVEN_API FHaivenSessionMemberLeft
 {
 	GENERATED_BODY()
 
@@ -1651,7 +2318,7 @@ struct HAIVEN_API FHaivenSessionMemberLeftV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenSessionPeerConnectedV0
+struct HAIVEN_API FHaivenSessionPeerConnected
 {
 	GENERATED_BODY()
 
@@ -1665,7 +2332,7 @@ struct HAIVEN_API FHaivenSessionPeerConnectedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenSessionResumeReplyV0
+struct HAIVEN_API FHaivenSessionResumeReply
 {
 	GENERATED_BODY()
 
@@ -1679,7 +2346,7 @@ struct HAIVEN_API FHaivenSessionResumeReplyV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenSessionResumeRequestV0
+struct HAIVEN_API FHaivenSessionResumeRequest
 {
 	GENERATED_BODY()
 
@@ -1697,7 +2364,7 @@ struct HAIVEN_API FHaivenSessionResumeRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenSessionUpdatedV0
+struct HAIVEN_API FHaivenSessionUpdated
 {
 	GENERATED_BODY()
 
@@ -1731,7 +2398,263 @@ struct HAIVEN_API FHaivenSessionUpdatedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsAuthExpiredDroppedV0TypesItem
+struct HAIVEN_API FHaivenSetupManifestEnginesItemStepsItem
+{
+	GENERATED_BODY()
+
+	/** A stable step id: the engine id and a step slug joined by a dot. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Id;
+
+	/** What the developer does in this step. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Title;
+
+	/** Shell commands a person or agent can run for this step, with placeholders version, integration_id, environment, config_file and asset:<asset id>. Empty when the step happens in an editor or in Studio. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FString> Commands;
+
+	/** The canonical config keys this step sets. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FString> ConfigKeys;
+
+	/** Whether Check is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasCheck = false;
+
+	/** How haiven setup check verifies the step, when it can. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Check;
+
+	/** Whether Guidance is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasGuidance = false;
+
+	/** The guidance ids shown when the step's check fails. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FString> Guidance;
+
+	/** Whether Studio is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasStudio = false;
+
+	/** The Studio anchor id where the step happens, when it happens in Studio. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Studio;
+
+	/** The docs path, relative to the environment's docs origin, that explains the step. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Docs;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenSetupManifestEnginesItemInstall
+{
+	GENERATED_BODY()
+
+	/** A release asset id: the release file name without its version and extension. Source assets end in -source. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Recommended;
+
+	/** Whether Advanced is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasAdvanced = false;
+
+	/** A release asset id: the release file name without its version and extension. Source assets end in -source. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Advanced;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenSetupManifestEnginesItemConfigFile
+{
+	GENERATED_BODY()
+
+	/** The file path, relative to the project root. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Path;
+
+	/** json is one object with a member per key; ini is an Unreal config section with key="value" lines; godot-cfg is a Godot ConfigFile section with key="value" lines. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Format;
+
+	/** Whether Section is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasSection = false;
+
+	/** The section that holds the keys, without brackets, for the ini and godot-cfg formats. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Section;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenSetupManifestEnginesItem
+{
+	GENERATED_BODY()
+
+	/** The engine id. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Id;
+
+	/** A display name. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Title;
+
+	/** The SDK release target that resolves this engine's asset ids. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString SdkTarget;
+
+	/** Whether DefaultRedirect is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasDefaultRedirect = false;
+
+	/** The loopback redirect Studio registers for this engine by default, or null when the engine has no default. Raw JSON text. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString DefaultRedirect;
+
+	/** Where the game config Studio hands over lives in the project, and its format. It holds the canonical config keys, spelled as the manifest spells them. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FHaivenSetupManifestEnginesItemConfigFile ConfigFile;
+
+	/** The install assets, recommended first. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FHaivenSetupManifestEnginesItemInstall Install;
+
+	/** The setup steps in the order a developer does them. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenSetupManifestEnginesItemStepsItem> Steps;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenSetupManifestConfigKeysItem
+{
+	GENERATED_BODY()
+
+	/** The canonical snake_case key. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Key;
+
+	/** Whether every config must set it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool Required = false;
+
+	/** What the key holds. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Description;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenSetupManifestEnvironmentsItem
+{
+	GENERATED_BODY()
+
+	/** The environment name a game config uses. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Id;
+
+	/** A display name. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Title;
+
+	/** The environment value the server records on an integration. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString IntegrationEnvironment;
+
+	/** Whether games can use this environment now. An SDK refuses an unavailable one at construction with environment_not_available. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool Available = false;
+
+	/** Whether Origin is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasOrigin = false;
+
+	/** The https origin serving the REST API, sign-in and exchange. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Origin;
+
+	/** Whether Host is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasHost = false;
+
+	/** The host serving the realtime socket. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Host;
+
+	/** Whether DocsOrigin is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasDocsOrigin = false;
+
+	/** The https origin of the docs for this environment; guidance docs paths are appended to it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString DocsOrigin;
+
+	/** Whether Note is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasNote = false;
+
+	/** Why the environment is limited or unavailable. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Note;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenSetupManifestUrlTemplates
+{
+	GENERATED_BODY()
+
+	/** A URL template using the placeholders origin and host. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Rest;
+
+	/** A URL template using the placeholders origin and host. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Realtime;
+
+	/** A URL template using the placeholders origin and host. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString SignIn;
+
+	/** A URL template using the placeholders origin and host. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Exchange;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenSetupManifest
+{
+	GENERATED_BODY()
+
+	/** Whether GuidanceVersion is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasGuidanceVersion = false;
+
+	/** The guidance line this manifest belongs to. Raw JSON text. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString GuidanceVersion;
+
+	/** The environment a config without an environment uses. An integration belongs to the environment of the Studio it is created in. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString DefaultEnvironment;
+
+	/** How an SDK derives each URL from an available environment's origin and host. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FHaivenSetupManifestUrlTemplates UrlTemplates;
+
+	/** Every environment a game can be configured for, including ones that are not available yet. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenSetupManifestEnvironmentsItem> Environments;
+
+	/** The canonical game configuration keys. Engine-native config files spell them in their own style. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenSetupManifestConfigKeysItem> ConfigKeys;
+
+	/** The ordered setup steps for each engine. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenSetupManifestEnginesItem> Engines;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenWsAuthExpiredDroppedTypesItem
 {
 	GENERATED_BODY()
 
@@ -1745,7 +2668,7 @@ struct HAIVEN_API FHaivenWsAuthExpiredDroppedV0TypesItem
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsAuthExpiredDroppedV0
+struct HAIVEN_API FHaivenWsAuthExpiredDropped
 {
 	GENERATED_BODY()
 
@@ -1755,7 +2678,7 @@ struct HAIVEN_API FHaivenWsAuthExpiredDroppedV0
 
 	/** Discarded frame counts grouped by WebSocket message type. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	TArray<FHaivenWsAuthExpiredDroppedV0TypesItem> Types;
+	TArray<FHaivenWsAuthExpiredDroppedTypesItem> Types;
 
 	/** The request identifiers of discarded client frames when available. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -1767,35 +2690,43 @@ struct HAIVEN_API FHaivenWsAuthExpiredDroppedV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsAuthRequestV0Sdk
+struct HAIVEN_API FHaivenWsAuthRequestSdk
 {
 	GENERATED_BODY()
 
-	/** The SDK distribution name identifying the transport layer sending the frame. */
+	/** The SDK distribution name identifying the transport layer sending the frame. Integration health records a name or version over 64 characters as undeclared. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Name;
 
-	/** The version of the SDK distribution named by name. */
+	/** The version of the SDK distribution named by name. Integration health records a name or version over 64 characters as undeclared. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Version;
+
+	/** Whether Platform is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasPlatform = false;
+
+	/** The engine or runtime the SDK runs in; optional. The same values as an analytics batch's context.platform. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Platform;
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsAuthRequestV0
+struct HAIVEN_API FHaivenWsAuthRequest
 {
 	GENERATED_BODY()
 
-	/** The replacement bearer token; it must resolve to the same identity the socket already authenticated with. */
+	/** The bearer token. On a re-auth it must resolve to the same identity the socket already authenticated with. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Token;
 
 	/** Identifies the SDK transport layer sending the frame; observability metadata and never an authentication input. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenWsAuthRequestV0Sdk Sdk;
+	FHaivenWsAuthRequestSdk Sdk;
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsChatChannelEventV0
+struct HAIVEN_API FHaivenWsChatChannelEvent
 {
 	GENERATED_BODY()
 
@@ -1837,7 +2768,7 @@ struct HAIVEN_API FHaivenWsChatChannelEventV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsChatDmEventV0Friend
+struct HAIVEN_API FHaivenWsChatDmEventFriend
 {
 	GENERATED_BODY()
 
@@ -1855,7 +2786,7 @@ struct HAIVEN_API FHaivenWsChatDmEventV0Friend
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsChatDmEventV0
+struct HAIVEN_API FHaivenWsChatDmEvent
 {
 	GENERATED_BODY()
 
@@ -1865,11 +2796,11 @@ struct HAIVEN_API FHaivenWsChatDmEventV0
 
 	/** The other member of the direct message. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenWsChatDmEventV0Friend Friend;
+	FHaivenWsChatDmEventFriend Friend;
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsChatEditRequestV0
+struct HAIVEN_API FHaivenWsChatEditRequest
 {
 	GENERATED_BODY()
 
@@ -1883,7 +2814,7 @@ struct HAIVEN_API FHaivenWsChatEditRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsChatMemberEventV0
+struct HAIVEN_API FHaivenWsChatMemberEvent
 {
 	GENERATED_BODY()
 
@@ -1901,7 +2832,7 @@ struct HAIVEN_API FHaivenWsChatMemberEventV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsChatMessageEventV0
+struct HAIVEN_API FHaivenWsChatMessageEvent
 {
 	GENERATED_BODY()
 
@@ -1963,7 +2894,7 @@ struct HAIVEN_API FHaivenWsChatMessageEventV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsChatSendRequestV0
+struct HAIVEN_API FHaivenWsChatSendRequest
 {
 	GENERATED_BODY()
 
@@ -1993,7 +2924,7 @@ struct HAIVEN_API FHaivenWsChatSendRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsChatServerEventV0
+struct HAIVEN_API FHaivenWsChatServerEvent
 {
 	GENERATED_BODY()
 
@@ -2015,7 +2946,7 @@ struct HAIVEN_API FHaivenWsChatServerEventV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsChatTypingEventV0
+struct HAIVEN_API FHaivenWsChatTypingEvent
 {
 	GENERATED_BODY()
 
@@ -2033,7 +2964,7 @@ struct HAIVEN_API FHaivenWsChatTypingEventV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsChatTypingRequestV0
+struct HAIVEN_API FHaivenWsChatTypingRequest
 {
 	GENERATED_BODY()
 
@@ -2047,7 +2978,7 @@ struct HAIVEN_API FHaivenWsChatTypingRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsClientFrameV0
+struct HAIVEN_API FHaivenWsClientFrame
 {
 	GENERATED_BODY()
 
@@ -2073,7 +3004,7 @@ struct HAIVEN_API FHaivenWsClientFrameV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsDroppedFramesV0TypesItem
+struct HAIVEN_API FHaivenWsDroppedFramesTypesItem
 {
 	GENERATED_BODY()
 
@@ -2087,7 +3018,7 @@ struct HAIVEN_API FHaivenWsDroppedFramesV0TypesItem
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsDroppedFramesV0
+struct HAIVEN_API FHaivenWsDroppedFrames
 {
 	GENERATED_BODY()
 
@@ -2097,7 +3028,7 @@ struct HAIVEN_API FHaivenWsDroppedFramesV0
 
 	/** The discarded frames grouped by type, so a client can say what was lost rather than only how much. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	TArray<FHaivenWsDroppedFramesV0TypesItem> Types;
+	TArray<FHaivenWsDroppedFramesTypesItem> Types;
 
 	/** The identifiers of the discarded replies, oldest first. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -2109,21 +3040,29 @@ struct HAIVEN_API FHaivenWsDroppedFramesV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsHandshakeV0Sdk
+struct HAIVEN_API FHaivenWsHandshakeSdk
 {
 	GENERATED_BODY()
 
-	/** The SDK distribution name identifying the transport layer sending the frame. */
+	/** The SDK distribution name identifying the transport layer sending the frame. Integration health records a name or version over 64 characters as undeclared. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Name;
 
-	/** The version of the SDK distribution named by name. */
+	/** The version of the SDK distribution named by name. Integration health records a name or version over 64 characters as undeclared. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Version;
+
+	/** Whether Platform is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasPlatform = false;
+
+	/** The engine or runtime the SDK runs in; optional. The same values as an analytics batch's context.platform. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Platform;
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsHandshakeV0Contract
+struct HAIVEN_API FHaivenWsHandshakeContract
 {
 	GENERATED_BODY()
 
@@ -2153,7 +3092,7 @@ struct HAIVEN_API FHaivenWsHandshakeV0Contract
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsHandshakeV0
+struct HAIVEN_API FHaivenWsHandshake
 {
 	GENERATED_BODY()
 
@@ -2163,7 +3102,7 @@ struct HAIVEN_API FHaivenWsHandshakeV0
 
 	/** The gaming surface contract selected for this connection. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenWsHandshakeV0Contract Contract;
+	FHaivenWsHandshakeContract Contract;
 
 	/** Whether Sdk is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -2171,11 +3110,11 @@ struct HAIVEN_API FHaivenWsHandshakeV0
 
 	/** The SDK identity reported by the connecting client when available. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenWsHandshakeV0Sdk Sdk;
+	FHaivenWsHandshakeSdk Sdk;
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsNotificationGetRequestV0
+struct HAIVEN_API FHaivenWsNotificationGetRequest
 {
 	GENERATED_BODY()
 
@@ -2185,7 +3124,7 @@ struct HAIVEN_API FHaivenWsNotificationGetRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsNotificationReadRequestV0
+struct HAIVEN_API FHaivenWsNotificationReadRequest
 {
 	GENERATED_BODY()
 
@@ -2195,7 +3134,7 @@ struct HAIVEN_API FHaivenWsNotificationReadRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsNotificationUpdateRequestV0
+struct HAIVEN_API FHaivenWsNotificationUpdateRequest
 {
 	GENERATED_BODY()
 
@@ -2229,7 +3168,7 @@ struct HAIVEN_API FHaivenWsNotificationUpdateRequestV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsNotificationV0
+struct HAIVEN_API FHaivenWsNotification
 {
 	GENERATED_BODY()
 
@@ -2299,7 +3238,7 @@ struct HAIVEN_API FHaivenWsNotificationV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsPresenceEventV0Status
+struct HAIVEN_API FHaivenWsPresenceEventStatus
 {
 	GENERATED_BODY()
 
@@ -2321,7 +3260,7 @@ struct HAIVEN_API FHaivenWsPresenceEventV0Status
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsPresenceEventV0Availability
+struct HAIVEN_API FHaivenWsPresenceEventAvailability
 {
 	GENERATED_BODY()
 
@@ -2339,7 +3278,7 @@ struct HAIVEN_API FHaivenWsPresenceEventV0Availability
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsPresenceEventV0
+struct HAIVEN_API FHaivenWsPresenceEvent
 {
 	GENERATED_BODY()
 
@@ -2349,15 +3288,15 @@ struct HAIVEN_API FHaivenWsPresenceEventV0
 
 	/** Whether the user is reachable, and until when. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenWsPresenceEventV0Availability Availability;
+	FHaivenWsPresenceEventAvailability Availability;
 
 	/** The user's self-set status. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
-	FHaivenWsPresenceEventV0Status Status;
+	FHaivenWsPresenceEventStatus Status;
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsServerEventV0
+struct HAIVEN_API FHaivenWsServerEvent
 {
 	GENERATED_BODY()
 
@@ -2375,7 +3314,7 @@ struct HAIVEN_API FHaivenWsServerEventV0
 };
 
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenWsServerReplyV0
+struct HAIVEN_API FHaivenWsServerReply
 {
 	GENERATED_BODY()
 

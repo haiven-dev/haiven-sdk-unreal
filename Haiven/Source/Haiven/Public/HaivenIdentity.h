@@ -2,6 +2,8 @@
 
 #include "CoreMinimal.h"
 #include "UObject/Object.h"
+// FHaivenMotd is the generated mirror of the Motd contract.
+#include "Blueprint/HaivenBlueprintTypes.h"
 #include "HaivenIdentity.generated.h"
 
 /**
@@ -28,22 +30,6 @@ public:
 	UFUNCTION(BlueprintNativeEvent, Category = "Haiven|Identity")
 	void CloseBrowserContext(const FString& ContextId);
 	virtual void CloseBrowserContext_Implementation(const FString& ContextId);
-};
-
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenMotd
-{
-	GENERATED_BODY()
-
-	UPROPERTY(BlueprintReadOnly, Category = "Haiven|MOTD") FString Id;
-	UPROPERTY(BlueprintReadOnly, Category = "Haiven|MOTD") bool bHasTitle = false;
-	UPROPERTY(BlueprintReadOnly, Category = "Haiven|MOTD") FString Title;
-	UPROPERTY(BlueprintReadOnly, Category = "Haiven|MOTD") FString Body;
-	UPROPERTY(BlueprintReadOnly, Category = "Haiven|MOTD") bool bHasUrl = false;
-	UPROPERTY(BlueprintReadOnly, Category = "Haiven|MOTD") FString Url;
-	UPROPERTY(BlueprintReadOnly, Category = "Haiven|MOTD") FString StartsAt;
-	UPROPERTY(BlueprintReadOnly, Category = "Haiven|MOTD") bool bHasEndsAt = false;
-	UPROPERTY(BlueprintReadOnly, Category = "Haiven|MOTD") FString EndsAt;
 };
 
 USTRUCT(BlueprintType)

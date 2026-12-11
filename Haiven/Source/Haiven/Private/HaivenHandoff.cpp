@@ -117,6 +117,11 @@ namespace Haiven
 		return true;
 	}
 
+	FString FHandoffCore::GetLastErrorCode() const
+	{
+		return HaivenHandoffDetail::FromUtf8(Core.GetLastErrorCode());
+	}
+
 	bool FHandoffCore::ConsumeCallback(
 		const FString& CallbackUrl,
 		const FDateTime& Now,

@@ -188,9 +188,11 @@ void UHaivenSignInAsyncAction::Activate()
 	}
 	Owner->OnGameLoginCompleted.AddUniqueDynamic(this, &UHaivenSignInAsyncAction::HandleCompleted);
 	Owner->OnGameLoginFailed.AddUniqueDynamic(this, &UHaivenSignInAsyncAction::HandleFailed);
+	// Choose the path by the redirect the login will use, which may come from
+	// the configuration when the options leave it empty.
 	Haiven::LoopbackRedirect::FEndpoint Endpoint;
 	FString Ignored;
-	const bool bLoopback = Haiven::LoopbackRedirect::Parse(LoginOptions.RedirectUrl, Endpoint, Ignored);
+	const bool bLoopback = Haiven::LoopbackRedirect::Parse(Owner->GetGameLoginRedirect(LoginOptions), Endpoint, Ignored);
 	FString AuthorizationUrl;
 	FString Error;
 	const bool bStarted = bLoopback

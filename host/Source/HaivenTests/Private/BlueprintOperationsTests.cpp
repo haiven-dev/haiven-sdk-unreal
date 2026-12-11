@@ -23,11 +23,11 @@ bool FHaivenBlueprintOperations::RunTest(const FString& Parameters)
 	TestEqual(TEXT("a path parameter is encoded"), App.Path, FString(TEXT("/apps/a%20b")));
 	TestTrue(TEXT("a JSON request is sendable"), UHaivenRestRequestAsyncAction::Unsendable(App).IsEmpty());
 
-	const FHaivenRestRequest Discovery = UHaivenRestRequests::GetChatCommunitiesDiscovery(false, TEXT("ignored"), true, 5);
+	const FHaivenRestRequest Discovery = UHaivenRestRequests::GetChatCommunitiesDiscovery(false, TEXT("ignored"), true, 5, false, TEXT("ignored"));
 	TestEqual(TEXT("only the present optional reaches the query"), Discovery.Path, FString(TEXT("/chat/communities/discovery?limit=5")));
 
 	const FHaivenRestRequest Sso = UHaivenRestRequests::GetAuthSsoProviderUrl(
-		TEXT("discord"), TEXT("challenge"), TEXT("S256"), false, TEXT(""));
+		TEXT("discord"), TEXT("challenge"), TEXT("S256"), false, TEXT(""), false, TEXT(""), false, TEXT(""));
 	TestTrue(TEXT("a navigation is marked"), Sso.bNavigation);
 	TestFalse(TEXT("and refused by the send node"), UHaivenRestRequestAsyncAction::Unsendable(Sso).IsEmpty());
 	TestFalse(TEXT("a form body is refused by the send node"),

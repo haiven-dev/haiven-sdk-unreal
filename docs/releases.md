@@ -9,17 +9,21 @@ release workflow, release pull request, or tag to push here.
 
 ## Assets
 
-Each release carries:
+Files ending in `-source` are source; everything else is a ready-to-use
+binary. Each release carries:
 
-- `haiven-unreal-plugin-source-<version>.zip` — the plugin source. Its only
+- `haiven-unreal-plugin-<version>-source.zip` — the plugin source. Its only
   top-level entry is `Haiven/`, for `<Project>/Plugins/`. It leaves out
   `Binaries`, `Intermediate`, `Saved`, and `DerivedDataCache`; the project
   that installs it compiles it.
-- `SHA256SUMS` — the SHA-256 digest of every asset, in `sha256sum` format.
-  Check a download with `sha256sum -c SHA256SUMS`.
+- `DOWNLOADS.md` — which file to download.
+- `SHA256SUMS` — the SHA-256 digest of every asset above, in `sha256sum`
+  format. Check a download with `sha256sum --ignore-missing -c SHA256SUMS`.
 
-The release notes list each asset with its digest and name the source
-commit it was built from. Releases do not attach prebuilt plugin binaries.
+A release can also carry compiled plugin builds, one per platform, as
+`haiven-unreal-plugin-<version>-<platform>.tar.gz`, published separately with
+their digests in `SHA256SUMS.binaries`. The release notes list
+each asset with its digest and name the source commit it was built from.
 The engines the plugin is tested on are in
 [engine-versions.md](engine-versions.md).
 

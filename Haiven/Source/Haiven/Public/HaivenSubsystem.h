@@ -5,6 +5,7 @@
 #include "Containers/Ticker.h"
 #include "HaivenChat.h"
 #include "HaivenClientTypes.h"
+#include "HaivenErrors.h"
 #include "HaivenHandoff.h"
 #include "HaivenIdentity.h"
 #include "HaivenRewards.h"
@@ -66,6 +67,7 @@ struct HAIVEN_API FHaivenGameCredential
 
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenGameLoginCompleted, const FHaivenGameCredential&, Credential);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenGameLoginFailed, const FString&, Error);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenGameLoginFailedWithError, const FHaivenError&, Error);
 
 /** Game-instance owner for Haiven's one-use browser login handoff. */
 UCLASS(BlueprintType)
@@ -77,8 +79,47 @@ public:
 	virtual void Initialize(FSubsystemCollectionBase& Collection) override;
 	virtual void Deinitialize() override;
 
+	/**
+	 * Sets how the subsystem reaches Haiven. With an Environment or IntegrationId
+	 * the options are validated first, with no network call, and the URLs are
+	 * derived from the environment's preset; a refused configuration is logged
+	 * with its next step and leaves the previous one in place. Use Try Configure
+	 * to receive the refusal.
+	 */
 	UFUNCTION(BlueprintCallable, Category = "Haiven")
 	void Configure(const FHaivenClientOptions& InOptions);
+
+	/**
+	 * Configure, returning false with the SDK error when the options are refused:
+	 * config_environment_unknown, environment_not_available,
+	 * config_missing_integration_id, redirect_uri_localhost or
+	 * config_invalid_base_url. Nothing is sent either way.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Haiven")
+	bool TryConfigure(const FHaivenClientOptions& InOptions, FHaivenError& Error);
+
+	/**
+	 * Configures from the project's config file, the section
+	 * `[/Script/Haiven.HaivenSettings]` of `Config/DefaultGame.ini` that Studio
+	 * downloads: `environment`, `integration_id`, `redirect_uri`, `app_id` and
+	 * `api_base_url`. Initialize does this by itself when the section names an
+	 * environment or an integration. False, with the SDK error, when the section
+	 * is missing or refused.
+	 */
+	UFUNCTION(BlueprintCallable, Category = "Haiven")
+	bool ConfigureFromProjectSettings(FHaivenError& Error);
+
+	/** The validated configuration and its derived URLs; false when Configure was given explicit URLs only. */
+	UFUNCTION(BlueprintPure, Category = "Haiven")
+	bool GetResolvedConfig(FHaivenResolvedConfig& Config) const;
+
+	/**
+	 * What to do about Code observed on Surface: the mapping for Reason, then the
+	 * code's, then the unknown-code guidance. Docs URLs are in the configured
+	 * environment's docs. Never changes the code.
+	 */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Errors", meta = (AdvancedDisplay = "Reason"))
+	FHaivenGuidance GetErrorGuidance(EHaivenErrorSurface Surface, const FString& Code, const FString& Reason) const;
 
 	/**
 	 * Replaces the signed-in account with a host-owned bearer. Every account-owned
@@ -104,9 +145,9 @@ public:
 
 	/**
 	 * Desktop sign-in with no deep-link glue: listens on the loopback redirect in
-	 * Options.RedirectUrl (`http://127.0.0.1:<port>/<path>` or
-	 * `http://localhost:<port>/<path>`, registered exactly on the integration),
-	 * opens the system browser like BeginGameLogin, and hands the browser's
+	 * Options.RedirectUrl, or the configured redirect when it is empty
+	 * (`http://127.0.0.1:<port>/<path>` or `http://localhost:<port>/<path>`,
+	 * registered exactly on the integration), opens the system browser like BeginGameLogin, and hands the browser's
 	 * redirect to the same callback validation. Only this device's own browser is
 	 * answered, and a request that does not belong to the transaction is refused
 	 * without ending it. The route closes when the transaction ends: completed,
@@ -114,6 +155,13 @@ public:
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Auth")
 	bool BeginLoopbackGameLogin(const FHaivenGameLoginOptions& Options, FString& AuthorizationUrl, FString& Error);
+
+	/**
+	 * The redirect a game login with Options uses: Options.RedirectUrl, or the
+	 * configured redirect when that is empty. Sign In With Haiven reads it to
+	 * choose the loopback or the deep-link path.
+	 */
+	FString GetGameLoginRedirect(const FHaivenGameLoginOptions& Options) const;
 
 	/**
 	 * Callback adapter for a platform deep-link handler. Validation happens before
@@ -302,6 +350,10 @@ public:
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Auth")
 	FHaivenGameLoginFailed OnGameLoginFailed;
 
+	/** Fires with OnGameLoginFailed, carrying the failure's code and guidance. */
+	UPROPERTY(BlueprintAssignable, Category = "Haiven|Auth")
+	FHaivenGameLoginFailedWithError OnGameLoginFailedWithError;
+
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime")
 	FHaivenRealtimeStateChanged OnRealtimeStateChanged;
 
@@ -317,6 +369,25 @@ public:
 
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime")
 	FHaivenRealtimeError OnRealtimeError;
+
+	/**
+	 * Fires with OnRealtimeError, carrying the failure's code and guidance. It
+	 * also fires alone for a realtime error nothing else carries: a notice such
+	 * as `auth.expired` with `expired_token`, which the session recovers from by
+	 * itself, a refused chat send, typing or active-channel frame, a request sent
+	 * without a completion, or a server-initiated reply. A refused reply to a
+	 * request sent with a completion is on its FHaivenRealtimeReply Failure
+	 * instead, and a close's on OnRealtimeClosedWithError.
+	 */
+	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime")
+	FHaivenErrorRaised OnRealtimeFailedWithError;
+
+	/**
+	 * Fires before OnRealtimeClosed for a close the server gave a reason for,
+	 * such as `1008:unauthorized`, with its guidance. Status is the close code.
+	 */
+	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime")
+	FHaivenErrorRaised OnRealtimeClosedWithError;
 
 	/** Fires whenever a message this player sent changes state. */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Chat")
@@ -363,9 +434,12 @@ public:
 
 private:
 	friend class FHaivenDiagnosticsHealth;
+	friend class FHaivenDiagnosticsRealtimeNoticeGuidance;
+	friend class FHaivenDiagnosticsCancelledRealtimeRequest;
 	friend class FHaivenAnalytics;
 	friend class FHaivenAnalyticsBridge;
 	friend class FHaivenChatStarterReconnectTest;
+	friend struct FHaivenClientConformanceRest;
 	friend class FHaivenCredentialBoundary;
 	friend class FHaivenIdentityBridge;
 	friend class FHaivenLoopbackLogin;
@@ -374,6 +448,12 @@ private:
 
 	/** Logs a failure as a Warning and keeps it as the health snapshot's last error. */
 	void RecordFailure(EHaivenHealthArea Area, const FString& Error);
+	/** RecordFailure with Detail's code, next step and docs URL in the log line. */
+	void RecordFailure(EHaivenHealthArea Area, const FString& Error, const FHaivenError& Detail);
+	/** An SDK or REST error with docs in the configured environment. */
+	FHaivenError MakeError(EHaivenErrorSurface Surface, const FString& Code, const FString& Message) const;
+	/** The configured environment, or empty for explicit URLs, which use the default docs. */
+	const FString& GetDocsEnvironment() const { return ResolvedConfig.Environment; }
 	/** Keeps bounded, content-free frame metadata for GetHealth and the editor tab. */
 	void RecordRealtimeFrame(EHaivenRealtimeFrameDirection Direction, const FString& Type);
 	void FinishExchange(bool bTransportSucceeded, int32 StatusCode, const FString& Body, const FString& TransportError);
@@ -385,6 +465,9 @@ private:
 	bool ConsumeGameLoginCallback(const FString& CallbackUrl, bool bQuietWhilePending);
 	void StopLoopbackReceiver();
 	void BroadcastFailureOnGameThread(const FString& Error);
+	void BroadcastFailureOnGameThread(const FString& Error, const FHaivenError& Detail);
+	/** The login failure the handoff core's last refusal describes. */
+	FHaivenError HandoffFailure(const FString& Error) const;
 	void ShutdownNetworking();
 	void SetRealtimeState(EHaivenRealtimeState NewState);
 	void HandleSocketConnected(uint64 Generation);
@@ -444,6 +527,9 @@ private:
 	FTSTicker::FDelegateHandle LoopbackDeadline;
 	TSharedPtr<class IHttpRequest, ESPMode::ThreadSafe> ActiveRequest;
 	FHaivenClientOptions ClientOptions;
+	// Set by a Configure given an environment or integration; empty otherwise.
+	FHaivenResolvedConfig ResolvedConfig;
+	bool bHasResolvedConfig = false;
 	FString HostAccessToken;
 	FDateTime HostAccessTokenExpiry;
 	uint64 CredentialGeneration = 0;

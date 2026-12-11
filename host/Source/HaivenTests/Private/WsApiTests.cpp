@@ -16,7 +16,7 @@ bool FHaivenWsFrameBuilders::RunTest(const FString& Parameters)
 	const Haiven::Ws::FWsRequest Send = Haiven::Ws::ChatSend("{\"channelId\":\"c1\",\"content\":\"hi\"}");
 	TestEqual(TEXT("chat.send carries its wire type"), FString(UTF8_TO_TCHAR(Send.Type.c_str())), FString(TEXT("chat.send")));
 	TestEqual(TEXT("and names its reply contract"),
-		FString(UTF8_TO_TCHAR(Send.ReplySchema.c_str())), FString(TEXT("ChatMessageSubmissionV0")));
+		FString(UTF8_TO_TCHAR(Send.ReplySchema.c_str())), FString(TEXT("V0.ChatMessageSubmission")));
 
 	const Haiven::Ws::FWsEvent* Linked = Haiven::Ws::FindEvent("account.identity.linked");
 	TestTrue(TEXT("the OAuth link event is routed"), Linked != nullptr);

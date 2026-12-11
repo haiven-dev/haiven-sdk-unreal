@@ -242,6 +242,141 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestAccessCounts FromCpp(const Haiven::RestTypes::AccessCounts& Value)
+	{
+		FHaivenRestAccessCounts Result;
+		Result.bHasOwners = Value.Owners.has_value();
+		if (Value.Owners)
+		{
+			Result.Owners = (*Value.Owners);
+		}
+		Result.bHasPurchased = Value.Purchased.has_value();
+		if (Value.Purchased)
+		{
+			Result.Purchased = (*Value.Purchased);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::AccessCounts ToCpp(const FHaivenRestAccessCounts& Value)
+	{
+		Haiven::RestTypes::AccessCounts Result;
+		if (Value.bHasOwners)
+		{
+			Result.Owners = Value.Owners;
+		}
+		if (Value.bHasPurchased)
+		{
+			Result.Purchased = Value.Purchased;
+		}
+		return Result;
+	}
+
+	FHaivenRestCountryAccess FromCpp(const Haiven::RestTypes::CountryAccess& Value)
+	{
+		FHaivenRestCountryAccess Result;
+		Result.bHasCountry = Value.Country.has_value();
+		if (Value.Country)
+		{
+			Result.Country = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Country));
+		}
+		Result.bHasOwners = Value.Owners.has_value();
+		if (Value.Owners)
+		{
+			Result.Owners = (*Value.Owners);
+		}
+		Result.bHasPurchased = Value.Purchased.has_value();
+		if (Value.Purchased)
+		{
+			Result.Purchased = (*Value.Purchased);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::CountryAccess ToCpp(const FHaivenRestCountryAccess& Value)
+	{
+		Haiven::RestTypes::CountryAccess Result;
+		if (Value.bHasCountry)
+		{
+			Result.Country = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Country);
+		}
+		if (Value.bHasOwners)
+		{
+			Result.Owners = Value.Owners;
+		}
+		if (Value.bHasPurchased)
+		{
+			Result.Purchased = Value.Purchased;
+		}
+		return Result;
+	}
+
+	FHaivenRestAccessInsights FromCpp(const Haiven::RestTypes::AccessInsights& Value)
+	{
+		FHaivenRestAccessInsights Result;
+		Result.bHasByCountry = Value.ByCountry.has_value();
+		if (Value.ByCountry)
+		{
+			for (const auto& Item : (*Value.ByCountry))
+			{
+				Result.ByCountry.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasFree = Value.Free.has_value();
+		if (Value.Free)
+		{
+			Result.Free = (*Value.Free);
+		}
+		Result.bHasOtherCountries = Value.OtherCountries.has_value();
+		if (Value.OtherCountries)
+		{
+			Result.OtherCountries = FromCpp((*Value.OtherCountries));
+		}
+		Result.bHasOwners = Value.Owners.has_value();
+		if (Value.Owners)
+		{
+			Result.Owners = (*Value.Owners);
+		}
+		Result.bHasPurchased = Value.Purchased.has_value();
+		if (Value.Purchased)
+		{
+			Result.Purchased = (*Value.Purchased);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::AccessInsights ToCpp(const FHaivenRestAccessInsights& Value)
+	{
+		Haiven::RestTypes::AccessInsights Result;
+		if (Value.bHasByCountry)
+		{
+			std::vector<Haiven::RestTypes::CountryAccess> ByCountryItems;
+			ByCountryItems.reserve(Value.ByCountry.Num());
+			for (const auto& Item : Value.ByCountry)
+			{
+				ByCountryItems.push_back(ToCpp(Item));
+			}
+			Result.ByCountry = std::move(ByCountryItems);
+		}
+		if (Value.bHasFree)
+		{
+			Result.Free = Value.Free;
+		}
+		if (Value.bHasOtherCountries)
+		{
+			Result.OtherCountries = ToCpp(Value.OtherCountries);
+		}
+		if (Value.bHasOwners)
+		{
+			Result.Owners = Value.Owners;
+		}
+		if (Value.bHasPurchased)
+		{
+			Result.Purchased = Value.Purchased;
+		}
+		return Result;
+	}
+
 	FHaivenRestEntitlementResponse FromCpp(const Haiven::RestTypes::EntitlementResponse& Value)
 	{
 		FHaivenRestEntitlementResponse Result;
@@ -250,10 +385,20 @@ namespace Haiven::Blueprint
 		{
 			Result.Code = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Code));
 		}
+		Result.bHasFounderNumber = Value.FounderNumber.has_value();
+		if (Value.FounderNumber)
+		{
+			Result.FounderNumber = (*Value.FounderNumber);
+		}
 		Result.bHasKind = Value.Kind.has_value();
 		if (Value.Kind)
 		{
 			Result.Kind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Kind));
+		}
+		Result.bHasSource = Value.Source.has_value();
+		if (Value.Source)
+		{
+			Result.Source = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Source));
 		}
 		Result.bHasState = Value.State.has_value();
 		if (Value.State)
@@ -280,9 +425,17 @@ namespace Haiven::Blueprint
 		{
 			Result.Code = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Code);
 		}
+		if (Value.bHasFounderNumber)
+		{
+			Result.FounderNumber = Value.FounderNumber;
+		}
 		if (Value.bHasKind)
 		{
 			Result.Kind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Kind);
+		}
+		if (Value.bHasSource)
+		{
+			Result.Source = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Source);
 		}
 		if (Value.bHasState)
 		{
@@ -320,6 +473,16 @@ namespace Haiven::Blueprint
 		{
 			Result.ProjectionVersion = (*Value.ProjectionVersion);
 		}
+		Result.bHasRevision = Value.Revision.has_value();
+		if (Value.Revision)
+		{
+			Result.Revision = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Revision));
+		}
+		Result.bHasSnapshot = Value.Snapshot.has_value();
+		if (Value.Snapshot)
+		{
+			Result.Snapshot = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Snapshot));
+		}
 		return Result;
 	}
 
@@ -343,6 +506,14 @@ namespace Haiven::Blueprint
 		if (Value.bHasProjectionVersion)
 		{
 			Result.ProjectionVersion = Value.ProjectionVersion;
+		}
+		if (Value.bHasRevision)
+		{
+			Result.Revision = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Revision);
+		}
+		if (Value.bHasSnapshot)
+		{
+			Result.Snapshot = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Snapshot);
 		}
 		return Result;
 	}
@@ -1029,6 +1200,11 @@ namespace Haiven::Blueprint
 		{
 			Result.PublishedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PublishedAt));
 		}
+		Result.bHasRead = Value.Read.has_value();
+		if (Value.Read)
+		{
+			Result.Read = (*Value.Read);
+		}
 		Result.bHasTitle = Value.Title.has_value();
 		if (Value.Title)
 		{
@@ -1059,6 +1235,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasPublishedAt)
 		{
 			Result.PublishedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PublishedAt);
+		}
+		if (Value.bHasRead)
+		{
+			Result.Read = Value.Read;
 		}
 		if (Value.bHasTitle)
 		{
@@ -1167,6 +1347,11 @@ namespace Haiven::Blueprint
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
 		}
+		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
+		if (Value.ReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
+		}
 		Result.bHasShortDescription = Value.ShortDescription.has_value();
 		if (Value.ShortDescription)
 		{
@@ -1243,6 +1428,10 @@ namespace Haiven::Blueprint
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
 		}
+		if (Value.bHasReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
+		}
 		if (Value.bHasShortDescription)
 		{
 			Result.ShortDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ShortDescription);
@@ -1258,6 +1447,102 @@ namespace Haiven::Blueprint
 		if (Value.bHasUpdatedAt)
 		{
 			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
+		}
+		return Result;
+	}
+
+	FHaivenRestAppCommunityCard FromCpp(const Haiven::RestTypes::AppCommunityCard& Value)
+	{
+		FHaivenRestAppCommunityCard Result;
+		Result.bHasCoverUrl = Value.CoverUrl.has_value();
+		if (Value.CoverUrl)
+		{
+			Result.CoverUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CoverUrl));
+		}
+		Result.bHasIconUrl = Value.IconUrl.has_value();
+		if (Value.IconUrl)
+		{
+			Result.IconUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.IconUrl));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasIsOfficial = Value.IsOfficial.has_value();
+		if (Value.IsOfficial)
+		{
+			Result.IsOfficial = (*Value.IsOfficial);
+		}
+		Result.bHasMemberCount = Value.MemberCount.has_value();
+		if (Value.MemberCount)
+		{
+			Result.MemberCount = (*Value.MemberCount);
+		}
+		Result.bHasName = Value.Name.has_value();
+		if (Value.Name)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::AppCommunityCard ToCpp(const FHaivenRestAppCommunityCard& Value)
+	{
+		Haiven::RestTypes::AppCommunityCard Result;
+		if (Value.bHasCoverUrl)
+		{
+			Result.CoverUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CoverUrl);
+		}
+		if (Value.bHasIconUrl)
+		{
+			Result.IconUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.IconUrl);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasIsOfficial)
+		{
+			Result.IsOfficial = Value.IsOfficial;
+		}
+		if (Value.bHasMemberCount)
+		{
+			Result.MemberCount = Value.MemberCount;
+		}
+		if (Value.bHasName)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		}
+		return Result;
+	}
+
+	FHaivenRestAppCommunitiesResponse FromCpp(const Haiven::RestTypes::AppCommunitiesResponse& Value)
+	{
+		FHaivenRestAppCommunitiesResponse Result;
+		Result.bHasCommunities = Value.Communities.has_value();
+		if (Value.Communities)
+		{
+			for (const auto& Item : (*Value.Communities))
+			{
+				Result.Communities.Add(FromCpp(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::AppCommunitiesResponse ToCpp(const FHaivenRestAppCommunitiesResponse& Value)
+	{
+		Haiven::RestTypes::AppCommunitiesResponse Result;
+		if (Value.bHasCommunities)
+		{
+			std::vector<Haiven::RestTypes::AppCommunityCard> CommunitiesItems;
+			CommunitiesItems.reserve(Value.Communities.Num());
+			for (const auto& Item : Value.Communities)
+			{
+				CommunitiesItems.push_back(ToCpp(Item));
+			}
+			Result.Communities = std::move(CommunitiesItems);
 		}
 		return Result;
 	}
@@ -1496,6 +1781,630 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestCountryMarks FromCpp(const Haiven::RestTypes::CountryMarks& Value)
+	{
+		FHaivenRestCountryMarks Result;
+		Result.bHasCount = Value.Count.has_value();
+		if (Value.Count)
+		{
+			Result.Count = (*Value.Count);
+		}
+		Result.bHasCountry = Value.Country.has_value();
+		if (Value.Country)
+		{
+			Result.Country = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Country));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::CountryMarks ToCpp(const FHaivenRestCountryMarks& Value)
+	{
+		Haiven::RestTypes::CountryMarks Result;
+		if (Value.bHasCount)
+		{
+			Result.Count = Value.Count;
+		}
+		if (Value.bHasCountry)
+		{
+			Result.Country = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Country);
+		}
+		return Result;
+	}
+
+	FHaivenRestDailyCount FromCpp(const Haiven::RestTypes::DailyCount& Value)
+	{
+		FHaivenRestDailyCount Result;
+		Result.bHasCount = Value.Count.has_value();
+		if (Value.Count)
+		{
+			Result.Count = (*Value.Count);
+		}
+		Result.bHasDay = Value.Day.has_value();
+		if (Value.Day)
+		{
+			Result.Day = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Day));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::DailyCount ToCpp(const FHaivenRestDailyCount& Value)
+	{
+		Haiven::RestTypes::DailyCount Result;
+		if (Value.bHasCount)
+		{
+			Result.Count = Value.Count;
+		}
+		if (Value.bHasDay)
+		{
+			Result.Day = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Day);
+		}
+		return Result;
+	}
+
+	FHaivenRestMarkCounts FromCpp(const Haiven::RestTypes::MarkCounts& Value)
+	{
+		FHaivenRestMarkCounts Result;
+		Result.bHasCount = Value.Count.has_value();
+		if (Value.Count)
+		{
+			Result.Count = (*Value.Count);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::MarkCounts ToCpp(const FHaivenRestMarkCounts& Value)
+	{
+		Haiven::RestTypes::MarkCounts Result;
+		if (Value.bHasCount)
+		{
+			Result.Count = Value.Count;
+		}
+		return Result;
+	}
+
+	FHaivenRestMarkInsights FromCpp(const Haiven::RestTypes::MarkInsights& Value)
+	{
+		FHaivenRestMarkInsights Result;
+		Result.bHasByCountry = Value.ByCountry.has_value();
+		if (Value.ByCountry)
+		{
+			for (const auto& Item : (*Value.ByCountry))
+			{
+				Result.ByCountry.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasDaily = Value.Daily.has_value();
+		if (Value.Daily)
+		{
+			for (const auto& Item : (*Value.Daily))
+			{
+				Result.Daily.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasOtherCountries = Value.OtherCountries.has_value();
+		if (Value.OtherCountries)
+		{
+			Result.OtherCountries = FromCpp((*Value.OtherCountries));
+		}
+		Result.bHasTotal = Value.Total.has_value();
+		if (Value.Total)
+		{
+			Result.Total = (*Value.Total);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::MarkInsights ToCpp(const FHaivenRestMarkInsights& Value)
+	{
+		Haiven::RestTypes::MarkInsights Result;
+		if (Value.bHasByCountry)
+		{
+			std::vector<Haiven::RestTypes::CountryMarks> ByCountryItems;
+			ByCountryItems.reserve(Value.ByCountry.Num());
+			for (const auto& Item : Value.ByCountry)
+			{
+				ByCountryItems.push_back(ToCpp(Item));
+			}
+			Result.ByCountry = std::move(ByCountryItems);
+		}
+		if (Value.bHasDaily)
+		{
+			std::vector<Haiven::RestTypes::DailyCount> DailyItems;
+			DailyItems.reserve(Value.Daily.Num());
+			for (const auto& Item : Value.Daily)
+			{
+				DailyItems.push_back(ToCpp(Item));
+			}
+			Result.Daily = std::move(DailyItems);
+		}
+		if (Value.bHasOtherCountries)
+		{
+			Result.OtherCountries = ToCpp(Value.OtherCountries);
+		}
+		if (Value.bHasTotal)
+		{
+			Result.Total = Value.Total;
+		}
+		return Result;
+	}
+
+	FHaivenRestCountryPlay FromCpp(const Haiven::RestTypes::CountryPlay& Value)
+	{
+		FHaivenRestCountryPlay Result;
+		Result.bHasCountry = Value.Country.has_value();
+		if (Value.Country)
+		{
+			Result.Country = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Country));
+		}
+		Result.bHasPlayers = Value.Players.has_value();
+		if (Value.Players)
+		{
+			Result.Players = (*Value.Players);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::CountryPlay ToCpp(const FHaivenRestCountryPlay& Value)
+	{
+		Haiven::RestTypes::CountryPlay Result;
+		if (Value.bHasCountry)
+		{
+			Result.Country = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Country);
+		}
+		if (Value.bHasPlayers)
+		{
+			Result.Players = Value.Players;
+		}
+		return Result;
+	}
+
+	FHaivenRestPlayCounts FromCpp(const Haiven::RestTypes::PlayCounts& Value)
+	{
+		FHaivenRestPlayCounts Result;
+		Result.bHasPlayers = Value.Players.has_value();
+		if (Value.Players)
+		{
+			Result.Players = (*Value.Players);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::PlayCounts ToCpp(const FHaivenRestPlayCounts& Value)
+	{
+		Haiven::RestTypes::PlayCounts Result;
+		if (Value.bHasPlayers)
+		{
+			Result.Players = Value.Players;
+		}
+		return Result;
+	}
+
+	FHaivenRestPlayInsights FromCpp(const Haiven::RestTypes::PlayInsights& Value)
+	{
+		FHaivenRestPlayInsights Result;
+		Result.bHasActivePlayers7d = Value.ActivePlayers7d.has_value();
+		if (Value.ActivePlayers7d)
+		{
+			Result.ActivePlayers7d = (*Value.ActivePlayers7d);
+		}
+		Result.bHasByCountry = Value.ByCountry.has_value();
+		if (Value.ByCountry)
+		{
+			for (const auto& Item : (*Value.ByCountry))
+			{
+				Result.ByCountry.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasLaunches = Value.Launches.has_value();
+		if (Value.Launches)
+		{
+			Result.Launches = (*Value.Launches);
+		}
+		Result.bHasOtherCountries = Value.OtherCountries.has_value();
+		if (Value.OtherCountries)
+		{
+			Result.OtherCountries = FromCpp((*Value.OtherCountries));
+		}
+		Result.bHasPlayers = Value.Players.has_value();
+		if (Value.Players)
+		{
+			Result.Players = (*Value.Players);
+		}
+		Result.bHasPlaytimeSeconds = Value.PlaytimeSeconds.has_value();
+		if (Value.PlaytimeSeconds)
+		{
+			Result.PlaytimeSeconds = (*Value.PlaytimeSeconds);
+		}
+		Result.bHasSessions = Value.Sessions.has_value();
+		if (Value.Sessions)
+		{
+			Result.Sessions = (*Value.Sessions);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::PlayInsights ToCpp(const FHaivenRestPlayInsights& Value)
+	{
+		Haiven::RestTypes::PlayInsights Result;
+		if (Value.bHasActivePlayers7d)
+		{
+			Result.ActivePlayers7d = Value.ActivePlayers7d;
+		}
+		if (Value.bHasByCountry)
+		{
+			std::vector<Haiven::RestTypes::CountryPlay> ByCountryItems;
+			ByCountryItems.reserve(Value.ByCountry.Num());
+			for (const auto& Item : Value.ByCountry)
+			{
+				ByCountryItems.push_back(ToCpp(Item));
+			}
+			Result.ByCountry = std::move(ByCountryItems);
+		}
+		if (Value.bHasLaunches)
+		{
+			Result.Launches = Value.Launches;
+		}
+		if (Value.bHasOtherCountries)
+		{
+			Result.OtherCountries = ToCpp(Value.OtherCountries);
+		}
+		if (Value.bHasPlayers)
+		{
+			Result.Players = Value.Players;
+		}
+		if (Value.bHasPlaytimeSeconds)
+		{
+			Result.PlaytimeSeconds = Value.PlaytimeSeconds;
+		}
+		if (Value.bHasSessions)
+		{
+			Result.Sessions = Value.Sessions;
+		}
+		return Result;
+	}
+
+	FHaivenRestCountryViews FromCpp(const Haiven::RestTypes::CountryViews& Value)
+	{
+		FHaivenRestCountryViews Result;
+		Result.bHasCountry = Value.Country.has_value();
+		if (Value.Country)
+		{
+			Result.Country = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Country));
+		}
+		Result.bHasSignedIn = Value.SignedIn.has_value();
+		if (Value.SignedIn)
+		{
+			Result.SignedIn = (*Value.SignedIn);
+		}
+		Result.bHasViews = Value.Views.has_value();
+		if (Value.Views)
+		{
+			Result.Views = (*Value.Views);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::CountryViews ToCpp(const FHaivenRestCountryViews& Value)
+	{
+		Haiven::RestTypes::CountryViews Result;
+		if (Value.bHasCountry)
+		{
+			Result.Country = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Country);
+		}
+		if (Value.bHasSignedIn)
+		{
+			Result.SignedIn = Value.SignedIn;
+		}
+		if (Value.bHasViews)
+		{
+			Result.Views = Value.Views;
+		}
+		return Result;
+	}
+
+	FHaivenRestDailyViews FromCpp(const Haiven::RestTypes::DailyViews& Value)
+	{
+		FHaivenRestDailyViews Result;
+		Result.bHasDay = Value.Day.has_value();
+		if (Value.Day)
+		{
+			Result.Day = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Day));
+		}
+		Result.bHasSignedIn = Value.SignedIn.has_value();
+		if (Value.SignedIn)
+		{
+			Result.SignedIn = (*Value.SignedIn);
+		}
+		Result.bHasUniqueViewers = Value.UniqueViewers.has_value();
+		if (Value.UniqueViewers)
+		{
+			Result.UniqueViewers = (*Value.UniqueViewers);
+		}
+		Result.bHasViews = Value.Views.has_value();
+		if (Value.Views)
+		{
+			Result.Views = (*Value.Views);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::DailyViews ToCpp(const FHaivenRestDailyViews& Value)
+	{
+		Haiven::RestTypes::DailyViews Result;
+		if (Value.bHasDay)
+		{
+			Result.Day = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Day);
+		}
+		if (Value.bHasSignedIn)
+		{
+			Result.SignedIn = Value.SignedIn;
+		}
+		if (Value.bHasUniqueViewers)
+		{
+			Result.UniqueViewers = Value.UniqueViewers;
+		}
+		if (Value.bHasViews)
+		{
+			Result.Views = Value.Views;
+		}
+		return Result;
+	}
+
+	FHaivenRestViewCounts FromCpp(const Haiven::RestTypes::ViewCounts& Value)
+	{
+		FHaivenRestViewCounts Result;
+		Result.bHasSignedIn = Value.SignedIn.has_value();
+		if (Value.SignedIn)
+		{
+			Result.SignedIn = (*Value.SignedIn);
+		}
+		Result.bHasViews = Value.Views.has_value();
+		if (Value.Views)
+		{
+			Result.Views = (*Value.Views);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::ViewCounts ToCpp(const FHaivenRestViewCounts& Value)
+	{
+		Haiven::RestTypes::ViewCounts Result;
+		if (Value.bHasSignedIn)
+		{
+			Result.SignedIn = Value.SignedIn;
+		}
+		if (Value.bHasViews)
+		{
+			Result.Views = Value.Views;
+		}
+		return Result;
+	}
+
+	FHaivenRestViewInsights FromCpp(const Haiven::RestTypes::ViewInsights& Value)
+	{
+		FHaivenRestViewInsights Result;
+		Result.bHasByCountry = Value.ByCountry.has_value();
+		if (Value.ByCountry)
+		{
+			for (const auto& Item : (*Value.ByCountry))
+			{
+				Result.ByCountry.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasDaily = Value.Daily.has_value();
+		if (Value.Daily)
+		{
+			for (const auto& Item : (*Value.Daily))
+			{
+				Result.Daily.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasOtherCountries = Value.OtherCountries.has_value();
+		if (Value.OtherCountries)
+		{
+			Result.OtherCountries = FromCpp((*Value.OtherCountries));
+		}
+		Result.bHasSignedIn = Value.SignedIn.has_value();
+		if (Value.SignedIn)
+		{
+			Result.SignedIn = (*Value.SignedIn);
+		}
+		Result.bHasTotal = Value.Total.has_value();
+		if (Value.Total)
+		{
+			Result.Total = (*Value.Total);
+		}
+		Result.bHasUniqueViewers = Value.UniqueViewers.has_value();
+		if (Value.UniqueViewers)
+		{
+			Result.UniqueViewers = (*Value.UniqueViewers);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::ViewInsights ToCpp(const FHaivenRestViewInsights& Value)
+	{
+		Haiven::RestTypes::ViewInsights Result;
+		if (Value.bHasByCountry)
+		{
+			std::vector<Haiven::RestTypes::CountryViews> ByCountryItems;
+			ByCountryItems.reserve(Value.ByCountry.Num());
+			for (const auto& Item : Value.ByCountry)
+			{
+				ByCountryItems.push_back(ToCpp(Item));
+			}
+			Result.ByCountry = std::move(ByCountryItems);
+		}
+		if (Value.bHasDaily)
+		{
+			std::vector<Haiven::RestTypes::DailyViews> DailyItems;
+			DailyItems.reserve(Value.Daily.Num());
+			for (const auto& Item : Value.Daily)
+			{
+				DailyItems.push_back(ToCpp(Item));
+			}
+			Result.Daily = std::move(DailyItems);
+		}
+		if (Value.bHasOtherCountries)
+		{
+			Result.OtherCountries = ToCpp(Value.OtherCountries);
+		}
+		if (Value.bHasSignedIn)
+		{
+			Result.SignedIn = Value.SignedIn;
+		}
+		if (Value.bHasTotal)
+		{
+			Result.Total = Value.Total;
+		}
+		if (Value.bHasUniqueViewers)
+		{
+			Result.UniqueViewers = Value.UniqueViewers;
+		}
+		return Result;
+	}
+
+	FHaivenRestWishlistInsights FromCpp(const Haiven::RestTypes::WishlistInsights& Value)
+	{
+		FHaivenRestWishlistInsights Result;
+		Result.bHasByCountry = Value.ByCountry.has_value();
+		if (Value.ByCountry)
+		{
+			for (const auto& Item : (*Value.ByCountry))
+			{
+				Result.ByCountry.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasDaily = Value.Daily.has_value();
+		if (Value.Daily)
+		{
+			for (const auto& Item : (*Value.Daily))
+			{
+				Result.Daily.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasOtherCountries = Value.OtherCountries.has_value();
+		if (Value.OtherCountries)
+		{
+			Result.OtherCountries = FromCpp((*Value.OtherCountries));
+		}
+		Result.bHasPurchased = Value.Purchased.has_value();
+		if (Value.Purchased)
+		{
+			Result.Purchased = (*Value.Purchased);
+		}
+		Result.bHasTotal = Value.Total.has_value();
+		if (Value.Total)
+		{
+			Result.Total = (*Value.Total);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::WishlistInsights ToCpp(const FHaivenRestWishlistInsights& Value)
+	{
+		Haiven::RestTypes::WishlistInsights Result;
+		if (Value.bHasByCountry)
+		{
+			std::vector<Haiven::RestTypes::CountryMarks> ByCountryItems;
+			ByCountryItems.reserve(Value.ByCountry.Num());
+			for (const auto& Item : Value.ByCountry)
+			{
+				ByCountryItems.push_back(ToCpp(Item));
+			}
+			Result.ByCountry = std::move(ByCountryItems);
+		}
+		if (Value.bHasDaily)
+		{
+			std::vector<Haiven::RestTypes::DailyCount> DailyItems;
+			DailyItems.reserve(Value.Daily.Num());
+			for (const auto& Item : Value.Daily)
+			{
+				DailyItems.push_back(ToCpp(Item));
+			}
+			Result.Daily = std::move(DailyItems);
+		}
+		if (Value.bHasOtherCountries)
+		{
+			Result.OtherCountries = ToCpp(Value.OtherCountries);
+		}
+		if (Value.bHasPurchased)
+		{
+			Result.Purchased = Value.Purchased;
+		}
+		if (Value.bHasTotal)
+		{
+			Result.Total = Value.Total;
+		}
+		return Result;
+	}
+
+	FHaivenRestAppInsights FromCpp(const Haiven::RestTypes::AppInsights& Value)
+	{
+		FHaivenRestAppInsights Result;
+		Result.bHasAccess = Value.Access.has_value();
+		if (Value.Access)
+		{
+			Result.Access = FromCpp((*Value.Access));
+		}
+		Result.bHasDays = Value.Days.has_value();
+		if (Value.Days)
+		{
+			Result.Days = (*Value.Days);
+		}
+		Result.bHasFollows = Value.Follows.has_value();
+		if (Value.Follows)
+		{
+			Result.Follows = FromCpp((*Value.Follows));
+		}
+		Result.bHasPlay = Value.Play.has_value();
+		if (Value.Play)
+		{
+			Result.Play = FromCpp((*Value.Play));
+		}
+		Result.bHasViews = Value.Views.has_value();
+		if (Value.Views)
+		{
+			Result.Views = FromCpp((*Value.Views));
+		}
+		Result.bHasWishlist = Value.Wishlist.has_value();
+		if (Value.Wishlist)
+		{
+			Result.Wishlist = FromCpp((*Value.Wishlist));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::AppInsights ToCpp(const FHaivenRestAppInsights& Value)
+	{
+		Haiven::RestTypes::AppInsights Result;
+		if (Value.bHasAccess)
+		{
+			Result.Access = ToCpp(Value.Access);
+		}
+		if (Value.bHasDays)
+		{
+			Result.Days = Value.Days;
+		}
+		if (Value.bHasFollows)
+		{
+			Result.Follows = ToCpp(Value.Follows);
+		}
+		if (Value.bHasPlay)
+		{
+			Result.Play = ToCpp(Value.Play);
+		}
+		if (Value.bHasViews)
+		{
+			Result.Views = ToCpp(Value.Views);
+		}
+		if (Value.bHasWishlist)
+		{
+			Result.Wishlist = ToCpp(Value.Wishlist);
+		}
+		return Result;
+	}
+
 	FHaivenRestStoreArtItem FromCpp(const Haiven::RestTypes::StoreArtItem& Value)
 	{
 		FHaivenRestStoreArtItem Result;
@@ -1583,6 +2492,11 @@ namespace Haiven::Blueprint
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
 		}
+		Result.bHasStreamUrl = Value.StreamUrl.has_value();
+		if (Value.StreamUrl)
+		{
+			Result.StreamUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.StreamUrl));
+		}
 		Result.bHasThumbnailID = Value.ThumbnailID.has_value();
 		if (Value.ThumbnailID)
 		{
@@ -1615,6 +2529,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasId)
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasStreamUrl)
+		{
+			Result.StreamUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.StreamUrl);
 		}
 		if (Value.bHasThumbnailID)
 		{
@@ -1783,6 +2701,11 @@ namespace Haiven::Blueprint
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
 		}
+		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
+		if (Value.ReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
+		}
 		Result.bHasShortDescription = Value.ShortDescription.has_value();
 		if (Value.ShortDescription)
 		{
@@ -1829,6 +2752,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasReleaseDate)
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
+		}
+		if (Value.bHasReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
 		}
 		if (Value.bHasShortDescription)
 		{
@@ -2062,6 +2989,63 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestAudienceSetting FromCpp(const Haiven::RestTypes::AudienceSetting& Value)
+	{
+		FHaivenRestAudienceSetting Result;
+		Result.bHasGroupIds = Value.GroupIds.has_value();
+		if (Value.GroupIds)
+		{
+			for (const auto& Item : (*Value.GroupIds))
+			{
+				Result.GroupIds.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		Result.bHasMode = Value.Mode.has_value();
+		if (Value.Mode)
+		{
+			Result.Mode = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Mode));
+		}
+		Result.bHasRoleIds = Value.RoleIds.has_value();
+		if (Value.RoleIds)
+		{
+			for (const auto& Item : (*Value.RoleIds))
+			{
+				Result.RoleIds.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::AudienceSetting ToCpp(const FHaivenRestAudienceSetting& Value)
+	{
+		Haiven::RestTypes::AudienceSetting Result;
+		if (Value.bHasGroupIds)
+		{
+			std::vector<std::string> GroupIdsItems;
+			GroupIdsItems.reserve(Value.GroupIds.Num());
+			for (const auto& Item : Value.GroupIds)
+			{
+				GroupIdsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.GroupIds = std::move(GroupIdsItems);
+		}
+		if (Value.bHasMode)
+		{
+			Result.Mode = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Mode);
+		}
+		if (Value.bHasRoleIds)
+		{
+			std::vector<std::string> RoleIdsItems;
+			RoleIdsItems.reserve(Value.RoleIds.Num());
+			for (const auto& Item : Value.RoleIds)
+			{
+				RoleIdsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.RoleIds = std::move(RoleIdsItems);
+		}
+		return Result;
+	}
+
 	FHaivenRestAvailability FromCpp(const Haiven::RestTypes::Availability& Value)
 	{
 		FHaivenRestAvailability Result;
@@ -2148,6 +3132,81 @@ namespace Haiven::Blueprint
 				FramesItems.push_back(ToCpp(Item));
 			}
 			Result.Frames = std::move(FramesItems);
+		}
+		return Result;
+	}
+
+	FHaivenRestBlockedUser FromCpp(const Haiven::RestTypes::BlockedUser& Value)
+	{
+		FHaivenRestBlockedUser Result;
+		Result.bHasAvatarFrame = Value.AvatarFrame.has_value();
+		if (Value.AvatarFrame)
+		{
+			Result.AvatarFrame = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AvatarFrame));
+		}
+		Result.bHasBlockedId = Value.BlockedId.has_value();
+		if (Value.BlockedId)
+		{
+			Result.BlockedId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.BlockedId));
+		}
+		Result.bHasBlockerId = Value.BlockerId.has_value();
+		if (Value.BlockerId)
+		{
+			Result.BlockerId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.BlockerId));
+		}
+		Result.bHasCreatedAt = Value.CreatedAt.has_value();
+		if (Value.CreatedAt)
+		{
+			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
+		}
+		Result.bHasDisplayName = Value.DisplayName.has_value();
+		if (Value.DisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
+		}
+		Result.bHasProfileImageUrl = Value.ProfileImageUrl.has_value();
+		if (Value.ProfileImageUrl)
+		{
+			Result.ProfileImageUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ProfileImageUrl));
+		}
+		Result.bHasUsername = Value.Username.has_value();
+		if (Value.Username)
+		{
+			Result.Username = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Username));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::BlockedUser ToCpp(const FHaivenRestBlockedUser& Value)
+	{
+		Haiven::RestTypes::BlockedUser Result;
+		if (Value.bHasAvatarFrame)
+		{
+			Result.AvatarFrame = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AvatarFrame);
+		}
+		if (Value.bHasBlockedId)
+		{
+			Result.BlockedId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.BlockedId);
+		}
+		if (Value.bHasBlockerId)
+		{
+			Result.BlockerId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.BlockerId);
+		}
+		if (Value.bHasCreatedAt)
+		{
+			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
+		}
+		if (Value.bHasDisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
+		}
+		if (Value.bHasProfileImageUrl)
+		{
+			Result.ProfileImageUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ProfileImageUrl);
+		}
+		if (Value.bHasUsername)
+		{
+			Result.Username = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Username);
 		}
 		return Result;
 	}
@@ -2487,6 +3546,11 @@ namespace Haiven::Blueprint
 	FHaivenRestChannel FromCpp(const Haiven::RestTypes::Channel& Value)
 	{
 		FHaivenRestChannel Result;
+		Result.bHasCanSend = Value.CanSend.has_value();
+		if (Value.CanSend)
+		{
+			Result.CanSend = (*Value.CanSend);
+		}
 		Result.bHasHasUnread = Value.HasUnread.has_value();
 		if (Value.HasUnread)
 		{
@@ -2513,6 +3577,10 @@ namespace Haiven::Blueprint
 	Haiven::RestTypes::Channel ToCpp(const FHaivenRestChannel& Value)
 	{
 		Haiven::RestTypes::Channel Result;
+		if (Value.bHasCanSend)
+		{
+			Result.CanSend = Value.CanSend;
+		}
 		if (Value.bHasHasUnread)
 		{
 			Result.HasUnread = Value.HasUnread;
@@ -2528,6 +3596,111 @@ namespace Haiven::Blueprint
 		if (Value.bHasName)
 		{
 			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		}
+		return Result;
+	}
+
+	FHaivenRestChannelAudience FromCpp(const Haiven::RestTypes::ChannelAudience& Value)
+	{
+		FHaivenRestChannelAudience Result;
+		Result.bHasSend = Value.Send.has_value();
+		if (Value.Send)
+		{
+			Result.Send = FromCpp((*Value.Send));
+		}
+		Result.bHasView = Value.View.has_value();
+		if (Value.View)
+		{
+			Result.View = FromCpp((*Value.View));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::ChannelAudience ToCpp(const FHaivenRestChannelAudience& Value)
+	{
+		Haiven::RestTypes::ChannelAudience Result;
+		if (Value.bHasSend)
+		{
+			Result.Send = ToCpp(Value.Send);
+		}
+		if (Value.bHasView)
+		{
+			Result.View = ToCpp(Value.View);
+		}
+		return Result;
+	}
+
+	FHaivenRestChannelResponse FromCpp(const Haiven::RestTypes::ChannelResponse& Value)
+	{
+		FHaivenRestChannelResponse Result;
+		Result.bHasAudience = Value.Audience.has_value();
+		if (Value.Audience)
+		{
+			Result.Audience = FromCpp((*Value.Audience));
+		}
+		Result.bHasCanSend = Value.CanSend.has_value();
+		if (Value.CanSend)
+		{
+			Result.CanSend = (*Value.CanSend);
+		}
+		Result.bHasCategory = Value.Category.has_value();
+		if (Value.Category)
+		{
+			Result.Category = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Category));
+		}
+		Result.bHasChannelType = Value.ChannelType.has_value();
+		if (Value.ChannelType)
+		{
+			Result.ChannelType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ChannelType));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasName = Value.Name.has_value();
+		if (Value.Name)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
+		}
+		Result.bHasPosition = Value.Position.has_value();
+		if (Value.Position)
+		{
+			Result.Position = (*Value.Position);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::ChannelResponse ToCpp(const FHaivenRestChannelResponse& Value)
+	{
+		Haiven::RestTypes::ChannelResponse Result;
+		if (Value.bHasAudience)
+		{
+			Result.Audience = ToCpp(Value.Audience);
+		}
+		if (Value.bHasCanSend)
+		{
+			Result.CanSend = Value.CanSend;
+		}
+		if (Value.bHasCategory)
+		{
+			Result.Category = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Category);
+		}
+		if (Value.bHasChannelType)
+		{
+			Result.ChannelType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ChannelType);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasName)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		}
+		if (Value.bHasPosition)
+		{
+			Result.Position = Value.Position;
 		}
 		return Result;
 	}
@@ -2640,6 +3813,16 @@ namespace Haiven::Blueprint
 	FHaivenRestCommunitiesListResponse FromCpp(const Haiven::RestTypes::CommunitiesListResponse& Value)
 	{
 		FHaivenRestCommunitiesListResponse Result;
+		Result.bHasActiveNowCount = Value.ActiveNowCount.has_value();
+		if (Value.ActiveNowCount)
+		{
+			Result.ActiveNowCount = (*Value.ActiveNowCount);
+		}
+		Result.bHasAppId = Value.AppId.has_value();
+		if (Value.AppId)
+		{
+			Result.AppId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppId));
+		}
 		Result.bHasChannels = Value.Channels.has_value();
 		if (Value.Channels)
 		{
@@ -2662,6 +3845,21 @@ namespace Haiven::Blueprint
 		if (Value.Id)
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasIsOfficial = Value.IsOfficial.has_value();
+		if (Value.IsOfficial)
+		{
+			Result.IsOfficial = (*Value.IsOfficial);
+		}
+		Result.bHasJoinPolicy = Value.JoinPolicy.has_value();
+		if (Value.JoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.JoinPolicy));
+		}
+		Result.bHasLastActiveAt = Value.LastActiveAt.has_value();
+		if (Value.LastActiveAt)
+		{
+			Result.LastActiveAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LastActiveAt));
 		}
 		Result.bHasMemberCount = Value.MemberCount.has_value();
 		if (Value.MemberCount)
@@ -2688,12 +3886,25 @@ namespace Haiven::Blueprint
 		{
 			Result.OwnerType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OwnerType));
 		}
+		Result.bHasVisibility = Value.Visibility.has_value();
+		if (Value.Visibility)
+		{
+			Result.Visibility = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Visibility));
+		}
 		return Result;
 	}
 
 	Haiven::RestTypes::CommunitiesListResponse ToCpp(const FHaivenRestCommunitiesListResponse& Value)
 	{
 		Haiven::RestTypes::CommunitiesListResponse Result;
+		if (Value.bHasActiveNowCount)
+		{
+			Result.ActiveNowCount = Value.ActiveNowCount;
+		}
+		if (Value.bHasAppId)
+		{
+			Result.AppId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppId);
+		}
 		if (Value.bHasChannels)
 		{
 			std::vector<Haiven::RestTypes::Channel> ChannelsItems;
@@ -2716,6 +3927,18 @@ namespace Haiven::Blueprint
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
 		}
+		if (Value.bHasIsOfficial)
+		{
+			Result.IsOfficial = Value.IsOfficial;
+		}
+		if (Value.bHasJoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::ToUtf8(Value.JoinPolicy);
+		}
+		if (Value.bHasLastActiveAt)
+		{
+			Result.LastActiveAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LastActiveAt);
+		}
 		if (Value.bHasMemberCount)
 		{
 			Result.MemberCount = Value.MemberCount;
@@ -2735,6 +3958,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasOwnerType)
 		{
 			Result.OwnerType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OwnerType);
+		}
+		if (Value.bHasVisibility)
+		{
+			Result.Visibility = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Visibility);
 		}
 		return Result;
 	}
@@ -2787,6 +4014,45 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestEmoji FromCpp(const Haiven::RestTypes::Emoji& Value)
+	{
+		FHaivenRestEmoji Result;
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasImageUrl = Value.ImageUrl.has_value();
+		if (Value.ImageUrl)
+		{
+			Result.ImageUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ImageUrl));
+		}
+		Result.bHasName = Value.Name.has_value();
+		if (Value.Name)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::Emoji ToCpp(const FHaivenRestEmoji& Value)
+	{
+		Haiven::RestTypes::Emoji Result;
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasImageUrl)
+		{
+			Result.ImageUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ImageUrl);
+		}
+		if (Value.bHasName)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		}
+		return Result;
+	}
+
 	FHaivenRestCommunityGroupSummary FromCpp(const Haiven::RestTypes::CommunityGroupSummary& Value)
 	{
 		FHaivenRestCommunityGroupSummary Result;
@@ -2794,6 +4060,11 @@ namespace Haiven::Blueprint
 		if (Value.Color)
 		{
 			Result.Color = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Color));
+		}
+		Result.bHasIcon = Value.Icon.has_value();
+		if (Value.Icon)
+		{
+			Result.Icon = FromCpp((*Value.Icon));
 		}
 		Result.bHasId = Value.Id.has_value();
 		if (Value.Id)
@@ -2815,6 +4086,10 @@ namespace Haiven::Blueprint
 		{
 			Result.Color = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Color);
 		}
+		if (Value.bHasIcon)
+		{
+			Result.Icon = ToCpp(Value.Icon);
+		}
 		if (Value.bHasId)
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
@@ -2826,13 +4101,100 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestCommunityJoinRequest FromCpp(const Haiven::RestTypes::CommunityJoinRequest& Value)
+	{
+		FHaivenRestCommunityJoinRequest Result;
+		Result.bHasCreatedAt = Value.CreatedAt.has_value();
+		if (Value.CreatedAt)
+		{
+			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasUser = Value.User.has_value();
+		if (Value.User)
+		{
+			Result.User = FromCpp((*Value.User));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::CommunityJoinRequest ToCpp(const FHaivenRestCommunityJoinRequest& Value)
+	{
+		Haiven::RestTypes::CommunityJoinRequest Result;
+		if (Value.bHasCreatedAt)
+		{
+			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasUser)
+		{
+			Result.User = ToCpp(Value.User);
+		}
+		return Result;
+	}
+
+	FHaivenRestCommunityJoinRequestsPage FromCpp(const Haiven::RestTypes::CommunityJoinRequestsPage& Value)
+	{
+		FHaivenRestCommunityJoinRequestsPage Result;
+		Result.bHasCount = Value.Count.has_value();
+		if (Value.Count)
+		{
+			Result.Count = (*Value.Count);
+		}
+		Result.bHasNextCursor = Value.NextCursor.has_value();
+		if (Value.NextCursor)
+		{
+			Result.NextCursor = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.NextCursor));
+		}
+		Result.bHasRequests = Value.Requests.has_value();
+		if (Value.Requests)
+		{
+			for (const auto& Item : (*Value.Requests))
+			{
+				Result.Requests.Add(FromCpp(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::CommunityJoinRequestsPage ToCpp(const FHaivenRestCommunityJoinRequestsPage& Value)
+	{
+		Haiven::RestTypes::CommunityJoinRequestsPage Result;
+		if (Value.bHasCount)
+		{
+			Result.Count = Value.Count;
+		}
+		if (Value.bHasNextCursor)
+		{
+			Result.NextCursor = HaivenBlueprintRestTypesDetail::ToUtf8(Value.NextCursor);
+		}
+		if (Value.bHasRequests)
+		{
+			std::vector<Haiven::RestTypes::CommunityJoinRequest> RequestsItems;
+			RequestsItems.reserve(Value.Requests.Num());
+			for (const auto& Item : Value.Requests)
+			{
+				RequestsItems.push_back(ToCpp(Item));
+			}
+			Result.Requests = std::move(RequestsItems);
+		}
+		return Result;
+	}
+
 	FHaivenRestStatus FromCpp(const Haiven::RestTypes::Status& Value)
 	{
 		FHaivenRestStatus Result;
 		Result.bHasEmoji = Value.Emoji.has_value();
 		if (Value.Emoji)
 		{
-			Result.Emoji = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Emoji));
+			Result.Emoji = FromCpp((*Value.Emoji));
 		}
 		Result.bHasExpiresAt = Value.ExpiresAt.has_value();
 		if (Value.ExpiresAt)
@@ -2852,7 +4214,7 @@ namespace Haiven::Blueprint
 		Haiven::RestTypes::Status Result;
 		if (Value.bHasEmoji)
 		{
-			Result.Emoji = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Emoji);
+			Result.Emoji = ToCpp(Value.Emoji);
 		}
 		if (Value.bHasExpiresAt)
 		{
@@ -2912,6 +4274,11 @@ namespace Haiven::Blueprint
 		{
 			Result.Color = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Color));
 		}
+		Result.bHasIcon = Value.Icon.has_value();
+		if (Value.Icon)
+		{
+			Result.Icon = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Icon));
+		}
 		Result.bHasId = Value.Id.has_value();
 		if (Value.Id)
 		{
@@ -2931,6 +4298,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasColor)
 		{
 			Result.Color = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Color);
+		}
+		if (Value.bHasIcon)
+		{
+			Result.Icon = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Icon);
 		}
 		if (Value.bHasId)
 		{
@@ -3093,9 +4464,44 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestCommunityReportRequest FromCpp(const Haiven::RestTypes::CommunityReportRequest& Value)
+	{
+		FHaivenRestCommunityReportRequest Result;
+		Result.bHasDetails = Value.Details.has_value();
+		if (Value.Details)
+		{
+			Result.Details = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Details));
+		}
+		Result.bHasReason = Value.Reason.has_value();
+		if (Value.Reason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::CommunityReportRequest ToCpp(const FHaivenRestCommunityReportRequest& Value)
+	{
+		Haiven::RestTypes::CommunityReportRequest Result;
+		if (Value.bHasDetails)
+		{
+			Result.Details = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Details);
+		}
+		if (Value.bHasReason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
+		}
+		return Result;
+	}
+
 	FHaivenRestCommunityResponse FromCpp(const Haiven::RestTypes::CommunityResponse& Value)
 	{
 		FHaivenRestCommunityResponse Result;
+		Result.bHasAppId = Value.AppId.has_value();
+		if (Value.AppId)
+		{
+			Result.AppId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppId));
+		}
 		Result.bHasCoverUrl = Value.CoverUrl.has_value();
 		if (Value.CoverUrl)
 		{
@@ -3111,6 +4517,16 @@ namespace Haiven::Blueprint
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
 		}
+		Result.bHasIsOfficial = Value.IsOfficial.has_value();
+		if (Value.IsOfficial)
+		{
+			Result.IsOfficial = (*Value.IsOfficial);
+		}
+		Result.bHasJoinPolicy = Value.JoinPolicy.has_value();
+		if (Value.JoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.JoinPolicy));
+		}
 		Result.bHasName = Value.Name.has_value();
 		if (Value.Name)
 		{
@@ -3121,12 +4537,21 @@ namespace Haiven::Blueprint
 		{
 			Result.OwnerUserId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OwnerUserId));
 		}
+		Result.bHasVisibility = Value.Visibility.has_value();
+		if (Value.Visibility)
+		{
+			Result.Visibility = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Visibility));
+		}
 		return Result;
 	}
 
 	Haiven::RestTypes::CommunityResponse ToCpp(const FHaivenRestCommunityResponse& Value)
 	{
 		Haiven::RestTypes::CommunityResponse Result;
+		if (Value.bHasAppId)
+		{
+			Result.AppId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppId);
+		}
 		if (Value.bHasCoverUrl)
 		{
 			Result.CoverUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CoverUrl);
@@ -3139,6 +4564,14 @@ namespace Haiven::Blueprint
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
 		}
+		if (Value.bHasIsOfficial)
+		{
+			Result.IsOfficial = Value.IsOfficial;
+		}
+		if (Value.bHasJoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::ToUtf8(Value.JoinPolicy);
+		}
 		if (Value.bHasName)
 		{
 			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
@@ -3146,6 +4579,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasOwnerUserId)
 		{
 			Result.OwnerUserId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OwnerUserId);
+		}
+		if (Value.bHasVisibility)
+		{
+			Result.Visibility = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Visibility);
 		}
 		return Result;
 	}
@@ -3162,6 +4599,11 @@ namespace Haiven::Blueprint
 		if (Value.MessagesPerDay)
 		{
 			Result.MessagesPerDay = (*Value.MessagesPerDay);
+		}
+		Result.bHasPreviousMessagesPerDay = Value.PreviousMessagesPerDay.has_value();
+		if (Value.PreviousMessagesPerDay)
+		{
+			Result.PreviousMessagesPerDay = (*Value.PreviousMessagesPerDay);
 		}
 		Result.bHasReportsCount = Value.ReportsCount.has_value();
 		if (Value.ReportsCount)
@@ -3182,9 +4624,91 @@ namespace Haiven::Blueprint
 		{
 			Result.MessagesPerDay = Value.MessagesPerDay;
 		}
+		if (Value.bHasPreviousMessagesPerDay)
+		{
+			Result.PreviousMessagesPerDay = Value.PreviousMessagesPerDay;
+		}
 		if (Value.bHasReportsCount)
 		{
 			Result.ReportsCount = Value.ReportsCount;
+		}
+		return Result;
+	}
+
+	FHaivenRestUploadedPart FromCpp(const Haiven::RestTypes::UploadedPart& Value)
+	{
+		FHaivenRestUploadedPart Result;
+		Result.bHasEtag = Value.Etag.has_value();
+		if (Value.Etag)
+		{
+			Result.Etag = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Etag));
+		}
+		Result.bHasPartNumber = Value.PartNumber.has_value();
+		if (Value.PartNumber)
+		{
+			Result.PartNumber = (*Value.PartNumber);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::UploadedPart ToCpp(const FHaivenRestUploadedPart& Value)
+	{
+		Haiven::RestTypes::UploadedPart Result;
+		if (Value.bHasEtag)
+		{
+			Result.Etag = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Etag);
+		}
+		if (Value.bHasPartNumber)
+		{
+			Result.PartNumber = Value.PartNumber;
+		}
+		return Result;
+	}
+
+	FHaivenRestCompletedUpload FromCpp(const Haiven::RestTypes::CompletedUpload& Value)
+	{
+		FHaivenRestCompletedUpload Result;
+		Result.bHasMediaId = Value.MediaId.has_value();
+		if (Value.MediaId)
+		{
+			Result.MediaId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.MediaId));
+		}
+		Result.bHasParts = Value.Parts.has_value();
+		if (Value.Parts)
+		{
+			for (const auto& Item : (*Value.Parts))
+			{
+				Result.Parts.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasUploadId = Value.UploadId.has_value();
+		if (Value.UploadId)
+		{
+			Result.UploadId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UploadId));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::CompletedUpload ToCpp(const FHaivenRestCompletedUpload& Value)
+	{
+		Haiven::RestTypes::CompletedUpload Result;
+		if (Value.bHasMediaId)
+		{
+			Result.MediaId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.MediaId);
+		}
+		if (Value.bHasParts)
+		{
+			std::vector<Haiven::RestTypes::UploadedPart> PartsItems;
+			PartsItems.reserve(Value.Parts.Num());
+			for (const auto& Item : Value.Parts)
+			{
+				PartsItems.push_back(ToCpp(Item));
+			}
+			Result.Parts = std::move(PartsItems);
+		}
+		if (Value.bHasUploadId)
+		{
+			Result.UploadId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UploadId);
 		}
 		return Result;
 	}
@@ -3198,6 +4722,14 @@ namespace Haiven::Blueprint
 			for (const auto& Item : (*Value.MediaIDs))
 			{
 				Result.MediaIDs.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		Result.bHasUploads = Value.Uploads.has_value();
+		if (Value.Uploads)
+		{
+			for (const auto& Item : (*Value.Uploads))
+			{
+				Result.Uploads.Add(FromCpp(Item));
 			}
 		}
 		Result.bHasVideoThumbnails = Value.VideoThumbnails.has_value();
@@ -3223,6 +4755,16 @@ namespace Haiven::Blueprint
 				MediaIDsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
 			}
 			Result.MediaIDs = std::move(MediaIDsItems);
+		}
+		if (Value.bHasUploads)
+		{
+			std::vector<Haiven::RestTypes::CompletedUpload> UploadsItems;
+			UploadsItems.reserve(Value.Uploads.Num());
+			for (const auto& Item : Value.Uploads)
+			{
+				UploadsItems.push_back(ToCpp(Item));
+			}
+			Result.Uploads = std::move(UploadsItems);
 		}
 		if (Value.bHasVideoThumbnails)
 		{
@@ -3417,6 +4959,54 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestConsumeItemResponse FromCpp(const Haiven::RestTypes::ConsumeItemResponse& Value)
+	{
+		FHaivenRestConsumeItemResponse Result;
+		Result.bHasEventId = Value.EventId.has_value();
+		if (Value.EventId)
+		{
+			Result.EventId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.EventId));
+		}
+		Result.bHasItemRef = Value.ItemRef.has_value();
+		if (Value.ItemRef)
+		{
+			Result.ItemRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ItemRef));
+		}
+		Result.bHasRemaining = Value.Remaining.has_value();
+		if (Value.Remaining)
+		{
+			Result.Remaining = (*Value.Remaining);
+		}
+		Result.bHasRevision = Value.Revision.has_value();
+		if (Value.Revision)
+		{
+			Result.Revision = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Revision));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::ConsumeItemResponse ToCpp(const FHaivenRestConsumeItemResponse& Value)
+	{
+		Haiven::RestTypes::ConsumeItemResponse Result;
+		if (Value.bHasEventId)
+		{
+			Result.EventId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.EventId);
+		}
+		if (Value.bHasItemRef)
+		{
+			Result.ItemRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ItemRef);
+		}
+		if (Value.bHasRemaining)
+		{
+			Result.Remaining = Value.Remaining;
+		}
+		if (Value.bHasRevision)
+		{
+			Result.Revision = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Revision);
+		}
+		return Result;
+	}
+
 	FHaivenRestStoreArtItemResponse FromCpp(const Haiven::RestTypes::StoreArtItemResponse& Value)
 	{
 		FHaivenRestStoreArtItemResponse Result;
@@ -3568,6 +5158,19 @@ namespace Haiven::Blueprint
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
 		}
+		Result.bHasPartSize = Value.PartSize.has_value();
+		if (Value.PartSize)
+		{
+			Result.PartSize = (*Value.PartSize);
+		}
+		Result.bHasPartUrls = Value.PartUrls.has_value();
+		if (Value.PartUrls)
+		{
+			for (const auto& Item : (*Value.PartUrls))
+			{
+				Result.PartUrls.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
 		Result.bHasPresignedUrl = Value.PresignedUrl.has_value();
 		if (Value.PresignedUrl)
 		{
@@ -3592,6 +5195,11 @@ namespace Haiven::Blueprint
 		if (Value.ThumbnailPresignedUrl)
 		{
 			Result.ThumbnailPresignedUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ThumbnailPresignedUrl));
+		}
+		Result.bHasUploadId = Value.UploadId.has_value();
+		if (Value.UploadId)
+		{
+			Result.UploadId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UploadId));
 		}
 		return Result;
 	}
@@ -3619,6 +5227,20 @@ namespace Haiven::Blueprint
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
 		}
+		if (Value.bHasPartSize)
+		{
+			Result.PartSize = Value.PartSize;
+		}
+		if (Value.bHasPartUrls)
+		{
+			std::vector<std::string> PartUrlsItems;
+			PartUrlsItems.reserve(Value.PartUrls.Num());
+			for (const auto& Item : Value.PartUrls)
+			{
+				PartUrlsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.PartUrls = std::move(PartUrlsItems);
+		}
 		if (Value.bHasPresignedUrl)
 		{
 			Result.PresignedUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PresignedUrl);
@@ -3638,6 +5260,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasThumbnailPresignedUrl)
 		{
 			Result.ThumbnailPresignedUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ThumbnailPresignedUrl);
+		}
+		if (Value.bHasUploadId)
+		{
+			Result.UploadId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UploadId);
 		}
 		return Result;
 	}
@@ -3861,6 +5487,11 @@ namespace Haiven::Blueprint
 		{
 			Result.FileExt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.FileExt));
 		}
+		Result.bHasFileSize = Value.FileSize.has_value();
+		if (Value.FileSize)
+		{
+			Result.FileSize = (*Value.FileSize);
+		}
 		Result.bHasId = Value.Id.has_value();
 		if (Value.Id)
 		{
@@ -3898,6 +5529,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasFileExt)
 		{
 			Result.FileExt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FileExt);
+		}
+		if (Value.bHasFileSize)
+		{
+			Result.FileSize = Value.FileSize;
 		}
 		if (Value.bHasId)
 		{
@@ -4383,21 +6018,41 @@ namespace Haiven::Blueprint
 	FHaivenRestCreateCommunityRequest FromCpp(const Haiven::RestTypes::CreateCommunityRequest& Value)
 	{
 		FHaivenRestCreateCommunityRequest Result;
+		Result.bHasAppId = Value.AppId.has_value();
+		if (Value.AppId)
+		{
+			Result.AppId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppId));
+		}
+		Result.bHasJoinPolicy = Value.JoinPolicy.has_value();
+		if (Value.JoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.JoinPolicy));
+		}
 		Result.bHasName = Value.Name.has_value();
 		if (Value.Name)
 		{
 			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
 		}
+		Result.Visibility = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Visibility);
 		return Result;
 	}
 
 	Haiven::RestTypes::CreateCommunityRequest ToCpp(const FHaivenRestCreateCommunityRequest& Value)
 	{
 		Haiven::RestTypes::CreateCommunityRequest Result;
+		if (Value.bHasAppId)
+		{
+			Result.AppId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppId);
+		}
+		if (Value.bHasJoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::ToUtf8(Value.JoinPolicy);
+		}
 		if (Value.bHasName)
 		{
 			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
 		}
+		Result.Visibility = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Visibility);
 		return Result;
 	}
 
@@ -4496,6 +6151,11 @@ namespace Haiven::Blueprint
 		{
 			Result.Color = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Color));
 		}
+		Result.bHasIcon = Value.Icon.has_value();
+		if (Value.Icon)
+		{
+			Result.Icon = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Icon));
+		}
 		Result.bHasName = Value.Name.has_value();
 		if (Value.Name)
 		{
@@ -4510,6 +6170,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasColor)
 		{
 			Result.Color = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Color);
+		}
+		if (Value.bHasIcon)
+		{
+			Result.Icon = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Icon);
 		}
 		if (Value.bHasName)
 		{
@@ -4677,6 +6341,58 @@ namespace Haiven::Blueprint
 		{
 			Result.PresignedUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PresignedUrl);
 		}
+		return Result;
+	}
+
+	FHaivenRestCreateItemRequest FromCpp(const Haiven::RestTypes::CreateItemRequest& Value)
+	{
+		FHaivenRestCreateItemRequest Result;
+		Result.bHasAssetRef = Value.AssetRef.has_value();
+		if (Value.AssetRef)
+		{
+			Result.AssetRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AssetRef));
+		}
+		Result.bHasConsumable = Value.Consumable.has_value();
+		if (Value.Consumable)
+		{
+			Result.Consumable = (*Value.Consumable);
+		}
+		Result.bHasConsumeAccess = Value.ConsumeAccess.has_value();
+		if (Value.ConsumeAccess)
+		{
+			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ConsumeAccess));
+		}
+		Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8(Value.DisplayName);
+		Result.bHasGrantAccess = Value.GrantAccess.has_value();
+		if (Value.GrantAccess)
+		{
+			Result.GrantAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.GrantAccess));
+		}
+		Result.Ref = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Ref);
+		return Result;
+	}
+
+	Haiven::RestTypes::CreateItemRequest ToCpp(const FHaivenRestCreateItemRequest& Value)
+	{
+		Haiven::RestTypes::CreateItemRequest Result;
+		if (Value.bHasAssetRef)
+		{
+			Result.AssetRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AssetRef);
+		}
+		if (Value.bHasConsumable)
+		{
+			Result.Consumable = Value.Consumable;
+		}
+		if (Value.bHasConsumeAccess)
+		{
+			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ConsumeAccess);
+		}
+		Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
+		if (Value.bHasGrantAccess)
+		{
+			Result.GrantAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.GrantAccess);
+		}
+		Result.Ref = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Ref);
 		return Result;
 	}
 
@@ -4894,6 +6610,11 @@ namespace Haiven::Blueprint
 		{
 			Result.Color = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Color));
 		}
+		Result.bHasIcon = Value.Icon.has_value();
+		if (Value.Icon)
+		{
+			Result.Icon = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Icon));
+		}
 		Result.bHasName = Value.Name.has_value();
 		if (Value.Name)
 		{
@@ -4916,6 +6637,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasColor)
 		{
 			Result.Color = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Color);
+		}
+		if (Value.bHasIcon)
+		{
+			Result.Icon = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Icon);
 		}
 		if (Value.bHasName)
 		{
@@ -5516,6 +7241,24 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestCustomEmoji FromCpp(const Haiven::RestTypes::CustomEmoji& Value)
+	{
+		FHaivenRestCustomEmoji Result;
+		Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Id);
+		Result.ImageUrl = HaivenBlueprintRestTypesDetail::FromUtf8(Value.ImageUrl);
+		Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Name);
+		return Result;
+	}
+
+	Haiven::RestTypes::CustomEmoji ToCpp(const FHaivenRestCustomEmoji& Value)
+	{
+		Haiven::RestTypes::CustomEmoji Result;
+		Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		Result.ImageUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ImageUrl);
+		Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		return Result;
+	}
+
 	FHaivenRestDMMember FromCpp(const Haiven::RestTypes::DMMember& Value)
 	{
 		FHaivenRestDMMember Result;
@@ -5594,6 +7337,63 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestDMListing FromCpp(const Haiven::RestTypes::DMListing& Value)
+	{
+		FHaivenRestDMListing Result;
+		Result.bHasChannelId = Value.ChannelId.has_value();
+		if (Value.ChannelId)
+		{
+			Result.ChannelId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ChannelId));
+		}
+		Result.bHasFriend = Value.Friend.has_value();
+		if (Value.Friend)
+		{
+			Result.Friend = FromCpp((*Value.Friend));
+		}
+		Result.bHasHasUnread = Value.HasUnread.has_value();
+		if (Value.HasUnread)
+		{
+			Result.HasUnread = (*Value.HasUnread);
+		}
+		Result.bHasLastMessageAt = Value.LastMessageAt.has_value();
+		if (Value.LastMessageAt)
+		{
+			Result.LastMessageAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LastMessageAt));
+		}
+		Result.bHasReadOnly = Value.ReadOnly.has_value();
+		if (Value.ReadOnly)
+		{
+			Result.ReadOnly = (*Value.ReadOnly);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::DMListing ToCpp(const FHaivenRestDMListing& Value)
+	{
+		Haiven::RestTypes::DMListing Result;
+		if (Value.bHasChannelId)
+		{
+			Result.ChannelId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ChannelId);
+		}
+		if (Value.bHasFriend)
+		{
+			Result.Friend = ToCpp(Value.Friend);
+		}
+		if (Value.bHasHasUnread)
+		{
+			Result.HasUnread = Value.HasUnread;
+		}
+		if (Value.bHasLastMessageAt)
+		{
+			Result.LastMessageAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LastMessageAt);
+		}
+		if (Value.bHasReadOnly)
+		{
+			Result.ReadOnly = Value.ReadOnly;
+		}
+		return Result;
+	}
+
 	FHaivenRestDefinition FromCpp(const Haiven::RestTypes::Definition& Value)
 	{
 		FHaivenRestDefinition Result;
@@ -5629,6 +7429,63 @@ namespace Haiven::Blueprint
 		if (Value.bHasScope)
 		{
 			Result.Scope = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Scope);
+		}
+		return Result;
+	}
+
+	FHaivenRestDemoTemplateErrorResponse FromCpp(const Haiven::RestTypes::DemoTemplateErrorResponse& Value)
+	{
+		FHaivenRestDemoTemplateErrorResponse Result;
+		Result.bHasCode = Value.Code.has_value();
+		if (Value.Code)
+		{
+			Result.Code = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Code));
+		}
+		Result.bHasMessage = Value.Message.has_value();
+		if (Value.Message)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Message));
+		}
+		Result.bHasReason = Value.Reason.has_value();
+		if (Value.Reason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
+		}
+		Result.bHasRequestId = Value.RequestId.has_value();
+		if (Value.RequestId)
+		{
+			Result.RequestId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RequestId));
+		}
+		Result.bHasStatus = Value.Status.has_value();
+		if (Value.Status)
+		{
+			Result.Status = (*Value.Status);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::DemoTemplateErrorResponse ToCpp(const FHaivenRestDemoTemplateErrorResponse& Value)
+	{
+		Haiven::RestTypes::DemoTemplateErrorResponse Result;
+		if (Value.bHasCode)
+		{
+			Result.Code = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Code);
+		}
+		if (Value.bHasMessage)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
+		}
+		if (Value.bHasReason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
+		}
+		if (Value.bHasRequestId)
+		{
+			Result.RequestId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RequestId);
+		}
+		if (Value.bHasStatus)
+		{
+			Result.Status = Value.Status;
 		}
 		return Result;
 	}
@@ -5807,6 +7664,117 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestEngineSnapshot FromCpp(const Haiven::RestTypes::EngineSnapshot& Value)
+	{
+		FHaivenRestEngineSnapshot Result;
+		Result.bHasAdapter = Value.Adapter.has_value();
+		if (Value.Adapter)
+		{
+			Result.Adapter = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Adapter));
+		}
+		Result.bHasCategory = Value.Category.has_value();
+		if (Value.Category)
+		{
+			Result.Category = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Category));
+		}
+		Result.bHasConfidence = Value.Confidence.has_value();
+		if (Value.Confidence)
+		{
+			Result.Confidence = (*Value.Confidence);
+		}
+		Result.bHasMatchedIndicators = Value.MatchedIndicators.has_value();
+		if (Value.MatchedIndicators)
+		{
+			for (const auto& Item : (*Value.MatchedIndicators))
+			{
+				Result.MatchedIndicators.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		Result.bHasMode = Value.Mode.has_value();
+		if (Value.Mode)
+		{
+			Result.Mode = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Mode));
+		}
+		Result.bHasName = Value.Name.has_value();
+		if (Value.Name)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
+		}
+		Result.bHasRationale = Value.Rationale.has_value();
+		if (Value.Rationale)
+		{
+			Result.Rationale = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Rationale));
+		}
+		Result.bHasSeverity = Value.Severity.has_value();
+		if (Value.Severity)
+		{
+			Result.Severity = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Severity));
+		}
+		Result.bHasSignalSummary = Value.SignalSummary.has_value();
+		if (Value.SignalSummary)
+		{
+			Result.SignalSummary = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SignalSummary));
+		}
+		Result.bHasVersion = Value.Version.has_value();
+		if (Value.Version)
+		{
+			Result.Version = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Version));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::EngineSnapshot ToCpp(const FHaivenRestEngineSnapshot& Value)
+	{
+		Haiven::RestTypes::EngineSnapshot Result;
+		if (Value.bHasAdapter)
+		{
+			Result.Adapter = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Adapter);
+		}
+		if (Value.bHasCategory)
+		{
+			Result.Category = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Category);
+		}
+		if (Value.bHasConfidence)
+		{
+			Result.Confidence = Value.Confidence;
+		}
+		if (Value.bHasMatchedIndicators)
+		{
+			std::vector<std::string> MatchedIndicatorsItems;
+			MatchedIndicatorsItems.reserve(Value.MatchedIndicators.Num());
+			for (const auto& Item : Value.MatchedIndicators)
+			{
+				MatchedIndicatorsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.MatchedIndicators = std::move(MatchedIndicatorsItems);
+		}
+		if (Value.bHasMode)
+		{
+			Result.Mode = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Mode);
+		}
+		if (Value.bHasName)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		}
+		if (Value.bHasRationale)
+		{
+			Result.Rationale = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Rationale);
+		}
+		if (Value.bHasSeverity)
+		{
+			Result.Severity = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Severity);
+		}
+		if (Value.bHasSignalSummary)
+		{
+			Result.SignalSummary = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SignalSummary);
+		}
+		if (Value.bHasVersion)
+		{
+			Result.Version = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Version);
+		}
+		return Result;
+	}
+
 	FHaivenRestEntityInfo FromCpp(const Haiven::RestTypes::EntityInfo& Value)
 	{
 		FHaivenRestEntityInfo Result;
@@ -5829,6 +7797,11 @@ namespace Haiven::Blueprint
 		if (Value.Id)
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasIsOfficial = Value.IsOfficial.has_value();
+		if (Value.IsOfficial)
+		{
+			Result.IsOfficial = (*Value.IsOfficial);
 		}
 		Result.bHasMemberCount = Value.MemberCount.has_value();
 		if (Value.MemberCount)
@@ -5867,6 +7840,10 @@ namespace Haiven::Blueprint
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
 		}
+		if (Value.bHasIsOfficial)
+		{
+			Result.IsOfficial = Value.IsOfficial;
+		}
 		if (Value.bHasMemberCount)
 		{
 			Result.MemberCount = Value.MemberCount;
@@ -5895,6 +7872,11 @@ namespace Haiven::Blueprint
 		{
 			Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Message));
 		}
+		Result.bHasReason = Value.Reason.has_value();
+		if (Value.Reason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
+		}
 		Result.bHasRequestId = Value.RequestId.has_value();
 		if (Value.RequestId)
 		{
@@ -5918,6 +7900,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasMessage)
 		{
 			Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
+		}
+		if (Value.bHasReason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
 		}
 		if (Value.bHasRequestId)
 		{
@@ -6336,6 +8322,11 @@ namespace Haiven::Blueprint
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
 		}
+		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
+		if (Value.ReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
+		}
 		Result.bHasShortDescription = Value.ShortDescription.has_value();
 		if (Value.ShortDescription)
 		{
@@ -6387,6 +8378,10 @@ namespace Haiven::Blueprint
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
 		}
+		if (Value.bHasReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
+		}
 		if (Value.bHasShortDescription)
 		{
 			Result.ShortDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ShortDescription);
@@ -6437,6 +8432,11 @@ namespace Haiven::Blueprint
 	FHaivenRestFederatedResultResponse FromCpp(const Haiven::RestTypes::FederatedResultResponse& Value)
 	{
 		FHaivenRestFederatedResultResponse Result;
+		Result.bHasAccessToken = Value.AccessToken.has_value();
+		if (Value.AccessToken)
+		{
+			Result.AccessToken = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AccessToken));
+		}
 		Result.bHasContinuationToken = Value.ContinuationToken.has_value();
 		if (Value.ContinuationToken)
 		{
@@ -6457,12 +8457,21 @@ namespace Haiven::Blueprint
 		{
 			Result.Provider = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Provider));
 		}
+		Result.bHasRefreshToken = Value.RefreshToken.has_value();
+		if (Value.RefreshToken)
+		{
+			Result.RefreshToken = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RefreshToken));
+		}
 		return Result;
 	}
 
 	Haiven::RestTypes::FederatedResultResponse ToCpp(const FHaivenRestFederatedResultResponse& Value)
 	{
 		Haiven::RestTypes::FederatedResultResponse Result;
+		if (Value.bHasAccessToken)
+		{
+			Result.AccessToken = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AccessToken);
+		}
 		if (Value.bHasContinuationToken)
 		{
 			Result.ContinuationToken = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ContinuationToken);
@@ -6478,6 +8487,70 @@ namespace Haiven::Blueprint
 		if (Value.bHasProvider)
 		{
 			Result.Provider = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Provider);
+		}
+		if (Value.bHasRefreshToken)
+		{
+			Result.RefreshToken = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RefreshToken);
+		}
+		return Result;
+	}
+
+	FHaivenRestFeedbackRequest FromCpp(const Haiven::RestTypes::FeedbackRequest& Value)
+	{
+		FHaivenRestFeedbackRequest Result;
+		Result.bHasLabel = Value.Label.has_value();
+		if (Value.Label)
+		{
+			Result.Label = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Label));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::FeedbackRequest ToCpp(const FHaivenRestFeedbackRequest& Value)
+	{
+		Haiven::RestTypes::FeedbackRequest Result;
+		if (Value.bHasLabel)
+		{
+			Result.Label = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Label);
+		}
+		return Result;
+	}
+
+	FHaivenRestFeedbackResult FromCpp(const Haiven::RestTypes::FeedbackResult& Value)
+	{
+		FHaivenRestFeedbackResult Result;
+		Result.bHasLabel = Value.Label.has_value();
+		if (Value.Label)
+		{
+			Result.Label = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Label));
+		}
+		Result.bHasRunId = Value.RunId.has_value();
+		if (Value.RunId)
+		{
+			Result.RunId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RunId));
+		}
+		Result.bHasSaved = Value.Saved.has_value();
+		if (Value.Saved)
+		{
+			Result.Saved = (*Value.Saved);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::FeedbackResult ToCpp(const FHaivenRestFeedbackResult& Value)
+	{
+		Haiven::RestTypes::FeedbackResult Result;
+		if (Value.bHasLabel)
+		{
+			Result.Label = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Label);
+		}
+		if (Value.bHasRunId)
+		{
+			Result.RunId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RunId);
+		}
+		if (Value.bHasSaved)
+		{
+			Result.Saved = Value.Saved;
 		}
 		return Result;
 	}
@@ -6512,6 +8585,93 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestReactor FromCpp(const Haiven::RestTypes::Reactor& Value)
+	{
+		FHaivenRestReactor Result;
+		Result.bHasDisplayName = Value.DisplayName.has_value();
+		if (Value.DisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::Reactor ToCpp(const FHaivenRestReactor& Value)
+	{
+		Haiven::RestTypes::Reactor Result;
+		if (Value.bHasDisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		return Result;
+	}
+
+	FHaivenRestReaction FromCpp(const Haiven::RestTypes::Reaction& Value)
+	{
+		FHaivenRestReaction Result;
+		Result.bHasCount = Value.Count.has_value();
+		if (Value.Count)
+		{
+			Result.Count = (*Value.Count);
+		}
+		Result.bHasEmoji = Value.Emoji.has_value();
+		if (Value.Emoji)
+		{
+			Result.Emoji = FromCpp((*Value.Emoji));
+		}
+		Result.bHasMe = Value.Me.has_value();
+		if (Value.Me)
+		{
+			Result.Me = (*Value.Me);
+		}
+		Result.bHasUsers = Value.Users.has_value();
+		if (Value.Users)
+		{
+			for (const auto& Item : (*Value.Users))
+			{
+				Result.Users.Add(FromCpp(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::Reaction ToCpp(const FHaivenRestReaction& Value)
+	{
+		Haiven::RestTypes::Reaction Result;
+		if (Value.bHasCount)
+		{
+			Result.Count = Value.Count;
+		}
+		if (Value.bHasEmoji)
+		{
+			Result.Emoji = ToCpp(Value.Emoji);
+		}
+		if (Value.bHasMe)
+		{
+			Result.Me = Value.Me;
+		}
+		if (Value.bHasUsers)
+		{
+			std::vector<Haiven::RestTypes::Reactor> UsersItems;
+			UsersItems.reserve(Value.Users.Num());
+			for (const auto& Item : Value.Users)
+			{
+				UsersItems.push_back(ToCpp(Item));
+			}
+			Result.Users = std::move(UsersItems);
+		}
+		return Result;
+	}
+
 	FHaivenRestMessageResponse FromCpp(const Haiven::RestTypes::MessageResponse& Value)
 	{
 		FHaivenRestMessageResponse Result;
@@ -6540,6 +8700,14 @@ namespace Haiven::Blueprint
 		{
 			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
 		}
+		Result.bHasCustomEmoji = Value.CustomEmoji.has_value();
+		if (Value.CustomEmoji)
+		{
+			for (const auto& Item : (*Value.CustomEmoji))
+			{
+				Result.CustomEmoji.Add(FromCpp(Item));
+			}
+		}
 		Result.bHasId = Value.Id.has_value();
 		if (Value.Id)
 		{
@@ -6554,6 +8722,14 @@ namespace Haiven::Blueprint
 		if (Value.ParentMessageId)
 		{
 			Result.ParentMessageId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ParentMessageId));
+		}
+		Result.bHasReactions = Value.Reactions.has_value();
+		if (Value.Reactions)
+		{
+			for (const auto& Item : (*Value.Reactions))
+			{
+				Result.Reactions.Add(FromCpp(Item));
+			}
 		}
 		Result.bHasReplyCount = Value.ReplyCount.has_value();
 		if (Value.ReplyCount)
@@ -6599,6 +8775,16 @@ namespace Haiven::Blueprint
 		{
 			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
 		}
+		if (Value.bHasCustomEmoji)
+		{
+			std::vector<Haiven::RestTypes::CustomEmoji> CustomEmojiItems;
+			CustomEmojiItems.reserve(Value.CustomEmoji.Num());
+			for (const auto& Item : Value.CustomEmoji)
+			{
+				CustomEmojiItems.push_back(ToCpp(Item));
+			}
+			Result.CustomEmoji = std::move(CustomEmojiItems);
+		}
 		if (Value.bHasId)
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
@@ -6610,6 +8796,16 @@ namespace Haiven::Blueprint
 		if (Value.bHasParentMessageId)
 		{
 			Result.ParentMessageId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ParentMessageId);
+		}
+		if (Value.bHasReactions)
+		{
+			std::vector<Haiven::RestTypes::Reaction> ReactionsItems;
+			ReactionsItems.reserve(Value.Reactions.Num());
+			for (const auto& Item : Value.Reactions)
+			{
+				ReactionsItems.push_back(ToCpp(Item));
+			}
+			Result.Reactions = std::move(ReactionsItems);
 		}
 		if (Value.bHasReplyCount)
 		{
@@ -6694,6 +8890,117 @@ namespace Haiven::Blueprint
 	Haiven::RestTypes::ForgotPasswordRequest ToCpp(const FHaivenRestForgotPasswordRequest& Value)
 	{
 		Haiven::RestTypes::ForgotPasswordRequest Result;
+		if (Value.bHasUsername)
+		{
+			Result.Username = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Username);
+		}
+		return Result;
+	}
+
+	FHaivenRestFriendListing FromCpp(const Haiven::RestTypes::FriendListing& Value)
+	{
+		FHaivenRestFriendListing Result;
+		Result.bHasAvatarFrame = Value.AvatarFrame.has_value();
+		if (Value.AvatarFrame)
+		{
+			Result.AvatarFrame = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AvatarFrame));
+		}
+		Result.bHasCreatedAt = Value.CreatedAt.has_value();
+		if (Value.CreatedAt)
+		{
+			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
+		}
+		Result.bHasDisplayName = Value.DisplayName.has_value();
+		if (Value.DisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
+		}
+		Result.bHasFavorite = Value.Favorite.has_value();
+		if (Value.Favorite)
+		{
+			Result.Favorite = (*Value.Favorite);
+		}
+		Result.bHasFriendId = Value.FriendId.has_value();
+		if (Value.FriendId)
+		{
+			Result.FriendId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.FriendId));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasLastSeenAt = Value.LastSeenAt.has_value();
+		if (Value.LastSeenAt)
+		{
+			Result.LastSeenAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LastSeenAt));
+		}
+		Result.bHasPresence = Value.Presence.has_value();
+		if (Value.Presence)
+		{
+			Result.Presence = FromCpp((*Value.Presence));
+		}
+		Result.bHasProfileImageUrl = Value.ProfileImageUrl.has_value();
+		if (Value.ProfileImageUrl)
+		{
+			Result.ProfileImageUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ProfileImageUrl));
+		}
+		Result.bHasSortOrder = Value.SortOrder.has_value();
+		if (Value.SortOrder)
+		{
+			Result.SortOrder = (*Value.SortOrder);
+		}
+		Result.bHasUsername = Value.Username.has_value();
+		if (Value.Username)
+		{
+			Result.Username = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Username));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::FriendListing ToCpp(const FHaivenRestFriendListing& Value)
+	{
+		Haiven::RestTypes::FriendListing Result;
+		if (Value.bHasAvatarFrame)
+		{
+			Result.AvatarFrame = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AvatarFrame);
+		}
+		if (Value.bHasCreatedAt)
+		{
+			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
+		}
+		if (Value.bHasDisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
+		}
+		if (Value.bHasFavorite)
+		{
+			Result.Favorite = Value.Favorite;
+		}
+		if (Value.bHasFriendId)
+		{
+			Result.FriendId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FriendId);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasLastSeenAt)
+		{
+			Result.LastSeenAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LastSeenAt);
+		}
+		if (Value.bHasPresence)
+		{
+			Result.Presence = ToCpp(Value.Presence);
+		}
+		if (Value.bHasProfileImageUrl)
+		{
+			Result.ProfileImageUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ProfileImageUrl);
+		}
+		if (Value.bHasSortOrder)
+		{
+			Result.SortOrder = Value.SortOrder;
+		}
 		if (Value.bHasUsername)
 		{
 			Result.Username = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Username);
@@ -6876,11 +9183,6 @@ namespace Haiven::Blueprint
 		{
 			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ExpiresAt));
 		}
-		Result.bHasGameId = Value.GameId.has_value();
-		if (Value.GameId)
-		{
-			Result.GameId = (*Value.GameId);
-		}
 		Result.bHasGameTitle = Value.GameTitle.has_value();
 		if (Value.GameTitle)
 		{
@@ -6901,6 +9203,11 @@ namespace Haiven::Blueprint
 		{
 			Result.RevokedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RevokedAt));
 		}
+		Result.bHasSignedOutAt = Value.SignedOutAt.has_value();
+		if (Value.SignedOutAt)
+		{
+			Result.SignedOutAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SignedOutAt));
+		}
 		return Result;
 	}
 
@@ -6914,10 +9221,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasExpiresAt)
 		{
 			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ExpiresAt);
-		}
-		if (Value.bHasGameId)
-		{
-			Result.GameId = Value.GameId;
 		}
 		if (Value.bHasGameTitle)
 		{
@@ -6934,6 +9237,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasRevokedAt)
 		{
 			Result.RevokedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RevokedAt);
+		}
+		if (Value.bHasSignedOutAt)
+		{
+			Result.SignedOutAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SignedOutAt);
 		}
 		return Result;
 	}
@@ -6998,6 +9305,63 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestGeneratedSettings FromCpp(const Haiven::RestTypes::GeneratedSettings& Value)
+	{
+		FHaivenRestGeneratedSettings Result;
+		Result.bHasMissing = Value.Missing.has_value();
+		if (Value.Missing)
+		{
+			for (const auto& Item : (*Value.Missing))
+			{
+				Result.Missing.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		Result.bHasPath = Value.Path.has_value();
+		if (Value.Path)
+		{
+			Result.Path = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Path));
+		}
+		Result.bHasSchemaVersion = Value.SchemaVersion.has_value();
+		if (Value.SchemaVersion)
+		{
+			Result.SchemaVersion = (*Value.SchemaVersion);
+		}
+		Result.bHasValues = Value.Values.has_value();
+		if (Value.Values)
+		{
+			Result.Values = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Values));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::GeneratedSettings ToCpp(const FHaivenRestGeneratedSettings& Value)
+	{
+		Haiven::RestTypes::GeneratedSettings Result;
+		if (Value.bHasMissing)
+		{
+			std::vector<std::string> MissingItems;
+			MissingItems.reserve(Value.Missing.Num());
+			for (const auto& Item : Value.Missing)
+			{
+				MissingItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.Missing = std::move(MissingItems);
+		}
+		if (Value.bHasPath)
+		{
+			Result.Path = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Path);
+		}
+		if (Value.bHasSchemaVersion)
+		{
+			Result.SchemaVersion = Value.SchemaVersion;
+		}
+		if (Value.bHasValues)
+		{
+			Result.Values = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Values);
+		}
+		return Result;
+	}
+
 	FHaivenRestGetBuildPlatformsByIDResponse FromCpp(const Haiven::RestTypes::GetBuildPlatformsByIDResponse& Value)
 	{
 		FHaivenRestGetBuildPlatformsByIDResponse Result;
@@ -7037,6 +9401,54 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestGrantItemResponse FromCpp(const Haiven::RestTypes::GrantItemResponse& Value)
+	{
+		FHaivenRestGrantItemResponse Result;
+		Result.bHasEventId = Value.EventId.has_value();
+		if (Value.EventId)
+		{
+			Result.EventId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.EventId));
+		}
+		Result.bHasItemRef = Value.ItemRef.has_value();
+		if (Value.ItemRef)
+		{
+			Result.ItemRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ItemRef));
+		}
+		Result.bHasQuantity = Value.Quantity.has_value();
+		if (Value.Quantity)
+		{
+			Result.Quantity = (*Value.Quantity);
+		}
+		Result.bHasRevision = Value.Revision.has_value();
+		if (Value.Revision)
+		{
+			Result.Revision = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Revision));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::GrantItemResponse ToCpp(const FHaivenRestGrantItemResponse& Value)
+	{
+		Haiven::RestTypes::GrantItemResponse Result;
+		if (Value.bHasEventId)
+		{
+			Result.EventId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.EventId);
+		}
+		if (Value.bHasItemRef)
+		{
+			Result.ItemRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ItemRef);
+		}
+		if (Value.bHasQuantity)
+		{
+			Result.Quantity = Value.Quantity;
+		}
+		if (Value.bHasRevision)
+		{
+			Result.Revision = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Revision);
+		}
+		return Result;
+	}
+
 	FHaivenRestGroupResponse FromCpp(const Haiven::RestTypes::GroupResponse& Value)
 	{
 		FHaivenRestGroupResponse Result;
@@ -7054,6 +9466,11 @@ namespace Haiven::Blueprint
 		if (Value.CreatedAt)
 		{
 			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
+		}
+		Result.bHasIcon = Value.Icon.has_value();
+		if (Value.Icon)
+		{
+			Result.Icon = FromCpp((*Value.Icon));
 		}
 		Result.bHasId = Value.Id.has_value();
 		if (Value.Id)
@@ -7087,6 +9504,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasCreatedAt)
 		{
 			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
+		}
+		if (Value.bHasIcon)
+		{
+			Result.Icon = ToCpp(Value.Icon);
 		}
 		if (Value.bHasId)
 		{
@@ -7391,6 +9812,453 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestInstallRequest FromCpp(const Haiven::RestTypes::InstallRequest& Value)
+	{
+		FHaivenRestInstallRequest Result;
+		Result.bHasAppName = Value.AppName.has_value();
+		if (Value.AppName)
+		{
+			Result.AppName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppName));
+		}
+		Result.bHasEnvironment = Value.Environment.has_value();
+		if (Value.Environment)
+		{
+			Result.Environment = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Environment));
+		}
+		Result.bHasManifestDigest = Value.ManifestDigest.has_value();
+		if (Value.ManifestDigest)
+		{
+			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ManifestDigest));
+		}
+		Result.bHasSdkRelease = Value.SdkRelease.has_value();
+		if (Value.SdkRelease)
+		{
+			Result.SdkRelease = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkRelease));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::InstallRequest ToCpp(const FHaivenRestInstallRequest& Value)
+	{
+		Haiven::RestTypes::InstallRequest Result;
+		if (Value.bHasAppName)
+		{
+			Result.AppName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppName);
+		}
+		if (Value.bHasEnvironment)
+		{
+			Result.Environment = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Environment);
+		}
+		if (Value.bHasManifestDigest)
+		{
+			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ManifestDigest);
+		}
+		if (Value.bHasSdkRelease)
+		{
+			Result.SdkRelease = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkRelease);
+		}
+		return Result;
+	}
+
+	FHaivenRestInstalledApp FromCpp(const Haiven::RestTypes::InstalledApp& Value)
+	{
+		FHaivenRestInstalledApp Result;
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasName = Value.Name.has_value();
+		if (Value.Name)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
+		}
+		Result.bHasStatus = Value.Status.has_value();
+		if (Value.Status)
+		{
+			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::InstalledApp ToCpp(const FHaivenRestInstalledApp& Value)
+	{
+		Haiven::RestTypes::InstalledApp Result;
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasName)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		}
+		if (Value.bHasStatus)
+		{
+			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
+		}
+		return Result;
+	}
+
+	FHaivenRestInstalledCommunity FromCpp(const Haiven::RestTypes::InstalledCommunity& Value)
+	{
+		FHaivenRestInstalledCommunity Result;
+		Result.bHasChannelId = Value.ChannelId.has_value();
+		if (Value.ChannelId)
+		{
+			Result.ChannelId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ChannelId));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::InstalledCommunity ToCpp(const FHaivenRestInstalledCommunity& Value)
+	{
+		Haiven::RestTypes::InstalledCommunity Result;
+		if (Value.bHasChannelId)
+		{
+			Result.ChannelId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ChannelId);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		return Result;
+	}
+
+	FHaivenRestInstalledIntegration FromCpp(const Haiven::RestTypes::InstalledIntegration& Value)
+	{
+		FHaivenRestInstalledIntegration Result;
+		Result.bHasDisplayName = Value.DisplayName.has_value();
+		if (Value.DisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
+		}
+		Result.bHasEnvironment = Value.Environment.has_value();
+		if (Value.Environment)
+		{
+			Result.Environment = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Environment));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasLoginConfigured = Value.LoginConfigured.has_value();
+		if (Value.LoginConfigured)
+		{
+			Result.LoginConfigured = (*Value.LoginConfigured);
+		}
+		Result.bHasRedirectUris = Value.RedirectUris.has_value();
+		if (Value.RedirectUris)
+		{
+			for (const auto& Item : (*Value.RedirectUris))
+			{
+				Result.RedirectUris.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::InstalledIntegration ToCpp(const FHaivenRestInstalledIntegration& Value)
+	{
+		Haiven::RestTypes::InstalledIntegration Result;
+		if (Value.bHasDisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
+		}
+		if (Value.bHasEnvironment)
+		{
+			Result.Environment = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Environment);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasLoginConfigured)
+		{
+			Result.LoginConfigured = Value.LoginConfigured;
+		}
+		if (Value.bHasRedirectUris)
+		{
+			std::vector<std::string> RedirectUrisItems;
+			RedirectUrisItems.reserve(Value.RedirectUris.Num());
+			for (const auto& Item : Value.RedirectUris)
+			{
+				RedirectUrisItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.RedirectUris = std::move(RedirectUrisItems);
+		}
+		return Result;
+	}
+
+	FHaivenRestInstalledReward FromCpp(const Haiven::RestTypes::InstalledReward& Value)
+	{
+		FHaivenRestInstalledReward Result;
+		Result.bHasActive = Value.Active.has_value();
+		if (Value.Active)
+		{
+			Result.Active = (*Value.Active);
+		}
+		Result.bHasDisplayName = Value.DisplayName.has_value();
+		if (Value.DisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasRewardRef = Value.RewardRef.has_value();
+		if (Value.RewardRef)
+		{
+			Result.RewardRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RewardRef));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::InstalledReward ToCpp(const FHaivenRestInstalledReward& Value)
+	{
+		Haiven::RestTypes::InstalledReward Result;
+		if (Value.bHasActive)
+		{
+			Result.Active = Value.Active;
+		}
+		if (Value.bHasDisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasRewardRef)
+		{
+			Result.RewardRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RewardRef);
+		}
+		return Result;
+	}
+
+	FHaivenRestInstalledTemplate FromCpp(const Haiven::RestTypes::InstalledTemplate& Value)
+	{
+		FHaivenRestInstalledTemplate Result;
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasManifestDigest = Value.ManifestDigest.has_value();
+		if (Value.ManifestDigest)
+		{
+			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ManifestDigest));
+		}
+		Result.bHasSdkRelease = Value.SdkRelease.has_value();
+		if (Value.SdkRelease)
+		{
+			Result.SdkRelease = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkRelease));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::InstalledTemplate ToCpp(const FHaivenRestInstalledTemplate& Value)
+	{
+		Haiven::RestTypes::InstalledTemplate Result;
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasManifestDigest)
+		{
+			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ManifestDigest);
+		}
+		if (Value.bHasSdkRelease)
+		{
+			Result.SdkRelease = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkRelease);
+		}
+		return Result;
+	}
+
+	FHaivenRestInstallResponse FromCpp(const Haiven::RestTypes::InstallResponse& Value)
+	{
+		FHaivenRestInstallResponse Result;
+		Result.bHasApp = Value.App.has_value();
+		if (Value.App)
+		{
+			Result.App = FromCpp((*Value.App));
+		}
+		Result.bHasCommunity = Value.Community.has_value();
+		if (Value.Community)
+		{
+			Result.Community = FromCpp((*Value.Community));
+		}
+		Result.bHasIntegration = Value.Integration.has_value();
+		if (Value.Integration)
+		{
+			Result.Integration = FromCpp((*Value.Integration));
+		}
+		Result.bHasRewards = Value.Rewards.has_value();
+		if (Value.Rewards)
+		{
+			for (const auto& Item : (*Value.Rewards))
+			{
+				Result.Rewards.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasSettings = Value.Settings.has_value();
+		if (Value.Settings)
+		{
+			Result.Settings = FromCpp((*Value.Settings));
+		}
+		Result.bHasTemplate = Value.Template.has_value();
+		if (Value.Template)
+		{
+			Result.Template = FromCpp((*Value.Template));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::InstallResponse ToCpp(const FHaivenRestInstallResponse& Value)
+	{
+		Haiven::RestTypes::InstallResponse Result;
+		if (Value.bHasApp)
+		{
+			Result.App = ToCpp(Value.App);
+		}
+		if (Value.bHasCommunity)
+		{
+			Result.Community = ToCpp(Value.Community);
+		}
+		if (Value.bHasIntegration)
+		{
+			Result.Integration = ToCpp(Value.Integration);
+		}
+		if (Value.bHasRewards)
+		{
+			std::vector<Haiven::RestTypes::InstalledReward> RewardsItems;
+			RewardsItems.reserve(Value.Rewards.Num());
+			for (const auto& Item : Value.Rewards)
+			{
+				RewardsItems.push_back(ToCpp(Item));
+			}
+			Result.Rewards = std::move(RewardsItems);
+		}
+		if (Value.bHasSettings)
+		{
+			Result.Settings = ToCpp(Value.Settings);
+		}
+		if (Value.bHasTemplate)
+		{
+			Result.Template = ToCpp(Value.Template);
+		}
+		return Result;
+	}
+
+	FHaivenRestInstalledTemplateResponse FromCpp(const Haiven::RestTypes::InstalledTemplateResponse& Value)
+	{
+		FHaivenRestInstalledTemplateResponse Result;
+		Result.bHasApp = Value.App.has_value();
+		if (Value.App)
+		{
+			Result.App = FromCpp((*Value.App));
+		}
+		Result.bHasCommunity = Value.Community.has_value();
+		if (Value.Community)
+		{
+			Result.Community = FromCpp((*Value.Community));
+		}
+		Result.bHasInstalledAt = Value.InstalledAt.has_value();
+		if (Value.InstalledAt)
+		{
+			Result.InstalledAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.InstalledAt));
+		}
+		Result.bHasIntegration = Value.Integration.has_value();
+		if (Value.Integration)
+		{
+			Result.Integration = FromCpp((*Value.Integration));
+		}
+		Result.bHasPinnedRelease = Value.PinnedRelease.has_value();
+		if (Value.PinnedRelease)
+		{
+			Result.PinnedRelease = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PinnedRelease));
+		}
+		Result.bHasRewards = Value.Rewards.has_value();
+		if (Value.Rewards)
+		{
+			for (const auto& Item : (*Value.Rewards))
+			{
+				Result.Rewards.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasSettings = Value.Settings.has_value();
+		if (Value.Settings)
+		{
+			Result.Settings = FromCpp((*Value.Settings));
+		}
+		Result.bHasSyncedAt = Value.SyncedAt.has_value();
+		if (Value.SyncedAt)
+		{
+			Result.SyncedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SyncedAt));
+		}
+		Result.bHasTemplate = Value.Template.has_value();
+		if (Value.Template)
+		{
+			Result.Template = FromCpp((*Value.Template));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::InstalledTemplateResponse ToCpp(const FHaivenRestInstalledTemplateResponse& Value)
+	{
+		Haiven::RestTypes::InstalledTemplateResponse Result;
+		if (Value.bHasApp)
+		{
+			Result.App = ToCpp(Value.App);
+		}
+		if (Value.bHasCommunity)
+		{
+			Result.Community = ToCpp(Value.Community);
+		}
+		if (Value.bHasInstalledAt)
+		{
+			Result.InstalledAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.InstalledAt);
+		}
+		if (Value.bHasIntegration)
+		{
+			Result.Integration = ToCpp(Value.Integration);
+		}
+		if (Value.bHasPinnedRelease)
+		{
+			Result.PinnedRelease = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PinnedRelease);
+		}
+		if (Value.bHasRewards)
+		{
+			std::vector<Haiven::RestTypes::InstalledReward> RewardsItems;
+			RewardsItems.reserve(Value.Rewards.Num());
+			for (const auto& Item : Value.Rewards)
+			{
+				RewardsItems.push_back(ToCpp(Item));
+			}
+			Result.Rewards = std::move(RewardsItems);
+		}
+		if (Value.bHasSettings)
+		{
+			Result.Settings = ToCpp(Value.Settings);
+		}
+		if (Value.bHasSyncedAt)
+		{
+			Result.SyncedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SyncedAt);
+		}
+		if (Value.bHasTemplate)
+		{
+			Result.Template = ToCpp(Value.Template);
+		}
+		return Result;
+	}
+
 	FHaivenRestSDKHealthResponse FromCpp(const Haiven::RestTypes::SDKHealthResponse& Value)
 	{
 		FHaivenRestSDKHealthResponse Result;
@@ -7398,6 +10266,11 @@ namespace Haiven::Blueprint
 		if (Value.Events24h)
 		{
 			Result.Events24h = (*Value.Events24h);
+		}
+		Result.bHasLastConnectedAt = Value.LastConnectedAt.has_value();
+		if (Value.LastConnectedAt)
+		{
+			Result.LastConnectedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LastConnectedAt));
 		}
 		Result.bHasLastSeenAt = Value.LastSeenAt.has_value();
 		if (Value.LastSeenAt)
@@ -7438,6 +10311,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasEvents24h)
 		{
 			Result.Events24h = Value.Events24h;
+		}
+		if (Value.bHasLastConnectedAt)
+		{
+			Result.LastConnectedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LastConnectedAt);
 		}
 		if (Value.bHasLastSeenAt)
 		{
@@ -7595,12 +10472,25 @@ namespace Haiven::Blueprint
 		{
 			Result.LoginConfigured = (*Value.LoginConfigured);
 		}
+		Result.bHasOperatorManaged = Value.OperatorManaged.has_value();
+		if (Value.OperatorManaged)
+		{
+			Result.OperatorManaged = (*Value.OperatorManaged);
+		}
 		Result.bHasRedirectUris = Value.RedirectUris.has_value();
 		if (Value.RedirectUris)
 		{
 			for (const auto& Item : (*Value.RedirectUris))
 			{
 				Result.RedirectUris.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		Result.bHasWebOrigins = Value.WebOrigins.has_value();
+		if (Value.WebOrigins)
+		{
+			for (const auto& Item : (*Value.WebOrigins))
+			{
+				Result.WebOrigins.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
 			}
 		}
 		return Result;
@@ -7633,6 +10523,10 @@ namespace Haiven::Blueprint
 		{
 			Result.LoginConfigured = Value.LoginConfigured;
 		}
+		if (Value.bHasOperatorManaged)
+		{
+			Result.OperatorManaged = Value.OperatorManaged;
+		}
 		if (Value.bHasRedirectUris)
 		{
 			std::vector<std::string> RedirectUrisItems;
@@ -7642,6 +10536,16 @@ namespace Haiven::Blueprint
 				RedirectUrisItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
 			}
 			Result.RedirectUris = std::move(RedirectUrisItems);
+		}
+		if (Value.bHasWebOrigins)
+		{
+			std::vector<std::string> WebOriginsItems;
+			WebOriginsItems.reserve(Value.WebOrigins.Num());
+			for (const auto& Item : Value.WebOrigins)
+			{
+				WebOriginsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.WebOrigins = std::move(WebOriginsItems);
 		}
 		return Result;
 	}
@@ -7883,6 +10787,120 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestInventoryItemResponse FromCpp(const Haiven::RestTypes::InventoryItemResponse& Value)
+	{
+		FHaivenRestInventoryItemResponse Result;
+		Result.bHasConsumable = Value.Consumable.has_value();
+		if (Value.Consumable)
+		{
+			Result.Consumable = (*Value.Consumable);
+		}
+		Result.bHasConsumeAccess = Value.ConsumeAccess.has_value();
+		if (Value.ConsumeAccess)
+		{
+			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ConsumeAccess));
+		}
+		Result.bHasKind = Value.Kind.has_value();
+		if (Value.Kind)
+		{
+			Result.Kind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Kind));
+		}
+		Result.bHasQuantity = Value.Quantity.has_value();
+		if (Value.Quantity)
+		{
+			Result.Quantity = (*Value.Quantity);
+		}
+		Result.bHasRef = Value.Ref.has_value();
+		if (Value.Ref)
+		{
+			Result.Ref = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Ref));
+		}
+		Result.bHasSource = Value.Source.has_value();
+		if (Value.Source)
+		{
+			Result.Source = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Source));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::InventoryItemResponse ToCpp(const FHaivenRestInventoryItemResponse& Value)
+	{
+		Haiven::RestTypes::InventoryItemResponse Result;
+		if (Value.bHasConsumable)
+		{
+			Result.Consumable = Value.Consumable;
+		}
+		if (Value.bHasConsumeAccess)
+		{
+			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ConsumeAccess);
+		}
+		if (Value.bHasKind)
+		{
+			Result.Kind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Kind);
+		}
+		if (Value.bHasQuantity)
+		{
+			Result.Quantity = Value.Quantity;
+		}
+		if (Value.bHasRef)
+		{
+			Result.Ref = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Ref);
+		}
+		if (Value.bHasSource)
+		{
+			Result.Source = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Source);
+		}
+		return Result;
+	}
+
+	FHaivenRestInventoryResponse FromCpp(const Haiven::RestTypes::InventoryResponse& Value)
+	{
+		FHaivenRestInventoryResponse Result;
+		Result.bHasItems = Value.Items.has_value();
+		if (Value.Items)
+		{
+			for (const auto& Item : (*Value.Items))
+			{
+				Result.Items.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasRevision = Value.Revision.has_value();
+		if (Value.Revision)
+		{
+			Result.Revision = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Revision));
+		}
+		Result.bHasSnapshot = Value.Snapshot.has_value();
+		if (Value.Snapshot)
+		{
+			Result.Snapshot = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Snapshot));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::InventoryResponse ToCpp(const FHaivenRestInventoryResponse& Value)
+	{
+		Haiven::RestTypes::InventoryResponse Result;
+		if (Value.bHasItems)
+		{
+			std::vector<Haiven::RestTypes::InventoryItemResponse> ItemsItems;
+			ItemsItems.reserve(Value.Items.Num());
+			for (const auto& Item : Value.Items)
+			{
+				ItemsItems.push_back(ToCpp(Item));
+			}
+			Result.Items = std::move(ItemsItems);
+		}
+		if (Value.bHasRevision)
+		{
+			Result.Revision = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Revision);
+		}
+		if (Value.bHasSnapshot)
+		{
+			Result.Snapshot = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Snapshot);
+		}
+		return Result;
+	}
+
 	FHaivenRestInviteRequest FromCpp(const Haiven::RestTypes::InviteRequest& Value)
 	{
 		FHaivenRestInviteRequest Result;
@@ -7997,6 +11015,11 @@ namespace Haiven::Blueprint
 		{
 			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ExpiresAt));
 		}
+		Result.bHasIssuedByPlatform = Value.IssuedByPlatform.has_value();
+		if (Value.IssuedByPlatform)
+		{
+			Result.IssuedByPlatform = (*Value.IssuedByPlatform);
+		}
 		Result.bHasStudio = Value.Studio.has_value();
 		if (Value.Studio)
 		{
@@ -8052,6 +11075,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasExpiresAt)
 		{
 			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ExpiresAt);
+		}
+		if (Value.bHasIssuedByPlatform)
+		{
+			Result.IssuedByPlatform = Value.IssuedByPlatform;
 		}
 		if (Value.bHasStudio)
 		{
@@ -8191,6 +11218,152 @@ namespace Haiven::Blueprint
 		if (Value.bHasRevokedBy)
 		{
 			Result.RevokedBy = ToCpp(Value.RevokedBy);
+		}
+		return Result;
+	}
+
+	FHaivenRestItemQuantityRequest FromCpp(const Haiven::RestTypes::ItemQuantityRequest& Value)
+	{
+		FHaivenRestItemQuantityRequest Result;
+		Result.Quantity = Value.Quantity;
+		return Result;
+	}
+
+	Haiven::RestTypes::ItemQuantityRequest ToCpp(const FHaivenRestItemQuantityRequest& Value)
+	{
+		Haiven::RestTypes::ItemQuantityRequest Result;
+		Result.Quantity = Value.Quantity;
+		return Result;
+	}
+
+	FHaivenRestItemResponse FromCpp(const Haiven::RestTypes::ItemResponse& Value)
+	{
+		FHaivenRestItemResponse Result;
+		Result.bHasAssetRef = Value.AssetRef.has_value();
+		if (Value.AssetRef)
+		{
+			Result.AssetRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AssetRef));
+		}
+		Result.bHasConsumable = Value.Consumable.has_value();
+		if (Value.Consumable)
+		{
+			Result.Consumable = (*Value.Consumable);
+		}
+		Result.bHasConsumeAccess = Value.ConsumeAccess.has_value();
+		if (Value.ConsumeAccess)
+		{
+			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ConsumeAccess));
+		}
+		Result.bHasCreatedAt = Value.CreatedAt.has_value();
+		if (Value.CreatedAt)
+		{
+			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
+		}
+		Result.bHasDisplayName = Value.DisplayName.has_value();
+		if (Value.DisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
+		}
+		Result.bHasGrantAccess = Value.GrantAccess.has_value();
+		if (Value.GrantAccess)
+		{
+			Result.GrantAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.GrantAccess));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasKind = Value.Kind.has_value();
+		if (Value.Kind)
+		{
+			Result.Kind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Kind));
+		}
+		Result.bHasRef = Value.Ref.has_value();
+		if (Value.Ref)
+		{
+			Result.Ref = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Ref));
+		}
+		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
+		if (Value.UpdatedAt)
+		{
+			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::ItemResponse ToCpp(const FHaivenRestItemResponse& Value)
+	{
+		Haiven::RestTypes::ItemResponse Result;
+		if (Value.bHasAssetRef)
+		{
+			Result.AssetRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AssetRef);
+		}
+		if (Value.bHasConsumable)
+		{
+			Result.Consumable = Value.Consumable;
+		}
+		if (Value.bHasConsumeAccess)
+		{
+			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ConsumeAccess);
+		}
+		if (Value.bHasCreatedAt)
+		{
+			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
+		}
+		if (Value.bHasDisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
+		}
+		if (Value.bHasGrantAccess)
+		{
+			Result.GrantAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.GrantAccess);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasKind)
+		{
+			Result.Kind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Kind);
+		}
+		if (Value.bHasRef)
+		{
+			Result.Ref = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Ref);
+		}
+		if (Value.bHasUpdatedAt)
+		{
+			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
+		}
+		return Result;
+	}
+
+	FHaivenRestItemsResponse FromCpp(const Haiven::RestTypes::ItemsResponse& Value)
+	{
+		FHaivenRestItemsResponse Result;
+		Result.bHasItems = Value.Items.has_value();
+		if (Value.Items)
+		{
+			for (const auto& Item : (*Value.Items))
+			{
+				Result.Items.Add(FromCpp(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::ItemsResponse ToCpp(const FHaivenRestItemsResponse& Value)
+	{
+		Haiven::RestTypes::ItemsResponse Result;
+		if (Value.bHasItems)
+		{
+			std::vector<Haiven::RestTypes::ItemResponse> ItemsItems;
+			ItemsItems.reserve(Value.Items.Num());
+			for (const auto& Item : Value.Items)
+			{
+				ItemsItems.push_back(ToCpp(Item));
+			}
+			Result.Items = std::move(ItemsItems);
 		}
 		return Result;
 	}
@@ -8348,215 +11521,23 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestListAppsByStudioRow FromCpp(const Haiven::RestTypes::ListAppsByStudioRow& Value)
+	FHaivenRestKeysResponse FromCpp(const Haiven::RestTypes::KeysResponse& Value)
 	{
-		FHaivenRestListAppsByStudioRow Result;
-		Result.bHasAutoPublish = Value.AutoPublish.has_value();
-		if (Value.AutoPublish)
+		FHaivenRestKeysResponse Result;
+		Result.bHasKeySet = Value.KeySet.has_value();
+		if (Value.KeySet)
 		{
-			Result.AutoPublish = (*Value.AutoPublish);
-		}
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasIsEarlyAccess = Value.IsEarlyAccess.has_value();
-		if (Value.IsEarlyAccess)
-		{
-			Result.IsEarlyAccess = (*Value.IsEarlyAccess);
-		}
-		Result.bHasLongDescription = Value.LongDescription.has_value();
-		if (Value.LongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LongDescription));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasPublicId = Value.PublicId.has_value();
-		if (Value.PublicId)
-		{
-			Result.PublicId = (*Value.PublicId);
-		}
-		Result.bHasPublishedAt = Value.PublishedAt.has_value();
-		if (Value.PublishedAt)
-		{
-			Result.PublishedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PublishedAt));
-		}
-		Result.bHasPublishers = Value.Publishers.has_value();
-		if (Value.Publishers)
-		{
-			for (const auto& Item : (*Value.Publishers))
-			{
-				Result.Publishers.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasReleaseDate = Value.ReleaseDate.has_value();
-		if (Value.ReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
-		}
-		Result.bHasSdkEnabled = Value.SdkEnabled.has_value();
-		if (Value.SdkEnabled)
-		{
-			Result.SdkEnabled = (*Value.SdkEnabled);
-		}
-		Result.bHasShortDescription = Value.ShortDescription.has_value();
-		if (Value.ShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ShortDescription));
-		}
-		Result.bHasStatus = Value.Status.has_value();
-		if (Value.Status)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
-		}
-		Result.bHasSteamId = Value.SteamId.has_value();
-		if (Value.SteamId)
-		{
-			Result.SteamId = (*Value.SteamId);
-		}
-		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
-		if (Value.UpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
+			Result.KeySet = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.KeySet));
 		}
 		return Result;
 	}
 
-	Haiven::RestTypes::ListAppsByStudioRow ToCpp(const FHaivenRestListAppsByStudioRow& Value)
+	Haiven::RestTypes::KeysResponse ToCpp(const FHaivenRestKeysResponse& Value)
 	{
-		Haiven::RestTypes::ListAppsByStudioRow Result;
-		if (Value.bHasAutoPublish)
+		Haiven::RestTypes::KeysResponse Result;
+		if (Value.bHasKeySet)
 		{
-			Result.AutoPublish = Value.AutoPublish;
-		}
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasIsEarlyAccess)
-		{
-			Result.IsEarlyAccess = Value.IsEarlyAccess;
-		}
-		if (Value.bHasLongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LongDescription);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasPublicId)
-		{
-			Result.PublicId = Value.PublicId;
-		}
-		if (Value.bHasPublishedAt)
-		{
-			Result.PublishedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PublishedAt);
-		}
-		if (Value.bHasPublishers)
-		{
-			std::vector<std::string> PublishersItems;
-			PublishersItems.reserve(Value.Publishers.Num());
-			for (const auto& Item : Value.Publishers)
-			{
-				PublishersItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.Publishers = std::move(PublishersItems);
-		}
-		if (Value.bHasReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
-		}
-		if (Value.bHasSdkEnabled)
-		{
-			Result.SdkEnabled = Value.SdkEnabled;
-		}
-		if (Value.bHasShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ShortDescription);
-		}
-		if (Value.bHasStatus)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
-		}
-		if (Value.bHasSteamId)
-		{
-			Result.SteamId = Value.SteamId;
-		}
-		if (Value.bHasUpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
-		}
-		return Result;
-	}
-
-	FHaivenRestListCommunityChannelsRow FromCpp(const Haiven::RestTypes::ListCommunityChannelsRow& Value)
-	{
-		FHaivenRestListCommunityChannelsRow Result;
-		Result.bHasCategory = Value.Category.has_value();
-		if (Value.Category)
-		{
-			Result.Category = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Category));
-		}
-		Result.bHasChannelType = Value.ChannelType.has_value();
-		if (Value.ChannelType)
-		{
-			Result.ChannelType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ChannelType));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasPosition = Value.Position.has_value();
-		if (Value.Position)
-		{
-			Result.Position = (*Value.Position);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ListCommunityChannelsRow ToCpp(const FHaivenRestListCommunityChannelsRow& Value)
-	{
-		Haiven::RestTypes::ListCommunityChannelsRow Result;
-		if (Value.bHasCategory)
-		{
-			Result.Category = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Category);
-		}
-		if (Value.bHasChannelType)
-		{
-			Result.ChannelType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ChannelType);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasPosition)
-		{
-			Result.Position = Value.Position;
+			Result.KeySet = HaivenBlueprintRestTypesDetail::ToUtf8(Value.KeySet);
 		}
 		return Result;
 	}
@@ -8605,6 +11586,84 @@ namespace Haiven::Blueprint
 		if (Value.bHasLinkType)
 		{
 			Result.LinkType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LinkType);
+		}
+		return Result;
+	}
+
+	FHaivenRestPack FromCpp(const Haiven::RestTypes::Pack& Value)
+	{
+		FHaivenRestPack Result;
+		Result.bHasEmoji = Value.Emoji.has_value();
+		if (Value.Emoji)
+		{
+			for (const auto& Item : (*Value.Emoji))
+			{
+				Result.Emoji.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasName = Value.Name.has_value();
+		if (Value.Name)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::Pack ToCpp(const FHaivenRestPack& Value)
+	{
+		Haiven::RestTypes::Pack Result;
+		if (Value.bHasEmoji)
+		{
+			std::vector<Haiven::RestTypes::Emoji> EmojiItems;
+			EmojiItems.reserve(Value.Emoji.Num());
+			for (const auto& Item : Value.Emoji)
+			{
+				EmojiItems.push_back(ToCpp(Item));
+			}
+			Result.Emoji = std::move(EmojiItems);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasName)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		}
+		return Result;
+	}
+
+	FHaivenRestListResponse FromCpp(const Haiven::RestTypes::ListResponse& Value)
+	{
+		FHaivenRestListResponse Result;
+		Result.bHasPacks = Value.Packs.has_value();
+		if (Value.Packs)
+		{
+			for (const auto& Item : (*Value.Packs))
+			{
+				Result.Packs.Add(FromCpp(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::ListResponse ToCpp(const FHaivenRestListResponse& Value)
+	{
+		Haiven::RestTypes::ListResponse Result;
+		if (Value.bHasPacks)
+		{
+			std::vector<Haiven::RestTypes::Pack> PacksItems;
+			PacksItems.reserve(Value.Packs.Num());
+			for (const auto& Item : Value.Packs)
+			{
+				PacksItems.push_back(ToCpp(Item));
+			}
+			Result.Packs = std::move(PacksItems);
 		}
 		return Result;
 	}
@@ -9097,6 +12156,14 @@ namespace Haiven::Blueprint
 		{
 			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
 		}
+		Result.bHasCustomEmoji = Value.CustomEmoji.has_value();
+		if (Value.CustomEmoji)
+		{
+			for (const auto& Item : (*Value.CustomEmoji))
+			{
+				Result.CustomEmoji.Add(FromCpp(Item));
+			}
+		}
 		Result.bHasId = Value.Id.has_value();
 		if (Value.Id)
 		{
@@ -9141,6 +12208,16 @@ namespace Haiven::Blueprint
 		if (Value.bHasCreatedAt)
 		{
 			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
+		}
+		if (Value.bHasCustomEmoji)
+		{
+			std::vector<Haiven::RestTypes::CustomEmoji> CustomEmojiItems;
+			CustomEmojiItems.reserve(Value.CustomEmoji.Num());
+			for (const auto& Item : Value.CustomEmoji)
+			{
+				CustomEmojiItems.push_back(ToCpp(Item));
+			}
+			Result.CustomEmoji = std::move(CustomEmojiItems);
 		}
 		if (Value.bHasId)
 		{
@@ -9486,6 +12563,27 @@ namespace Haiven::Blueprint
 		if (Value.bHasPushNotifications)
 		{
 			Result.PushNotifications = ToCpp(Value.PushNotifications);
+		}
+		return Result;
+	}
+
+	FHaivenRestOfficialCommunityRequest FromCpp(const Haiven::RestTypes::OfficialCommunityRequest& Value)
+	{
+		FHaivenRestOfficialCommunityRequest Result;
+		Result.bHasName = Value.Name.has_value();
+		if (Value.Name)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::OfficialCommunityRequest ToCpp(const FHaivenRestOfficialCommunityRequest& Value)
+	{
+		Haiven::RestTypes::OfficialCommunityRequest Result;
+		if (Value.bHasName)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
 		}
 		return Result;
 	}
@@ -9969,6 +13067,16 @@ namespace Haiven::Blueprint
 	FHaivenRestPublicCommunitiesListResponse FromCpp(const Haiven::RestTypes::PublicCommunitiesListResponse& Value)
 	{
 		FHaivenRestPublicCommunitiesListResponse Result;
+		Result.bHasActiveNowCount = Value.ActiveNowCount.has_value();
+		if (Value.ActiveNowCount)
+		{
+			Result.ActiveNowCount = (*Value.ActiveNowCount);
+		}
+		Result.bHasAppId = Value.AppId.has_value();
+		if (Value.AppId)
+		{
+			Result.AppId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppId));
+		}
 		Result.bHasCoverUrl = Value.CoverUrl.has_value();
 		if (Value.CoverUrl)
 		{
@@ -9989,6 +13097,26 @@ namespace Haiven::Blueprint
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
 		}
+		Result.bHasIsOfficial = Value.IsOfficial.has_value();
+		if (Value.IsOfficial)
+		{
+			Result.IsOfficial = (*Value.IsOfficial);
+		}
+		Result.bHasJoinPolicy = Value.JoinPolicy.has_value();
+		if (Value.JoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.JoinPolicy));
+		}
+		Result.bHasJoinRequested = Value.JoinRequested.has_value();
+		if (Value.JoinRequested)
+		{
+			Result.JoinRequested = (*Value.JoinRequested);
+		}
+		Result.bHasLastActiveAt = Value.LastActiveAt.has_value();
+		if (Value.LastActiveAt)
+		{
+			Result.LastActiveAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LastActiveAt));
+		}
 		Result.bHasMemberCount = Value.MemberCount.has_value();
 		if (Value.MemberCount)
 		{
@@ -10005,6 +13133,14 @@ namespace Haiven::Blueprint
 	Haiven::RestTypes::PublicCommunitiesListResponse ToCpp(const FHaivenRestPublicCommunitiesListResponse& Value)
 	{
 		Haiven::RestTypes::PublicCommunitiesListResponse Result;
+		if (Value.bHasActiveNowCount)
+		{
+			Result.ActiveNowCount = Value.ActiveNowCount;
+		}
+		if (Value.bHasAppId)
+		{
+			Result.AppId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppId);
+		}
 		if (Value.bHasCoverUrl)
 		{
 			Result.CoverUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CoverUrl);
@@ -10020,6 +13156,22 @@ namespace Haiven::Blueprint
 		if (Value.bHasId)
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasIsOfficial)
+		{
+			Result.IsOfficial = Value.IsOfficial;
+		}
+		if (Value.bHasJoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::ToUtf8(Value.JoinPolicy);
+		}
+		if (Value.bHasJoinRequested)
+		{
+			Result.JoinRequested = Value.JoinRequested;
+		}
+		if (Value.bHasLastActiveAt)
+		{
+			Result.LastActiveAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LastActiveAt);
 		}
 		if (Value.bHasMemberCount)
 		{
@@ -10090,6 +13242,11 @@ namespace Haiven::Blueprint
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
 		}
+		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
+		if (Value.ReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
+		}
 		Result.bHasShortDescription = Value.ShortDescription.has_value();
 		if (Value.ShortDescription)
 		{
@@ -10133,6 +13290,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasReleaseDate)
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
+		}
+		if (Value.bHasReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
 		}
 		if (Value.bHasShortDescription)
 		{
@@ -10497,6 +13658,84 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestRenewAppMediaPartsRequest FromCpp(const Haiven::RestTypes::RenewAppMediaPartsRequest& Value)
+	{
+		FHaivenRestRenewAppMediaPartsRequest Result;
+		Result.bHasMediaId = Value.MediaId.has_value();
+		if (Value.MediaId)
+		{
+			Result.MediaId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.MediaId));
+		}
+		Result.bHasPartNumbers = Value.PartNumbers.has_value();
+		if (Value.PartNumbers)
+		{
+			for (const auto& Item : (*Value.PartNumbers))
+			{
+				Result.PartNumbers.Add(Item);
+			}
+		}
+		Result.bHasUploadId = Value.UploadId.has_value();
+		if (Value.UploadId)
+		{
+			Result.UploadId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UploadId));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::RenewAppMediaPartsRequest ToCpp(const FHaivenRestRenewAppMediaPartsRequest& Value)
+	{
+		Haiven::RestTypes::RenewAppMediaPartsRequest Result;
+		if (Value.bHasMediaId)
+		{
+			Result.MediaId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.MediaId);
+		}
+		if (Value.bHasPartNumbers)
+		{
+			std::vector<std::int64_t> PartNumbersItems;
+			PartNumbersItems.reserve(Value.PartNumbers.Num());
+			for (const auto& Item : Value.PartNumbers)
+			{
+				PartNumbersItems.push_back(Item);
+			}
+			Result.PartNumbers = std::move(PartNumbersItems);
+		}
+		if (Value.bHasUploadId)
+		{
+			Result.UploadId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UploadId);
+		}
+		return Result;
+	}
+
+	FHaivenRestRenewAppMediaPartsResponse FromCpp(const Haiven::RestTypes::RenewAppMediaPartsResponse& Value)
+	{
+		FHaivenRestRenewAppMediaPartsResponse Result;
+		Result.bHasPartUrls = Value.PartUrls.has_value();
+		if (Value.PartUrls)
+		{
+			for (const auto& Item : (*Value.PartUrls))
+			{
+				Result.PartUrls.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::RenewAppMediaPartsResponse ToCpp(const FHaivenRestRenewAppMediaPartsResponse& Value)
+	{
+		Haiven::RestTypes::RenewAppMediaPartsResponse Result;
+		if (Value.bHasPartUrls)
+		{
+			std::vector<std::string> PartUrlsItems;
+			PartUrlsItems.reserve(Value.PartUrls.Num());
+			for (const auto& Item : Value.PartUrls)
+			{
+				PartUrlsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.PartUrls = std::move(PartUrlsItems);
+		}
+		return Result;
+	}
+
 	FHaivenRestReportRequest FromCpp(const Haiven::RestTypes::ReportRequest& Value)
 	{
 		FHaivenRestReportRequest Result;
@@ -10539,30 +13778,16 @@ namespace Haiven::Blueprint
 	FHaivenRestTelemetryAnnotation FromCpp(const Haiven::RestTypes::TelemetryAnnotation& Value)
 	{
 		FHaivenRestTelemetryAnnotation Result;
-		Result.bHasContext = Value.Context.has_value();
-		if (Value.Context)
-		{
-			Result.Context = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Context));
-		}
-		Result.bHasProvenance = Value.Provenance.has_value();
-		if (Value.Provenance)
-		{
-			Result.Provenance = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Provenance));
-		}
+		Result.Context = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Context);
+		Result.Provenance = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Provenance);
 		return Result;
 	}
 
 	Haiven::RestTypes::TelemetryAnnotation ToCpp(const FHaivenRestTelemetryAnnotation& Value)
 	{
 		Haiven::RestTypes::TelemetryAnnotation Result;
-		if (Value.bHasContext)
-		{
-			Result.Context = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Context);
-		}
-		if (Value.bHasProvenance)
-		{
-			Result.Provenance = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Provenance);
-		}
+		Result.Context = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Context);
+		Result.Provenance = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Provenance);
 		return Result;
 	}
 
@@ -11218,6 +14443,11 @@ namespace Haiven::Blueprint
 		{
 			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
 		}
+		Result.bHasIcon = Value.Icon.has_value();
+		if (Value.Icon)
+		{
+			Result.Icon = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Icon));
+		}
 		Result.bHasId = Value.Id.has_value();
 		if (Value.Id)
 		{
@@ -11272,6 +14502,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasCreatedAt)
 		{
 			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
+		}
+		if (Value.bHasIcon)
+		{
+			Result.Icon = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Icon);
 		}
 		if (Value.bHasId)
 		{
@@ -11478,6 +14712,153 @@ namespace Haiven::Blueprint
 		if (Value.bHasVisibility)
 		{
 			Result.Visibility = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Visibility);
+		}
+		return Result;
+	}
+
+	FHaivenRestRunResult FromCpp(const Haiven::RestTypes::RunResult& Value)
+	{
+		FHaivenRestRunResult Result;
+		Result.bHasAction = Value.Action.has_value();
+		if (Value.Action)
+		{
+			Result.Action = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Action));
+		}
+		Result.bHasConfidence = Value.Confidence.has_value();
+		if (Value.Confidence)
+		{
+			Result.Confidence = (*Value.Confidence);
+		}
+		Result.bHasDetailsAvailable = Value.DetailsAvailable.has_value();
+		if (Value.DetailsAvailable)
+		{
+			Result.DetailsAvailable = (*Value.DetailsAvailable);
+		}
+		Result.bHasDurationMs = Value.DurationMs.has_value();
+		if (Value.DurationMs)
+		{
+			Result.DurationMs = (*Value.DurationMs);
+		}
+		Result.bHasEngines = Value.Engines.has_value();
+		if (Value.Engines)
+		{
+			for (const auto& Item : (*Value.Engines))
+			{
+				Result.Engines.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasErrorCode = Value.ErrorCode.has_value();
+		if (Value.ErrorCode)
+		{
+			Result.ErrorCode = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ErrorCode));
+		}
+		Result.bHasFusedSeverity = Value.FusedSeverity.has_value();
+		if (Value.FusedSeverity)
+		{
+			Result.FusedSeverity = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.FusedSeverity));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasMatchedRuleId = Value.MatchedRuleId.has_value();
+		if (Value.MatchedRuleId)
+		{
+			Result.MatchedRuleId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.MatchedRuleId));
+		}
+		Result.bHasPolicySeverity = Value.PolicySeverity.has_value();
+		if (Value.PolicySeverity)
+		{
+			Result.PolicySeverity = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PolicySeverity));
+		}
+		Result.bHasReasonCodes = Value.ReasonCodes.has_value();
+		if (Value.ReasonCodes)
+		{
+			for (const auto& Item : (*Value.ReasonCodes))
+			{
+				Result.ReasonCodes.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		Result.bHasReviewRequired = Value.ReviewRequired.has_value();
+		if (Value.ReviewRequired)
+		{
+			Result.ReviewRequired = (*Value.ReviewRequired);
+		}
+		Result.bHasStatus = Value.Status.has_value();
+		if (Value.Status)
+		{
+			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::RunResult ToCpp(const FHaivenRestRunResult& Value)
+	{
+		Haiven::RestTypes::RunResult Result;
+		if (Value.bHasAction)
+		{
+			Result.Action = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Action);
+		}
+		if (Value.bHasConfidence)
+		{
+			Result.Confidence = Value.Confidence;
+		}
+		if (Value.bHasDetailsAvailable)
+		{
+			Result.DetailsAvailable = Value.DetailsAvailable;
+		}
+		if (Value.bHasDurationMs)
+		{
+			Result.DurationMs = Value.DurationMs;
+		}
+		if (Value.bHasEngines)
+		{
+			std::vector<Haiven::RestTypes::EngineSnapshot> EnginesItems;
+			EnginesItems.reserve(Value.Engines.Num());
+			for (const auto& Item : Value.Engines)
+			{
+				EnginesItems.push_back(ToCpp(Item));
+			}
+			Result.Engines = std::move(EnginesItems);
+		}
+		if (Value.bHasErrorCode)
+		{
+			Result.ErrorCode = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ErrorCode);
+		}
+		if (Value.bHasFusedSeverity)
+		{
+			Result.FusedSeverity = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FusedSeverity);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasMatchedRuleId)
+		{
+			Result.MatchedRuleId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.MatchedRuleId);
+		}
+		if (Value.bHasPolicySeverity)
+		{
+			Result.PolicySeverity = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PolicySeverity);
+		}
+		if (Value.bHasReasonCodes)
+		{
+			std::vector<std::string> ReasonCodesItems;
+			ReasonCodesItems.reserve(Value.ReasonCodes.Num());
+			for (const auto& Item : Value.ReasonCodes)
+			{
+				ReasonCodesItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.ReasonCodes = std::move(ReasonCodesItems);
+		}
+		if (Value.bHasReviewRequired)
+		{
+			Result.ReviewRequired = Value.ReviewRequired;
+		}
+		if (Value.bHasStatus)
+		{
+			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
 		}
 		return Result;
 	}
@@ -11920,6 +15301,45 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestSetStatusRequest FromCpp(const Haiven::RestTypes::SetStatusRequest& Value)
+	{
+		FHaivenRestSetStatusRequest Result;
+		Result.bHasEmoji = Value.Emoji.has_value();
+		if (Value.Emoji)
+		{
+			Result.Emoji = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Emoji));
+		}
+		Result.bHasExpiresAt = Value.ExpiresAt.has_value();
+		if (Value.ExpiresAt)
+		{
+			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ExpiresAt));
+		}
+		Result.bHasText = Value.Text.has_value();
+		if (Value.Text)
+		{
+			Result.Text = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Text));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::SetStatusRequest ToCpp(const FHaivenRestSetStatusRequest& Value)
+	{
+		Haiven::RestTypes::SetStatusRequest Result;
+		if (Value.bHasEmoji)
+		{
+			Result.Emoji = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Emoji);
+		}
+		if (Value.bHasExpiresAt)
+		{
+			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ExpiresAt);
+		}
+		if (Value.bHasText)
+		{
+			Result.Text = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Text);
+		}
+		return Result;
+	}
+
 	FHaivenRestSetUpPasswordRequest FromCpp(const Haiven::RestTypes::SetUpPasswordRequest& Value)
 	{
 		FHaivenRestSetUpPasswordRequest Result;
@@ -11946,6 +15366,36 @@ namespace Haiven::Blueprint
 		if (Value.bHasPassword)
 		{
 			Result.Password = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Password);
+		}
+		return Result;
+	}
+
+	FHaivenRestSetWebOriginsRequest FromCpp(const Haiven::RestTypes::SetWebOriginsRequest& Value)
+	{
+		FHaivenRestSetWebOriginsRequest Result;
+		Result.bHasWebOrigins = Value.WebOrigins.has_value();
+		if (Value.WebOrigins)
+		{
+			for (const auto& Item : (*Value.WebOrigins))
+			{
+				Result.WebOrigins.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::SetWebOriginsRequest ToCpp(const FHaivenRestSetWebOriginsRequest& Value)
+	{
+		Haiven::RestTypes::SetWebOriginsRequest Result;
+		if (Value.bHasWebOrigins)
+		{
+			std::vector<std::string> WebOriginsItems;
+			WebOriginsItems.reserve(Value.WebOrigins.Num());
+			for (const auto& Item : Value.WebOrigins)
+			{
+				WebOriginsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.WebOrigins = std::move(WebOriginsItems);
 		}
 		return Result;
 	}
@@ -12175,6 +15625,11 @@ namespace Haiven::Blueprint
 		{
 			Result.Jurisdiction = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Jurisdiction));
 		}
+		Result.bHasJurisdictionConfirmed = Value.JurisdictionConfirmed.has_value();
+		if (Value.JurisdictionConfirmed)
+		{
+			Result.JurisdictionConfirmed = (*Value.JurisdictionConfirmed);
+		}
 		Result.bHasMarketingOptIn = Value.MarketingOptIn.has_value();
 		if (Value.MarketingOptIn)
 		{
@@ -12229,6 +15684,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasJurisdiction)
 		{
 			Result.Jurisdiction = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Jurisdiction);
+		}
+		if (Value.bHasJurisdictionConfirmed)
+		{
+			Result.JurisdictionConfirmed = Value.JurisdictionConfirmed;
 		}
 		if (Value.bHasMarketingOptIn)
 		{
@@ -12391,6 +15850,11 @@ namespace Haiven::Blueprint
 		{
 			Result.Featured = (*Value.Featured);
 		}
+		Result.bHasFollowing = Value.Following.has_value();
+		if (Value.Following)
+		{
+			Result.Following = (*Value.Following);
+		}
 		Result.bHasId = Value.Id.has_value();
 		if (Value.Id)
 		{
@@ -12442,6 +15906,11 @@ namespace Haiven::Blueprint
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
 		}
+		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
+		if (Value.ReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
+		}
 		Result.bHasShortDescription = Value.ShortDescription.has_value();
 		if (Value.ShortDescription)
 		{
@@ -12478,6 +15947,11 @@ namespace Haiven::Blueprint
 		{
 			Result.Unlisted = (*Value.Unlisted);
 		}
+		Result.bHasWishlisted = Value.Wishlisted.has_value();
+		if (Value.Wishlisted)
+		{
+			Result.Wishlisted = (*Value.Wishlisted);
+		}
 		return Result;
 	}
 
@@ -12495,6 +15969,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasFeatured)
 		{
 			Result.Featured = Value.Featured;
+		}
+		if (Value.bHasFollowing)
+		{
+			Result.Following = Value.Following;
 		}
 		if (Value.bHasId)
 		{
@@ -12544,6 +16022,10 @@ namespace Haiven::Blueprint
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
 		}
+		if (Value.bHasReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
+		}
 		if (Value.bHasShortDescription)
 		{
 			Result.ShortDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ShortDescription);
@@ -12578,6 +16060,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasUnlisted)
 		{
 			Result.Unlisted = Value.Unlisted;
+		}
+		if (Value.bHasWishlisted)
+		{
+			Result.Wishlisted = Value.Wishlisted;
 		}
 		return Result;
 	}
@@ -12729,6 +16215,212 @@ namespace Haiven::Blueprint
 		{
 			Result.Version = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Version);
 		}
+		return Result;
+	}
+
+	FHaivenRestStudioAppResponse FromCpp(const Haiven::RestTypes::StudioAppResponse& Value)
+	{
+		FHaivenRestStudioAppResponse Result;
+		Result.bHasAutoPublish = Value.AutoPublish.has_value();
+		if (Value.AutoPublish)
+		{
+			Result.AutoPublish = (*Value.AutoPublish);
+		}
+		Result.bHasCreatedAt = Value.CreatedAt.has_value();
+		if (Value.CreatedAt)
+		{
+			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasIsEarlyAccess = Value.IsEarlyAccess.has_value();
+		if (Value.IsEarlyAccess)
+		{
+			Result.IsEarlyAccess = (*Value.IsEarlyAccess);
+		}
+		Result.bHasLongDescription = Value.LongDescription.has_value();
+		if (Value.LongDescription)
+		{
+			Result.LongDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LongDescription));
+		}
+		Result.bHasName = Value.Name.has_value();
+		if (Value.Name)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
+		}
+		Result.bHasPublicId = Value.PublicId.has_value();
+		if (Value.PublicId)
+		{
+			Result.PublicId = (*Value.PublicId);
+		}
+		Result.bHasPublishedAt = Value.PublishedAt.has_value();
+		if (Value.PublishedAt)
+		{
+			Result.PublishedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PublishedAt));
+		}
+		Result.bHasPublishers = Value.Publishers.has_value();
+		if (Value.Publishers)
+		{
+			for (const auto& Item : (*Value.Publishers))
+			{
+				Result.Publishers.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		Result.bHasReleaseDate = Value.ReleaseDate.has_value();
+		if (Value.ReleaseDate)
+		{
+			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
+		}
+		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
+		if (Value.ReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
+		}
+		Result.bHasSdkEnabled = Value.SdkEnabled.has_value();
+		if (Value.SdkEnabled)
+		{
+			Result.SdkEnabled = (*Value.SdkEnabled);
+		}
+		Result.bHasShortDescription = Value.ShortDescription.has_value();
+		if (Value.ShortDescription)
+		{
+			Result.ShortDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ShortDescription));
+		}
+		Result.bHasStatus = Value.Status.has_value();
+		if (Value.Status)
+		{
+			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
+		}
+		Result.bHasSteamId = Value.SteamId.has_value();
+		if (Value.SteamId)
+		{
+			Result.SteamId = (*Value.SteamId);
+		}
+		Result.bHasTemplateId = Value.TemplateId.has_value();
+		if (Value.TemplateId)
+		{
+			Result.TemplateId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.TemplateId));
+		}
+		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
+		if (Value.UpdatedAt)
+		{
+			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::StudioAppResponse ToCpp(const FHaivenRestStudioAppResponse& Value)
+	{
+		Haiven::RestTypes::StudioAppResponse Result;
+		if (Value.bHasAutoPublish)
+		{
+			Result.AutoPublish = Value.AutoPublish;
+		}
+		if (Value.bHasCreatedAt)
+		{
+			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasIsEarlyAccess)
+		{
+			Result.IsEarlyAccess = Value.IsEarlyAccess;
+		}
+		if (Value.bHasLongDescription)
+		{
+			Result.LongDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LongDescription);
+		}
+		if (Value.bHasName)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		}
+		if (Value.bHasPublicId)
+		{
+			Result.PublicId = Value.PublicId;
+		}
+		if (Value.bHasPublishedAt)
+		{
+			Result.PublishedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PublishedAt);
+		}
+		if (Value.bHasPublishers)
+		{
+			std::vector<std::string> PublishersItems;
+			PublishersItems.reserve(Value.Publishers.Num());
+			for (const auto& Item : Value.Publishers)
+			{
+				PublishersItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.Publishers = std::move(PublishersItems);
+		}
+		if (Value.bHasReleaseDate)
+		{
+			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
+		}
+		if (Value.bHasReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
+		}
+		if (Value.bHasSdkEnabled)
+		{
+			Result.SdkEnabled = Value.SdkEnabled;
+		}
+		if (Value.bHasShortDescription)
+		{
+			Result.ShortDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ShortDescription);
+		}
+		if (Value.bHasStatus)
+		{
+			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
+		}
+		if (Value.bHasSteamId)
+		{
+			Result.SteamId = Value.SteamId;
+		}
+		if (Value.bHasTemplateId)
+		{
+			Result.TemplateId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.TemplateId);
+		}
+		if (Value.bHasUpdatedAt)
+		{
+			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
+		}
+		return Result;
+	}
+
+	FHaivenRestStudioCommunityRequest FromCpp(const Haiven::RestTypes::StudioCommunityRequest& Value)
+	{
+		FHaivenRestStudioCommunityRequest Result;
+		Result.bHasJoinPolicy = Value.JoinPolicy.has_value();
+		if (Value.JoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.JoinPolicy));
+		}
+		Result.bHasName = Value.Name.has_value();
+		if (Value.Name)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
+		}
+		Result.Visibility = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Visibility);
+		return Result;
+	}
+
+	Haiven::RestTypes::StudioCommunityRequest ToCpp(const FHaivenRestStudioCommunityRequest& Value)
+	{
+		Haiven::RestTypes::StudioCommunityRequest Result;
+		if (Value.bHasJoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::ToUtf8(Value.JoinPolicy);
+		}
+		if (Value.bHasName)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		}
+		Result.Visibility = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Visibility);
 		return Result;
 	}
 
@@ -13010,6 +16702,36 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestSubmitRequest FromCpp(const Haiven::RestTypes::SubmitRequest& Value)
+	{
+		FHaivenRestSubmitRequest Result;
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasMessage = Value.Message.has_value();
+		if (Value.Message)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Message));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::SubmitRequest ToCpp(const FHaivenRestSubmitRequest& Value)
+	{
+		Haiven::RestTypes::SubmitRequest Result;
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasMessage)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
+		}
+		return Result;
+	}
+
 	FHaivenRestSubscriptionState FromCpp(const Haiven::RestTypes::SubscriptionState& Value)
 	{
 		FHaivenRestSubscriptionState Result;
@@ -13054,6 +16776,360 @@ namespace Haiven::Blueprint
 		if (Value.bHasStatus)
 		{
 			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
+		}
+		return Result;
+	}
+
+	FHaivenRestSyncItem FromCpp(const Haiven::RestTypes::SyncItem& Value)
+	{
+		FHaivenRestSyncItem Result;
+		Result.bHasKind = Value.Kind.has_value();
+		if (Value.Kind)
+		{
+			Result.Kind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Kind));
+		}
+		Result.bHasReason = Value.Reason.has_value();
+		if (Value.Reason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
+		}
+		Result.bHasRef = Value.Ref.has_value();
+		if (Value.Ref)
+		{
+			Result.Ref = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Ref));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::SyncItem ToCpp(const FHaivenRestSyncItem& Value)
+	{
+		Haiven::RestTypes::SyncItem Result;
+		if (Value.bHasKind)
+		{
+			Result.Kind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Kind);
+		}
+		if (Value.bHasReason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
+		}
+		if (Value.bHasRef)
+		{
+			Result.Ref = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Ref);
+		}
+		return Result;
+	}
+
+	FHaivenRestSyncReport FromCpp(const Haiven::RestTypes::SyncReport& Value)
+	{
+		FHaivenRestSyncReport Result;
+		Result.bHasCreated = Value.Created.has_value();
+		if (Value.Created)
+		{
+			for (const auto& Item : (*Value.Created))
+			{
+				Result.Created.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasDropped = Value.Dropped.has_value();
+		if (Value.Dropped)
+		{
+			for (const auto& Item : (*Value.Dropped))
+			{
+				Result.Dropped.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasKept = Value.Kept.has_value();
+		if (Value.Kept)
+		{
+			for (const auto& Item : (*Value.Kept))
+			{
+				Result.Kept.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasSkipped = Value.Skipped.has_value();
+		if (Value.Skipped)
+		{
+			for (const auto& Item : (*Value.Skipped))
+			{
+				Result.Skipped.Add(FromCpp(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::SyncReport ToCpp(const FHaivenRestSyncReport& Value)
+	{
+		Haiven::RestTypes::SyncReport Result;
+		if (Value.bHasCreated)
+		{
+			std::vector<Haiven::RestTypes::SyncItem> CreatedItems;
+			CreatedItems.reserve(Value.Created.Num());
+			for (const auto& Item : Value.Created)
+			{
+				CreatedItems.push_back(ToCpp(Item));
+			}
+			Result.Created = std::move(CreatedItems);
+		}
+		if (Value.bHasDropped)
+		{
+			std::vector<Haiven::RestTypes::SyncItem> DroppedItems;
+			DroppedItems.reserve(Value.Dropped.Num());
+			for (const auto& Item : Value.Dropped)
+			{
+				DroppedItems.push_back(ToCpp(Item));
+			}
+			Result.Dropped = std::move(DroppedItems);
+		}
+		if (Value.bHasKept)
+		{
+			std::vector<Haiven::RestTypes::SyncItem> KeptItems;
+			KeptItems.reserve(Value.Kept.Num());
+			for (const auto& Item : Value.Kept)
+			{
+				KeptItems.push_back(ToCpp(Item));
+			}
+			Result.Kept = std::move(KeptItems);
+		}
+		if (Value.bHasSkipped)
+		{
+			std::vector<Haiven::RestTypes::SyncItem> SkippedItems;
+			SkippedItems.reserve(Value.Skipped.Num());
+			for (const auto& Item : Value.Skipped)
+			{
+				SkippedItems.push_back(ToCpp(Item));
+			}
+			Result.Skipped = std::move(SkippedItems);
+		}
+		return Result;
+	}
+
+	FHaivenRestSyncRequest FromCpp(const Haiven::RestTypes::SyncRequest& Value)
+	{
+		FHaivenRestSyncRequest Result;
+		Result.bHasManifestDigest = Value.ManifestDigest.has_value();
+		if (Value.ManifestDigest)
+		{
+			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ManifestDigest));
+		}
+		Result.bHasSdkRelease = Value.SdkRelease.has_value();
+		if (Value.SdkRelease)
+		{
+			Result.SdkRelease = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkRelease));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::SyncRequest ToCpp(const FHaivenRestSyncRequest& Value)
+	{
+		Haiven::RestTypes::SyncRequest Result;
+		if (Value.bHasManifestDigest)
+		{
+			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ManifestDigest);
+		}
+		if (Value.bHasSdkRelease)
+		{
+			Result.SdkRelease = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkRelease);
+		}
+		return Result;
+	}
+
+	FHaivenRestSyncResponse FromCpp(const Haiven::RestTypes::SyncResponse& Value)
+	{
+		FHaivenRestSyncResponse Result;
+		Result.bHasReport = Value.Report.has_value();
+		if (Value.Report)
+		{
+			Result.Report = FromCpp((*Value.Report));
+		}
+		Result.bHasSettings = Value.Settings.has_value();
+		if (Value.Settings)
+		{
+			Result.Settings = FromCpp((*Value.Settings));
+		}
+		Result.bHasTemplate = Value.Template.has_value();
+		if (Value.Template)
+		{
+			Result.Template = FromCpp((*Value.Template));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::SyncResponse ToCpp(const FHaivenRestSyncResponse& Value)
+	{
+		Haiven::RestTypes::SyncResponse Result;
+		if (Value.bHasReport)
+		{
+			Result.Report = ToCpp(Value.Report);
+		}
+		if (Value.bHasSettings)
+		{
+			Result.Settings = ToCpp(Value.Settings);
+		}
+		if (Value.bHasTemplate)
+		{
+			Result.Template = ToCpp(Value.Template);
+		}
+		return Result;
+	}
+
+	FHaivenRestTemplateAppReviewErrorResponse FromCpp(const Haiven::RestTypes::TemplateAppReviewErrorResponse& Value)
+	{
+		FHaivenRestTemplateAppReviewErrorResponse Result;
+		Result.bHasCode = Value.Code.has_value();
+		if (Value.Code)
+		{
+			Result.Code = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Code));
+		}
+		Result.bHasMessage = Value.Message.has_value();
+		if (Value.Message)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Message));
+		}
+		Result.bHasReason = Value.Reason.has_value();
+		if (Value.Reason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
+		}
+		Result.bHasRequestId = Value.RequestId.has_value();
+		if (Value.RequestId)
+		{
+			Result.RequestId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RequestId));
+		}
+		Result.bHasStatus = Value.Status.has_value();
+		if (Value.Status)
+		{
+			Result.Status = (*Value.Status);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::TemplateAppReviewErrorResponse ToCpp(const FHaivenRestTemplateAppReviewErrorResponse& Value)
+	{
+		Haiven::RestTypes::TemplateAppReviewErrorResponse Result;
+		if (Value.bHasCode)
+		{
+			Result.Code = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Code);
+		}
+		if (Value.bHasMessage)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
+		}
+		if (Value.bHasReason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
+		}
+		if (Value.bHasRequestId)
+		{
+			Result.RequestId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RequestId);
+		}
+		if (Value.bHasStatus)
+		{
+			Result.Status = Value.Status;
+		}
+		return Result;
+	}
+
+	FHaivenRestTemplateSummary FromCpp(const Haiven::RestTypes::TemplateSummary& Value)
+	{
+		FHaivenRestTemplateSummary Result;
+		Result.bHasAppDefaultName = Value.AppDefaultName.has_value();
+		if (Value.AppDefaultName)
+		{
+			Result.AppDefaultName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppDefaultName));
+		}
+		Result.bHasDisplayName = Value.DisplayName.has_value();
+		if (Value.DisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
+		}
+		Result.bHasEngine = Value.Engine.has_value();
+		if (Value.Engine)
+		{
+			Result.Engine = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Engine));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasInstalledAppId = Value.InstalledAppId.has_value();
+		if (Value.InstalledAppId)
+		{
+			Result.InstalledAppId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.InstalledAppId));
+		}
+		Result.bHasManifestDigest = Value.ManifestDigest.has_value();
+		if (Value.ManifestDigest)
+		{
+			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ManifestDigest));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::TemplateSummary ToCpp(const FHaivenRestTemplateSummary& Value)
+	{
+		Haiven::RestTypes::TemplateSummary Result;
+		if (Value.bHasAppDefaultName)
+		{
+			Result.AppDefaultName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppDefaultName);
+		}
+		if (Value.bHasDisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
+		}
+		if (Value.bHasEngine)
+		{
+			Result.Engine = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Engine);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasInstalledAppId)
+		{
+			Result.InstalledAppId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.InstalledAppId);
+		}
+		if (Value.bHasManifestDigest)
+		{
+			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ManifestDigest);
+		}
+		return Result;
+	}
+
+	FHaivenRestTemplateList FromCpp(const Haiven::RestTypes::TemplateList& Value)
+	{
+		FHaivenRestTemplateList Result;
+		Result.bHasSdkRelease = Value.SdkRelease.has_value();
+		if (Value.SdkRelease)
+		{
+			Result.SdkRelease = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkRelease));
+		}
+		Result.bHasTemplates = Value.Templates.has_value();
+		if (Value.Templates)
+		{
+			for (const auto& Item : (*Value.Templates))
+			{
+				Result.Templates.Add(FromCpp(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::TemplateList ToCpp(const FHaivenRestTemplateList& Value)
+	{
+		Haiven::RestTypes::TemplateList Result;
+		if (Value.bHasSdkRelease)
+		{
+			Result.SdkRelease = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkRelease);
+		}
+		if (Value.bHasTemplates)
+		{
+			std::vector<Haiven::RestTypes::TemplateSummary> TemplatesItems;
+			TemplatesItems.reserve(Value.Templates.Num());
+			for (const auto& Item : Value.Templates)
+			{
+				TemplatesItems.push_back(ToCpp(Item));
+			}
+			Result.Templates = std::move(TemplatesItems);
 		}
 		return Result;
 	}
@@ -13145,6 +17221,11 @@ namespace Haiven::Blueprint
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
 		}
+		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
+		if (Value.ReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
+		}
 		Result.bHasShortDescription = Value.ShortDescription.has_value();
 		if (Value.ShortDescription)
 		{
@@ -13190,6 +17271,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasReleaseDate)
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
+		}
+		if (Value.bHasReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
 		}
 		if (Value.bHasShortDescription)
 		{
@@ -13242,6 +17327,11 @@ namespace Haiven::Blueprint
 		if (Value.ReleaseDate)
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
+		}
+		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
+		if (Value.ReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
 		}
 		Result.bHasShortDescription = Value.ShortDescription.has_value();
 		if (Value.ShortDescription)
@@ -13297,6 +17387,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasReleaseDate)
 		{
 			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
+		}
+		if (Value.bHasReleaseKind)
+		{
+			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
 		}
 		if (Value.bHasShortDescription)
 		{
@@ -13421,10 +17515,25 @@ namespace Haiven::Blueprint
 	FHaivenRestUpdateCommunityRequest FromCpp(const Haiven::RestTypes::UpdateCommunityRequest& Value)
 	{
 		FHaivenRestUpdateCommunityRequest Result;
+		Result.bHasAppId = Value.AppId.has_value();
+		if (Value.AppId)
+		{
+			Result.AppId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppId));
+		}
+		Result.bHasJoinPolicy = Value.JoinPolicy.has_value();
+		if (Value.JoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.JoinPolicy));
+		}
 		Result.bHasName = Value.Name.has_value();
 		if (Value.Name)
 		{
 			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
+		}
+		Result.bHasVisibility = Value.Visibility.has_value();
+		if (Value.Visibility)
+		{
+			Result.Visibility = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Visibility));
 		}
 		return Result;
 	}
@@ -13432,9 +17541,21 @@ namespace Haiven::Blueprint
 	Haiven::RestTypes::UpdateCommunityRequest ToCpp(const FHaivenRestUpdateCommunityRequest& Value)
 	{
 		Haiven::RestTypes::UpdateCommunityRequest Result;
+		if (Value.bHasAppId)
+		{
+			Result.AppId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppId);
+		}
+		if (Value.bHasJoinPolicy)
+		{
+			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::ToUtf8(Value.JoinPolicy);
+		}
 		if (Value.bHasName)
 		{
 			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		}
+		if (Value.bHasVisibility)
+		{
+			Result.Visibility = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Visibility);
 		}
 		return Result;
 	}
@@ -13535,6 +17656,54 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestUpdateItemRequest FromCpp(const Haiven::RestTypes::UpdateItemRequest& Value)
+	{
+		FHaivenRestUpdateItemRequest Result;
+		Result.bHasAssetRef = Value.AssetRef.has_value();
+		if (Value.AssetRef)
+		{
+			Result.AssetRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AssetRef));
+		}
+		Result.bHasConsumeAccess = Value.ConsumeAccess.has_value();
+		if (Value.ConsumeAccess)
+		{
+			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ConsumeAccess));
+		}
+		Result.bHasDisplayName = Value.DisplayName.has_value();
+		if (Value.DisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
+		}
+		Result.bHasGrantAccess = Value.GrantAccess.has_value();
+		if (Value.GrantAccess)
+		{
+			Result.GrantAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.GrantAccess));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::UpdateItemRequest ToCpp(const FHaivenRestUpdateItemRequest& Value)
+	{
+		Haiven::RestTypes::UpdateItemRequest Result;
+		if (Value.bHasAssetRef)
+		{
+			Result.AssetRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AssetRef);
+		}
+		if (Value.bHasConsumeAccess)
+		{
+			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ConsumeAccess);
+		}
+		if (Value.bHasDisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
+		}
+		if (Value.bHasGrantAccess)
+		{
+			Result.GrantAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.GrantAccess);
+		}
+		return Result;
+	}
+
 	FHaivenRestUpdateRequest FromCpp(const Haiven::RestTypes::UpdateRequest& Value)
 	{
 		FHaivenRestUpdateRequest Result;
@@ -13620,6 +17789,11 @@ namespace Haiven::Blueprint
 		{
 			Result.Color = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Color));
 		}
+		Result.bHasIcon = Value.Icon.has_value();
+		if (Value.Icon)
+		{
+			Result.Icon = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Icon));
+		}
 		Result.bHasName = Value.Name.has_value();
 		if (Value.Name)
 		{
@@ -13642,6 +17816,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasColor)
 		{
 			Result.Color = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Color);
+		}
+		if (Value.bHasIcon)
+		{
+			Result.Icon = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Icon);
 		}
 		if (Value.bHasName)
 		{

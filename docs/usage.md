@@ -65,7 +65,8 @@ not finished.
 ### Credential
 
 The credential is the access token, its token type, and an absolute
-expiry, or no expiry for a durable credential. `GetAccessToken` returns
+expiry, or no expiry for a durable credential. Revoking signs the player
+out of all games, not one game. `GetAccessToken` returns
 false after expiry. `Logout` clears it and disconnects realtime. A
 response body that contains `refresh_token` is rejected.
 

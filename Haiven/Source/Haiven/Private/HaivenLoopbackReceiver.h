@@ -16,10 +16,19 @@ public:
 	/** Receives the rebuilt callback URL on the game thread; true when it belonged to the active transaction. */
 	using FOnCallback = TFunction<bool(const FString& CallbackUrl)>;
 
+	/** Why Start failed, so the caller can pick the SDK code without reading the message. */
+	enum class EStartFailure : uint8
+	{
+		None,
+		/** The port could not be bound, or this process already serves the redirect's path on it. */
+		PortInUse,
+	};
+
 	static TSharedPtr<FHaivenLoopbackReceiver> Start(
 		const Haiven::LoopbackRedirect::FEndpoint& Endpoint,
 		FOnCallback OnCallback,
-		FString& OutError);
+		FString& OutError,
+		EStartFailure& OutFailure);
 
 	~FHaivenLoopbackReceiver();
 
