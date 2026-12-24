@@ -9,11 +9,15 @@ namespace Haiven
 	{
 		FString EntryUrl;
 		FString ExchangeUrl;
+		/// The public environment id. EnvironmentId() aliases this field.
 		FString IntegrationId;
 		FString RedirectUrl;
 		FString InstructionsId;
 		FString ScreenHint;
 		FTimespan TransactionLifetime = FTimespan::FromMinutes(15);
+		/// The public environment id, using the existing member's storage.
+		FString& EnvironmentId() noexcept { return IntegrationId; }
+		const FString& EnvironmentId() const noexcept { return IntegrationId; }
 	};
 
 	struct HAIVEN_API FHandoffExchange

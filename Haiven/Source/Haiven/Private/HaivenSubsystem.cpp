@@ -13,6 +13,8 @@
 #include "Misc/Paths.h"
 #include "Vocabulary/MessageType.h"
 
+#include <string_view>
+
 #define UI UI_ST
 THIRD_PARTY_INCLUDES_START
 #include <openssl/rand.h>
@@ -165,7 +167,25 @@ bool UHaivenSubsystem::BeginGameLoginTransaction(const FHaivenGameLoginOptions& 
 	Haiven::FHandoffConfig Config;
 	Config.EntryUrl = Configured(Options.EntryUrl, ResolvedConfig.SignInUrl);
 	Config.ExchangeUrl = Configured(Options.ExchangeUrl, ResolvedConfig.ExchangeUrl);
-	Config.IntegrationId = Configured(Options.IntegrationId, ResolvedConfig.IntegrationId);
+	// Reflected login options can supply two independent inputs. Validate them
+	// before assigning the handoff core's single environment id.
+	FTCHARToUTF8 EnvironmentIdUtf8(*Options.EnvironmentId);
+	FTCHARToUTF8 IntegrationIdUtf8(*Options.IntegrationId);
+	const std::string_view EnvironmentId(EnvironmentIdUtf8.Get(), EnvironmentIdUtf8.Length());
+	const std::string_view IntegrationId(IntegrationIdUtf8.Get(), IntegrationIdUtf8.Length());
+	const bool bHasEnvironmentId = EnvironmentId.find_first_not_of(" \t\r\n") != std::string_view::npos;
+	const bool bHasIntegrationId = IntegrationId.find_first_not_of(" \t\r\n") != std::string_view::npos;
+	if (bHasEnvironmentId && bHasIntegrationId && EnvironmentId != IntegrationId)
+	{
+		Error = TEXT("EnvironmentId and IntegrationId must match.");
+		RecordFailure(EHaivenHealthArea::Login, Error, MakeError(EHaivenErrorSurface::Sdk, TEXT("config_missing_integration_id"), Error));
+		return false;
+	}
+	Config.EnvironmentId() = bHasEnvironmentId ? Options.EnvironmentId : Options.IntegrationId;
+	if (Options.IntegrationId.IsEmpty() && Options.EnvironmentId.IsEmpty() && bHasResolvedConfig)
+	{
+		Config.EnvironmentId() = ResolvedConfig.EnvironmentId;
+	}
 	Config.RedirectUrl = GetGameLoginRedirect(Options);
 	Config.InstructionsId = Options.InstructionsId;
 	Config.ScreenHint = Options.ScreenHint;

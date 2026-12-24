@@ -172,6 +172,15 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
 	static FString ContentSafetyInputToJson(const FHaivenContentSafetyInput& Value);
 
+	/** Parses DepotBuild JSON, such as a realtime reply's payload. False, with Error
+	 * naming the field, when the JSON does not match the contract. */
+	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
+	static bool ParseDepotBuild(const FString& Json, FHaivenDepotBuild& Value, FString& Error);
+
+	/** Writes DepotBuild as JSON, such as a request body or payload. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
+	static FString DepotBuildToJson(const FHaivenDepotBuild& Value);
+
 	/** Parses EntitlementsUpdated JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
@@ -381,6 +390,15 @@ public:
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
 	static FString SafetyBundleManifestToJson(const FHaivenSafetyBundleManifest& Value);
 
+	/** Parses SessionChatDeclared JSON, such as a realtime reply's payload. False, with Error
+	 * naming the field, when the JSON does not match the contract. */
+	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
+	static bool ParseSessionChatDeclared(const FString& Json, FHaivenSessionChatDeclared& Value, FString& Error);
+
+	/** Writes SessionChatDeclared as JSON, such as a request body or payload. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
+	static FString SessionChatDeclaredToJson(const FHaivenSessionChatDeclared& Value);
+
 	/** Parses SessionClosed JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */
 	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
@@ -452,6 +470,15 @@ public:
 	/** Writes SetupManifest as JSON, such as a request body or payload. */
 	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
 	static FString SetupManifestToJson(const FHaivenSetupManifest& Value);
+
+	/** Parses SignedDepotBuild JSON, such as a realtime reply's payload. False, with Error
+	 * naming the field, when the JSON does not match the contract. */
+	UFUNCTION(BlueprintCallable, Category = "Haiven|Contracts")
+	static bool ParseSignedDepotBuild(const FString& Json, FHaivenSignedDepotBuild& Value, FString& Error);
+
+	/** Writes SignedDepotBuild as JSON, such as a request body or payload. */
+	UFUNCTION(BlueprintPure, Category = "Haiven|Contracts")
+	static FString SignedDepotBuildToJson(const FHaivenSignedDepotBuild& Value);
 
 	/** Parses WsAuthExpiredDropped JSON, such as a realtime reply's payload. False, with Error
 	 * naming the field, when the JSON does not match the contract. */

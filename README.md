@@ -4,7 +4,7 @@ The Haiven client as an Unreal Engine plugin. It signs a player in with
 Haiven's game-login handoff, calls the Haiven HTTP API, and keeps an
 authenticated `/v0/ws` session.
 
-The plugin is beta (`0.1.0-preview.2`).
+The plugin is beta (`0.1.0-preview.3`).
 
 ## Requirements
 
@@ -15,10 +15,18 @@ The plugin is beta (`0.1.0-preview.2`).
 - A game project that includes C++.
 - The `WebSocketNetworking` plugin left disabled.
 
+<!-- generated:handcoding -->
+
+## Hand-code Haiven features
+
+**Unreal:** [Set up and sign in](https://docs.haiven.gg/engines/unreal) · [Chat](https://docs.haiven.gg/engines/unreal/chat) · [Message of the Day](https://docs.haiven.gg/engines/unreal/motd) · [Entitlements](https://docs.haiven.gg/engines/unreal/entitlements) · [Realtime and sessions](https://docs.haiven.gg/engines/unreal/realtime) · [Analytics and telemetry](https://docs.haiven.gg/engines/unreal/analytics) · [Account linking and credentials](https://docs.haiven.gg/engines/unreal/identity) · [Rewards](https://docs.haiven.gg/engines/unreal/rewards) · [Player access](https://docs.haiven.gg/engines/unreal/player-access)
+
+<!-- /generated:handcoding -->
+
 ## Install
 
-Download `haiven-unreal-plugin-0.1.0-preview.2-source.zip`, the plugin source, from the
-[Unreal SDK release](https://github.com/haiven-dev/haiven-sdk-unreal/releases/tag/v0.1.0-preview.2)
+Download `haiven-unreal-plugin-0.1.0-preview.3-source.zip`, the plugin source, from the
+[Unreal SDK release](https://github.com/haiven-dev/haiven-sdk-unreal/releases/tag/v0.1.0-preview.3)
 and extract the `Haiven` folder. The release includes `SHA256SUMS`. Files
 ending in `-source` are source; everything else is a ready-to-use binary.
 A release that carries a compiled plugin build lists it in `DOWNLOADS.md` as `haiven-unreal-plugin-<version>-<platform>.tar.gz`,
@@ -29,7 +37,7 @@ To use the public source checkout, clone the release tag and copy the
 `haiven-sdk-unreal/Haiven` folder.
 
 ```sh
-git clone --depth 1 --branch v0.1.0-preview.2 https://github.com/haiven-dev/haiven-sdk-unreal.git
+git clone --depth 1 --branch v0.1.0-preview.3 https://github.com/haiven-dev/haiven-sdk-unreal.git
 ```
 
 Place the `Haiven` directory in `Plugins` so your project contains this file.

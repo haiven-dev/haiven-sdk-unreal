@@ -42,6 +42,7 @@ bool FHaivenAnalyticsBridge::RunTest(const FString& Parameters)
 	Options.FlushIntervalMilliseconds = 25;
 	Options.InitialRetryDelayMilliseconds = 50;
 	Options.MaxRetryDelayMilliseconds = 50;
+	Options.Consent = Haiven::ETelemetryConsent::Extended;
 
 	TArray<double> Delays;
 	TArray<TFunction<void()>> Scheduled;
@@ -331,6 +332,81 @@ bool FHaivenAnalyticsBridge::RunTest(const FString& Parameters)
 		TestEqual(TEXT("handoff replacement drops the in-flight player A batch"), PlayerA->GetBufferedEventCount(), 0);
 		TestEqual(TEXT("the in-flight player A request remains the only send"), BoundarySends, 1);
 		Owner->Logout();
+	}
+
+	{
+		// Essential batches carry no session id and no bearer,
+		// and revoking consent deletes unsent events at once.
+		Haiven::FAnalyticsBatcherOptions ConsentOptions = Options;
+		ConsentOptions.Consent = Haiven::ETelemetryConsent::Essential;
+		TArray<TFunction<void()>> ConsentScheduled;
+		TArray<FString> Senders;
+		FHaivenAnalytics::FComplete ConsentReply;
+		const TSharedRef<FHaivenAnalytics, ESPMode::ThreadSafe> Consent = FHaivenAnalytics::Create(
+			AnalyticsContext(), ConsentOptions,
+			[&Senders, &ConsentReply](const FHaivenRestRequest&, FHaivenAnalytics::FComplete Complete)
+			{
+				Senders.Add(TEXT("bearer"));
+				ConsentReply = MoveTemp(Complete);
+			},
+			[&ConsentScheduled](double, TFunction<void()> Callback) { ConsentScheduled.Add(MoveTemp(Callback)); },
+			[](TFunction<void()> Callback) { Callback(); },
+			{},
+			TEXT("session-consent"),
+			{},
+			{},
+			[&Senders, &ConsentReply](const FHaivenRestRequest& Request, FHaivenAnalytics::FComplete Complete)
+			{
+				Senders.Add(Request.Body.Contains(TEXT("analyticsSessionId")) ? TEXT("anonymous-with-session") : TEXT("anonymous"));
+				ConsentReply = MoveTemp(Complete);
+			});
+		TestTrue(TEXT("the consent mode is read back"), Consent->GetConsent() == Haiven::ETelemetryConsent::Essential);
+		TestFalse(TEXT("essential analytics withholds a session event"), Consent->TryEnqueue(TEXT("session.start")));
+		TestTrue(TEXT("essential analytics queues sdk.health"),
+			Consent->TryEnqueue(TEXT("sdk.health"), TEXT(R"({"status":"ok"})")));
+		Drain(ConsentScheduled);
+		TestTrue(TEXT("an essential batch goes out without the bearer or a session id"),
+			Senders.Num() == 1 && Senders[0] == TEXT("anonymous"));
+
+		Consent->SetConsent(Haiven::ETelemetryConsent::Disabled);
+		TestEqual(TEXT("revoking consent deletes the in-flight batch"), Consent->GetBufferedEventCount(), 0);
+		FHaivenHttpResult Late;
+		Late.StatusCode = 503;
+		ConsentReply(Late);
+		TestEqual(TEXT("a reply for a withdrawn batch schedules no retry"), ConsentScheduled.Num(), 0);
+		TestFalse(TEXT("disabled analytics refuses events"), Consent->TryEnqueue(TEXT("game.launch")));
+		Consent->Shutdown();
+	}
+
+	{
+		// Injected Create with no SendAnonymous must not deliver Essential through Send.
+		Haiven::FAnalyticsBatcherOptions ClosedOptions = Options;
+		ClosedOptions.Consent = Haiven::ETelemetryConsent::Essential;
+		TArray<TFunction<void()>> ClosedScheduled;
+		int32 BearerSends = 0;
+		const TSharedRef<FHaivenAnalytics, ESPMode::ThreadSafe> Closed = FHaivenAnalytics::Create(
+			AnalyticsContext(), ClosedOptions,
+			[&BearerSends](const FHaivenRestRequest&, FHaivenAnalytics::FComplete) { ++BearerSends; },
+			[&ClosedScheduled](double, TFunction<void()> Callback) { ClosedScheduled.Add(MoveTemp(Callback)); },
+			[](TFunction<void()> Callback) { Callback(); },
+			{},
+			TEXT("session-closed"));
+		TestFalse(TEXT("essential analytics without SendAnonymous refuses sdk.health"),
+			Closed->TryEnqueue(TEXT("sdk.health"), TEXT(R"({"status":"ok"})")));
+		TestFalse(TEXT("essential analytics without SendAnonymous refuses game.launch"),
+			Closed->TryEnqueue(TEXT("game.launch")));
+		Drain(ClosedScheduled);
+		TestEqual(TEXT("essential analytics without SendAnonymous sends nothing"), BearerSends, 0);
+		TestEqual(TEXT("essential analytics without SendAnonymous queues nothing"), Closed->GetBufferedEventCount(), 0);
+
+		Closed->SetConsent(Haiven::ETelemetryConsent::Extended);
+		TestTrue(TEXT("extended analytics still queues when SendAnonymous is omitted"),
+			Closed->TryEnqueue(TEXT("sdk.health"), TEXT(R"({"status":"ok"})")));
+		Closed->SetConsent(Haiven::ETelemetryConsent::Essential);
+		Drain(ClosedScheduled);
+		TestEqual(TEXT("lowering to essential without SendAnonymous sends nothing"), BearerSends, 0);
+		TestEqual(TEXT("lowering to essential without SendAnonymous drops the queue"), Closed->GetBufferedEventCount(), 0);
+		Closed->Shutdown();
 	}
 
 	return true;

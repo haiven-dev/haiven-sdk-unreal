@@ -51,6 +51,19 @@ bool FHaivenBlueprintContracts::RunTest(const FString& Parameters)
 	TestTrue(TEXT("an entitlement snapshot writes its exact wire ID"),
 		UHaivenBlueprintContracts::OfflineEntitlementsSnapshotToJson(OfflineEntitlements)
 			.Contains(TEXT(R"("gameId":9007199254740993)")));
+	FHaivenOfflineEntitlementsSnapshot FromAppId;
+	TestTrue(TEXT("an entitlement snapshot reads appId"),
+		UHaivenBlueprintContracts::ParseOfflineEntitlementsSnapshot(
+			TEXT(R"({"iss":"haiven","aud":"game","sub":"u1","appId":9007199254740993,"integrationId":"9007199254740993-k3f9x2m7q4wd","credentialId":"c1","iat":1,"refreshAfterSeconds":60,"domain":"entitlements","schemaVersion":0,"revision":"a","offlineUse":"read_only","asOf":"2026-12-06T00:00:00Z","entitlements":[]})"),
+			FromAppId, Error));
+	TestTrue(TEXT("an appId snapshot round-trips as the published gameId"),
+		UHaivenBlueprintContracts::OfflineEntitlementsSnapshotToJson(FromAppId)
+			.Contains(TEXT(R"("gameId":9007199254740993)")));
+	TestFalse(TEXT("disagreeing appId and gameId are rejected"),
+		UHaivenBlueprintContracts::ParseOfflineEntitlementsSnapshot(
+			TEXT(R"({"iss":"haiven","aud":"game","sub":"u1","gameId":9007199254740993,"appId":100427,"integrationId":"9007199254740993-k3f9x2m7q4wd","credentialId":"c1","iat":1,"refreshAfterSeconds":60,"domain":"entitlements","schemaVersion":0,"revision":"a","offlineUse":"read_only","asOf":"2026-12-06T00:00:00Z","entitlements":[]})"),
+			FromAppId, Error));
+	TestTrue(TEXT("the conflict names both spellings"), Error.Contains(TEXT("appId: must match gameId")));
 	TestTrue(TEXT("an inventory snapshot parses"),
 		UHaivenBlueprintContracts::ParseOfflineInventorySnapshot(
 			TEXT(R"({"iss":"haiven","aud":"game","sub":"u1","gameId":100427,"integrationId":"100427-k3f9x2m7q4wd","credentialId":"c1","iat":1,"refreshAfterSeconds":60,"domain":"inventory","schemaVersion":0,"revision":"a","offlineUse":"read_only","consumableUseUntil":120,"items":[]})"),

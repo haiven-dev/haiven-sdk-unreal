@@ -115,7 +115,7 @@ void UHaivenSubsystem::Configure(const FHaivenClientOptions& InOptions)
 bool UHaivenSubsystem::TryConfigure(const FHaivenClientOptions& InOptions, FHaivenError& Error)
 {
 	Error = FHaivenError();
-	if (InOptions.Environment.IsEmpty() && InOptions.IntegrationId.IsEmpty())
+	if (InOptions.Environment.IsEmpty() && InOptions.EnvironmentId.IsEmpty() && InOptions.IntegrationId.IsEmpty())
 	{
 		// Explicit URLs only: used exactly as given, as before presets existed.
 		ClientOptions = InOptions;
@@ -129,7 +129,15 @@ bool UHaivenSubsystem::TryConfigure(const FHaivenClientOptions& InOptions, FHaiv
 	using HaivenNetworkingDetail::ToUtf8;
 	Haiven::FConfig Config;
 	Config.Environment = ToUtf8(InOptions.Environment);
-	Config.IntegrationId = ToUtf8(InOptions.IntegrationId);
+	const std::string EnvironmentId = ToUtf8(InOptions.EnvironmentId);
+	const std::string IntegrationId = ToUtf8(InOptions.IntegrationId);
+	const bool bHasEnvironmentId = EnvironmentId.find_first_not_of(" \t\r\n") != std::string::npos;
+	const bool bHasIntegrationId = IntegrationId.find_first_not_of(" \t\r\n") != std::string::npos;
+	const bool bConflictingIds = bHasEnvironmentId && bHasIntegrationId && EnvironmentId != IntegrationId;
+	if (!bConflictingIds)
+	{
+		Config.EnvironmentId() = bHasEnvironmentId ? EnvironmentId : IntegrationId;
+	}
 	Config.RedirectUri = ToUtf8(InOptions.RedirectUrl);
 	Config.AppId = ToUtf8(InOptions.AppId);
 	// BaseUrl is the override: it moves every derived URL to its origin.
@@ -138,13 +146,20 @@ bool UHaivenSubsystem::TryConfigure(const FHaivenClientOptions& InOptions, FHaiv
 	Haiven::FError Refused;
 	if (!Haiven::ResolveConfig(Config, Resolved, Refused))
 	{
+		// A conflicting pair supplies no usable id. Preserve the core's deployment
+		// validation order and explain the mismatch when it reaches the id check.
+		if (bConflictingIds && Refused.Code == "config_missing_integration_id")
+		{
+			Refused.Message = "EnvironmentId and IntegrationId must match.";
+		}
 		Error = HaivenErrors::FromCpp(Refused, InOptions.Environment);
 		RecordFailure(EHaivenHealthArea::Http, Error.Message, Error);
 		return false;
 	}
 
 	ResolvedConfig.Environment = FromUtf8(Resolved.Environment);
-	ResolvedConfig.IntegrationId = FromUtf8(Resolved.IntegrationId);
+	ResolvedConfig.EnvironmentId = FromUtf8(Resolved.EnvironmentId());
+	ResolvedConfig.IntegrationId = ResolvedConfig.EnvironmentId;
 	ResolvedConfig.RedirectUrl = FromUtf8(Resolved.RedirectUri);
 	ResolvedConfig.RestUrl = FromUtf8(Resolved.RestUrl);
 	// An explicit realtime URL still wins, for a deployment that terminates the
@@ -154,6 +169,8 @@ bool UHaivenSubsystem::TryConfigure(const FHaivenClientOptions& InOptions, FHaiv
 	ResolvedConfig.ExchangeUrl = FromUtf8(Resolved.ExchangeUrl);
 	bHasResolvedConfig = true;
 	ClientOptions = InOptions;
+	ClientOptions.EnvironmentId = ResolvedConfig.EnvironmentId;
+	ClientOptions.IntegrationId = ResolvedConfig.IntegrationId;
 	ClientOptions.BaseUrl = ResolvedConfig.RestUrl;
 	ClientOptions.RealtimeUrl = ResolvedConfig.RealtimeUrl;
 	return true;
@@ -166,27 +183,47 @@ bool UHaivenSubsystem::ConfigureFromProjectSettings(FHaivenError& Error)
 	FHaivenClientOptions Options = ClientOptions;
 	Options.BaseUrl.Reset();
 	Options.RealtimeUrl.Reset();
+	Options.EnvironmentId.Reset();
+	Options.IntegrationId.Reset();
 	const TPair<const TCHAR*, FString*> Keys[] = {
 		{TEXT("environment"), &Options.Environment},
-		{TEXT("integration_id"), &Options.IntegrationId},
 		{TEXT("redirect_uri"), &Options.RedirectUrl},
 		{TEXT("app_id"), &Options.AppId},
 		{TEXT("api_base_url"), &Options.BaseUrl},
 	};
 	bool bFound = false;
-	for (const TPair<const TCHAR*, FString*>& Key : Keys)
+	auto ReadKey = [&bFound](const TCHAR* Key, FString& Out) -> bool
 	{
 		FString Value;
-		const bool bHas = GConfig != nullptr && GConfig->GetString(Section, Key.Key, Value, GGameIni);
+		const bool bHas = GConfig != nullptr && GConfig->GetString(Section, Key, Value, GGameIni);
 		bFound = bFound || bHas;
-		*Key.Value = bHas ? Value : FString();
+		Out = bHas ? Value : FString();
+		return bHas;
+	};
+	for (const TPair<const TCHAR*, FString*>& Key : Keys)
+	{
+		ReadKey(Key.Key, *Key.Value);
 	}
+	// environment_id is the same config value as integration_id. Either key
+	// supplies it. Both, when present, must be the same text.
+	FString IntegrationId;
+	FString EnvironmentId;
+	const bool bHasIntegrationId = ReadKey(TEXT("integration_id"), IntegrationId);
+	const bool bHasEnvironmentId = ReadKey(TEXT("environment_id"), EnvironmentId);
 	if (!bFound)
 	{
 		Error = MakeError(EHaivenErrorSurface::Sdk, TEXT("config_missing_integration_id"),
 			TEXT("Config/DefaultGame.ini has no [/Script/Haiven.HaivenSettings] section."));
 		return false;
 	}
+	if (bHasIntegrationId && bHasEnvironmentId && !IntegrationId.Equals(EnvironmentId, ESearchCase::CaseSensitive))
+	{
+		Error = MakeError(EHaivenErrorSurface::Sdk, TEXT("config_missing_integration_id"),
+			TEXT("Config/DefaultGame.ini: environment_id and integration_id must match."));
+		return false;
+	}
+	Options.IntegrationId = bHasIntegrationId ? IntegrationId : EnvironmentId;
+	Options.EnvironmentId = Options.IntegrationId;
 	return TryConfigure(Options, Error);
 }
 
@@ -288,11 +325,9 @@ FGuid UHaivenSubsystem::RequestInternal(
 			: Url.IsEmpty()
 			? TEXT("Haiven is not configured with an absolute base URL.")
 			: TEXT("No unexpired Haiven access token is available.");
-		// No SDK code names a request made with no environment id or no usable
-		// access token yet, so those refusals keep an empty code and get the
-		// unknown-code guidance, as an uncoded sign-in failure does.
-		Result.Failure = MakeError(
-			EHaivenErrorSurface::Sdk, bBound && Url.IsEmpty() ? FString(TEXT("config_invalid_base_url")) : FString(), Result.Error);
+		const TCHAR* Code = !bBound ? TEXT("config_invalid_environment_id")
+			: Url.IsEmpty() ? TEXT("config_invalid_base_url") : TEXT("");
+		Result.Failure = MakeError(EHaivenErrorSurface::Sdk, Code, Result.Error);
 		RecordFailure(EHaivenHealthArea::Http, Result.Error, Result.Failure);
 		DispatchToGameThread([Completion = MoveTemp(Completion), Result]() mutable
 		{
@@ -306,7 +341,7 @@ FGuid UHaivenSubsystem::RequestInternal(
 	HttpRequest->SetVerb(Method.ToUpper());
 	HttpRequest->SetHeader(TEXT("Accept"), TEXT("application/json"));
 	if (bAuthenticated) HttpRequest->SetHeader(TEXT("Authorization"), TEXT("Bearer ") + Token);
-	HttpRequest->SetHeader(TEXT("X-Haiven-SDK"), TEXT("unreal/0.1.0-preview.2"));  // x-release-please-version
+	HttpRequest->SetHeader(TEXT("X-Haiven-SDK"), TEXT("unreal/0.1.0-preview.3"));  // x-release-please-version
 	if (!ClientOptions.AppId.IsEmpty()) HttpRequest->SetHeader(TEXT("X-Haiven-App-ID"), ClientOptions.AppId);
 	if (!BodyJson.IsEmpty())
 	{

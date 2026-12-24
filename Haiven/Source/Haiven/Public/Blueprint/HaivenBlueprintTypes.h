@@ -182,6 +182,7 @@ enum class EHaivenErrorCode : uint8
 	JurisdictionProhibited UMETA(DisplayName = "jurisdiction_prohibited"),
 	OwnAgeVerificationRequired UMETA(DisplayName = "own_age_verification_required"),
 	ChildLiteAccessAvailable UMETA(DisplayName = "child_lite_access_available"),
+	PlayerOptInRequired UMETA(DisplayName = "player_opt_in_required"),
 	AgeGateNoPendingChallenge UMETA(DisplayName = "age_gate_no_pending_challenge"),
 	AgeGateNoActiveSession UMETA(DisplayName = "age_gate_no_active_session"),
 	AgeGateVendorRejected UMETA(DisplayName = "age_gate_vendor_rejected"),
@@ -227,6 +228,33 @@ enum class EHaivenErrorCode : uint8
 	InsufficientGameItems UMETA(DisplayName = "insufficient_game_items"),
 	IdempotencyConflict UMETA(DisplayName = "idempotency_conflict"),
 	ItemNotConsumable UMETA(DisplayName = "item_not_consumable"),
+	QuestSetChanged UMETA(DisplayName = "quest_set_changed"),
+	BuildManifestInvalid UMETA(DisplayName = "build_manifest_invalid"),
+	BuildUploadConflict UMETA(DisplayName = "build_upload_conflict"),
+	BuildChunkReservationConflict UMETA(DisplayName = "build_chunk_reservation_conflict"),
+	BuildStorageRecoveryInProgress UMETA(DisplayName = "build_storage_recovery_in_progress"),
+	BuildStorageQuotaExceeded UMETA(DisplayName = "build_storage_quota_exceeded"),
+	AccountDisabled UMETA(DisplayName = "account_disabled"),
+	FeatureDisabled UMETA(DisplayName = "feature_disabled"),
+	AccountOwnsCommunities UMETA(DisplayName = "account_owns_communities"),
+	CommunityOwnedByStudio UMETA(DisplayName = "community_owned_by_studio"),
+	CommunityTransferSelfForbidden UMETA(DisplayName = "community_transfer_self_forbidden"),
+	StudioTransferSelfForbidden UMETA(DisplayName = "studio_transfer_self_forbidden"),
+	StudioFrozen UMETA(DisplayName = "studio_frozen"),
+	LegalHoldActive UMETA(DisplayName = "legal_hold_active"),
+	LegalHoldReleased UMETA(DisplayName = "legal_hold_released"),
+	AccountBanned UMETA(DisplayName = "account_banned"),
+	AccountNotBanned UMETA(DisplayName = "account_not_banned"),
+	AccountDeletionStarted UMETA(DisplayName = "account_deletion_started"),
+	BanAlreadyAppealed UMETA(DisplayName = "ban_already_appealed"),
+	BanAppealClosed UMETA(DisplayName = "ban_appeal_closed"),
+	BanAppealNotPending UMETA(DisplayName = "ban_appeal_not_pending"),
+	BanChanged UMETA(DisplayName = "ban_changed"),
+	DataExportPending UMETA(DisplayName = "data_export_pending"),
+	DataExportTooSoon UMETA(DisplayName = "data_export_too_soon"),
+	DataExportNotReady UMETA(DisplayName = "data_export_not_ready"),
+	DataExportUnavailable UMETA(DisplayName = "data_export_unavailable"),
+	TemporarilyUnavailable UMETA(DisplayName = "temporarily_unavailable"),
 };
 
 /** The MessageType vocabulary as an enum to switch on. A projection only: the
@@ -284,6 +312,7 @@ enum class EHaivenMessageType : uint8
 	SessionMemberLeft UMETA(DisplayName = "session.member.left"),
 	SessionUpdated UMETA(DisplayName = "session.updated"),
 	SessionClosed UMETA(DisplayName = "session.closed"),
+	SessionChatDeclared UMETA(DisplayName = "session.chat.declared"),
 	P2pSignal UMETA(DisplayName = "p2p.signal"),
 	P2pSignalReceived UMETA(DisplayName = "p2p.signal.received"),
 	P2pSignalAck UMETA(DisplayName = "p2p.signal.ack"),
@@ -311,6 +340,7 @@ enum class EHaivenSdkErrorCode : uint8
 	RealtimeOpenedBeforeConnect UMETA(DisplayName = "realtime_opened_before_connect"),
 	MainThreadRequired UMETA(DisplayName = "main_thread_required"),
 	TransportUnreachable UMETA(DisplayName = "transport_unreachable"),
+	ConfigInvalidEnvironmentId UMETA(DisplayName = "config_invalid_environment_id"),
 };
 
 /** The WsErrorCode vocabulary as an enum to switch on. A projection only: the
@@ -384,11 +414,14 @@ enum class EHaivenWsErrorCode : uint8
 	JurisdictionProhibited UMETA(DisplayName = "jurisdiction_prohibited"),
 	OwnAgeVerificationRequired UMETA(DisplayName = "own_age_verification_required"),
 	ChildLiteAccessAvailable UMETA(DisplayName = "child_lite_access_available"),
+	PlayerOptInRequired UMETA(DisplayName = "player_opt_in_required"),
 	ParentalConsentDenied UMETA(DisplayName = "parental_consent_denied"),
 	ClientClosedRequest UMETA(DisplayName = "client_closed_request"),
 	SessionNotFound UMETA(DisplayName = "session_not_found"),
 	PeerNotInSession UMETA(DisplayName = "peer_not_in_session"),
 	RelayUnavailable UMETA(DisplayName = "relay_unavailable"),
+	AccountDisabled UMETA(DisplayName = "account_disabled"),
+	AccountBanned UMETA(DisplayName = "account_banned"),
 };
 
 USTRUCT(BlueprintType)
@@ -599,6 +632,14 @@ struct HAIVEN_API FHaivenChatCommunityUpdate
 	/** The URL of the chat community cover image, or null when it has no cover. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString CoverUrl;
+
+	/** Whether OwnerUserId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasOwnerUserId = false;
+
+	/** The player who owns the chat community, or null when a studio owns it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString OwnerUserId;
 };
 
 USTRUCT(BlueprintType)
@@ -1143,6 +1184,66 @@ struct HAIVEN_API FHaivenContentSafetyInput
 	/** Fusion summary the policy bundle's rules match against, as level names and engine-name lists. Raw JSON text. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString PolicyRuntimeSummary;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenDepotBuildLaunch
+{
+	GENERATED_BODY()
+
+	/** Path of the file to start, relative to the install folder. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Executable;
+
+	/** Arguments passed to the executable, in order, without a shell. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FString> Arguments;
+
+	/** Whether WorkingFolder is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasWorkingFolder = false;
+
+	/** Folder the game starts in, relative to the install folder. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString WorkingFolder;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenDepotBuild
+{
+	GENERATED_BODY()
+
+	/** Whether SchemaName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasSchemaName = false;
+
+	/** Shared contract schema name. Raw JSON text. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString SchemaName;
+
+	/** Whether SchemaVersion is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasSchemaVersion = false;
+
+	/** Shared contract schema version. Raw JSON text. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString SchemaVersion;
+
+	/** Game the build belongs to. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString GameId;
+
+	/** Depot the manifest belongs to, such as windows. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Depot;
+
+	/** SHA-256 digest of the bytes of the haiven.build.v0.DepotManifest protobuf message, as sha256: followed by lowercase hex. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ManifestId;
+
+	/** How the launcher starts the game. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FHaivenDepotBuildLaunch Launch;
 };
 
 USTRUCT(BlueprintType)
@@ -1762,6 +1863,14 @@ struct HAIVEN_API FHaivenOfflineEntitlementsSnapshot
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Sub;
 
+	/** Whether AppId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasAppId = false;
+
+	/** The public App ID of the game the snapshot is for. Absent on a snapshot signed before this name was added. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 AppId = 0;
+
 	/** The integration of the game credential the snapshot was signed for. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString IntegrationId;
@@ -1866,6 +1975,14 @@ struct HAIVEN_API FHaivenOfflineInventorySnapshot
 	/** The player's account id. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Sub;
+
+	/** Whether AppId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasAppId = false;
+
+	/** The public App ID of the game the snapshot is for. Absent on a snapshot signed before this name was added. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	int64 AppId = 0;
 
 	/** The integration of the game credential the snapshot was signed for. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
@@ -2264,6 +2381,36 @@ struct HAIVEN_API FHaivenSafetyBundleManifest
 };
 
 USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenSessionChatDeclared
+{
+	GENERATED_BODY()
+
+	/** The session. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString SessionId;
+
+	/** The new session chat channel. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString ChatChannelId;
+
+	/** The kind of chat declared. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Kind;
+
+	/** Whether Key is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasKey = false;
+
+	/** The key of a game-defined global chat. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Key;
+
+	/** Every member of the chat in user ID order. The declaring player is one of them. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FString> MemberUserIds;
+};
+
+USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenSessionClosed
 {
 	GENERATED_BODY()
@@ -2442,7 +2589,7 @@ struct HAIVEN_API FHaivenSetupManifestEnginesItemStepsItem
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Studio;
 
-	/** The docs path, relative to the environment's docs origin, that explains the step. */
+	/** The docs path, relative to the Haiven deployment's docs origin, that explains the step. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Docs;
 };
@@ -2548,7 +2695,7 @@ struct HAIVEN_API FHaivenSetupManifestEnvironmentsItem
 {
 	GENERATED_BODY()
 
-	/** The environment name a game config uses. */
+	/** The Haiven deployment preset name a game config uses. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Id;
 
@@ -2556,11 +2703,11 @@ struct HAIVEN_API FHaivenSetupManifestEnvironmentsItem
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Title;
 
-	/** The environment value the server records on an integration. */
+	/** The Haiven deployment code for this preset: sbx, stg, or prd. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString IntegrationEnvironment;
 
-	/** Whether games can use this environment now. An SDK refuses an unavailable one at construction with environment_not_available. */
+	/** Whether games can use this Haiven deployment now. An SDK refuses an unavailable one at construction with environment_not_available. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	bool Available = false;
 
@@ -2584,7 +2731,7 @@ struct HAIVEN_API FHaivenSetupManifestEnvironmentsItem
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	bool bHasDocsOrigin = false;
 
-	/** The https origin of the docs for this environment; guidance docs paths are appended to it. */
+	/** The https origin of the docs for this Haiven deployment; guidance docs paths are appended to it. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString DocsOrigin;
 
@@ -2592,7 +2739,7 @@ struct HAIVEN_API FHaivenSetupManifestEnvironmentsItem
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	bool bHasNote = false;
 
-	/** Why the environment is limited or unavailable. */
+	/** Why the Haiven deployment is limited or unavailable. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString Note;
 };
@@ -2632,15 +2779,15 @@ struct HAIVEN_API FHaivenSetupManifest
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString GuidanceVersion;
 
-	/** The environment a config without an environment uses. An integration belongs to the environment of the Studio it is created in. */
+	/** The Haiven deployment preset used when a config has no environment value. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FString DefaultEnvironment;
 
-	/** How an SDK derives each URL from an available environment's origin and host. */
+	/** How an SDK derives each URL from an available Haiven deployment's origin and host. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	FHaivenSetupManifestUrlTemplates UrlTemplates;
 
-	/** Every environment a game can be configured for, including ones that are not available yet. */
+	/** Every Haiven deployment preset a game can be configured for, including ones that are not available yet. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	TArray<FHaivenSetupManifestEnvironmentsItem> Environments;
 
@@ -2651,6 +2798,42 @@ struct HAIVEN_API FHaivenSetupManifest
 	/** The ordered setup steps for each engine. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
 	TArray<FHaivenSetupManifestEnginesItem> Engines;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenSignedDepotBuildSignaturesItem
+{
+	GENERATED_BODY()
+
+	/** Identifier of the signing key, as the truncated SHA-256 digest of its DER-encoded SPKI public key. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Keyid;
+
+	/** Ed25519 signature over the DSSE pre-authentication encoding of payloadType and payload, as standard base64. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Sig;
+};
+
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenSignedDepotBuild
+{
+	GENERATED_BODY()
+
+	/** Whether PayloadType is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	bool bHasPayloadType = false;
+
+	/** Media type of the payload: a depot-build/v0 document as UTF-8 JSON. Raw JSON text. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString PayloadType;
+
+	/** The depot-build/v0 document's bytes, as standard base64. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	FString Payload;
+
+	/** Signatures over the payload. A reader accepts the envelope when one of them is valid for a key it trusts. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Contracts")
+	TArray<FHaivenSignedDepotBuildSignaturesItem> Signatures;
 };
 
 USTRUCT(BlueprintType)

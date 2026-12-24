@@ -29,6 +29,7 @@ struct HAIVEN_API FHaivenGameLoginOptions
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Auth")
 	FString ExchangeUrl;
 
+	/** Legacy input name for EnvironmentId. If both ids are nonblank, they must match. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Auth")
 	FString IntegrationId;
 
@@ -43,6 +44,10 @@ struct HAIVEN_API FHaivenGameLoginOptions
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Auth", meta = (ClampMin = "1.0"))
 	float TransactionLifetimeSeconds = 900.0f;
+
+	/** The public environment id. Either id field can supply it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Auth")
+	FString EnvironmentId;
 };
 
 USTRUCT(BlueprintType)
@@ -101,10 +106,12 @@ public:
 	/**
 	 * Configures from the project's config file, the section
 	 * `[/Script/Haiven.HaivenSettings]` of `Config/DefaultGame.ini` that Studio
-	 * downloads: `environment`, `integration_id`, `redirect_uri`, `app_id` and
-	 * `api_base_url`. Initialize does this by itself when the section names an
-	 * environment or an integration. False, with the SDK error, when the section
-	 * is missing or refused.
+	 * downloads: `environment`, `integration_id` or `environment_id` (the same
+	 * value; both must match when set), `redirect_uri`, `app_id` and
+	 * `api_base_url`. `integration_id` is not removed. Initialize does this by
+	 * itself when the section names an environment or an id. False, with the
+	 * SDK error, when the section is missing, the two id keys differ, or the
+	 * values are refused.
 	 */
 	UFUNCTION(BlueprintCallable, Category = "Haiven")
 	bool ConfigureFromProjectSettings(FHaivenError& Error);

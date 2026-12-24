@@ -163,98 +163,108 @@ struct HAIVEN_API FHaivenRestAccessAgeVerificationRequest
 	FHaivenRestVerificationSubject Subject;
 };
 
-/** Part of AccessInsights. */
+/** Part of AccountBanResponse. */
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestAccessCounts
+struct HAIVEN_API FHaivenRestAccountBan
 {
 	GENERATED_BODY()
 
-	/** Whether Owners is present. */
+	/** Whether AppealDeadline is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOwners = false;
+	bool bHasAppealDeadline = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Owners = 0;
+	FString AppealDeadline;
 
-	/** Whether Purchased is present. */
+	/** Whether AppealResolution is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPurchased = false;
+	bool bHasAppealResolution = false;
+
+	/** AppealResolution is approved or rejected once an admin has answered the appeal, and null until then. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AppealResolution;
+
+	/** Whether Appealable is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppealable = false;
+
+	/** Appealable is true while the ban can still be appealed, until AppealDeadline, which is null otherwise. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Appealable = false;
+
+	/** Whether Appealed is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppealed = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Purchased = 0;
+	bool Appealed = false;
+
+	/** Whether BannedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasBannedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString BannedAt;
+
+	/** Whether BannedUntil is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasBannedUntil = false;
+
+	/** BannedUntil is when the ban ended, or when an approved appeal or a newer ban ended it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString BannedUntil;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	/** ID names the ban to appeal it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether Reason is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReason = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Reason;
+
+	/** Whether TosSection is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasTosSection = false;
+
+	/** TosSection is the Terms of Service section the ban named, and Reason the admin's reason, both as emailed. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString TosSection;
 };
 
-/** Part of AccessInsights. */
+/** Sent by POST /users/me/ban/appeal. */
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCountryAccess
+struct HAIVEN_API FHaivenRestAccountBanAppealRequest
 {
 	GENERATED_BODY()
 
-	/** Whether Country is present. */
+	/** BanID is the ban as GET /users/me/ban showed it, so a ban that replaced it since doesn't take the appeal in its place. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCountry = false;
+	FString BanId;
 
+	/** Message is the person's appeal, read by the admin who answers it. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Country;
-
-	/** Whether Owners is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOwners = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Owners = 0;
-
-	/** Whether Purchased is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPurchased = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Purchased = 0;
+	FString Message;
 };
 
-/** Part of AppInsights. */
+/** Returned by GET /users/me/ban. */
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestAccessInsights
+struct HAIVEN_API FHaivenRestAccountBanResponse
 {
 	GENERATED_BODY()
 
-	/** Whether ByCountry is present. */
+	/** Whether Ban is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasByCountry = false;
-
-	/** ByCountry lists each country with at least 10 Owners, "" when unknown, most owners first, whose buyers and other owners are each none or at least 10; OtherCountries sums the rest. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestCountryAccess> ByCountry;
-
-	/** Whether Free is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFree = false;
-
-	/** Free is whether the game is marked free, in which case nobody needs a grant and Owners is 0. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool Free = false;
-
-	/** Whether OtherCountries is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOtherCountries = false;
+	bool bHasBan = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestAccessCounts OtherCountries;
-
-	/** Whether Owners is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOwners = false;
-
-	/** Owners is players with an unrevoked grant of one of the game's access items; Purchased how many of those bought it. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Owners = 0;
-
-	/** Whether Purchased is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPurchased = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Purchased = 0;
+	FHaivenRestAccountBan Ban;
 };
 
 /** Part of AccountEntitlementsResponse. */
@@ -388,28 +398,6 @@ struct HAIVEN_API FHaivenRestAccountSettings
 	bool UseDisplayName = false;
 };
 
-/** Part of IssuedServerKeyResponse, ServerKeyResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestActorResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	/** ID is the user's id; it is omitted for an operator. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Type is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Type;
-};
-
 /** Sent by POST /users/me/age-gate/verification/age-appeal. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAgeAppealRequest
@@ -466,7 +454,7 @@ struct HAIVEN_API FHaivenRestAgeCheckRequest
 	FString Jurisdiction;
 };
 
-/** Part of AgeCheckResponse, AgeGateStatus. */
+/** Part of AgeCheckResponse, AgeGateStatus, AgeGateUpgradeResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAgeGateChallengeInfo
 {
@@ -587,6 +575,19 @@ struct HAIVEN_API FHaivenRestAgeGateRequirementsResponse
 
 /** Part of AgeGateStatus. */
 USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestLockedFeature
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Code;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Permission;
+};
+
+/** Part of AgeGateStatus. */
+USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSessionInfo
 {
 	GENERATED_BODY()
@@ -644,7 +645,7 @@ struct HAIVEN_API FHaivenRestAgeGateStatus
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasConsentRetryAt = false;
 
-	/** ConsentRetryAt is set while a failed parental consent locks the account: when POST /users/me/age-gate/challenge/retry becomes possible. */
+	/** ConsentRetryAt is set while a failed parental consent locks the account and no retry is waiting for the parent: when POST /users/me/age-gate/challenge/retry becomes possible. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ConsentRetryAt;
 
@@ -684,6 +685,39 @@ struct HAIVEN_API FHaivenRestAgeGateStatus
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString VerifiedAt;
+
+	/** Whether LockedFeatures is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLockedFeatures = false;
+
+	/** LockedFeatures is what the age gate refuses the caller now, so a client can show a lock before a request is refused. An empty list means nothing is locked. It is absent when that could not be worked out. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestLockedFeature> LockedFeatures;
+
+	/** Whether PendingUpgrade is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPendingUpgrade = false;
+
+	/** PendingUpgrade is the newest check POST /users/me/age-gate/upgrade or /request-access started that has no result yet, while its link can still be valid. Its type CHALLENGE_SESSION_UPGRADE is a parent's. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestAgeGateChallengeInfo PendingUpgrade;
+};
+
+/** Returned by POST /users/me/age-gate/enable-feature, POST /users/me/age-gate/request-access, POST /users/me/age-gate/upgrade. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestAgeGateUpgradeResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Challenge is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasChallenge = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestAgeGateChallengeInfo Challenge;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Status;
 };
 
 /** Sent by POST /users/me/age-gate/verification/age-key. */
@@ -916,125 +950,6 @@ struct HAIVEN_API FHaivenRestAnnouncementPage
 	int64 Total = 0;
 };
 
-/** Returned by POST /studios/{studio_id}/apps, GET /studios/{studio_id}/apps/{app_id}, PUT /studios/{studio_id}/apps/{app_id}/official-community. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestApp
-{
-	GENERATED_BODY()
-
-	/** Whether AutoPublish is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAutoPublish = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool AutoPublish = false;
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether IsEarlyAccess is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIsEarlyAccess = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool IsEarlyAccess = false;
-
-	/** Whether LongDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLongDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LongDescription;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether OfficialCommunityId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOfficialCommunityId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString OfficialCommunityId;
-
-	/** Whether PublicId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublicId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 PublicId = 0;
-
-	/** Whether PublishedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublishedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PublishedAt;
-
-	/** Whether Publishers is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublishers = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> Publishers;
-
-	/** Whether ReleaseDate is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseDate = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseDate;
-
-	/** Whether ReleaseKind is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseKind = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseKind;
-
-	/** Whether ShortDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasShortDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ShortDescription;
-
-	/** Whether Status is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStatus = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Status;
-
-	/** Whether SteamId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSteamId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 SteamId = 0;
-
-	/** Whether UpdatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedAt;
-};
-
 /** Part of AppCommunitiesResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAppCommunityCard
@@ -1096,580 +1011,6 @@ struct HAIVEN_API FHaivenRestAppCommunitiesResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	TArray<FHaivenRestAppCommunityCard> Communities;
-};
-
-/** Part of AppImport. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestScreenShot
-{
-	GENERATED_BODY()
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Id = 0;
-
-	/** Whether PathFull is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPathFull = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PathFull;
-
-	/** Whether PathThumbnail is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPathThumbnail = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PathThumbnail;
-};
-
-/** Part of AppImport. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestMovie
-{
-	GENERATED_BODY()
-
-	/** Whether DashAv1 is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDashAv1 = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DashAv1;
-
-	/** Whether DashH264 is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDashH264 = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DashH264;
-
-	/** Whether Highlight is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasHighlight = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool Highlight = false;
-
-	/** Whether HlsH264 is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasHlsH264 = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString HlsH264;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Id = 0;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether Thumbnail is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasThumbnail = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Thumbnail;
-};
-
-/** Returned by GET /studios/apps/steam/import. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestAppImport
-{
-	GENERATED_BODY()
-
-	/** Whether HeaderImage is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasHeaderImage = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString HeaderImage;
-
-	/** Whether LongDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLongDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LongDescription;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether Publisher is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublisher = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> Publisher;
-
-	/** Whether ReleaseDate is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseDate = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseDate;
-
-	/** Whether ScreenShots is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasScreenShots = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestScreenShot> ScreenShots;
-
-	/** Whether ShortDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasShortDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ShortDescription;
-
-	/** Whether SteamId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSteamId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 SteamId = 0;
-
-	/** Whether Videos is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasVideos = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestMovie> Videos;
-};
-
-/** Part of MarkInsights, WishlistInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCountryMarks
-{
-	GENERATED_BODY()
-
-	/** Whether Count is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCount = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Count = 0;
-
-	/** Whether Country is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCountry = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Country;
-};
-
-/** Part of MarkInsights, WishlistInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestDailyCount
-{
-	GENERATED_BODY()
-
-	/** Whether Count is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCount = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Count = 0;
-
-	/** Whether Day is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDay = false;
-
-	/** Day is a UTC calendar date. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Day;
-};
-
-/** Part of MarkInsights, WishlistInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestMarkCounts
-{
-	GENERATED_BODY()
-
-	/** Whether Count is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCount = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Count = 0;
-};
-
-/** Part of AppInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestMarkInsights
-{
-	GENERATED_BODY()
-
-	/** Whether ByCountry is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasByCountry = false;
-
-	/** ByCountry lists each country with at least 10 of Total, "" when unknown, most first; OtherCountries sums the rest. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestCountryMarks> ByCountry;
-
-	/** Whether Daily is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDaily = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestDailyCount> Daily;
-
-	/** Whether OtherCountries is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOtherCountries = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestMarkCounts OtherCountries;
-
-	/** Whether Total is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasTotal = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Total = 0;
-};
-
-/** Part of PlayInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCountryPlay
-{
-	GENERATED_BODY()
-
-	/** Whether Country is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCountry = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Country;
-
-	/** Whether Players is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPlayers = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Players = 0;
-};
-
-/** Part of PlayInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestPlayCounts
-{
-	GENERATED_BODY()
-
-	/** Whether Players is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPlayers = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Players = 0;
-};
-
-/** Part of AppInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestPlayInsights
-{
-	GENERATED_BODY()
-
-	/** Whether ActivePlayers7d is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasActivePlayers7d = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 ActivePlayers7d = 0;
-
-	/** Whether ByCountry is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasByCountry = false;
-
-	/** ByCountry lists each country with at least 10 Players, "" when unknown, most players first; OtherCountries sums the rest. Playtime is not split by country. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestCountryPlay> ByCountry;
-
-	/** Whether Launches is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLaunches = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Launches = 0;
-
-	/** Whether OtherCountries is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOtherCountries = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestPlayCounts OtherCountries;
-
-	/** Whether Players is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPlayers = false;
-
-	/** Players is distinct signed-in players with a launch, session or playtime event in the window; ActivePlayers7d the same over the last seven days, or the window when it is shorter. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Players = 0;
-
-	/** Whether PlaytimeSeconds is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPlaytimeSeconds = false;
-
-	/** PlaytimeSeconds sums the playtime events, which is telemetry, never authoritative playtime. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 PlaytimeSeconds = 0;
-
-	/** Whether Sessions is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSessions = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Sessions = 0;
-};
-
-/** Part of ViewInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCountryViews
-{
-	GENERATED_BODY()
-
-	/** Whether Country is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCountry = false;
-
-	/** Country is an ISO 3166-1 alpha-2 code, or "" for unknown. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Country;
-
-	/** Whether SignedIn is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSignedIn = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 SignedIn = 0;
-
-	/** Whether Views is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasViews = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Views = 0;
-};
-
-/** Part of ViewInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestDailyViews
-{
-	GENERATED_BODY()
-
-	/** Whether Day is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDay = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Day;
-
-	/** Whether SignedIn is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSignedIn = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 SignedIn = 0;
-
-	/** Whether UniqueViewers is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUniqueViewers = false;
-
-	/** UniqueViewers is the distinct signed-in players that day. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 UniqueViewers = 0;
-
-	/** Whether Views is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasViews = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Views = 0;
-};
-
-/** Part of ViewInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestViewCounts
-{
-	GENERATED_BODY()
-
-	/** Whether SignedIn is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSignedIn = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 SignedIn = 0;
-
-	/** Whether Views is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasViews = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Views = 0;
-};
-
-/** Part of AppInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestViewInsights
-{
-	GENERATED_BODY()
-
-	/** Whether ByCountry is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasByCountry = false;
-
-	/** ByCountry is the window's views by the viewer's country, most viewed first, for each country with at least 10 distinct signed-in viewers; OtherCountries sums the rest. A signed-in viewer's country is their jurisdiction; an anonymous viewer's is their IP address's, or "" when unknown. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestCountryViews> ByCountry;
-
-	/** Whether Daily is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDaily = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestDailyViews> Daily;
-
-	/** Whether OtherCountries is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOtherCountries = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestViewCounts OtherCountries;
-
-	/** Whether SignedIn is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSignedIn = false;
-
-	/** SignedIn is the views by a signed-in player. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 SignedIn = 0;
-
-	/** Whether Total is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasTotal = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Total = 0;
-
-	/** Whether UniqueViewers is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUniqueViewers = false;
-
-	/** UniqueViewers is how many distinct signed-in players viewed the page in the window. It is not the sum of the days'. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 UniqueViewers = 0;
-};
-
-/** Part of AppInsights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestWishlistInsights
-{
-	GENERATED_BODY()
-
-	/** Whether ByCountry is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasByCountry = false;
-
-	/** ByCountry lists each country with at least 10 of Total, "" when unknown, most first; OtherCountries sums the rest. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestCountryMarks> ByCountry;
-
-	/** Whether Daily is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDaily = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestDailyCount> Daily;
-
-	/** Whether OtherCountries is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOtherCountries = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestMarkCounts OtherCountries;
-
-	/** Whether Purchased is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPurchased = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Purchased = 0;
-
-	/** Whether Total is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasTotal = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Total = 0;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/insights. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestAppInsights
-{
-	GENERATED_BODY()
-
-	/** Whether Access is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAccess = false;
-
-	/** Access is who holds the game today, whatever the window. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestAccessInsights Access;
-
-	/** Whether Days is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDays = false;
-
-	/** Days is the window the daily series and the view and play counts cover, ending today. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Days = 0;
-
-	/** Whether Follows is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFollows = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestMarkInsights Follows;
-
-	/** Whether Play is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPlay = false;
-
-	/** Play is what the game's SDK reported from production builds in the window, across every integration registered to the app. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestPlayInsights Play;
-
-	/** Whether Views is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasViews = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestViewInsights Views;
-
-	/** Whether Wishlist is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasWishlist = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestWishlistInsights Wishlist;
 };
 
 /** Part of AppMedia. */
@@ -1778,7 +1119,7 @@ struct HAIVEN_API FHaivenRestVideoItem
 	FString VideoTitle;
 };
 
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/media. Part of StoreApp. */
+/** Part of StoreApp. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAppMedia
 {
@@ -1827,7 +1168,7 @@ struct HAIVEN_API FHaivenRestAppMedia
 	TArray<FHaivenRestVideoItem> Videos;
 };
 
-/** Returned by GET /apps/tags, GET /studios/{studio_id}/apps/{app_id}/tags. Part of FeaturedApp, StoreApp, StoreCard. */
+/** Returned by GET /apps/tags. Part of FeaturedApp, StoreApp, StoreCard. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestTag
 {
@@ -1972,90 +1313,6 @@ struct HAIVEN_API FHaivenRestAppReportRequest
 	FString Reason;
 };
 
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/review-key. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestAppReviewKeyStatus
-{
-	GENERATED_BODY()
-
-	/** Whether HasKey is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasHasKey = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool HasKey = false;
-
-	/** Whether RedemptionUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRedemptionUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString RedemptionUrl;
-
-	/** Whether UpdatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedAt;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/review. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestAppReviewStatus
-{
-	GENERATED_BODY()
-
-	/** Whether DecidedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDecidedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DecidedAt;
-
-	/** Whether HasReviewer is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasHasReviewer = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool HasReviewer = false;
-
-	/** Whether KeyRequestNote is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasKeyRequestNote = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString KeyRequestNote;
-
-	/** Whether KeyRequestedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasKeyRequestedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString KeyRequestedAt;
-
-	/** Whether RejectionReason is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRejectionReason = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString RejectionReason;
-
-	/** Whether StartedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStartedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString StartedAt;
-
-	/** Whether Status is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStatus = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Status;
-};
-
 /** Part of UserSettingsData. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestAppearanceSettings
@@ -2164,6 +1421,21 @@ struct HAIVEN_API FHaivenRestAvatarFramesResponse
 	TArray<FHaivenRestAvatarFrame> Frames;
 };
 
+/** Sent by POST /auth/ban-appeal. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestBanAppealRequest
+{
+	GENERATED_BODY()
+
+	/** Message is the person's appeal, read by the admin who answers it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Message;
+
+	/** Ticket is the appealTicket a refused sign-in answered with. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Ticket;
+};
+
 /** Returned by GET /users/me/block. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestBlockedUser
@@ -2218,118 +1490,6 @@ struct HAIVEN_API FHaivenRestBlockedUser
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Username;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/builds. Part of GetBuildPlatformsByIDResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestBuild
-{
-	GENERATED_BODY()
-
-	/** Whether AppId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAppId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString AppId;
-
-	/** Whether Branch is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasBranch = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Branch;
-
-	/** Whether Changelog is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasChangelog = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Changelog;
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Id = 0;
-
-	/** Whether ReleaseType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseType;
-
-	/** Whether Status is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStatus = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Status;
-
-	/** Whether UpdatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedAt;
-
-	/** Whether Version is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasVersion = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Version;
-};
-
-/** Part of GetBuildPlatformsByIDResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestBuildPlatformResponse
-{
-	GENERATED_BODY()
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether IsDisabled is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIsDisabled = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool IsDisabled = false;
-
-	/** Whether PlatformCode is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPlatformCode = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PlatformCode;
-
-	/** Whether UpdatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedAt;
 };
 
 /** Part of CatalogPage. */
@@ -3121,7 +2281,7 @@ struct HAIVEN_API FHaivenRestCommunityReportRequest
 	FString Reason;
 };
 
-/** Returned by POST /chat/communities, PATCH /chat/communities/{community_id}, POST /studios/{studio_id}/apps/{app_id}/community, and 1 more. */
+/** Returned by POST /chat/communities, PATCH /chat/communities/{community_id}, PUT /chat/communities/{community_id}/owner. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCommunityResponse
 {
@@ -3228,101 +2388,9 @@ struct HAIVEN_API FHaivenRestCommunityStatsResponse
 	int64 ReportsCount = 0;
 };
 
-/** Part of CompletedUpload. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestUploadedPart
-{
-	GENERATED_BODY()
-
-	/** Whether Etag is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEtag = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Etag;
-
-	/** Whether PartNumber is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPartNumber = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 PartNumber = 0;
-};
-
-/** Part of CompleteAppMediaRequest. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCompletedUpload
-{
-	GENERATED_BODY()
-
-	/** Whether MediaId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasMediaId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString MediaId;
-
-	/** Whether Parts is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasParts = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestUploadedPart> Parts;
-
-	/** Whether UploadId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUploadId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UploadId;
-};
-
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/media/complete. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCompleteAppMediaRequest
-{
-	GENERATED_BODY()
-
-	/** Whether MediaIDs is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasMediaIDs = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> MediaIDs;
-
-	/** Whether Uploads is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUploads = false;
-
-	/** Uploads lists the videos sent in parts. Each is assembled and then promoted with MediaIDs, whether or not its id is listed there too. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestCompletedUpload> Uploads;
-
-	/** Whether VideoThumbnails is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasVideoThumbnails = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> VideoThumbnails;
-};
-
 /** Sent by POST /chat/communities/{community_id}/images/complete. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCompleteCommunityImageRequest
-{
-	GENERATED_BODY()
-
-	/** Whether ImageId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasImageId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ImageId;
-};
-
-/** Sent by POST /studios/{studio_id}/images/complete. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCompleteStudioImageRequest
 {
 	GENERATED_BODY()
 
@@ -3375,6 +2443,21 @@ struct HAIVEN_API FHaivenRestConfirmForgotPasswordRequest
 	/** Username allows the username or email */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Username;
+};
+
+/** Sent by POST /auth/reenable/confirm. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestConfirmReenableRequest
+{
+	GENERATED_BODY()
+
+	/** Code is the one POST /auth/reenable emailed. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Code;
+
+	/** Ticket is the reenableTicket a refused sign-in answered with. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Ticket;
 };
 
 /** Sent by POST /auth/signup/confirm. */
@@ -3468,553 +2551,6 @@ struct HAIVEN_API FHaivenRestConsumeItemResponse
 	/** Revision is the revision of the game's inventory after the consumption, the value the inventory read answers for the same records. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Revision;
-};
-
-/** Part of CreateAppMediaResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestStoreArtItemResponse
-{
-	GENERATED_BODY()
-
-	/** Whether ContentDisposition is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasContentDisposition = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ContentDisposition;
-
-	/** Whether ContentType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasContentType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ContentType;
-
-	/** Whether FileName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFileName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString FileName;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether PresignedUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPresignedUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PresignedUrl;
-};
-
-/** Part of CreateAppMediaResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestScreenshotItemResponse
-{
-	GENERATED_BODY()
-
-	/** Whether ContentDisposition is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasContentDisposition = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ContentDisposition;
-
-	/** Whether ContentType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasContentType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ContentType;
-
-	/** Whether DisplayOrder is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayOrder = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 DisplayOrder = 0;
-
-	/** Whether FileName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFileName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString FileName;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether PresignedUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPresignedUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PresignedUrl;
-};
-
-/** Part of CreateAppMediaResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestVideoItemResponse
-{
-	GENERATED_BODY()
-
-	/** Whether ContentDisposition is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasContentDisposition = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ContentDisposition;
-
-	/** Whether ContentType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasContentType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ContentType;
-
-	/** Whether DisplayOrder is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayOrder = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 DisplayOrder = 0;
-
-	/** Whether FileName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFileName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString FileName;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether PartSize is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPartSize = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 PartSize = 0;
-
-	/** Whether PartUrls is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPartUrls = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> PartUrls;
-
-	/** Whether PresignedUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPresignedUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PresignedUrl;
-
-	/** Whether ThumbnailContentDisposition is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasThumbnailContentDisposition = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ThumbnailContentDisposition;
-
-	/** Whether ThumbnailContentType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasThumbnailContentType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ThumbnailContentType;
-
-	/** Whether ThumbnailID is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasThumbnailID = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ThumbnailID;
-
-	/** Whether ThumbnailPresignedUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasThumbnailPresignedUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ThumbnailPresignedUrl;
-
-	/** Whether UploadId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUploadId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UploadId;
-};
-
-/** Part of CreateAppMedia. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateAppMediaResponse
-{
-	GENERATED_BODY()
-
-	/** Whether HeroImage is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasHeroImage = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestStoreArtItemResponse HeroImage;
-
-	/** Whether Landscape is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLandscape = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestStoreArtItemResponse Landscape;
-
-	/** Whether Portrait is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPortrait = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestStoreArtItemResponse Portrait;
-
-	/** Whether Screenshots is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasScreenshots = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestScreenshotItemResponse> Screenshots;
-
-	/** Whether Square is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSquare = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestStoreArtItemResponse Square;
-
-	/** Whether Videos is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasVideos = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestVideoItemResponse> Videos;
-};
-
-/** Returned by POST /studios/{studio_id}/apps/{app_id}/media. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateAppMedia
-{
-	GENERATED_BODY()
-
-	/** Whether Error is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasError = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Error;
-
-	/** Whether Media is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasMedia = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestCreateAppMediaResponse Media;
-};
-
-/** Part of CreateAppMediaRequest. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateStoreArtMedia
-{
-	GENERATED_BODY()
-
-	/** Whether ContentType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasContentType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ContentType;
-
-	/** Whether FileExt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFileExt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString FileExt;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-};
-
-/** Part of CreateAppMediaRequest. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateScreenshotMedia
-{
-	GENERATED_BODY()
-
-	/** Whether ContentType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasContentType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ContentType;
-
-	/** Whether DisplayOrder is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayOrder = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 DisplayOrder = 0;
-
-	/** Whether FileExt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFileExt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString FileExt;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-};
-
-/** Part of CreateAppMediaRequest. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateVideoMedia
-{
-	GENERATED_BODY()
-
-	/** Whether ContentType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasContentType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ContentType;
-
-	/** Whether DisplayOrder is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayOrder = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 DisplayOrder = 0;
-
-	/** Whether FileExt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFileExt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString FileExt;
-
-	/** Whether FileSize is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFileSize = false;
-
-	/** FileSize in bytes asks for a multipart upload. Without it the video gets one presigned PUT, as before. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 FileSize = 0;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether ThumbnailContentType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasThumbnailContentType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ThumbnailContentType;
-
-	/** Whether ThumbnailFileExt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasThumbnailFileExt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ThumbnailFileExt;
-
-	/** Whether VideoTitle is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasVideoTitle = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString VideoTitle;
-};
-
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/media. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateAppMediaRequest
-{
-	GENERATED_BODY()
-
-	/** Whether HeroImage is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasHeroImage = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestCreateStoreArtMedia HeroImage;
-
-	/** Whether Landscape is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLandscape = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestCreateStoreArtMedia Landscape;
-
-	/** Whether Portrait is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPortrait = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestCreateStoreArtMedia Portrait;
-
-	/** Whether Screenshots is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasScreenshots = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestCreateScreenshotMedia> Screenshots;
-
-	/** Whether Square is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSquare = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestCreateStoreArtMedia Square;
-
-	/** Whether Videos is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasVideos = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestCreateVideoMedia> Videos;
-};
-
-/** Sent by POST /studios/{studio_id}/apps. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateAppRequest
-{
-	GENERATED_BODY()
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-};
-
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/builds/{build_id}/platforms. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateBuildPlatformRequest
-{
-	GENERATED_BODY()
-
-	/** Whether FileNames is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFileNames = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> FileNames;
-
-	/** Whether PlatformCode is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPlatformCode = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PlatformCode;
-};
-
-/** Part of CreateBuildPlatformResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestPresignedUpload
-{
-	GENERATED_BODY()
-
-	/** Whether FileName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFileName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString FileName;
-
-	/** Whether PresignedUploadUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPresignedUploadUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PresignedUploadUrl;
-};
-
-/** Returned by POST /studios/{studio_id}/apps/{app_id}/builds/{build_id}/platforms. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateBuildPlatformResponse
-{
-	GENERATED_BODY()
-
-	/** Whether FileUrls is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFileUrls = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestPresignedUpload> FileUrls;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether PlatformCode is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPlatformCode = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PlatformCode;
-};
-
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/builds. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateBuildRequest
-{
-	GENERATED_BODY()
-
-	/** Whether Changelog is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasChangelog = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Changelog;
-
-	/** Whether ReleaseType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseType;
-
-	/** Whether Version is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasVersion = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Version;
 };
 
 /** Sent by POST /chat/communities/{community_id}/channels. */
@@ -4190,69 +2726,6 @@ struct HAIVEN_API FHaivenRestCreateCommunityRequest
 	FString Visibility;
 };
 
-/** Returned by POST /studios/{studio_id}/apps/{app_id}/external-links, POST /studios/{studio_id}/external-links. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateExternalLinkRow
-{
-	GENERATED_BODY()
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Label is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLabel = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Label;
-
-	/** Whether Link is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLink = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Link;
-
-	/** Whether LinkType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLinkType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LinkType;
-};
-
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/external-links, POST /studios/{studio_id}/external-links. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateExternalLinks
-{
-	GENERATED_BODY()
-
-	/** Whether Label is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLabel = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Label;
-
-	/** Whether Link is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLink = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Link;
-
-	/** Whether Type is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Type;
-};
-
 /** Sent by POST /chat/communities/{community_id}/groups, PATCH /chat/communities/{community_id}/groups/{group_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateGroupRequest
@@ -4299,13 +2772,23 @@ struct HAIVEN_API FHaivenRestCreateHandoffRequest
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasCodeChallengeMethod = false;
 
+	/** CodeChallengeMethod must be S256. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString CodeChallengeMethod;
+
+	/** Whether EnvironmentId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEnvironmentId = false;
+
+	/** EnvironmentID is the public Environment ID. Send this or integrationId. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString EnvironmentId;
 
 	/** Whether IntegrationId is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasIntegrationId = false;
 
+	/** IntegrationID is the deprecated name for environmentId. If both are sent, the values must match. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString IntegrationId;
 
@@ -4359,7 +2842,7 @@ struct HAIVEN_API FHaivenRestCreateHandoffResponse
 	FString State;
 };
 
-/** Returned by POST /chat/communities/{community_id}/images, POST /studios/{studio_id}/images, POST /users/me/images. */
+/** Returned by POST /chat/communities/{community_id}/images, POST /users/me/images. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateImageItemResponse
 {
@@ -4399,53 +2882,6 @@ struct HAIVEN_API FHaivenRestCreateImageItemResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString PresignedUrl;
-};
-
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/items. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateItemRequest
-{
-	GENERATED_BODY()
-
-	/** Whether AssetRef is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAssetRef = false;
-
-	/** AssetRef is the item's image, at most 256 characters. It may be left empty. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString AssetRef;
-
-	/** Whether Consumable is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasConsumable = false;
-
-	/** Consumable defaults to false. It cannot be changed later. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool Consumable = false;
-
-	/** Whether ConsumeAccess is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasConsumeAccess = false;
-
-	/** ConsumeAccess defaults to server. client needs a consumable item. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ConsumeAccess;
-
-	/** DisplayName is the item's name, 1 to 128 characters. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether GrantAccess is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasGrantAccess = false;
-
-	/** GrantAccess defaults to server. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString GrantAccess;
-
-	/** Ref is game_item/ followed by lowercase letters, digits and underscores, at most 128 characters. Refs are unique across all games and cannot change. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Ref;
 };
 
 /** Sent by POST /games/{game_id}/sessions. */
@@ -4532,6 +2968,7 @@ struct HAIVEN_API FHaivenRestCreateResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasChatChannelId = false;
 
+	/** ChatChannelID identifies the automatic global chat every participant joins. The game defines its global chats; this one remains so a session still has the chat every member is in. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ChatChannelId;
 
@@ -4571,37 +3008,6 @@ struct HAIVEN_API FHaivenRestCreateResponse
 	FString State;
 };
 
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/rewards. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateRewardRequest
-{
-	GENERATED_BODY()
-
-	/** Whether Active is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasActive = false;
-
-	/** Active defaults to true. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool Active = false;
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	/** DisplayName is what the Studio Dashboard shows, 1 to 128 characters. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether RewardRef is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRewardRef = false;
-
-	/** RewardRef is the identifier the game claims the reward with, 1 to 128 characters. It cannot be changed later. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString RewardRef;
-};
-
 /** Sent by POST /permissions/{resource_id}/roles. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestCreateRoleRequest
@@ -4636,216 +3042,6 @@ struct HAIVEN_API FHaivenRestCreateRoleRequest
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	TArray<FString> Permissions;
-};
-
-/** Sent by POST /studios/{studio_id}/images. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateStudioImageRequest
-{
-	GENERATED_BODY()
-
-	/** Whether ContentType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasContentType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ContentType;
-
-	/** Whether FileExt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasFileExt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString FileExt;
-
-	/** Whether ImageType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasImageType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ImageType;
-};
-
-/** Sent by POST /studios/{studio_id}/invites. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateStudioInviteRequest
-{
-	GENERATED_BODY()
-
-	/** Whether AssignedRoles is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAssignedRoles = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> AssignedRoles;
-
-	/** Whether ExpiresAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasExpiresAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ExpiresAt;
-
-	/** Whether TargetUserId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasTargetUserId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString TargetUserId;
-
-	/** Whether UsesAllowed is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUsesAllowed = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 UsesAllowed = 0;
-};
-
-/** Sent by POST /studios. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateStudioRequest
-{
-	GENERATED_BODY()
-
-	/** Whether About is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAbout = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString About;
-
-	/** Whether Email is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEmail = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Email;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether WebsiteUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasWebsiteUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString WebsiteUrl;
-};
-
-/** Returned by POST /studios. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateStudioRow
-{
-	GENERATED_BODY()
-
-	/** Whether About is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAbout = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString About;
-
-	/** Whether Email is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEmail = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Email;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether OwnerUserId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOwnerUserId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString OwnerUserId;
-
-	/** Whether Slug is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSlug = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Slug;
-};
-
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/requirements. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestCreateSystemRequirementsRequest
-{
-	GENERATED_BODY()
-
-	/** Whether Graphics is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasGraphics = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Graphics;
-
-	/** Whether Memory is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasMemory = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Memory;
-
-	/** Whether Notes is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasNotes = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Notes;
-
-	/** Whether OsCode is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOsCode = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString OsCode;
-
-	/** Whether OsDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOsDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString OsDescription;
-
-	/** Whether Processor is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasProcessor = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Processor;
-
-	/** Whether ReqType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReqType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReqType;
-
-	/** Whether Storage is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStorage = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Storage;
 };
 
 /** Sent by POST /users/me/images. */
@@ -4977,7 +3173,7 @@ struct HAIVEN_API FHaivenRestCurrentUserSessionResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasConsentRetryAt = false;
 
-	/** ConsentRetryAt is set while a failed parental consent locks the account: when POST /users/me/age-gate/challenge/retry becomes possible. Absent otherwise. */
+	/** ConsentRetryAt is set while a failed parental consent locks the account and no retry is waiting for the parent: when POST /users/me/age-gate/challenge/retry becomes possible. Absent otherwise. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ConsentRetryAt;
 
@@ -5178,6 +3374,229 @@ struct HAIVEN_API FHaivenRestDMListing
 	bool ReadOnly = false;
 };
 
+/** Returned by GET /users/me/data-export/download. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestDataExportDownloadResponse
+{
+	GENERATED_BODY()
+
+	/** Whether ExpiresAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasExpiresAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ExpiresAt;
+
+	/** Whether Url is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUrl = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Url;
+};
+
+/** Part of DataExportStatusResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestDataExportResponse
+{
+	GENERATED_BODY()
+
+	/** Whether ExpiresAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasExpiresAt = false;
+
+	/** ExpiresAt is when a ready archive is deleted. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ExpiresAt;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether ReadyAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReadyAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ReadyAt;
+
+	/** Whether RequestedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRequestedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString RequestedAt;
+
+	/** Whether SizeBytes is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSizeBytes = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 SizeBytes = 0;
+
+	/** Whether Status is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasStatus = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Status;
+};
+
+/** Returned by GET /users/me/data-export, POST /users/me/data-export. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestDataExportStatusResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Downloadable is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDownloadable = false;
+
+	/** Downloadable is the newest archive that can still be downloaded, the one /download links, or null when there is none. It can be older than export while a newer request is queued, building or failed. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestDataExportResponse Downloadable;
+
+	/** Whether Export is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasExport = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FHaivenRestDataExportResponse Export;
+
+	/** Whether NextAllowedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasNextAllowedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString NextAllowedAt;
+};
+
+/** Error body of POST /users/me/data-export. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestDataExportTooSoonErrorResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Code is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCode = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Code;
+
+	/** Whether Message is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMessage = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Message;
+
+	/** Whether NextAllowedAt is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasNextAllowedAt = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString NextAllowedAt;
+
+	/** Whether Permission is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPermission = false;
+
+	/** Permission names the feature an age refusal is about. On player_opt_in_required, the client sends it to POST /users/me/age-gate/enable-feature. Absent on other errors. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Permission;
+
+	/** Whether Reason is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReason = false;
+
+	/** Reason says which of the code's causes this response had. Only invalid_handoff_request sets it, and it is absent otherwise. Branch on code; use reason to name the fix, and accept a value you do not know. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Reason;
+
+	/** Whether RequestId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRequestId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString RequestId;
+
+	/** Whether Status is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasStatus = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Status = 0;
+};
+
+/** Sent by POST /games/{game_id}/sessions/{session_id}/chats. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestDeclareChatRequest
+{
+	GENERATED_BODY()
+
+	/** Whether Key is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasKey = false;
+
+	/** Key names a global chat the game defines. Required when kind is global, and only then. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Key;
+
+	/** Whether Kind is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasKind = false;
+
+	/** Kind is "member" when omitted, or "global" when the host defines a global chat. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Kind;
+
+	/** Whether MemberUserIds is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMemberUserIds = false;
+
+	/** MemberUserIDs are a member chat's members: 2 to 16 current participants of the session, each once, the caller among them. A global chat sends none. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> MemberUserIds;
+};
+
+/** Returned by POST /games/{game_id}/sessions/{session_id}/chats. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestDeclareChatResponse
+{
+	GENERATED_BODY()
+
+	/** Whether ChatChannelId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasChatChannelId = false;
+
+	/** ChatChannelID is the chat's channel: send, read and report on it as on the session's global chat. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ChatChannelId;
+
+	/** Whether Key is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasKey = false;
+
+	/** Key is set only on a game-defined global chat. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Key;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Kind;
+
+	/** Whether MemberUserIds is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMemberUserIds = false;
+
+	/** MemberUserIDs lists the players the chat was declared with, in user ID order. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FString> MemberUserIds;
+};
+
 /** Returned by GET /permissions/definitions. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestDefinition
@@ -5206,50 +3625,52 @@ struct HAIVEN_API FHaivenRestDefinition
 	FString Scope;
 };
 
+/** Returned by PUT /users/me/disable. */
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestDemoTemplateErrorResponse
+struct HAIVEN_API FHaivenRestDisableAccountResponse
 {
 	GENERATED_BODY()
 
-	/** Whether Code is present. */
+	/** Whether DeleteAfter is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCode = false;
+	bool bHasDeleteAfter = false;
 
+	/** DeleteAfter is when the account is deleted, unless it is re-enabled first. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Code;
-
-	/** Whether Message is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasMessage = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Message;
-
-	/** Whether Reason is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReason = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Reason;
-
-	/** Whether RequestId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRequestId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString RequestId;
-
-	/** Whether Status is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStatus = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Status = 0;
+	FString DeleteAfter;
 };
 
-/** Returned by GET /studios. */
+/** Part of StudioOutcome. */
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestDeveloperStudioResponse
+struct HAIVEN_API FHaivenRestStudioSuccessor
+{
+	GENERATED_BODY()
+
+	/** Whether DisplayName is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasDisplayName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString DisplayName;
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether Username is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasUsername = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Username;
+};
+
+/** Part of DisablePreviewResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestStudioOutcome
 {
 	GENERATED_BODY()
 
@@ -5267,19 +3688,13 @@ struct HAIVEN_API FHaivenRestDeveloperStudioResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Name;
 
-	/** Whether OwnerUserId is present. */
+	/** Whether NewOwner is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOwnerUserId = false;
+	bool bHasNewOwner = false;
 
+	/** NewOwner takes the studio over. Null means the studio is frozen, and deleted with the account. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString OwnerUserId;
-
-	/** Whether ProfileImageUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasProfileImageUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ProfileImageUrl;
+	FHaivenRestStudioSuccessor NewOwner;
 
 	/** Whether Slug is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -5287,6 +3702,20 @@ struct HAIVEN_API FHaivenRestDeveloperStudioResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Slug;
+};
+
+/** Returned by GET /users/me/disable/preview. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestDisablePreviewResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Studios is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasStudios = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestStudioOutcome> Studios;
 };
 
 /** Returned by GET /legal/{type}. */
@@ -5371,6 +3800,16 @@ struct HAIVEN_API FHaivenRestEmailNotifications
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool WeeklyActiveSummary = false;
+};
+
+/** Sent by POST /users/me/age-gate/enable-feature. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestEnableFeatureRequest
+{
+	GENERATED_BODY()
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Permission;
 };
 
 /** Part of RunResult. */
@@ -5514,6 +3953,7 @@ struct HAIVEN_API FHaivenRestEntityInfo
 	FString ProfileImageUrl;
 };
 
+/** Error body of GET /age-gate/requirements, GET /announcements, GET /announcements/unread, and 204 more. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestErrorResponse
 {
@@ -5554,114 +3994,14 @@ struct HAIVEN_API FHaivenRestErrorResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	int64 Status = 0;
-};
 
-/** Part of EventsResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestEventResponse
-{
-	GENERATED_BODY()
-
-	/** Whether AnalyticsSessionId is present. */
+	/** Whether Permission is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAnalyticsSessionId = false;
+	bool bHasPermission = false;
 
+	/** Permission names the feature an age refusal is about. On player_opt_in_required, the client sends it to POST /users/me/age-gate/enable-feature. Absent on other errors. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString AnalyticsSessionId;
-
-	/** Whether Environment is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEnvironment = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Environment;
-
-	/** Whether EventId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEventId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString EventId;
-
-	/** Whether OccurredAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOccurredAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString OccurredAt;
-
-	/** Whether Platform is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPlatform = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Platform;
-
-	/** Whether Properties is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasProperties = false;
-
-	/** Properties are the event's own properties, as the game sent them. Raw JSON text. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Properties;
-
-	/** Whether ReceivedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReceivedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReceivedAt;
-
-	/** Whether SdkName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSdkName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString SdkName;
-
-	/** Whether SdkVersion is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSdkVersion = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString SdkVersion;
-
-	/** Whether SignedIn is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSignedIn = false;
-
-	/** SignedIn is whether a signed-in player sent the event. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool SignedIn = false;
-
-	/** Whether Type is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Type;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/events. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestEventsResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Events is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEvents = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestEventResponse> Events;
-
-	/** Whether NextAfterEventId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasNextAfterEventId = false;
-
-	/** NextAfterEventID is the afterEventId of the next page, null on the last page. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString NextAfterEventId;
+	FString Permission;
 };
 
 /** Part of GameChatBootstrap. */
@@ -6453,6 +4793,14 @@ struct HAIVEN_API FHaivenRestGameCredentialResponse
 {
 	GENERATED_BODY()
 
+	/** Whether AppId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppId = false;
+
+	/** AppID is the game's public App ID. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 AppId = 0;
+
 	/** Whether CredentialId is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasCredentialId = false;
@@ -6539,61 +4887,26 @@ struct HAIVEN_API FHaivenRestGenerateOTPResponse
 	FString Otp;
 };
 
-/** Part of InstallResponse, InstalledTemplateResponse, SyncResponse. */
+/** Part of Roster. */
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestGeneratedSettings
+struct HAIVEN_API FHaivenRestGlobalChat
 {
 	GENERATED_BODY()
 
-	/** Whether Missing is present. */
+	/** Whether ChatChannelId is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasMissing = false;
+	bool bHasChatChannelId = false;
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> Missing;
+	FString ChatChannelId;
 
-	/** Whether Path is present. */
+	/** Whether Key is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPath = false;
+	bool bHasKey = false;
 
+	/** Key is the name the game gave this chat. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Path;
-
-	/** Whether SchemaVersion is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSchemaVersion = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 SchemaVersion = 0;
-
-	/** Whether Values is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasValues = false;
-
-	/** Raw JSON text. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Values;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/builds/{build_id}. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestGetBuildPlatformsByIDResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Build is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasBuild = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestBuild Build;
-
-	/** Whether Platforms is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPlatforms = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestBuildPlatformResponse> Platforms;
+	FString Key;
 };
 
 USTRUCT(BlueprintType)
@@ -6746,6 +5059,14 @@ struct HAIVEN_API FHaivenRestHandoffEntry
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString DisplayName;
 
+	/** Whether EnvironmentId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasEnvironmentId = false;
+
+	/** EnvironmentID is the public Environment ID for this handoff. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString EnvironmentId;
+
 	/** Whether Instructions is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasInstructions = false;
@@ -6764,6 +5085,7 @@ struct HAIVEN_API FHaivenRestHandoffEntry
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasIntegrationId = false;
 
+	/** IntegrationID is the deprecated name for environmentId and carries the same value. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString IntegrationId;
 
@@ -6773,42 +5095,6 @@ struct HAIVEN_API FHaivenRestHandoffEntry
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString RedirectUri;
-};
-
-/** Part of SDKHealthResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestHealthReportResponse
-{
-	GENERATED_BODY()
-
-	/** Whether EventId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEventId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString EventId;
-
-	/** Whether OccurredAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOccurredAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString OccurredAt;
-
-	/** Whether Properties is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasProperties = false;
-
-	/** Raw JSON text. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Properties;
-
-	/** Whether ReceivedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReceivedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReceivedAt;
 };
 
 /** Sent by POST /users/me/age-gate/verification/id. */
@@ -6870,7 +5156,7 @@ struct HAIVEN_API FHaivenRestIngestAnalyticsResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasAccepted = false;
 
-	/** Accepted counts events stored for the first time plus legacy player-action events accepted only to discard during the compatibility window. */
+	/** Accepted counts events stored for the first time, plus events accepted only to discard. Those are legacy player-action types, and any non-Essential event from an account the minor floor applies to. A discarded event counts again on every retry. It was not stored, so it is not a duplicate. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	int64 Accepted = 0;
 
@@ -6888,632 +5174,6 @@ struct HAIVEN_API FHaivenRestIngestAnalyticsResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	TArray<FHaivenRestAnalyticsRejection> Rejected;
-};
-
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestInstallRequest
-{
-	GENERATED_BODY()
-
-	/** Whether AppName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAppName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString AppName;
-
-	/** Whether Environment is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEnvironment = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Environment;
-
-	/** Whether ManifestDigest is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasManifestDigest = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ManifestDigest;
-
-	/** Whether SdkRelease is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSdkRelease = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString SdkRelease;
-};
-
-/** Part of InstallResponse, InstalledTemplateResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestInstalledApp
-{
-	GENERATED_BODY()
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether Status is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStatus = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Status;
-};
-
-/** Part of InstallResponse, InstalledTemplateResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestInstalledCommunity
-{
-	GENERATED_BODY()
-
-	/** Whether ChannelId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasChannelId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ChannelId;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-};
-
-/** Part of InstallResponse, InstalledTemplateResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestInstalledIntegration
-{
-	GENERATED_BODY()
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether Environment is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEnvironment = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Environment;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether LoginConfigured is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLoginConfigured = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool LoginConfigured = false;
-
-	/** Whether RedirectUris is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRedirectUris = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> RedirectUris;
-};
-
-/** Part of InstallResponse, InstalledTemplateResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestInstalledReward
-{
-	GENERATED_BODY()
-
-	/** Whether Active is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasActive = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool Active = false;
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether RewardRef is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRewardRef = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString RewardRef;
-};
-
-/** Part of InstallResponse, InstalledTemplateResponse, SyncResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestInstalledTemplate
-{
-	GENERATED_BODY()
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether ManifestDigest is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasManifestDigest = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ManifestDigest;
-
-	/** Whether SdkRelease is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSdkRelease = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString SdkRelease;
-};
-
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestInstallResponse
-{
-	GENERATED_BODY()
-
-	/** Whether App is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasApp = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestInstalledApp App;
-
-	/** Whether Community is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCommunity = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestInstalledCommunity Community;
-
-	/** Whether Integration is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIntegration = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestInstalledIntegration Integration;
-
-	/** Whether Rewards is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRewards = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestInstalledReward> Rewards;
-
-	/** Whether Settings is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSettings = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestGeneratedSettings Settings;
-
-	/** Whether Template is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasTemplate = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestInstalledTemplate Template;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/demo-template. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestInstalledTemplateResponse
-{
-	GENERATED_BODY()
-
-	/** Whether App is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasApp = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestInstalledApp App;
-
-	/** Whether Community is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCommunity = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestInstalledCommunity Community;
-
-	/** Whether InstalledAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasInstalledAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString InstalledAt;
-
-	/** Whether Integration is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIntegration = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestInstalledIntegration Integration;
-
-	/** Whether PinnedRelease is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPinnedRelease = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PinnedRelease;
-
-	/** Whether Rewards is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRewards = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestInstalledReward> Rewards;
-
-	/** Whether Settings is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSettings = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestGeneratedSettings Settings;
-
-	/** Whether SyncedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSyncedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString SyncedAt;
-
-	/** Whether Template is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasTemplate = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestInstalledTemplate Template;
-};
-
-/** Part of IntegrationHealthResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestSDKHealthResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Events24h is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEvents24h = false;
-
-	/** Events24h and Sessions24h count what Haiven received in the last 24 hours. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Events24h = 0;
-
-	/** Whether LastConnectedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLastConnectedAt = false;
-
-	/** LastConnectedAt is when a game session last authenticated over the realtime socket with this build, accurate to the minute; null when none did within the retention. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LastConnectedAt;
-
-	/** Whether LastSeenAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLastSeenAt = false;
-
-	/** LastSeenAt is when Haiven last received an event from this build, or last recorded one of its game sessions authenticating over the realtime socket. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LastSeenAt;
-
-	/** Whether LatestHealth is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLatestHealth = false;
-
-	/** LatestHealth is null when this build sent no sdk.health event. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestHealthReportResponse LatestHealth;
-
-	/** Whether Platform is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPlatform = false;
-
-	/** Platform, SDKName and SDKVersion are empty for a game connection whose auth frame did not declare them. Platform is also empty when the frame declared a value outside the analytics platforms, and SDKName and SDKVersion both are when it declared either over 64 characters. A bare token declares none. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Platform;
-
-	/** Whether SdkName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSdkName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString SdkName;
-
-	/** Whether SdkVersion is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSdkVersion = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString SdkVersion;
-
-	/** Whether Sessions24h is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSessions24h = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Sessions24h = 0;
-};
-
-/** Part of IntegrationHealthResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestServerKeyUseResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Label is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLabel = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Label;
-
-	/** Whether LastUsedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLastUsedAt = false;
-
-	/** LastUsedAt is accurate to the minute; null if the key never authenticated. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LastUsedAt;
-
-	/** Whether Prefix is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPrefix = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Prefix;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/health. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestIntegrationHealthResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Sdks is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSdks = false;
-
-	/** SDKs is one entry per platform, SDK and SDK version seen in the retained events or game connections, most recently seen first. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestSDKHealthResponse> Sdks;
-
-	/** Whether ServerKeys is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasServerKeys = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestServerKeyUseResponse> ServerKeys;
-};
-
-/** Returned by POST /studios/{studio_id}/apps/{app_id}/integrations, PUT /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/redirect-uris, PUT /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/web-origins. Part of IntegrationsResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestIntegrationResponse
-{
-	GENERATED_BODY()
-
-	/** Whether AppId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAppId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString AppId;
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether Environment is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEnvironment = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Environment;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether LoginConfigured is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLoginConfigured = false;
-
-	/** LoginConfigured is true when players can sign in through this integration: the operator configured the login handoff for the id, or the studio set redirect URIs for an integration of this deployment's environment. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool LoginConfigured = false;
-
-	/** Whether OperatorManaged is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOperatorManaged = false;
-
-	/** OperatorManaged is true when GAME_AUTH_INTEGRATIONS names the id. A studio cannot replace that id's redirect URIs or web origins. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool OperatorManaged = false;
-
-	/** Whether RedirectUris is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRedirectUris = false;
-
-	/** RedirectURIs are the redirect URIs the studio lets the login handoff complete to. Operator config for the id, when there is any, is not listed. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> RedirectUris;
-
-	/** Whether WebOrigins is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasWebOrigins = false;
-
-	/** WebOrigins are the browser origins that may open this integration's WebSocket. Operator config for the id, when there is any, is not listed. Empty, never null. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> WebOrigins;
-};
-
-/** Part of IntegrationSetupResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestLoginSetupResponse
-{
-	GENERATED_BODY()
-
-	/** Whether AllowedRedirectUris is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAllowedRedirectUris = false;
-
-	/** AllowedRedirectURIs are the redirect URIs a login may complete to. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> AllowedRedirectUris;
-
-	/** Whether AllowedWebOrigins is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAllowedWebOrigins = false;
-
-	/** AllowedWebOrigins are the web origins a browser login may start from. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> AllowedWebOrigins;
-
-	/** Whether Configured is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasConfigured = false;
-
-	/** Configured is false until players can sign in through the integration: the operator configures the login handoff for it, or the studio sets its redirect URIs. The other fields are then empty. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool Configured = false;
-
-	/** Whether DefaultInstructionsId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDefaultInstructionsId = false;
-
-	/** DefaultInstructionsID is the login instructions shown when a game names none. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DefaultInstructionsId;
-
-	/** Whether InstructionsIds is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasInstructionsIds = false;
-
-	/** InstructionsIDs are the login instructions a game may name, sorted. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> InstructionsIds;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/setup. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestIntegrationSetupResponse
-{
-	GENERATED_BODY()
-
-	/** Whether ApiBaseUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasApiBaseUrl = false;
-
-	/** APIBaseURL is the Haiven API base URL for the integration's environment, null when Haiven has not configured one. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ApiBaseUrl;
-
-	/** Whether AppId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAppId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString AppId;
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether Environment is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEnvironment = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Environment;
-
-	/** Whether IntegrationId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIntegrationId = false;
-
-	/** IntegrationID is the launch integration id the game build carries. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString IntegrationId;
-
-	/** Whether Login is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLogin = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestLoginSetupResponse Login;
-
-	/** Whether ServerKeyHeader is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasServerKeyHeader = false;
-
-	/** ServerKeyHeader is the header a game server sends its key in. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ServerKeyHeader;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestIntegrationsResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Integrations is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIntegrations = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestIntegrationResponse> Integrations;
 };
 
 /** Returned by GET /users/me/interests, PATCH /users/me/interests. Sent by PATCH /users/me/interests. */
@@ -7556,6 +5216,14 @@ USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestInventoryItemResponse
 {
 	GENERATED_BODY()
+
+	/** Whether AppId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppId = false;
+
+	/** AppID is the public App ID of the game an item of source game belongs to. Only a web bearer gets it. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 AppId = 0;
 
 	/** Whether Consumable is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -7690,7 +5358,7 @@ struct HAIVEN_API FHaivenRestUserInfo
 	FString Username;
 };
 
-/** Returned by GET /chat/communities/{community_id}/invites, POST /chat/communities/{community_id}/invites, GET /invites/{code}, and 3 more. */
+/** Returned by GET /chat/communities/{community_id}/invites, POST /chat/communities/{community_id}/invites, GET /invites/{code}, and 1 more. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestInviteResponse
 {
@@ -7774,101 +5442,6 @@ struct HAIVEN_API FHaivenRestInviteResponse
 	int64 UsesAllowed = 0;
 };
 
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/server-keys. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestIssueServerKeyRequest
-{
-	GENERATED_BODY()
-
-	/** Whether Label is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLabel = false;
-
-	/** Label says which server or environment holds the key, 1 to 128 characters. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Label;
-};
-
-/** Returned by POST /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/server-keys. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestIssuedServerKeyResponse
-{
-	GENERATED_BODY()
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether CreatedBy is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedBy = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestActorResponse CreatedBy;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether IntegrationId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIntegrationId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString IntegrationId;
-
-	/** Whether Key is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasKey = false;
-
-	/** Key is the secret the game server sends as X-Haiven-Integration-Key. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Key;
-
-	/** Whether Label is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLabel = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Label;
-
-	/** Whether LastUsedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLastUsedAt = false;
-
-	/** LastUsedAt is when the key last authenticated, to the minute; null if never. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LastUsedAt;
-
-	/** Whether Prefix is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPrefix = false;
-
-	/** Prefix is the key's first eight characters, to tell keys apart. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Prefix;
-
-	/** Whether RevokedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRevokedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString RevokedAt;
-
-	/** Whether RevokedBy is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRevokedBy = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestActorResponse RevokedBy;
-};
-
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestItemQuantityRequest
 {
@@ -7877,103 +5450,6 @@ struct HAIVEN_API FHaivenRestItemQuantityRequest
 	/** Quantity is how many to grant or spend, 1 to 1000000. A grant of a durable item takes 1. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	int64 Quantity = 0;
-};
-
-/** Returned by POST /studios/{studio_id}/apps/{app_id}/items, PATCH /studios/{studio_id}/apps/{app_id}/items/{item_id}. Part of ItemsResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestItemResponse
-{
-	GENERATED_BODY()
-
-	/** Whether AssetRef is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAssetRef = false;
-
-	/** AssetRef is the item's image; empty when none was set. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString AssetRef;
-
-	/** Whether Consumable is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasConsumable = false;
-
-	/** Consumable is whether the item has a balance the game spends. It never changes. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool Consumable = false;
-
-	/** Whether ConsumeAccess is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasConsumeAccess = false;
-
-	/** ConsumeAccess is who may spend the item: the game client, or only the game server. Only a consumable item can be client. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ConsumeAccess;
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether GrantAccess is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasGrantAccess = false;
-
-	/** GrantAccess is who may grant the item: the game client, or only the game server. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString GrantAccess;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Kind is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasKind = false;
-
-	/** Kind is game_item for every item a studio defines. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Kind;
-
-	/** Whether Ref is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRef = false;
-
-	/** Ref is the identifier the game grants and spends the item by. It never changes. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Ref;
-
-	/** Whether UpdatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedAt;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/items. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestItemsResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Items is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasItems = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestItemResponse> Items;
 };
 
 /** Sent by POST /games/{game_id}/sessions/{session_id}/members. */
@@ -8022,6 +5498,7 @@ struct HAIVEN_API FHaivenRestJoinResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasChatChannelId = false;
 
+	/** ChatChannelID identifies the automatic global chat every participant joins. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ChatChannelId;
 
@@ -8104,7 +5581,7 @@ struct HAIVEN_API FHaivenRestKeysResponse
 	FString KeySet;
 };
 
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/external-links, GET /studios/{studio_id}/external-links. Part of StudioProfileResponse. */
+/** Part of StudioProfileResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestListExternalLinks
 {
@@ -8258,97 +5735,6 @@ struct HAIVEN_API FHaivenRestListSessionsResponse
 	TArray<FHaivenRestSessionResponse> Sessions;
 };
 
-/** Part of ListStudioMemberResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestStudioRoleSummary
-{
-	GENERATED_BODY()
-
-	/** Whether Color is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasColor = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Color;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-};
-
-/** Returned by GET /studios/{studio_id}/members. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestListStudioMemberResponse
-{
-	GENERATED_BODY()
-
-	/** Whether AvatarFrame is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAvatarFrame = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString AvatarFrame;
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether IsOwner is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIsOwner = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool IsOwner = false;
-
-	/** Whether JoinedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasJoinedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString JoinedAt;
-
-	/** Whether ProfileImageUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasProfileImageUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ProfileImageUrl;
-
-	/** Whether Roles is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRoles = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestStudioRoleSummary> Roles;
-
-	/** Whether UserId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUserId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UserId;
-
-	/** Whether Username is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUsername = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Username;
-};
-
 /** Part of SessionList. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestListedSession
@@ -8477,25 +5863,27 @@ struct HAIVEN_API FHaivenRestLoginResponse
 	FString RefreshToken;
 };
 
-/** Sent by PATCH /studios/{studio_id}/apps/{app_id}/media/order. */
+/** Part of Roster. */
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestMediaOrderUpdate
+struct HAIVEN_API FHaivenRestMemberChat
 {
 	GENERATED_BODY()
 
-	/** Whether DisplayOrder is present. */
+	/** Whether ChatChannelId is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayOrder = false;
+	bool bHasChatChannelId = false;
 
+	/** ChatChannelID is the chat's channel: send, read and report on it as on the session's global chat. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 DisplayOrder = 0;
+	FString ChatChannelId;
 
-	/** Whether Id is present. */
+	/** Whether MemberUserIds is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
+	bool bHasMemberUserIds = false;
 
+	/** MemberUserIDs lists the players the chat was declared with, in user ID order. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
+	TArray<FString> MemberUserIds;
 };
 
 /** Returned by DELETE /chat/messages/{message_id}. Part of MessageSubmission. */
@@ -8816,20 +6204,6 @@ struct HAIVEN_API FHaivenRestNotificationsSettings
 	FHaivenRestPushNotifications PushNotifications;
 };
 
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/community. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestOfficialCommunityRequest
-{
-	GENERATED_BODY()
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-};
-
 /** Returned by GET /notifications. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestOnLoadResponse
@@ -8849,6 +6223,85 @@ struct HAIVEN_API FHaivenRestOnLoadResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	TArray<FHaivenRestNotification> Unread;
+};
+
+/** Part of OwnedCommunitiesErrorResponse. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestOwnedCommunity
+{
+	GENERATED_BODY()
+
+	/** Whether Id is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Id;
+
+	/** Whether Name is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasName = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Name;
+};
+
+/** Error body of PUT /users/me/disable. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestOwnedCommunitiesErrorResponse
+{
+	GENERATED_BODY()
+
+	/** Whether Code is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCode = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Code;
+
+	/** Whether Communities is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCommunities = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestOwnedCommunity> Communities;
+
+	/** Whether Message is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMessage = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Message;
+
+	/** Whether Permission is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPermission = false;
+
+	/** Permission names the feature an age refusal is about. On player_opt_in_required, the client sends it to POST /users/me/age-gate/enable-feature. Absent on other errors. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Permission;
+
+	/** Whether Reason is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReason = false;
+
+	/** Reason says which of the code's causes this response had. Only invalid_handoff_request sets it, and it is absent otherwise. Branch on code; use reason to name the fix, and accept a value you do not know. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Reason;
+
+	/** Whether RequestId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRequestId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString RequestId;
+
+	/** Whether Status is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasStatus = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Status = 0;
 };
 
 /** Returned by POST /users/me/age-gate/parent-link/cancel. */
@@ -8919,97 +6372,6 @@ struct HAIVEN_API FHaivenRestParentLinkStatus
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Status;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/requirements, POST /studios/{studio_id}/apps/{app_id}/requirements, PATCH /studios/{studio_id}/apps/{app_id}/requirements. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestPlatformRequirement
-{
-	GENERATED_BODY()
-
-	/** Whether AppId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAppId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString AppId;
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether Graphics is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasGraphics = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Graphics;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Memory is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasMemory = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Memory;
-
-	/** Whether Notes is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasNotes = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Notes;
-
-	/** Whether OsCode is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOsCode = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString OsCode;
-
-	/** Whether OsDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOsDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString OsDescription;
-
-	/** Whether Processor is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasProcessor = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Processor;
-
-	/** Whether ReqType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReqType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReqType;
-
-	/** Whether Storage is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStorage = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Storage;
-
-	/** Whether UpdatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedAt;
 };
 
 /** Part of RewardEligibilityResponse. */
@@ -9518,7 +6880,18 @@ struct HAIVEN_API FHaivenRestPurchase
 	FString State;
 };
 
-/** Returned by GET /studios/{studio_id}/referrals, GET /users/me/referrals. */
+/** Sent by POST /auth/reenable. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestReenableRequest
+{
+	GENERATED_BODY()
+
+	/** Ticket is the reenableTicket a refused sign-in answered with. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Ticket;
+};
+
+/** Returned by GET /users/me/referrals. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestReferralResponse
 {
@@ -9546,34 +6919,6 @@ struct HAIVEN_API FHaivenRestRefreshRequest
 	FString RefreshToken;
 };
 
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/integrations. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestRegisterAppIntegrationRequest
-{
-	GENERATED_BODY()
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether Environment is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEnvironment = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Environment;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-};
-
 /** Returned by DELETE /users/me/friends/{relationship_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRemovedFriend
@@ -9586,49 +6931,6 @@ struct HAIVEN_API FHaivenRestRemovedFriend
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString FriendId;
-};
-
-/** Sent by POST /studios/{studio_id}/apps/{app_id}/media/parts. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestRenewAppMediaPartsRequest
-{
-	GENERATED_BODY()
-
-	/** Whether MediaId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasMediaId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString MediaId;
-
-	/** Whether PartNumbers is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPartNumbers = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<int64> PartNumbers;
-
-	/** Whether UploadId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUploadId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UploadId;
-};
-
-/** Returned by POST /studios/{studio_id}/apps/{app_id}/media/parts. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestRenewAppMediaPartsResponse
-{
-	GENERATED_BODY()
-
-	/** Whether PartUrls is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPartUrls = false;
-
-	/** PartURLs has one URL per requested part number, in the same order. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> PartUrls;
 };
 
 /** Sent by POST /users/me/report. */
@@ -9766,6 +7068,7 @@ struct HAIVEN_API FHaivenRestReportTelemetryErrorResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasAccepted = false;
 
+	/** Accepted is true when this attempt stored the report, or when the minor floor discarded it. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool Accepted = false;
 
@@ -9773,8 +7076,26 @@ struct HAIVEN_API FHaivenRestReportTelemetryErrorResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasDuplicate = false;
 
+	/** Duplicate is true when an earlier attempt already stored this eventId. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool Duplicate = false;
+};
+
+/** Sent by POST /users/me/age-gate/request-access. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestRequestAccessRequest
+{
+	GENERATED_BODY()
+
+	/** Whether Locale is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasLocale = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Locale;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ParentEmail;
 };
 
 /** Part of SystemRequirements. */
@@ -9918,7 +7239,7 @@ struct HAIVEN_API FHaivenRestRespondToChallengeRequest
 	FString Username;
 };
 
-/** Returned by POST /integrations/rewards/claims, POST /integrations/rewards/claims/{claim_id}/confirm, POST /users/me/rewards/claims. */
+/** Returned by POST /environments/rewards/claims, POST /environments/rewards/claims/{claim_id}/confirm, POST /integrations/rewards/claims, and 2 more. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestRewardClaimResponse
 {
@@ -9968,6 +7289,14 @@ struct HAIVEN_API FHaivenRestRewardClaimResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString RewardRef;
 
+	/** Whether Sandbox is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSandbox = false;
+
+	/** Sandbox is true for a test claim kept apart from live rewards. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Sandbox = false;
+
 	/** Whether Status is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasStatus = false;
@@ -10014,6 +7343,14 @@ struct HAIVEN_API FHaivenRestRewardEligibilityResponse
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	int64 ProjectionVersion = 0;
 
+	/** Whether Sandbox is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSandbox = false;
+
+	/** Sandbox is true for eligibility in a registered sandbox environment. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Sandbox = false;
+
 	/** Whether Statuses is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasStatuses = false;
@@ -10029,92 +7366,6 @@ struct HAIVEN_API FHaivenRestRewardEligibilityResponse
 	/** SubscriptionValidTo is when the qualifying subscription ends; null when it has no end or there is none. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString SubscriptionValidTo;
-};
-
-/** Returned by POST /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/rewards, PATCH /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/rewards/{reward_id}. Part of RewardsResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestRewardResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Active is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasActive = false;
-
-	/** Active is whether players can claim the reward now. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool Active = false;
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether CreatedBy is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedBy = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedBy;
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether IntegrationId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIntegrationId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString IntegrationId;
-
-	/** Whether RewardRef is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRewardRef = false;
-
-	/** RewardRef is the identifier the game claims the reward with. It never changes. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString RewardRef;
-
-	/** Whether UpdatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedAt;
-
-	/** Whether UpdatedBy is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedBy = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedBy;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/rewards. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestRewardsResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Rewards is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRewards = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestRewardResponse> Rewards;
 };
 
 /** Returned by GET /permissions/{resource_id}/roles, POST /permissions/{resource_id}/roles, PATCH /permissions/{resource_id}/roles/{role_id}. */
@@ -10246,8 +7497,17 @@ struct HAIVEN_API FHaivenRestRoster
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	bool bHasChatChannelId = false;
 
+	/** ChatChannelID is the session's automatic global chat, which every member is in. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString ChatChannelId;
+
+	/** Whether GlobalChats is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasGlobalChats = false;
+
+	/** GlobalChats are the global chats the game defined. Empty until it defines one. The automatic chat above is not in this list. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestGlobalChat> GlobalChats;
 
 	/** Whether HostUserId is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -10276,6 +7536,14 @@ struct HAIVEN_API FHaivenRestRoster
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	int64 MaxMembers = 0;
+
+	/** Whether MemberChats is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMemberChats = false;
+
+	/** MemberChats lists the caller's active member chats, excluding chats declared by a player they blocked. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	TArray<FHaivenRestMemberChat> MemberChats;
 
 	/** Whether Members is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
@@ -10417,7 +7685,7 @@ struct HAIVEN_API FHaivenRestRunResult
 	FString Status;
 };
 
-/** Returned by POST /chat/communities/{community_id}/images/complete, POST /studios/{studio_id}/images/complete, POST /users/me/images/complete. */
+/** Returned by POST /chat/communities/{community_id}/images/complete, POST /users/me/images/complete. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestScanning
 {
@@ -10522,7 +7790,7 @@ struct HAIVEN_API FHaivenRestSendMessageRequest
 	FString ParentMessageId;
 };
 
-/** Sent by POST /integrations/rewards/claims. */
+/** Sent by POST /environments/rewards/claims, POST /integrations/rewards/claims. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestServerClaimRewardRequest
 {
@@ -10557,92 +7825,6 @@ struct HAIVEN_API FHaivenRestServerClaimRewardRequest
 	FString UserId;
 };
 
-/** Part of ServerKeysResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestServerKeyResponse
-{
-	GENERATED_BODY()
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether CreatedBy is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedBy = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestActorResponse CreatedBy;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether IntegrationId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIntegrationId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString IntegrationId;
-
-	/** Whether Label is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLabel = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Label;
-
-	/** Whether LastUsedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLastUsedAt = false;
-
-	/** LastUsedAt is when the key last authenticated, to the minute; null if never. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LastUsedAt;
-
-	/** Whether Prefix is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPrefix = false;
-
-	/** Prefix is the key's first eight characters, to tell keys apart. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Prefix;
-
-	/** Whether RevokedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRevokedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString RevokedAt;
-
-	/** Whether RevokedBy is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRevokedBy = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestActorResponse RevokedBy;
-};
-
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/server-keys. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestServerKeysResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Keys is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasKeys = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestServerKeyResponse> Keys;
-};
-
 /** Returned by GET /games/{game_id}/sessions. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSessionList
@@ -10663,56 +7845,6 @@ struct HAIVEN_API FHaivenRestSessionList
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	TArray<FHaivenRestListedSession> Items;
-};
-
-/** Sent by PUT /studios/{studio_id}/apps/{app_id}/official-community. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestSetAppOfficialCommunityRequest
-{
-	GENERATED_BODY()
-
-	/** Whether CommunityId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCommunityId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CommunityId;
-};
-
-/** Sent by PUT /studios/{studio_id}/apps/{app_id}/review-key. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestSetAppReviewKeyRequest
-{
-	GENERATED_BODY()
-
-	/** Whether RedemptionKey is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRedemptionKey = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString RedemptionKey;
-
-	/** Whether RedemptionUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRedemptionUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString RedemptionUrl;
-};
-
-/** Sent by PUT /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/redirect-uris. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestSetRedirectURIsRequest
-{
-	GENERATED_BODY()
-
-	/** Whether RedirectUris is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRedirectUris = false;
-
-	/** RedirectURIs are exact URIs, at most 10: HTTPS, or HTTP to localhost or 127.0.0.1 for a game's loopback callback. An empty list removes them all. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> RedirectUris;
 };
 
 /** Sent by POST /users/me/presence/status. */
@@ -10764,21 +7896,6 @@ struct HAIVEN_API FHaivenRestSetUpPasswordRequest
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Password;
-};
-
-/** Sent by PUT /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/web-origins. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestSetWebOriginsRequest
-{
-	GENERATED_BODY()
-
-	/** Whether WebOrigins is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasWebOrigins = false;
-
-	/** WebOrigins are exact origins, at most 10: HTTPS with a host, or HTTP to localhost or 127.0.0.1 with an optional port. No userinfo, path, query, fragment, or wildcard. An empty list removes them all. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> WebOrigins;
 };
 
 /** Part of StoreFront. */
@@ -10867,6 +7984,105 @@ struct HAIVEN_API FHaivenRestSignInMethodsResponse
 	/** Identities are the Google and Apple identities linked to the account, oldest first. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	TArray<FHaivenRestSignInIdentity> Identities;
+};
+
+/** Error body of POST /auth/challenge, POST /auth/login, POST /auth/refresh, and 1 more. */
+USTRUCT(BlueprintType)
+struct HAIVEN_API FHaivenRestSignInRefusedErrorResponse
+{
+	GENERATED_BODY()
+
+	/** Whether AppealTicket is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppealTicket = false;
+
+	/** AppealTicket goes to POST /auth/ban-appeal. It comes with a sign-in's account_banned while the ban can still be appealed: before it is appealed, before a temporary ban ends, and before the account's deletion date. It lasts 30 minutes, and is missing when it couldn't be issued: signing in again issues another. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AppealTicket;
+
+	/** Whether Appealed is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAppealed = false;
+
+	/** Appealed says whether the ban has been appealed: a ban is appealed once. It comes with a sign-in's account_banned, not with a refresh's. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Appealed = false;
+
+	/** Whether BannedUntil is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasBannedUntil = false;
+
+	/** BannedUntil is when an account_banned refusal's ban ends. It is missing for a permanent ban, and when the ban's end isn't given. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString BannedUntil;
+
+	/** Whether Code is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasCode = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Code;
+
+	/** Whether Message is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasMessage = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Message;
+
+	/** Whether Permanent is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPermanent = false;
+
+	/** Permanent is true for a permanent ban. With neither it nor bannedUntil, the refusal doesn't say when the ban ends: an SSO sign-in that matched the account's email only, without a verified email, isn't told. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool Permanent = false;
+
+	/** Whether Permission is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasPermission = false;
+
+	/** Permission names the feature an age refusal is about. On player_opt_in_required, the client sends it to POST /users/me/age-gate/enable-feature. Absent on other errors. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Permission;
+
+	/** Whether Reason is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReason = false;
+
+	/** Reason says which of the code's causes this response had. Only invalid_handoff_request sets it, and it is absent otherwise. Branch on code; use reason to name the fix, and accept a value you do not know. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString Reason;
+
+	/** Whether ReenableTicket is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasReenableTicket = false;
+
+	/** ReenableTicket goes to POST /auth/reenable and POST /auth/reenable/confirm. It lasts 30 minutes from the sign-in and takes five confirm attempts. It is missing when the account can no longer be re-enabled, and when it couldn't be issued: signing in again issues another. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString ReenableTicket;
+
+	/** Whether RequestId is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRequestId = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString RequestId;
+
+	/** Whether SignInUrl is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasSignInUrl = false;
+
+	/** SignInURL replaces the ticket when an SSO sign-in's email matched an account that signs in only with a password. Signing in with the password issues the ticket. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString SignInUrl;
+
+	/** Whether Status is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasStatus = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	int64 Status = 0;
 };
 
 /** Part of SignupResponse. */
@@ -11026,6 +8242,21 @@ struct HAIVEN_API FHaivenRestSignupResponse
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Username;
+
+	/** Whether AccessToken is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasAccessToken = false;
+
+	/** AccessToken and RefreshToken are what POST /auth/login returns for the new account. They are null for a federated signup and when the sign-in fails. The account exists either way. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString AccessToken;
+
+	/** Whether RefreshToken is present. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	bool bHasRefreshToken = false;
+
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
+	FString RefreshToken;
 };
 
 /** Returned by POST /users/me/sign-in-methods/sso/{provider}. */
@@ -11283,228 +8514,6 @@ struct HAIVEN_API FHaivenRestStoreFront
 	TArray<FHaivenRestShelf> Shelves;
 };
 
-/** Returned by GET /studios/{studio_id}/apps/{app_id}/header. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestStudioAppHeader
-{
-	GENERATED_BODY()
-
-	/** Whether HeroImageUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasHeroImageUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString HeroImageUrl;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether PublicId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublicId = false;
-
-	/** PublicID is the game's App ID, the number players and games use for it. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 PublicId = 0;
-
-	/** Whether Rating is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRating = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	double Rating = 0.0;
-
-	/** Whether Status is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStatus = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Status;
-
-	/** Whether TotalPlayers is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasTotalPlayers = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 TotalPlayers = 0;
-
-	/** Whether TotalReviews is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasTotalReviews = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 TotalReviews = 0;
-
-	/** Whether UpdatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedAt;
-
-	/** Whether Version is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasVersion = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Version;
-};
-
-/** Returned by GET /studios/{studio_id}/apps. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestStudioAppResponse
-{
-	GENERATED_BODY()
-
-	/** Whether AutoPublish is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAutoPublish = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool AutoPublish = false;
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether IsEarlyAccess is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIsEarlyAccess = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool IsEarlyAccess = false;
-
-	/** Whether LongDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLongDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LongDescription;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether PublicId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublicId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 PublicId = 0;
-
-	/** Whether PublishedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublishedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString PublishedAt;
-
-	/** Whether Publishers is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublishers = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> Publishers;
-
-	/** Whether ReleaseDate is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseDate = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseDate;
-
-	/** Whether ReleaseKind is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseKind = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseKind;
-
-	/** Whether SdkEnabled is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSdkEnabled = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool SdkEnabled = false;
-
-	/** Whether ShortDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasShortDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ShortDescription;
-
-	/** Whether Status is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStatus = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Status;
-
-	/** Whether SteamId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSteamId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 SteamId = 0;
-
-	/** Whether TemplateId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasTemplateId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString TemplateId;
-
-	/** Whether UpdatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedAt;
-};
-
-/** Sent by POST /studios/{studio_id}/community. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestStudioCommunityRequest
-{
-	GENERATED_BODY()
-
-	/** Whether JoinPolicy is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasJoinPolicy = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString JoinPolicy;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Visibility is required. JoinPolicy defaults to open for public and invite_only for private. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Visibility;
-};
-
 /** Part of StudioProfileResponse. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestStudioMemberResponse
@@ -11610,90 +8619,6 @@ struct HAIVEN_API FHaivenRestStudioProfileResponse
 	FString ProfileImageUrl;
 };
 
-/** Returned by GET /studios/{studio_id}. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestStudioResponse
-{
-	GENERATED_BODY()
-
-	/** Whether About is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAbout = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString About;
-
-	/** Whether BackgroundImageUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasBackgroundImageUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString BackgroundImageUrl;
-
-	/** Whether CreatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString CreatedAt;
-
-	/** Whether Email is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEmail = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Email;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether OwnerUserId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOwnerUserId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString OwnerUserId;
-
-	/** Whether ProfileImageUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasProfileImageUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ProfileImageUrl;
-
-	/** Whether Slug is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSlug = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Slug;
-
-	/** Whether UpdatedAt is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasUpdatedAt = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString UpdatedAt;
-
-	/** Whether WebsiteUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasWebsiteUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString WebsiteUrl;
-};
-
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestSubmitRequest
 {
@@ -11749,225 +8674,14 @@ struct HAIVEN_API FHaivenRestSubscriptionState
 	FString Status;
 };
 
-/** Part of SyncReport. */
+/** Sent by PUT /chat/communities/{community_id}/owner. */
 USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestSyncItem
+struct HAIVEN_API FHaivenRestTransferCommunityRequest
 {
 	GENERATED_BODY()
 
-	/** Whether Kind is present. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasKind = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Kind;
-
-	/** Whether Reason is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReason = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Reason;
-
-	/** Whether Ref is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRef = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Ref;
-};
-
-/** Part of SyncResponse. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestSyncReport
-{
-	GENERATED_BODY()
-
-	/** Whether Created is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCreated = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestSyncItem> Created;
-
-	/** Whether Dropped is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDropped = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestSyncItem> Dropped;
-
-	/** Whether Kept is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasKept = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestSyncItem> Kept;
-
-	/** Whether Skipped is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSkipped = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestSyncItem> Skipped;
-};
-
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestSyncRequest
-{
-	GENERATED_BODY()
-
-	/** Whether ManifestDigest is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasManifestDigest = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ManifestDigest;
-
-	/** Whether SdkRelease is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSdkRelease = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString SdkRelease;
-};
-
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestSyncResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Report is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReport = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestSyncReport Report;
-
-	/** Whether Settings is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSettings = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestGeneratedSettings Settings;
-
-	/** Whether Template is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasTemplate = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FHaivenRestInstalledTemplate Template;
-};
-
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestTemplateAppReviewErrorResponse
-{
-	GENERATED_BODY()
-
-	/** Whether Code is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasCode = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Code;
-
-	/** Whether Message is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasMessage = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Message;
-
-	/** Whether Reason is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReason = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Reason;
-
-	/** Whether RequestId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasRequestId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString RequestId;
-
-	/** Whether Status is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStatus = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 Status = 0;
-};
-
-/** Part of TemplateList. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestTemplateSummary
-{
-	GENERATED_BODY()
-
-	/** Whether AppDefaultName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAppDefaultName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString AppDefaultName;
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether Engine is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEngine = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Engine;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether InstalledAppId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasInstalledAppId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString InstalledAppId;
-
-	/** Whether ManifestDigest is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasManifestDigest = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ManifestDigest;
-};
-
-/** Returned by GET /studios/{studio_id}/demo-templates. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestTemplateList
-{
-	GENERATED_BODY()
-
-	/** Whether SdkRelease is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSdkRelease = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString SdkRelease;
-
-	/** Whether Templates is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasTemplates = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FHaivenRestTemplateSummary> Templates;
+	FString UserId;
 };
 
 /** Sent by POST /users/me/age-gate/verification/trusted-adult. */
@@ -12003,162 +8717,6 @@ struct HAIVEN_API FHaivenRestUnreadCount
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	int64 Count = 0;
-};
-
-/** Sent by PATCH /studios/{studio_id}/apps/{app_id}. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestUpdateAppRequest
-{
-	GENERATED_BODY()
-
-	/** Whether AutoPublish is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAutoPublish = false;
-
-	/** AutoPublish takes the app live on its release day once it is approved. It needs a day release; leaving the day kind clears it. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool AutoPublish = false;
-
-	/** Whether IsEarlyAccess is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIsEarlyAccess = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool IsEarlyAccess = false;
-
-	/** Whether LongDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLongDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LongDescription;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether Publishers is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublishers = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> Publishers;
-
-	/** Whether ReleaseDate is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseDate = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseDate;
-
-	/** Whether ReleaseKind is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseKind = false;
-
-	/** ReleaseKind and ReleaseDate change together. tba and coming_soon carry no date; year and month are estimates and keep the first of their period, in UTC; day is the launch date. A date sent on its own is a day. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseKind;
-
-	/** Whether ShortDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasShortDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ShortDescription;
-
-	/** Whether SteamId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSteamId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 SteamId = 0;
-};
-
-/** Returned by PATCH /studios/{studio_id}/apps/{app_id}. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestUpdateAppRow
-{
-	GENERATED_BODY()
-
-	/** Whether AutoPublish is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAutoPublish = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool AutoPublish = false;
-
-	/** Whether IsEarlyAccess is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasIsEarlyAccess = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool IsEarlyAccess = false;
-
-	/** Whether LongDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLongDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LongDescription;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-
-	/** Whether PublicId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublicId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 PublicId = 0;
-
-	/** Whether Publishers is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasPublishers = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	TArray<FString> Publishers;
-
-	/** Whether ReleaseDate is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseDate = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseDate;
-
-	/** Whether ReleaseKind is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasReleaseKind = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ReleaseKind;
-
-	/** Whether ShortDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasShortDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ShortDescription;
-
-	/** Whether Status is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStatus = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Status;
-
-	/** Whether SteamId is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasSteamId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	int64 SteamId = 0;
 };
 
 /** Sent by PATCH /chat/communities/{community_id}/channels/{channel_id}. */
@@ -12275,111 +8833,6 @@ struct HAIVEN_API FHaivenRestUpdateCommunityRequest
 	FString Visibility;
 };
 
-/** Returned by PATCH /studios/{studio_id}/apps/{app_id}/external-links, PATCH /studios/{studio_id}/external-links. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestUpdateExternalLinkRow
-{
-	GENERATED_BODY()
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Label is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLabel = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Label;
-
-	/** Whether Link is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLink = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Link;
-
-	/** Whether LinkType is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLinkType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString LinkType;
-};
-
-/** Sent by PATCH /studios/{studio_id}/apps/{app_id}/external-links, PATCH /studios/{studio_id}/external-links. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestUpdateExternalLinks
-{
-	GENERATED_BODY()
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Label is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLabel = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Label;
-
-	/** Whether Link is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasLink = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Link;
-
-	/** Whether Type is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasType = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Type;
-};
-
-/** Sent by PATCH /studios/{studio_id}/apps/{app_id}/items/{item_id}. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestUpdateItemRequest
-{
-	GENERATED_BODY()
-
-	/** Whether AssetRef is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAssetRef = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString AssetRef;
-
-	/** Whether ConsumeAccess is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasConsumeAccess = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString ConsumeAccess;
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
-
-	/** Whether GrantAccess is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasGrantAccess = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString GrantAccess;
-};
-
 /** Sent by PATCH /games/{game_id}/sessions/{session_id}. */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenRestUpdateRequest
@@ -12406,27 +8859,6 @@ struct HAIVEN_API FHaivenRestUpdateRequest
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	FString Visibility;
-};
-
-/** Sent by PATCH /studios/{studio_id}/apps/{app_id}/integrations/{integration_id}/rewards/{reward_id}. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestUpdateRewardRequest
-{
-	GENERATED_BODY()
-
-	/** Whether Active is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasActive = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool Active = false;
-
-	/** Whether DisplayName is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasDisplayName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString DisplayName;
 };
 
 /** Sent by PATCH /permissions/{resource_id}/roles/{role_id}. */
@@ -12463,118 +8895,6 @@ struct HAIVEN_API FHaivenRestUpdateRoleRequest
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
 	TArray<FString> Permissions;
-};
-
-/** Sent by PATCH /studios/{studio_id}. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestUpdateStudioRequest
-{
-	GENERATED_BODY()
-
-	/** Whether About is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAbout = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString About;
-
-	/** Whether Email is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEmail = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Email;
-
-	/** Whether WebsiteUrl is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasWebsiteUrl = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString WebsiteUrl;
-};
-
-/** Returned by PATCH /studios/{studio_id}. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestUpdateStudioRow
-{
-	GENERATED_BODY()
-
-	/** Whether About is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasAbout = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString About;
-
-	/** Whether Email is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasEmail = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Email;
-
-	/** Whether Name is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasName = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Name;
-};
-
-/** Sent by PATCH /studios/{studio_id}/apps/{app_id}/requirements. */
-USTRUCT(BlueprintType)
-struct HAIVEN_API FHaivenRestUpdateSystemRequirementsRequest
-{
-	GENERATED_BODY()
-
-	/** Whether Graphics is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasGraphics = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Graphics;
-
-	/** Whether Id is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasId = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Id;
-
-	/** Whether Memory is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasMemory = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Memory;
-
-	/** Whether Notes is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasNotes = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Notes;
-
-	/** Whether OsDescription is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasOsDescription = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString OsDescription;
-
-	/** Whether Processor is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasProcessor = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Processor;
-
-	/** Whether Storage is present. */
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	bool bHasStorage = false;
-
-	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|REST")
-	FString Storage;
 };
 
 /** Sent by PATCH /users/me/profile. */

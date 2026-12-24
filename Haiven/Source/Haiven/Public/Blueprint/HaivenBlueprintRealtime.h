@@ -48,6 +48,7 @@ DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenNotificationReceived, const F
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenP2pSignalAckEventReceived, const FHaivenP2pSignalAckEvent&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenP2pSignalReceivedReceived, const FHaivenP2pSignalReceived&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenPresenceReceived, const FHaivenPresence&, Payload);
+DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionChatDeclaredReceived, const FHaivenSessionChatDeclared&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionClosedReceived, const FHaivenSessionClosed&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionMemberJoinedReceived, const FHaivenSessionMemberJoined&, Payload);
 DECLARE_DYNAMIC_MULTICAST_DELEGATE_OneParam(FHaivenSessionMemberLeftReceived, const FHaivenSessionMemberLeft&, Payload);
@@ -65,7 +66,7 @@ public:
 	 *
 	 * Schema: chat-active-channel/v0
 	 *
-	 * Error codes (open: an unlisted code is still possible): forbidden, internal_error, invalid_payload, not_channel_member.
+	 * Error codes (open: an unlisted code is still possible): age_assurance_unavailable, age_verification_required, child_lite_access_available, forbidden, internal_error, invalid_payload, jurisdiction_prohibited, not_channel_member, own_age_verification_required, parental_consent_required, player_opt_in_required.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
 	static UHaivenChatChannelActiveAsyncAction* RealtimeChatChannelActive(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& Payload);
@@ -99,7 +100,7 @@ public:
 	 *
 	 * Schema: chat-edit-request/v0
 	 *
-	 * Error codes (open: an unlisted code is still possible): emoji_not_owned, forbidden, internal_error, invalid_emoji, invalid_payload, message_not_found.
+	 * Error codes (open: an unlisted code is still possible): age_assurance_unavailable, age_verification_required, child_lite_access_available, emoji_not_owned, forbidden, internal_error, invalid_emoji, invalid_payload, jurisdiction_prohibited, message_not_found, own_age_verification_required, parental_consent_required, player_opt_in_required.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
 	static UHaivenChatEditAsyncAction* RealtimeChatEdit(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatEditRequest& Payload);
@@ -136,7 +137,7 @@ public:
 	 *
 	 * Schema: chat-send-request/v0
 	 *
-	 * Error codes (open: an unlisted code is still possible): client_message_id_conflict, client_message_id_invalid, content_required, content_too_long, emoji_not_owned, forbidden, internal_error, invalid_channel_id, invalid_emoji, invalid_parent_message_id, invalid_payload, not_channel_member.
+	 * Error codes (open: an unlisted code is still possible): age_assurance_unavailable, age_verification_required, child_lite_access_available, client_message_id_conflict, client_message_id_invalid, content_required, content_too_long, emoji_not_owned, forbidden, internal_error, invalid_channel_id, invalid_emoji, invalid_parent_message_id, invalid_payload, jurisdiction_prohibited, not_channel_member, own_age_verification_required, parental_consent_required, player_opt_in_required.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
 	static UHaivenChatSendAsyncAction* RealtimeChatSend(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatSendRequest& Payload);
@@ -173,7 +174,7 @@ public:
 	 *
 	 * Schema: chat-typing/v0
 	 *
-	 * Error codes (open: an unlisted code is still possible): forbidden, internal_error, invalid_payload, not_channel_member.
+	 * Error codes (open: an unlisted code is still possible): age_assurance_unavailable, age_verification_required, child_lite_access_available, forbidden, internal_error, invalid_payload, jurisdiction_prohibited, not_channel_member, own_age_verification_required, parental_consent_required, player_opt_in_required.
 	 */
 	UFUNCTION(BlueprintCallable, meta = (BlueprintInternalUseOnly = "true", WorldContext = "WorldContextObject"), Category = "Haiven|Realtime")
 	static UHaivenChatTypingAsyncAction* RealtimeChatTyping(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenChatTyping& Payload);
@@ -849,6 +850,14 @@ public:
 	 */
 	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
 	FHaivenPresenceReceived OnPresenceUpdated;
+
+	/**
+	 * session.chat.declared, with its V0.SessionChatDeclared payload.
+	 *
+	 * Schema: session-chat-declared/v0
+	 */
+	UPROPERTY(BlueprintAssignable, Category = "Haiven|Realtime|Events")
+	FHaivenSessionChatDeclaredReceived OnSessionChatDeclared;
 
 	/**
 	 * session.closed, with its V0.SessionClosed payload.

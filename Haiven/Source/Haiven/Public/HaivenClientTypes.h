@@ -14,12 +14,13 @@ enum class EHaivenRealtimeState : uint8
 };
 
 /**
- * How Configure reaches Haiven. Set Environment and IntegrationId and the
- * subsystem derives the REST, realtime, sign-in and exchange URLs from that
- * environment's preset. BaseUrl and RealtimeUrl stay explicit overrides: with
- * an environment, BaseUrl moves every derived URL to its origin and RealtimeUrl
- * replaces only the realtime one. Without Environment or IntegrationId, the
- * URLs are used exactly as given, as before.
+ * How Configure reaches Haiven. Set Environment and EnvironmentId (or its
+ * alias IntegrationId) and the subsystem derives the REST, realtime, sign-in
+ * and exchange URLs from that environment's preset. BaseUrl and RealtimeUrl
+ * stay explicit overrides: with an environment, BaseUrl moves every derived
+ * URL to its origin and RealtimeUrl replaces only the realtime one. Without
+ * Environment, EnvironmentId, or IntegrationId, the URLs are used exactly as
+ * given, as before.
  */
 USTRUCT(BlueprintType)
 struct HAIVEN_API FHaivenClientOptions
@@ -37,11 +38,11 @@ struct HAIVEN_API FHaivenClientOptions
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven")
 	FString AppId;
 
-	/** Copied from the config you download in Studio at https://haiven.gg. It selects every URL. Do not change it. */
+	/** Copied from the config you download in Studio at https://haiven.gg. It selects the default REST, realtime, sign-in, and exchange URLs. Do not change it. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven")
 	FString Environment;
 
-	/** The public integration id from Studio > SDK. Game logins use it when their options leave it empty. */
+	/** Alias of EnvironmentId. The same value. Not removed. */
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven")
 	FString IntegrationId;
 
@@ -70,6 +71,10 @@ struct HAIVEN_API FHaivenClientOptions
 
 	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven|Realtime", meta = (ClampMin = "0.1"))
 	float RealtimeReconnectMaxDelaySeconds = 30.0f;
+
+	/** The public environment id from Studio. IntegrationId is the same value. Game logins use it when their options leave both empty. */
+	UPROPERTY(EditAnywhere, BlueprintReadWrite, Category = "Haiven")
+	FString EnvironmentId;
 };
 
 /** A validated configuration and every URL Configure derived from it. */
@@ -81,6 +86,7 @@ struct HAIVEN_API FHaivenResolvedConfig
 	UPROPERTY(BlueprintReadOnly, Category = "Haiven")
 	FString Environment;
 
+	/** Alias of EnvironmentId. The same value. Not removed. */
 	UPROPERTY(BlueprintReadOnly, Category = "Haiven")
 	FString IntegrationId;
 
@@ -99,6 +105,10 @@ struct HAIVEN_API FHaivenResolvedConfig
 
 	UPROPERTY(BlueprintReadOnly, Category = "Haiven")
 	FString ExchangeUrl;
+
+	/** The public environment id. IntegrationId is the same value. */
+	UPROPERTY(BlueprintReadOnly, Category = "Haiven")
+	FString EnvironmentId;
 };
 
 USTRUCT(BlueprintType)

@@ -12,6 +12,11 @@ class UHaivenSubsystem;
  * game-thread posting. Public methods are game-thread-only; release builds reject
  * or marshal calls made from another thread instead of mutating adapter state.
  * TryEnqueue never waits for a timer or network request.
+ *
+ * Nothing is queued or sent until the consent mode (Options.Consent, or
+ * SetConsent later) is Essential or Extended. A batch that must stay anonymous
+ * carries no analytics session id and goes out without the player's bearer.
+ * Without SendAnonymous, Essential queues and sends nothing.
  */
 class HAIVEN_API FHaivenAnalytics : public TSharedFromThis<FHaivenAnalytics, ESPMode::ThreadSafe>
 {
@@ -25,6 +30,7 @@ public:
 
 	/**
 	 * A ready-to-run bridge using UHaivenSubsystem::Request and Unreal's core ticker.
+	 * Essential batches use UHaivenSubsystem::RequestPublic, which sends no bearer.
 	 * The owner shuts this instance down on every credential replacement; create a
 	 * new instance after switching accounts.
 	 */
@@ -34,7 +40,11 @@ public:
 		Haiven::FAnalyticsBatcherOptions Options = {},
 		FDiagnosticSink DiagnosticSink = {});
 
-	/** Injectable host seam used by automation tests and unusual engine hosts. */
+	/**
+	 * Injectable host seam used by automation tests and unusual engine hosts.
+	 * SendAnonymous sends a batch that must stay anonymous and must attach no
+	 * player credential. Without it, Essential queues and sends nothing.
+	 */
 	static TSharedRef<FHaivenAnalytics, ESPMode::ThreadSafe> Create(
 		Haiven::RestTypes::AnalyticsContext Context,
 		Haiven::FAnalyticsBatcherOptions Options,
@@ -44,8 +54,10 @@ public:
 		FDiagnosticSink DiagnosticSink,
 		FString AnalyticsSessionId = FString(),
 		TFunction<FString()> NextEventId = {},
-		TFunction<FString()> UtcNow = {});
+		TFunction<FString()> UtcNow = {},
+		FSend SendAnonymous = {});
 
+	/** Returns false, with no diagnostic, when the consent mode does not allow the type. */
 	bool TryEnqueue(
 		const FString& Type,
 		const FString& PropertiesJson = TEXT("{}"),
@@ -54,6 +66,13 @@ public:
 	/** Completes asynchronously after all accepted events are delivered or dropped. */
 	void Flush(FFlushComplete Completion = {});
 	void Shutdown();
+	/**
+	 * Records a new consent mode from the host; see Haiven::FAnalyticsBatcherCore::SetConsent.
+	 * Lowering it deletes the unsent events the new mode does not allow at once, and a
+	 * request already sent is not retried. An unrecognised value is treated as Disabled.
+	 */
+	void SetConsent(Haiven::ETelemetryConsent Consent);
+	Haiven::ETelemetryConsent GetConsent() const;
 	bool IsValid(FString* Error = nullptr) const;
 	int32 GetBufferedEventCount() const;
 	uint64 GetDroppedEventCount() const;
@@ -69,7 +88,8 @@ private:
 		FDiagnosticSink InDiagnosticSink,
 		FString AnalyticsSessionId,
 		TFunction<FString()> NextEventId,
-		TFunction<FString()> UtcNow);
+		TFunction<FString()> UtcNow,
+		FSend InSendAnonymous);
 
 	void Start();
 	void SchedulePump(double DelaySeconds, bool bForce = false);
@@ -82,6 +102,7 @@ private:
 
 	TUniquePtr<Haiven::FAnalyticsBatcherCore> Core;
 	FSend Send;
+	FSend SendAnonymous;
 	FSchedule Schedule;
 	FPost Post;
 	FDiagnosticSink DiagnosticSink;
@@ -91,5 +112,7 @@ private:
 	bool bPumpScheduled = false;
 	bool bSending = false;
 	bool bWaitingForRetry = false;
+	/** The request in flight belongs to a batch a consent lowering dropped; ignore its reply. */
+	bool bReplyAbandoned = false;
 	bool bShutdown = false;
 };

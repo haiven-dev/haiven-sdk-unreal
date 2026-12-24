@@ -50,6 +50,24 @@ TSharedRef<FHaivenAnalytics, ESPMode::ThreadSafe> FHaivenAnalytics::CreateForSub
 				Complete(Result);
 			}));
 	};
+	FSend PublicSendAdapter = [WeakOwner](const FHaivenRestRequest& Request, FComplete Complete)
+	{
+		if (!WeakOwner.IsValid())
+		{
+			FHaivenHttpResult Result;
+			Result.Error = TEXT("The Haiven subsystem is unavailable.");
+			Complete(Result);
+			return;
+		}
+		WeakOwner->RequestPublic(
+			Request.Method,
+			Request.Path,
+			Request.Body,
+			FHaivenHttpComplete::CreateLambda([Complete = MoveTemp(Complete)](const FHaivenHttpResult& Result) mutable
+			{
+				Complete(Result);
+			}));
+	};
 	FSchedule ScheduleAdapter = [](double DelaySeconds, TFunction<void()> Callback)
 	{
 		FTSTicker::GetCoreTicker().AddTicker(
@@ -66,7 +84,7 @@ TSharedRef<FHaivenAnalytics, ESPMode::ThreadSafe> FHaivenAnalytics::CreateForSub
 	};
 	const TSharedRef<FHaivenAnalytics, ESPMode::ThreadSafe> Result = Create(
 		std::move(Context), Options, MoveTemp(SendAdapter), MoveTemp(ScheduleAdapter), MoveTemp(PostAdapter),
-		MoveTemp(DiagnosticSink));
+		MoveTemp(DiagnosticSink), FString(), {}, {}, MoveTemp(PublicSendAdapter));
 	if (Owner && IsInGameThread()) Owner->RegisterAnalytics(Result);
 	return Result;
 }
@@ -80,14 +98,15 @@ TSharedRef<FHaivenAnalytics, ESPMode::ThreadSafe> FHaivenAnalytics::Create(
 	FDiagnosticSink DiagnosticSink,
 	FString AnalyticsSessionId,
 	TFunction<FString()> NextEventId,
-	TFunction<FString()> UtcNow)
+	TFunction<FString()> UtcNow,
+	FSend SendAnonymous)
 {
 	if (AnalyticsSessionId.IsEmpty()) AnalyticsSessionId = HaivenAnalyticsDetail::NewId();
 	if (!NextEventId) NextEventId = [] { return HaivenAnalyticsDetail::NewId(); };
 	if (!UtcNow) UtcNow = [] { return FDateTime::UtcNow().ToIso8601(); };
 	TSharedRef<FHaivenAnalytics, ESPMode::ThreadSafe> Result = MakeShareable(new FHaivenAnalytics(
 		std::move(Context), Options, MoveTemp(Send), MoveTemp(Schedule), MoveTemp(Post), MoveTemp(DiagnosticSink),
-		MoveTemp(AnalyticsSessionId), MoveTemp(NextEventId), MoveTemp(UtcNow)));
+		MoveTemp(AnalyticsSessionId), MoveTemp(NextEventId), MoveTemp(UtcNow), MoveTemp(SendAnonymous)));
 	Result->Start();
 	return Result;
 }
@@ -101,8 +120,10 @@ FHaivenAnalytics::FHaivenAnalytics(
 	FDiagnosticSink InDiagnosticSink,
 	FString AnalyticsSessionId,
 	TFunction<FString()> NextEventId,
-	TFunction<FString()> UtcNow)
+	TFunction<FString()> UtcNow,
+	FSend InSendAnonymous)
 	: Send(MoveTemp(InSend))
+	, SendAnonymous(MoveTemp(InSendAnonymous))
 	, Schedule(MoveTemp(InSchedule))
 	, Post(MoveTemp(InPost))
 	, DiagnosticSink(MoveTemp(InDiagnosticSink))
@@ -112,6 +133,8 @@ FHaivenAnalytics::FHaivenAnalytics(
 	else if (!Send || !Schedule || !Post)
 		ConfigurationError = TEXT("haiven: Unreal analytics host adapters are required");
 
+	// Essential must not fall through to Send, which may attach the player's bearer.
+	Options.bHasAnonymousSender = static_cast<bool>(SendAnonymous);
 	Core = MakeUnique<Haiven::FAnalyticsBatcherCore>(
 		std::move(Context),
 		Options,
@@ -221,6 +244,16 @@ void FHaivenAnalytics::Pump(uint64 Generation)
 		CompleteFlushesIfIdle();
 		return;
 	}
+	// An anonymous batch must not fall through to Send. Without SendAnonymous, drop it.
+	if (Core->IsCurrentBatchAnonymous() && !SendAnonymous)
+	{
+		Publish(Core->DropCurrentBatch("no anonymous sender for an Essential batch"));
+		if (Core->BufferedEventCount() > 0)
+			SchedulePump(0.0, true);
+		else
+			CompleteFlushesIfIdle();
+		return;
+	}
 	bSending = true;
 	FHaivenRestRequest UnrealRequest;
 	UnrealRequest.Method = HaivenAnalyticsDetail::FromUtf8(Request->Method);
@@ -228,7 +261,8 @@ void FHaivenAnalytics::Pump(uint64 Generation)
 	UnrealRequest.Body = HaivenAnalyticsDetail::FromUtf8(Request->Body);
 	UnrealRequest.ContentType = HaivenAnalyticsDetail::FromUtf8(Request->ContentType);
 	TWeakPtr<FHaivenAnalytics, ESPMode::ThreadSafe> WeakThis = AsShared();
-	Send(UnrealRequest, [WeakThis](const FHaivenHttpResult& Reply)
+	const FSend& Sender = Core->IsCurrentBatchAnonymous() ? SendAnonymous : Send;
+	Sender(UnrealRequest, [WeakThis](const FHaivenHttpResult& Reply)
 	{
 		if (const TSharedPtr<FHaivenAnalytics, ESPMode::ThreadSafe> Self = WeakThis.Pin()) Self->HandleReply(Reply);
 	});
@@ -250,6 +284,15 @@ void FHaivenAnalytics::HandleReply(const FHaivenHttpResult& Reply)
 	}
 	if (bShutdown || !Core) return;
 	bSending = false;
+	if (bReplyAbandoned)
+	{
+		bReplyAbandoned = false;
+		if (Core->BufferedEventCount() > 0)
+			SchedulePump(0.0, true);
+		else
+			CompleteFlushesIfIdle();
+		return;
+	}
 	const Haiven::FAnalyticsDispatchResult Result = Core->HandleReply(
 		Reply.StatusCode,
 		HaivenAnalyticsDetail::ToUtf8(Reply.Body),
@@ -319,9 +362,33 @@ void FHaivenAnalytics::Shutdown()
 	++PumpGeneration;
 	if (Core) Publish(Core->Dispose());
 	bSending = false;
+	bReplyAbandoned = false;
 	bPumpScheduled = false;
 	bWaitingForRetry = false;
 	CompleteFlushesIfIdle();
+}
+
+void FHaivenAnalytics::SetConsent(Haiven::ETelemetryConsent Consent)
+{
+	if (!IsInGameThread())
+	{
+		if (Post)
+		{
+			const TSharedRef<FHaivenAnalytics, ESPMode::ThreadSafe> Self = AsShared();
+			Post([Self, Consent] { Self->SetConsent(Consent); });
+		}
+		return;
+	}
+	if (bShutdown || !Core) return;
+	const bool bHadInFlight = Core->InFlightEventCount() > 0;
+	Publish(Core->SetConsent(Consent));
+	if (bHadInFlight && Core->InFlightEventCount() == 0 && bSending) bReplyAbandoned = true;
+	CompleteFlushesIfIdle();
+}
+
+Haiven::ETelemetryConsent FHaivenAnalytics::GetConsent() const
+{
+	return IsInGameThread() && Core ? Core->GetConsent() : Haiven::ETelemetryConsent::Disabled;
 }
 
 bool FHaivenAnalytics::IsValid(FString* Error) const

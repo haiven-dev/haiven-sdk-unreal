@@ -13,9 +13,16 @@ class UHaivenSubsystem;
  * .NET core's SessionChatChannelFilter, over the C++ SDK's
  * Haiven::FSessionChatChannelFilter rules.
  *
- * A P2P session owns one moderated chat channel. The game service returns its
- * id as chatChannelId in the create and join replies, and host and guests get
- * the same id. This object sends on that channel and broadcasts only that
+ * A P2P session has an automatic global chat by default. The game service
+ * returns its id as chatChannelId in the create and
+ * join replies, and host and guests get the same id. The host defines further
+ * global chats by posting {"kind":"global","key":"..."} to
+ * .../sessions/{session_id}/chats. The 201 body and the roster's globalChats
+ * carry the key. session.chat.declared carries kind and the current members,
+ * and key when the chat is global. Players can also declare member chats that only the listed
+ * members read (the same route with memberUserIds, session.chat.declared, the
+ * roster's memberChats). This object takes the chatChannelId of any of these.
+ * It sends on its channel and broadcasts only that
  * channel's chat.message, chat.message.updated, chat.message.deleted and
  * chat.typing events; every other channel's are dropped. It marks the channel
  * open with chat.channel.active, because the server delivers chat.typing only
@@ -35,7 +42,8 @@ class HAIVEN_API UHaivenSessionChat : public UObject
 public:
 	/**
 	 * Creates the session chat for ChannelId, the chatChannelId of the session's
-	 * create or join reply, and marks that channel open. Returns null, with
+	 * automatic chat, a game-defined global chat, or a member chat, and marks
+	 * that channel open. Returns null, with
 	 * Error set, when there is no subsystem or ChannelId is empty, which is what
 	 * a reply from a game service without session chat gives.
 	 */

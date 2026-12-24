@@ -59,6 +59,8 @@ namespace HaivenBlueprintDetail
 	bool CanConvertToCpp(const FHaivenChatSendRequest& Value);
 	bool CanConvertToCpp(const FHaivenChatTyping& Value);
 	bool CanConvertToCpp(const FHaivenContentSafetyInput& Value);
+	bool CanConvertToCpp(const FHaivenDepotBuildLaunch& Value);
+	bool CanConvertToCpp(const FHaivenDepotBuild& Value);
 	bool CanConvertToCpp(const FHaivenEntitlementsUpdated& Value);
 	bool CanConvertToCpp(const FHaivenErrorGuidanceMapItem& Value);
 	bool CanConvertToCpp(const FHaivenErrorGuidanceRecordsItemTombstone& Value);
@@ -97,6 +99,7 @@ namespace HaivenBlueprintDetail
 	bool CanConvertToCpp(const FHaivenPresenceAvailability& Value);
 	bool CanConvertToCpp(const FHaivenPresence& Value);
 	bool CanConvertToCpp(const FHaivenSafetyBundleManifest& Value);
+	bool CanConvertToCpp(const FHaivenSessionChatDeclared& Value);
 	bool CanConvertToCpp(const FHaivenSessionClosed& Value);
 	bool CanConvertToCpp(const FHaivenSessionMemberJoined& Value);
 	bool CanConvertToCpp(const FHaivenSessionMemberLeft& Value);
@@ -112,6 +115,8 @@ namespace HaivenBlueprintDetail
 	bool CanConvertToCpp(const FHaivenSetupManifestEnvironmentsItem& Value);
 	bool CanConvertToCpp(const FHaivenSetupManifestUrlTemplates& Value);
 	bool CanConvertToCpp(const FHaivenSetupManifest& Value);
+	bool CanConvertToCpp(const FHaivenSignedDepotBuildSignaturesItem& Value);
+	bool CanConvertToCpp(const FHaivenSignedDepotBuild& Value);
 	bool CanConvertToCpp(const FHaivenWsAuthExpiredDroppedTypesItem& Value);
 	bool CanConvertToCpp(const FHaivenWsAuthExpiredDropped& Value);
 	bool CanConvertToCpp(const FHaivenWsAuthRequestSdk& Value);
@@ -329,6 +334,18 @@ namespace HaivenBlueprintDetail
 	bool CanConvertToCpp(const FHaivenContentSafetyInput& Value)
 	{
 		(void)Value;
+		return true;
+	}
+
+	bool CanConvertToCpp(const FHaivenDepotBuildLaunch& Value)
+	{
+		(void)Value;
+		return true;
+	}
+
+	bool CanConvertToCpp(const FHaivenDepotBuild& Value)
+	{
+		if (!CanConvertToCpp(Value.Launch)) return false;
 		return true;
 	}
 
@@ -601,6 +618,12 @@ namespace HaivenBlueprintDetail
 		return true;
 	}
 
+	bool CanConvertToCpp(const FHaivenSessionChatDeclared& Value)
+	{
+		(void)Value;
+		return true;
+	}
+
 	bool CanConvertToCpp(const FHaivenSessionClosed& Value)
 	{
 		(void)Value;
@@ -702,6 +725,21 @@ namespace HaivenBlueprintDetail
 			if (!CanConvertToCpp(Item)) return false;
 		}
 		for (const auto& Item : Value.Engines)
+		{
+			if (!CanConvertToCpp(Item)) return false;
+		}
+		return true;
+	}
+
+	bool CanConvertToCpp(const FHaivenSignedDepotBuildSignaturesItem& Value)
+	{
+		(void)Value;
+		return true;
+	}
+
+	bool CanConvertToCpp(const FHaivenSignedDepotBuild& Value)
+	{
+		for (const auto& Item : Value.Signatures)
 		{
 			if (!CanConvertToCpp(Item)) return false;
 		}
@@ -1118,6 +1156,11 @@ namespace Haiven::Blueprint
 		Result.Name = HaivenBlueprintDetail::FromUtf8(Value.Name);
 		Result.IconUrl = HaivenBlueprintDetail::FromUtf8(Value.IconUrl);
 		Result.CoverUrl = HaivenBlueprintDetail::FromUtf8(Value.CoverUrl);
+		Result.bHasOwnerUserId = Value.OwnerUserId.has_value();
+		if (Value.OwnerUserId)
+		{
+			Result.OwnerUserId = HaivenBlueprintDetail::FromUtf8((*Value.OwnerUserId));
+		}
 		return Result;
 	}
 
@@ -1128,6 +1171,10 @@ namespace Haiven::Blueprint
 		Result.Name = HaivenBlueprintDetail::ToUtf8(Value.Name);
 		Result.IconUrl = HaivenBlueprintDetail::ToUtf8(Value.IconUrl);
 		Result.CoverUrl = HaivenBlueprintDetail::ToUtf8(Value.CoverUrl);
+		if (Value.bHasOwnerUserId)
+		{
+			Result.OwnerUserId = HaivenBlueprintDetail::ToUtf8(Value.OwnerUserId);
+		}
 		return Result;
 	}
 
@@ -1735,6 +1782,78 @@ namespace Haiven::Blueprint
 		}
 		Result.FusedConfidence = Value.FusedConfidence;
 		Result.PolicyRuntimeSummary = HaivenBlueprintDetail::ToUtf8(Value.PolicyRuntimeSummary);
+		return Result;
+	}
+
+	FHaivenDepotBuildLaunch FromCpp(const Haiven::Contracts::V0::DepotBuildLaunch& Value)
+	{
+		FHaivenDepotBuildLaunch Result;
+		Result.Executable = HaivenBlueprintDetail::FromUtf8(Value.Executable);
+		for (const auto& Item : Value.Arguments)
+		{
+			Result.Arguments.Add(HaivenBlueprintDetail::FromUtf8(Item));
+		}
+		Result.bHasWorkingFolder = Value.WorkingFolder.has_value();
+		if (Value.WorkingFolder)
+		{
+			Result.WorkingFolder = HaivenBlueprintDetail::FromUtf8((*Value.WorkingFolder));
+		}
+		return Result;
+	}
+
+	Haiven::Contracts::V0::DepotBuildLaunch ToCpp(const FHaivenDepotBuildLaunch& Value)
+	{
+		Haiven::Contracts::V0::DepotBuildLaunch Result;
+		Result.Executable = HaivenBlueprintDetail::ToUtf8(Value.Executable);
+		std::vector<std::string> ArgumentsItems;
+		ArgumentsItems.reserve(Value.Arguments.Num());
+		for (const auto& Item : Value.Arguments)
+		{
+			ArgumentsItems.push_back(HaivenBlueprintDetail::ToUtf8(Item));
+		}
+		Result.Arguments = std::move(ArgumentsItems);
+		if (Value.bHasWorkingFolder)
+		{
+			Result.WorkingFolder = HaivenBlueprintDetail::ToUtf8(Value.WorkingFolder);
+		}
+		return Result;
+	}
+
+	FHaivenDepotBuild FromCpp(const Haiven::Contracts::V0::DepotBuild& Value)
+	{
+		FHaivenDepotBuild Result;
+		Result.bHasSchemaName = Value.SchemaName.has_value();
+		if (Value.SchemaName)
+		{
+			Result.SchemaName = HaivenBlueprintDetail::FromUtf8((*Value.SchemaName));
+		}
+		Result.bHasSchemaVersion = Value.SchemaVersion.has_value();
+		if (Value.SchemaVersion)
+		{
+			Result.SchemaVersion = HaivenBlueprintDetail::FromUtf8((*Value.SchemaVersion));
+		}
+		Result.GameId = HaivenBlueprintDetail::FromUtf8(Value.GameId);
+		Result.Depot = HaivenBlueprintDetail::FromUtf8(Value.Depot);
+		Result.ManifestId = HaivenBlueprintDetail::FromUtf8(Value.ManifestId);
+		Result.Launch = FromCpp(Value.Launch);
+		return Result;
+	}
+
+	Haiven::Contracts::V0::DepotBuild ToCpp(const FHaivenDepotBuild& Value)
+	{
+		Haiven::Contracts::V0::DepotBuild Result;
+		if (Value.bHasSchemaName)
+		{
+			Result.SchemaName = HaivenBlueprintDetail::ToUtf8(Value.SchemaName);
+		}
+		if (Value.bHasSchemaVersion)
+		{
+			Result.SchemaVersion = HaivenBlueprintDetail::ToUtf8(Value.SchemaVersion);
+		}
+		Result.GameId = HaivenBlueprintDetail::ToUtf8(Value.GameId);
+		Result.Depot = HaivenBlueprintDetail::ToUtf8(Value.Depot);
+		Result.ManifestId = HaivenBlueprintDetail::ToUtf8(Value.ManifestId);
+		Result.Launch = ToCpp(Value.Launch);
 		return Result;
 	}
 
@@ -2354,6 +2473,11 @@ namespace Haiven::Blueprint
 		Result.Iss = HaivenBlueprintDetail::FromUtf8(Value.Iss);
 		Result.Aud = HaivenBlueprintDetail::FromUtf8(Value.Aud);
 		Result.Sub = HaivenBlueprintDetail::FromUtf8(Value.Sub);
+		Result.bHasAppId = Value.AppId.has_value();
+		if (Value.AppId)
+		{
+			Result.AppId = (*Value.AppId);
+		}
 		Result.IntegrationId = HaivenBlueprintDetail::FromUtf8(Value.IntegrationId);
 		Result.CredentialId = HaivenBlueprintDetail::FromUtf8(Value.CredentialId);
 		Result.Iat = Value.Iat;
@@ -2379,6 +2503,10 @@ namespace Haiven::Blueprint
 		Result.Iss = HaivenBlueprintDetail::ToUtf8(Value.Iss);
 		Result.Aud = HaivenBlueprintDetail::ToUtf8(Value.Aud);
 		Result.Sub = HaivenBlueprintDetail::ToUtf8(Value.Sub);
+		if (Value.bHasAppId)
+		{
+			Result.AppId = Value.AppId;
+		}
 		Result.IntegrationId = HaivenBlueprintDetail::ToUtf8(Value.IntegrationId);
 		Result.CredentialId = HaivenBlueprintDetail::ToUtf8(Value.CredentialId);
 		Result.Iat = static_cast<int>(Value.Iat);
@@ -2445,6 +2573,11 @@ namespace Haiven::Blueprint
 		Result.Iss = HaivenBlueprintDetail::FromUtf8(Value.Iss);
 		Result.Aud = HaivenBlueprintDetail::FromUtf8(Value.Aud);
 		Result.Sub = HaivenBlueprintDetail::FromUtf8(Value.Sub);
+		Result.bHasAppId = Value.AppId.has_value();
+		if (Value.AppId)
+		{
+			Result.AppId = (*Value.AppId);
+		}
 		Result.IntegrationId = HaivenBlueprintDetail::FromUtf8(Value.IntegrationId);
 		Result.CredentialId = HaivenBlueprintDetail::FromUtf8(Value.CredentialId);
 		Result.Iat = Value.Iat;
@@ -2470,6 +2603,10 @@ namespace Haiven::Blueprint
 		Result.Iss = HaivenBlueprintDetail::ToUtf8(Value.Iss);
 		Result.Aud = HaivenBlueprintDetail::ToUtf8(Value.Aud);
 		Result.Sub = HaivenBlueprintDetail::ToUtf8(Value.Sub);
+		if (Value.bHasAppId)
+		{
+			Result.AppId = Value.AppId;
+		}
 		Result.IntegrationId = HaivenBlueprintDetail::ToUtf8(Value.IntegrationId);
 		Result.CredentialId = HaivenBlueprintDetail::ToUtf8(Value.CredentialId);
 		Result.Iat = static_cast<int>(Value.Iat);
@@ -2855,6 +2992,44 @@ namespace Haiven::Blueprint
 		Result.ExpiresAt = HaivenBlueprintDetail::ToUtf8(Value.ExpiresAt);
 		Result.KeyId = HaivenBlueprintDetail::ToUtf8(Value.KeyId);
 		Result.Signature = HaivenBlueprintDetail::ToUtf8(Value.Signature);
+		return Result;
+	}
+
+	FHaivenSessionChatDeclared FromCpp(const Haiven::Contracts::V0::SessionChatDeclared& Value)
+	{
+		FHaivenSessionChatDeclared Result;
+		Result.SessionId = HaivenBlueprintDetail::FromUtf8(Value.SessionId);
+		Result.ChatChannelId = HaivenBlueprintDetail::FromUtf8(Value.ChatChannelId);
+		Result.Kind = HaivenBlueprintDetail::FromUtf8(Value.Kind);
+		Result.bHasKey = Value.Key.has_value();
+		if (Value.Key)
+		{
+			Result.Key = HaivenBlueprintDetail::FromUtf8((*Value.Key));
+		}
+		for (const auto& Item : Value.MemberUserIds)
+		{
+			Result.MemberUserIds.Add(HaivenBlueprintDetail::FromUtf8(Item));
+		}
+		return Result;
+	}
+
+	Haiven::Contracts::V0::SessionChatDeclared ToCpp(const FHaivenSessionChatDeclared& Value)
+	{
+		Haiven::Contracts::V0::SessionChatDeclared Result;
+		Result.SessionId = HaivenBlueprintDetail::ToUtf8(Value.SessionId);
+		Result.ChatChannelId = HaivenBlueprintDetail::ToUtf8(Value.ChatChannelId);
+		Result.Kind = HaivenBlueprintDetail::ToUtf8(Value.Kind);
+		if (Value.bHasKey)
+		{
+			Result.Key = HaivenBlueprintDetail::ToUtf8(Value.Key);
+		}
+		std::vector<std::string> MemberUserIdsItems;
+		MemberUserIdsItems.reserve(Value.MemberUserIds.Num());
+		for (const auto& Item : Value.MemberUserIds)
+		{
+			MemberUserIdsItems.push_back(HaivenBlueprintDetail::ToUtf8(Item));
+		}
+		Result.MemberUserIds = std::move(MemberUserIdsItems);
 		return Result;
 	}
 
@@ -3312,6 +3487,56 @@ namespace Haiven::Blueprint
 			EnginesItems.push_back(ToCpp(Item));
 		}
 		Result.Engines = std::move(EnginesItems);
+		return Result;
+	}
+
+	FHaivenSignedDepotBuildSignaturesItem FromCpp(const Haiven::Contracts::V0::SignedDepotBuildSignaturesItem& Value)
+	{
+		FHaivenSignedDepotBuildSignaturesItem Result;
+		Result.Keyid = HaivenBlueprintDetail::FromUtf8(Value.Keyid);
+		Result.Sig = HaivenBlueprintDetail::FromUtf8(Value.Sig);
+		return Result;
+	}
+
+	Haiven::Contracts::V0::SignedDepotBuildSignaturesItem ToCpp(const FHaivenSignedDepotBuildSignaturesItem& Value)
+	{
+		Haiven::Contracts::V0::SignedDepotBuildSignaturesItem Result;
+		Result.Keyid = HaivenBlueprintDetail::ToUtf8(Value.Keyid);
+		Result.Sig = HaivenBlueprintDetail::ToUtf8(Value.Sig);
+		return Result;
+	}
+
+	FHaivenSignedDepotBuild FromCpp(const Haiven::Contracts::V0::SignedDepotBuild& Value)
+	{
+		FHaivenSignedDepotBuild Result;
+		Result.bHasPayloadType = Value.PayloadType.has_value();
+		if (Value.PayloadType)
+		{
+			Result.PayloadType = HaivenBlueprintDetail::FromUtf8((*Value.PayloadType));
+		}
+		Result.Payload = HaivenBlueprintDetail::FromUtf8(Value.Payload);
+		for (const auto& Item : Value.Signatures)
+		{
+			Result.Signatures.Add(FromCpp(Item));
+		}
+		return Result;
+	}
+
+	Haiven::Contracts::V0::SignedDepotBuild ToCpp(const FHaivenSignedDepotBuild& Value)
+	{
+		Haiven::Contracts::V0::SignedDepotBuild Result;
+		if (Value.bHasPayloadType)
+		{
+			Result.PayloadType = HaivenBlueprintDetail::ToUtf8(Value.PayloadType);
+		}
+		Result.Payload = HaivenBlueprintDetail::ToUtf8(Value.Payload);
+		std::vector<Haiven::Contracts::V0::SignedDepotBuildSignaturesItem> SignaturesItems;
+		SignaturesItems.reserve(Value.Signatures.Num());
+		for (const auto& Item : Value.Signatures)
+		{
+			SignaturesItems.push_back(ToCpp(Item));
+		}
+		Result.Signatures = std::move(SignaturesItems);
 		return Result;
 	}
 
@@ -4493,6 +4718,27 @@ FString UHaivenBlueprintContracts::ContentSafetyInputToJson(const FHaivenContent
 	return HaivenBlueprintDetail::FromUtf8(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Value)));
 }
 
+bool UHaivenBlueprintContracts::ParseDepotBuild(const FString& Json, FHaivenDepotBuild& Value, FString& Error)
+{
+	Haiven::Contracts::V0::DepotBuild Parsed;
+	std::string Problem;
+	if (!Haiven::ContractsJson::FromJson(HaivenBlueprintDetail::ToUtf8(Json), Parsed, Problem))
+	{
+		Value = FHaivenDepotBuild();
+		Error = HaivenBlueprintDetail::FromUtf8(Problem);
+		return false;
+	}
+	Value = Haiven::Blueprint::FromCpp(Parsed);
+	Error.Reset();
+	return true;
+}
+
+FString UHaivenBlueprintContracts::DepotBuildToJson(const FHaivenDepotBuild& Value)
+{
+	if (!HaivenBlueprintDetail::CanConvertToCpp(Value)) return FString();
+	return HaivenBlueprintDetail::FromUtf8(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Value)));
+}
+
 bool UHaivenBlueprintContracts::ParseEntitlementsUpdated(const FString& Json, FHaivenEntitlementsUpdated& Value, FString& Error)
 {
 	Haiven::Contracts::V0::EntitlementsUpdated Parsed;
@@ -5000,6 +5246,27 @@ FString UHaivenBlueprintContracts::SafetyBundleManifestToJson(const FHaivenSafet
 	return HaivenBlueprintDetail::FromUtf8(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Value)));
 }
 
+bool UHaivenBlueprintContracts::ParseSessionChatDeclared(const FString& Json, FHaivenSessionChatDeclared& Value, FString& Error)
+{
+	Haiven::Contracts::V0::SessionChatDeclared Parsed;
+	std::string Problem;
+	if (!Haiven::ContractsJson::FromJson(HaivenBlueprintDetail::ToUtf8(Json), Parsed, Problem))
+	{
+		Value = FHaivenSessionChatDeclared();
+		Error = HaivenBlueprintDetail::FromUtf8(Problem);
+		return false;
+	}
+	Value = Haiven::Blueprint::FromCpp(Parsed);
+	Error.Reset();
+	return true;
+}
+
+FString UHaivenBlueprintContracts::SessionChatDeclaredToJson(const FHaivenSessionChatDeclared& Value)
+{
+	if (!HaivenBlueprintDetail::CanConvertToCpp(Value)) return FString();
+	return HaivenBlueprintDetail::FromUtf8(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Value)));
+}
+
 bool UHaivenBlueprintContracts::ParseSessionClosed(const FString& Json, FHaivenSessionClosed& Value, FString& Error)
 {
 	Haiven::Contracts::V0::SessionClosed Parsed;
@@ -5163,6 +5430,27 @@ bool UHaivenBlueprintContracts::ParseSetupManifest(const FString& Json, FHaivenS
 }
 
 FString UHaivenBlueprintContracts::SetupManifestToJson(const FHaivenSetupManifest& Value)
+{
+	if (!HaivenBlueprintDetail::CanConvertToCpp(Value)) return FString();
+	return HaivenBlueprintDetail::FromUtf8(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Value)));
+}
+
+bool UHaivenBlueprintContracts::ParseSignedDepotBuild(const FString& Json, FHaivenSignedDepotBuild& Value, FString& Error)
+{
+	Haiven::Contracts::V0::SignedDepotBuild Parsed;
+	std::string Problem;
+	if (!Haiven::ContractsJson::FromJson(HaivenBlueprintDetail::ToUtf8(Json), Parsed, Problem))
+	{
+		Value = FHaivenSignedDepotBuild();
+		Error = HaivenBlueprintDetail::FromUtf8(Problem);
+		return false;
+	}
+	Value = Haiven::Blueprint::FromCpp(Parsed);
+	Error.Reset();
+	return true;
+}
+
+FString UHaivenBlueprintContracts::SignedDepotBuildToJson(const FHaivenSignedDepotBuild& Value)
 {
 	if (!HaivenBlueprintDetail::CanConvertToCpp(Value)) return FString();
 	return HaivenBlueprintDetail::FromUtf8(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Value)));
@@ -5774,6 +6062,7 @@ EHaivenErrorCode UHaivenBlueprintContracts::ToErrorCode(const FString& Value)
 		{"jurisdiction_prohibited", EHaivenErrorCode::JurisdictionProhibited},
 		{"own_age_verification_required", EHaivenErrorCode::OwnAgeVerificationRequired},
 		{"child_lite_access_available", EHaivenErrorCode::ChildLiteAccessAvailable},
+		{"player_opt_in_required", EHaivenErrorCode::PlayerOptInRequired},
 		{"age_gate_no_pending_challenge", EHaivenErrorCode::AgeGateNoPendingChallenge},
 		{"age_gate_no_active_session", EHaivenErrorCode::AgeGateNoActiveSession},
 		{"age_gate_vendor_rejected", EHaivenErrorCode::AgeGateVendorRejected},
@@ -5819,6 +6108,33 @@ EHaivenErrorCode UHaivenBlueprintContracts::ToErrorCode(const FString& Value)
 		{"insufficient_game_items", EHaivenErrorCode::InsufficientGameItems},
 		{"idempotency_conflict", EHaivenErrorCode::IdempotencyConflict},
 		{"item_not_consumable", EHaivenErrorCode::ItemNotConsumable},
+		{"quest_set_changed", EHaivenErrorCode::QuestSetChanged},
+		{"build_manifest_invalid", EHaivenErrorCode::BuildManifestInvalid},
+		{"build_upload_conflict", EHaivenErrorCode::BuildUploadConflict},
+		{"build_chunk_reservation_conflict", EHaivenErrorCode::BuildChunkReservationConflict},
+		{"build_storage_recovery_in_progress", EHaivenErrorCode::BuildStorageRecoveryInProgress},
+		{"build_storage_quota_exceeded", EHaivenErrorCode::BuildStorageQuotaExceeded},
+		{"account_disabled", EHaivenErrorCode::AccountDisabled},
+		{"feature_disabled", EHaivenErrorCode::FeatureDisabled},
+		{"account_owns_communities", EHaivenErrorCode::AccountOwnsCommunities},
+		{"community_owned_by_studio", EHaivenErrorCode::CommunityOwnedByStudio},
+		{"community_transfer_self_forbidden", EHaivenErrorCode::CommunityTransferSelfForbidden},
+		{"studio_transfer_self_forbidden", EHaivenErrorCode::StudioTransferSelfForbidden},
+		{"studio_frozen", EHaivenErrorCode::StudioFrozen},
+		{"legal_hold_active", EHaivenErrorCode::LegalHoldActive},
+		{"legal_hold_released", EHaivenErrorCode::LegalHoldReleased},
+		{"account_banned", EHaivenErrorCode::AccountBanned},
+		{"account_not_banned", EHaivenErrorCode::AccountNotBanned},
+		{"account_deletion_started", EHaivenErrorCode::AccountDeletionStarted},
+		{"ban_already_appealed", EHaivenErrorCode::BanAlreadyAppealed},
+		{"ban_appeal_closed", EHaivenErrorCode::BanAppealClosed},
+		{"ban_appeal_not_pending", EHaivenErrorCode::BanAppealNotPending},
+		{"ban_changed", EHaivenErrorCode::BanChanged},
+		{"data_export_pending", EHaivenErrorCode::DataExportPending},
+		{"data_export_too_soon", EHaivenErrorCode::DataExportTooSoon},
+		{"data_export_not_ready", EHaivenErrorCode::DataExportNotReady},
+		{"data_export_unavailable", EHaivenErrorCode::DataExportUnavailable},
+		{"temporarily_unavailable", EHaivenErrorCode::TemporarilyUnavailable},
 	};
 	for (const auto& Entry : Values)
 	{
@@ -6156,6 +6472,8 @@ FString UHaivenBlueprintContracts::ErrorCodeToString(EHaivenErrorCode Value)
 		return TEXT("own_age_verification_required");
 	case EHaivenErrorCode::ChildLiteAccessAvailable:
 		return TEXT("child_lite_access_available");
+	case EHaivenErrorCode::PlayerOptInRequired:
+		return TEXT("player_opt_in_required");
 	case EHaivenErrorCode::AgeGateNoPendingChallenge:
 		return TEXT("age_gate_no_pending_challenge");
 	case EHaivenErrorCode::AgeGateNoActiveSession:
@@ -6246,6 +6564,60 @@ FString UHaivenBlueprintContracts::ErrorCodeToString(EHaivenErrorCode Value)
 		return TEXT("idempotency_conflict");
 	case EHaivenErrorCode::ItemNotConsumable:
 		return TEXT("item_not_consumable");
+	case EHaivenErrorCode::QuestSetChanged:
+		return TEXT("quest_set_changed");
+	case EHaivenErrorCode::BuildManifestInvalid:
+		return TEXT("build_manifest_invalid");
+	case EHaivenErrorCode::BuildUploadConflict:
+		return TEXT("build_upload_conflict");
+	case EHaivenErrorCode::BuildChunkReservationConflict:
+		return TEXT("build_chunk_reservation_conflict");
+	case EHaivenErrorCode::BuildStorageRecoveryInProgress:
+		return TEXT("build_storage_recovery_in_progress");
+	case EHaivenErrorCode::BuildStorageQuotaExceeded:
+		return TEXT("build_storage_quota_exceeded");
+	case EHaivenErrorCode::AccountDisabled:
+		return TEXT("account_disabled");
+	case EHaivenErrorCode::FeatureDisabled:
+		return TEXT("feature_disabled");
+	case EHaivenErrorCode::AccountOwnsCommunities:
+		return TEXT("account_owns_communities");
+	case EHaivenErrorCode::CommunityOwnedByStudio:
+		return TEXT("community_owned_by_studio");
+	case EHaivenErrorCode::CommunityTransferSelfForbidden:
+		return TEXT("community_transfer_self_forbidden");
+	case EHaivenErrorCode::StudioTransferSelfForbidden:
+		return TEXT("studio_transfer_self_forbidden");
+	case EHaivenErrorCode::StudioFrozen:
+		return TEXT("studio_frozen");
+	case EHaivenErrorCode::LegalHoldActive:
+		return TEXT("legal_hold_active");
+	case EHaivenErrorCode::LegalHoldReleased:
+		return TEXT("legal_hold_released");
+	case EHaivenErrorCode::AccountBanned:
+		return TEXT("account_banned");
+	case EHaivenErrorCode::AccountNotBanned:
+		return TEXT("account_not_banned");
+	case EHaivenErrorCode::AccountDeletionStarted:
+		return TEXT("account_deletion_started");
+	case EHaivenErrorCode::BanAlreadyAppealed:
+		return TEXT("ban_already_appealed");
+	case EHaivenErrorCode::BanAppealClosed:
+		return TEXT("ban_appeal_closed");
+	case EHaivenErrorCode::BanAppealNotPending:
+		return TEXT("ban_appeal_not_pending");
+	case EHaivenErrorCode::BanChanged:
+		return TEXT("ban_changed");
+	case EHaivenErrorCode::DataExportPending:
+		return TEXT("data_export_pending");
+	case EHaivenErrorCode::DataExportTooSoon:
+		return TEXT("data_export_too_soon");
+	case EHaivenErrorCode::DataExportNotReady:
+		return TEXT("data_export_not_ready");
+	case EHaivenErrorCode::DataExportUnavailable:
+		return TEXT("data_export_unavailable");
+	case EHaivenErrorCode::TemporarilyUnavailable:
+		return TEXT("temporarily_unavailable");
 	default:
 		return FString();
 	}
@@ -6303,6 +6675,7 @@ EHaivenMessageType UHaivenBlueprintContracts::ToMessageType(const FString& Value
 		{"session.member.left", EHaivenMessageType::SessionMemberLeft},
 		{"session.updated", EHaivenMessageType::SessionUpdated},
 		{"session.closed", EHaivenMessageType::SessionClosed},
+		{"session.chat.declared", EHaivenMessageType::SessionChatDeclared},
 		{"p2p.signal", EHaivenMessageType::P2pSignal},
 		{"p2p.signal.received", EHaivenMessageType::P2pSignalReceived},
 		{"p2p.signal.ack", EHaivenMessageType::P2pSignalAck},
@@ -6418,6 +6791,8 @@ FString UHaivenBlueprintContracts::MessageTypeToString(EHaivenMessageType Value)
 		return TEXT("session.updated");
 	case EHaivenMessageType::SessionClosed:
 		return TEXT("session.closed");
+	case EHaivenMessageType::SessionChatDeclared:
+		return TEXT("session.chat.declared");
 	case EHaivenMessageType::P2pSignal:
 		return TEXT("p2p.signal");
 	case EHaivenMessageType::P2pSignalReceived:
@@ -6449,6 +6824,7 @@ EHaivenSdkErrorCode UHaivenBlueprintContracts::ToSdkErrorCode(const FString& Val
 		{"realtime_opened_before_connect", EHaivenSdkErrorCode::RealtimeOpenedBeforeConnect},
 		{"main_thread_required", EHaivenSdkErrorCode::MainThreadRequired},
 		{"transport_unreachable", EHaivenSdkErrorCode::TransportUnreachable},
+		{"config_invalid_environment_id", EHaivenSdkErrorCode::ConfigInvalidEnvironmentId},
 	};
 	for (const auto& Entry : Values)
 	{
@@ -6492,6 +6868,8 @@ FString UHaivenBlueprintContracts::SdkErrorCodeToString(EHaivenSdkErrorCode Valu
 		return TEXT("main_thread_required");
 	case EHaivenSdkErrorCode::TransportUnreachable:
 		return TEXT("transport_unreachable");
+	case EHaivenSdkErrorCode::ConfigInvalidEnvironmentId:
+		return TEXT("config_invalid_environment_id");
 	default:
 		return FString();
 	}
@@ -6565,11 +6943,14 @@ EHaivenWsErrorCode UHaivenBlueprintContracts::ToWsErrorCode(const FString& Value
 		{"jurisdiction_prohibited", EHaivenWsErrorCode::JurisdictionProhibited},
 		{"own_age_verification_required", EHaivenWsErrorCode::OwnAgeVerificationRequired},
 		{"child_lite_access_available", EHaivenWsErrorCode::ChildLiteAccessAvailable},
+		{"player_opt_in_required", EHaivenWsErrorCode::PlayerOptInRequired},
 		{"parental_consent_denied", EHaivenWsErrorCode::ParentalConsentDenied},
 		{"client_closed_request", EHaivenWsErrorCode::ClientClosedRequest},
 		{"session_not_found", EHaivenWsErrorCode::SessionNotFound},
 		{"peer_not_in_session", EHaivenWsErrorCode::PeerNotInSession},
 		{"relay_unavailable", EHaivenWsErrorCode::RelayUnavailable},
+		{"account_disabled", EHaivenWsErrorCode::AccountDisabled},
+		{"account_banned", EHaivenWsErrorCode::AccountBanned},
 	};
 	for (const auto& Entry : Values)
 	{
@@ -6713,6 +7094,8 @@ FString UHaivenBlueprintContracts::WsErrorCodeToString(EHaivenWsErrorCode Value)
 		return TEXT("own_age_verification_required");
 	case EHaivenWsErrorCode::ChildLiteAccessAvailable:
 		return TEXT("child_lite_access_available");
+	case EHaivenWsErrorCode::PlayerOptInRequired:
+		return TEXT("player_opt_in_required");
 	case EHaivenWsErrorCode::ParentalConsentDenied:
 		return TEXT("parental_consent_denied");
 	case EHaivenWsErrorCode::ClientClosedRequest:
@@ -6723,6 +7106,10 @@ FString UHaivenBlueprintContracts::WsErrorCodeToString(EHaivenWsErrorCode Value)
 		return TEXT("peer_not_in_session");
 	case EHaivenWsErrorCode::RelayUnavailable:
 		return TEXT("relay_unavailable");
+	case EHaivenWsErrorCode::AccountDisabled:
+		return TEXT("account_disabled");
+	case EHaivenWsErrorCode::AccountBanned:
+		return TEXT("account_banned");
 	default:
 		return FString();
 	}

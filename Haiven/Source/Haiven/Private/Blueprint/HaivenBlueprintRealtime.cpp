@@ -1046,6 +1046,17 @@ EHaivenRealtimeEventRoute UHaivenRealtimeEvents::Route(const FString& Type, cons
 		OnPresenceUpdated.Broadcast(Haiven::Blueprint::FromCpp(Parsed));
 		return EHaivenRealtimeEventRoute::Routed;
 	}
+	if (Type == TEXT("session.chat.declared"))
+	{
+		Haiven::Contracts::V0::SessionChatDeclared Parsed;
+		if (!HaivenBlueprintRealtimeDetail::ReadPayload<Haiven::Contracts::V0::WsServerEvent>(Json, Parsed, Error))
+		{
+			OnInvalidEvent.Broadcast(Type, Error);
+			return EHaivenRealtimeEventRoute::Invalid;
+		}
+		OnSessionChatDeclared.Broadcast(Haiven::Blueprint::FromCpp(Parsed));
+		return EHaivenRealtimeEventRoute::Routed;
+	}
 	if (Type == TEXT("session.closed"))
 	{
 		Haiven::Contracts::V0::SessionClosed Parsed;

@@ -69,7 +69,7 @@ namespace
 		Haiven::Handoff::FConfig Core;
 		Core.EntryUrl = HaivenHandoffDetail::ToUtf8(Config.EntryUrl);
 		Core.ExchangeUrl = HaivenHandoffDetail::ToUtf8(Config.ExchangeUrl);
-		Core.IntegrationId = HaivenHandoffDetail::ToUtf8(Config.IntegrationId);
+		Core.EnvironmentId() = HaivenHandoffDetail::ToUtf8(Config.EnvironmentId());
 		Core.RedirectUrl = HaivenHandoffDetail::ToUtf8(Config.RedirectUrl);
 		Core.InstructionsId = HaivenHandoffDetail::ToUtf8(Config.InstructionsId);
 		Core.ScreenHint = HaivenHandoffDetail::ToUtf8(Config.ScreenHint);

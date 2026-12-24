@@ -2,6 +2,12 @@
 
 #if WITH_DEV_AUTOMATION_TESTS
 #include "HaivenHandoff.h"
+#include "Engine/GameInstance.h"
+#include "HaivenSubsystem.h"
+#include "UObject/StrongObjectPtr.h"
+
+#include <type_traits>
+#include <utility>
 
 namespace
 {
@@ -91,6 +97,103 @@ bool FHaivenHandoffPkce::RunTest(const FString& Parameters)
 	TestFalse(TEXT("untrusted state is replaced"), Url.Contains(TEXT("state=attacker")));
 	TestFalse(TEXT("untrusted integration is replaced"), Url.Contains(TEXT("integration_id=wrong")));
 	TestTrue(TEXT("unrelated entry query is retained"), Url.Contains(TEXT("theme=dark")));
+
+	static_assert(std::is_aggregate_v<Haiven::FHandoffConfig>);
+	static_assert(std::is_same_v<decltype(&Haiven::FHandoffConfig::IntegrationId), FString Haiven::FHandoffConfig::*>);
+	static_assert(std::is_same_v<decltype(std::declval<Haiven::FHandoffConfig&>().EnvironmentId()), FString&>);
+	static_assert(std::is_same_v<decltype(std::declval<const Haiven::FHandoffConfig&>().EnvironmentId()), const FString&>);
+	const auto Original = Config();
+	Haiven::FHandoffConfig Legacy{Original.EntryUrl, Original.ExchangeUrl, Original.IntegrationId, Original.RedirectUrl,
+		Original.InstructionsId, Original.ScreenHint, Original.TransactionLifetime};
+	const auto& [Entry, Exchange, Id, Redirect, Instructions, Hint, Lifetime] = Legacy;
+	TestTrue(TEXT("legacy handoff structured binding keeps field order"), Entry == Original.EntryUrl && Exchange == Original.ExchangeUrl
+		&& Id == Original.IntegrationId && Redirect == Original.RedirectUrl && Instructions == Original.InstructionsId
+		&& Hint == Original.ScreenHint && Lifetime == Original.TransactionLifetime);
+	TestTrue(TEXT("legacy positional handoff begins"), Core.Begin(Legacy, Entropy(0), Entropy(32), FDateTime(2026, 9, 17), Url, State, Error));
+#if defined(__cpp_designated_initializers) && __cpp_designated_initializers >= 201707L
+	Haiven::FHandoffConfig Designated{.EntryUrl = Original.EntryUrl, .ExchangeUrl = Original.ExchangeUrl,
+		.IntegrationId = Original.IntegrationId, .RedirectUrl = Original.RedirectUrl, .InstructionsId = Original.InstructionsId,
+		.ScreenHint = Original.ScreenHint, .TransactionLifetime = Original.TransactionLifetime};
+	TestTrue(TEXT("legacy designated handoff begins"), Core.Begin(Designated, Entropy(0), Entropy(32), FDateTime(2026, 9, 17), Url, State, Error));
+#endif
+	Legacy.IntegrationId = TEXT("legacy-override");
+	TestEqual(TEXT("legacy writes are visible through the accessor"), Legacy.EnvironmentId(), FString(TEXT("legacy-override")));
+	Legacy.EnvironmentId() = TEXT("env-override");
+	TestEqual(TEXT("accessor writes are visible through the legacy field"), Legacy.IntegrationId, FString(TEXT("env-override")));
+	TestTrue(TEXT("accessor override reaches the core"), Core.Begin(Legacy, Entropy(0), Entropy(32), FDateTime(2026, 9, 17), Url, State, Error));
+	TestTrue(TEXT("authorization uses the accessor's id"), Url.Contains(TEXT("integration_id=env-override")));
+	Haiven::FHandoffConfig Copy = Legacy;
+	Copy.EnvironmentId() = TEXT("copy-override");
+	TestEqual(TEXT("the original keeps its id after a copy"), Legacy.IntegrationId, FString(TEXT("env-override")));
+	Copy.EnvironmentId() = TEXT(" \t");
+	TestFalse(TEXT("whitespace id does not start login"), Core.Begin(Copy, Entropy(0), Entropy(32), FDateTime(2026, 9, 17), Url, State, Error));
+	TestEqual(TEXT("whitespace refusal keeps the SDK code"), Core.GetLastErrorCode(), FString(TEXT("config_missing_integration_id")));
+	return true;
+}
+
+IMPLEMENT_SIMPLE_AUTOMATION_TEST(
+	FHaivenGameLoginEnvironmentId,
+	"Haiven.Auth.GameLoginEnvironmentId",
+	EAutomationTestFlags::EditorContext | EAutomationTestFlags::EngineFilter)
+
+bool FHaivenGameLoginEnvironmentId::RunTest(const FString& Parameters)
+{
+	TStrongObjectPtr<UGameInstance> GameInstance(NewObject<UGameInstance>());
+	TStrongObjectPtr<UHaivenSubsystem> Subsystem(NewObject<UHaivenSubsystem>(GameInstance.Get()));
+	int32 Launches = 0;
+	Subsystem->SetLoginUrlLauncher([&Launches](const FString&, FString&)
+	{
+		++Launches;
+		return true;
+	});
+	FHaivenClientOptions Configured;
+	Configured.Environment = TEXT("sandbox");
+	Configured.IntegrationId = TEXT("configured-id");
+	FHaivenError ConfigError;
+	if (!TestTrue(TEXT("configure the subsystem"), Subsystem->TryConfigure(Configured, ConfigError))) return false;
+
+	FHaivenGameLoginOptions Options;
+	Options.EntryUrl = TEXT("https://haiven.gg/connect/game");
+	Options.ExchangeUrl = TEXT("https://haiven.gg/v0/auth/handoff/exchange");
+	Options.RedirectUrl = TEXT("mygame://callback");
+	FString Url, Error;
+	auto CheckId = [&](const TCHAR* Label, const TCHAR* NewId, const TCHAR* LegacyId, const TCHAR* Expected)
+	{
+		Options.EnvironmentId = NewId;
+		Options.IntegrationId = LegacyId;
+		if (TestTrue(Label, Subsystem->BeginGameLogin(Options, Url, Error)))
+		{
+			TestTrue(TEXT("the login sends the selected id"), Url.Contains(FString(TEXT("integration_id=")) + Expected));
+			TestTrue(TEXT("the login is in progress"), Subsystem->IsGameLoginInProgress());
+		}
+		Subsystem->CancelGameLogin();
+	};
+	CheckId(TEXT("environment id alone starts login"), TEXT("env-id"), TEXT(""), TEXT("env-id"));
+	CheckId(TEXT("legacy id alone starts login"), TEXT(""), TEXT("env-id"), TEXT("env-id"));
+	CheckId(TEXT("matching ids start login"), TEXT("env-id"), TEXT("env-id"), TEXT("env-id"));
+	CheckId(TEXT("blank legacy id is absent"), TEXT("env-id"), TEXT(" \t\r\n"), TEXT("env-id"));
+	CheckId(TEXT("blank environment id is absent"), TEXT(" \t\r\n"), TEXT("env-id"), TEXT("env-id"));
+	CheckId(TEXT("empty ids use the configured id"), TEXT(""), TEXT(""), TEXT("configured-id"));
+	TestEqual(TEXT("all valid inputs launch the browser"), Launches, 6);
+
+	Options.EnvironmentId = TEXT("ENV-ID");
+	Options.IntegrationId = TEXT("env-id");
+	AddExpectedMessage(TEXT("config_missing_integration_id"), ELogVerbosity::Warning, EAutomationExpectedMessageFlags::Contains, 1);
+	TestFalse(TEXT("conflicting reflected ids refuse login"), Subsystem->BeginGameLogin(Options, Url, Error));
+	TestTrue(TEXT("the refusal explains why"), Error.Contains(TEXT("must match")));
+	TestEqual(TEXT("the refusal records a login failure"), Subsystem->GetHealth().LastErrorArea, EHaivenHealthArea::Login);
+	TestEqual(TEXT("health keeps the refusal"), Subsystem->GetHealth().LastError, Error);
+	TestFalse(TEXT("a refused login does not leave a transaction"), Subsystem->IsGameLoginInProgress());
+	TestEqual(TEXT("the refusal does not launch the browser"), Launches, 6);
+
+	Options.EnvironmentId = TEXT(" ");
+	Options.IntegrationId = TEXT("\t");
+	AddExpectedMessage(TEXT("config_missing_integration_id"), ELogVerbosity::Warning, EAutomationExpectedMessageFlags::Contains, 1);
+	TestFalse(TEXT("explicitly blank ids do not fall back to config"), Subsystem->BeginGameLogin(Options, Url, Error));
+	TestTrue(TEXT("the missing id is described as required"), Error.Contains(TEXT("required")));
+	TestEqual(TEXT("a missing id does not launch the browser"), Launches, 6);
+	CheckId(TEXT("a later login still uses the configured id"), TEXT(""), TEXT(""), TEXT("configured-id"));
+	TestEqual(TEXT("the configuration survived the refusals"), Launches, 7);
 	return true;
 }
 

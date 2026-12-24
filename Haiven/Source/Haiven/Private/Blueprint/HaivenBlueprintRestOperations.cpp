@@ -731,6 +731,47 @@ void UHaivenRestDeleteAppsAppIdWishlistAsyncAction::Finish(const FHaivenHttpResu
 	SetReadyToDestroy();
 }
 
+UHaivenRestPostAuthBanAppealAsyncAction* UHaivenRestPostAuthBanAppealAsyncAction::RestPostAuthBanAppeal(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestBanAppealRequest& Body)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostAuthBanAppeal(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
+	UHaivenRestPostAuthBanAppealAsyncAction* Action = NewObject<UHaivenRestPostAuthBanAppealAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPostAuthBanAppealAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostAuthBanAppealAsyncAction::Finish));
+}
+
+void UHaivenRestPostAuthBanAppealAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPostAuthBanAppealAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Completed.Broadcast(Result);
+	SetReadyToDestroy();
+}
+
 UHaivenRestPostAuthChallengeAsyncAction* UHaivenRestPostAuthChallengeAsyncAction::RestPostAuthChallenge(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestRespondToChallengeRequest& Body)
 {
 	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostAuthChallenge(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
@@ -915,9 +956,9 @@ void UHaivenRestPostAuthHandoffAsyncAction::Finish(const FHaivenHttpResult& Resu
 	SetReadyToDestroy();
 }
 
-UHaivenRestGetAuthHandoffConfigAsyncAction* UHaivenRestGetAuthHandoffConfigAsyncAction::RestGetAuthHandoffConfig(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& IntegrationId, bool bHasCompletion, const FString& Completion, bool bHasRedirectUri, const FString& RedirectUri, bool bHasState, const FString& State, bool bHasCodeChallenge, const FString& CodeChallenge, bool bHasCodeChallengeMethod, const FString& CodeChallengeMethod, bool bHasInstructionsId, const FString& InstructionsId, bool bHasScreenHint, const FString& ScreenHint)
+UHaivenRestGetAuthHandoffConfigAsyncAction* UHaivenRestGetAuthHandoffConfigAsyncAction::RestGetAuthHandoffConfig(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasEnvironmentId, const FString& EnvironmentId, bool bHasIntegrationId, const FString& IntegrationId, bool bHasCompletion, const FString& Completion, bool bHasRedirectUri, const FString& RedirectUri, bool bHasState, const FString& State, bool bHasCodeChallenge, const FString& CodeChallenge, bool bHasCodeChallengeMethod, const FString& CodeChallengeMethod, bool bHasInstructionsId, const FString& InstructionsId, bool bHasScreenHint, const FString& ScreenHint)
 {
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetAuthHandoffConfig(HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId), bHasCompletion ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(Completion)) : std::optional<std::string>(), bHasRedirectUri ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(RedirectUri)) : std::optional<std::string>(), bHasState ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(State)) : std::optional<std::string>(), bHasCodeChallenge ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(CodeChallenge)) : std::optional<std::string>(), bHasCodeChallengeMethod ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(CodeChallengeMethod)) : std::optional<std::string>(), bHasInstructionsId ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(InstructionsId)) : std::optional<std::string>(), bHasScreenHint ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(ScreenHint)) : std::optional<std::string>());
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetAuthHandoffConfig(bHasEnvironmentId ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(EnvironmentId)) : std::optional<std::string>(), bHasIntegrationId ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId)) : std::optional<std::string>(), bHasCompletion ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(Completion)) : std::optional<std::string>(), bHasRedirectUri ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(RedirectUri)) : std::optional<std::string>(), bHasState ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(State)) : std::optional<std::string>(), bHasCodeChallenge ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(CodeChallenge)) : std::optional<std::string>(), bHasCodeChallengeMethod ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(CodeChallengeMethod)) : std::optional<std::string>(), bHasInstructionsId ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(InstructionsId)) : std::optional<std::string>(), bHasScreenHint ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(ScreenHint)) : std::optional<std::string>());
 	UHaivenRestGetAuthHandoffConfigAsyncAction* Action = NewObject<UHaivenRestGetAuthHandoffConfigAsyncAction>();
 	Action->Owner = Subsystem;
 	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
@@ -966,9 +1007,9 @@ void UHaivenRestGetAuthHandoffConfigAsyncAction::Finish(const FHaivenHttpResult&
 	SetReadyToDestroy();
 }
 
-UHaivenRestGetAuthHandoffCredentialAsyncAction* UHaivenRestGetAuthHandoffCredentialAsyncAction::RestGetAuthHandoffCredential(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& IntegrationId)
+UHaivenRestGetAuthHandoffCredentialAsyncAction* UHaivenRestGetAuthHandoffCredentialAsyncAction::RestGetAuthHandoffCredential(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasEnvironmentId, const FString& EnvironmentId, bool bHasIntegrationId, const FString& IntegrationId)
 {
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetAuthHandoffCredential(HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId));
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetAuthHandoffCredential(bHasEnvironmentId ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(EnvironmentId)) : std::optional<std::string>(), bHasIntegrationId ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId)) : std::optional<std::string>());
 	UHaivenRestGetAuthHandoffCredentialAsyncAction* Action = NewObject<UHaivenRestGetAuthHandoffCredentialAsyncAction>();
 	Action->Owner = Subsystem;
 	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
@@ -1098,6 +1139,88 @@ void UHaivenRestPostAuthLogoutAsyncAction::Cancel()
 }
 
 void UHaivenRestPostAuthLogoutAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Completed.Broadcast(Result);
+	SetReadyToDestroy();
+}
+
+UHaivenRestPostAuthReenableAsyncAction* UHaivenRestPostAuthReenableAsyncAction::RestPostAuthReenable(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestReenableRequest& Body)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostAuthReenable(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
+	UHaivenRestPostAuthReenableAsyncAction* Action = NewObject<UHaivenRestPostAuthReenableAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPostAuthReenableAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostAuthReenableAsyncAction::Finish));
+}
+
+void UHaivenRestPostAuthReenableAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPostAuthReenableAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Completed.Broadcast(Result);
+	SetReadyToDestroy();
+}
+
+UHaivenRestPostAuthReenableConfirmAsyncAction* UHaivenRestPostAuthReenableConfirmAsyncAction::RestPostAuthReenableConfirm(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestConfirmReenableRequest& Body)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostAuthReenableConfirm(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
+	UHaivenRestPostAuthReenableConfirmAsyncAction* Action = NewObject<UHaivenRestPostAuthReenableConfirmAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPostAuthReenableConfirmAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostAuthReenableConfirmAsyncAction::Finish));
+}
+
+void UHaivenRestPostAuthReenableConfirmAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPostAuthReenableConfirmAsyncAction::Finish(const FHaivenHttpResult& Result)
 {
 	if (!Result.bSucceeded)
 	{
@@ -3070,6 +3193,57 @@ void UHaivenRestDeleteChatCommunitiesCommunityIdMembersMemberIdAsyncAction::Fini
 	SetReadyToDestroy();
 }
 
+UHaivenRestPutChatCommunitiesCommunityIdOwnerAsyncAction* UHaivenRestPutChatCommunitiesCommunityIdOwnerAsyncAction::RestPutChatCommunitiesCommunityIdOwner(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& CommunityId, const FHaivenRestTransferCommunityRequest& Body)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PutChatCommunitiesCommunityIdOwner(HaivenBlueprintRestOperationsDetail::ToUtf8(CommunityId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
+	UHaivenRestPutChatCommunitiesCommunityIdOwnerAsyncAction* Action = NewObject<UHaivenRestPutChatCommunitiesCommunityIdOwnerAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPutChatCommunitiesCommunityIdOwnerAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPutChatCommunitiesCommunityIdOwnerAsyncAction::Finish));
+}
+
+void UHaivenRestPutChatCommunitiesCommunityIdOwnerAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPutChatCommunitiesCommunityIdOwnerAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::CommunityResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestCommunityResponse Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
 UHaivenRestPostChatCommunitiesCommunityIdReportAsyncAction* UHaivenRestPostChatCommunitiesCommunityIdReportAsyncAction::RestPostChatCommunitiesCommunityIdReport(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& CommunityId, const FHaivenRestCommunityReportRequest& Body)
 {
 	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostChatCommunitiesCommunityIdReport(HaivenBlueprintRestOperationsDetail::ToUtf8(CommunityId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
@@ -3581,6 +3755,108 @@ void UHaivenRestPostChatMessagesMessageIdReportAsyncAction::Finish(const FHaiven
 	SetReadyToDestroy();
 }
 
+UHaivenRestPostEnvironmentsRewardsClaimsAsyncAction* UHaivenRestPostEnvironmentsRewardsClaimsAsyncAction::RestPostEnvironmentsRewardsClaims(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestServerClaimRewardRequest& Body)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostEnvironmentsRewardsClaims(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
+	UHaivenRestPostEnvironmentsRewardsClaimsAsyncAction* Action = NewObject<UHaivenRestPostEnvironmentsRewardsClaimsAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPostEnvironmentsRewardsClaimsAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostEnvironmentsRewardsClaimsAsyncAction::Finish));
+}
+
+void UHaivenRestPostEnvironmentsRewardsClaimsAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPostEnvironmentsRewardsClaimsAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::RewardClaimResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestRewardClaimResponse Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
+UHaivenRestPostEnvironmentsRewardsClaimsClaimIdConfirmAsyncAction* UHaivenRestPostEnvironmentsRewardsClaimsClaimIdConfirmAsyncAction::RestPostEnvironmentsRewardsClaimsClaimIdConfirm(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& ClaimId)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostEnvironmentsRewardsClaimsClaimIdConfirm(HaivenBlueprintRestOperationsDetail::ToUtf8(ClaimId));
+	UHaivenRestPostEnvironmentsRewardsClaimsClaimIdConfirmAsyncAction* Action = NewObject<UHaivenRestPostEnvironmentsRewardsClaimsClaimIdConfirmAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPostEnvironmentsRewardsClaimsClaimIdConfirmAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostEnvironmentsRewardsClaimsClaimIdConfirmAsyncAction::Finish));
+}
+
+void UHaivenRestPostEnvironmentsRewardsClaimsClaimIdConfirmAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPostEnvironmentsRewardsClaimsClaimIdConfirmAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::RewardClaimResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestRewardClaimResponse Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
 UHaivenRestGetGamesAccessAsyncAction* UHaivenRestGetGamesAccessAsyncAction::RestGetGamesAccess(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
 {
 	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetGamesAccess();
@@ -3831,6 +4107,57 @@ void UHaivenRestPatchGamesSessionsSessionIdAsyncAction::Finish(const FHaivenHttp
 		return;
 	}
 	FHaivenRestRoster Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
+UHaivenRestPostGamesSessionsSessionIdChatsAsyncAction* UHaivenRestPostGamesSessionsSessionIdChatsAsyncAction::RestPostGamesSessionsSessionIdChats(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& SessionId, const FHaivenRestDeclareChatRequest& Body)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostGamesSessionsSessionIdChats(HaivenBlueprintRestOperationsDetail::ToUtf8(SessionId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
+	UHaivenRestPostGamesSessionsSessionIdChatsAsyncAction* Action = NewObject<UHaivenRestPostGamesSessionsSessionIdChatsAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPostGamesSessionsSessionIdChatsAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostGamesSessionsSessionIdChatsAsyncAction::Finish));
+}
+
+void UHaivenRestPostGamesSessionsSessionIdChatsAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPostGamesSessionsSessionIdChatsAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::DeclareChatResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestDeclareChatResponse Payload;
 	Payload = Haiven::Blueprint::FromCpp(Parsed);
 	Completed.Broadcast(Result, Payload);
 	SetReadyToDestroy();
@@ -4470,9 +4797,9 @@ void UHaivenRestGetLegalTypePdfAsyncAction::Finish(const FHaivenHttpResult& Resu
 	SetReadyToDestroy();
 }
 
-UHaivenRestGetMotdAsyncAction* UHaivenRestGetMotdAsyncAction::RestGetMotd(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& IntegrationId)
+UHaivenRestGetMotdAsyncAction* UHaivenRestGetMotdAsyncAction::RestGetMotd(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, bool bHasEnvironmentId, const FString& EnvironmentId, bool bHasIntegrationId, const FString& IntegrationId)
 {
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetMotd(HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId));
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetMotd(bHasEnvironmentId ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(EnvironmentId)) : std::optional<std::string>(), bHasIntegrationId ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId)) : std::optional<std::string>());
 	UHaivenRestGetMotdAsyncAction* Action = NewObject<UHaivenRestGetMotdAsyncAction>();
 	Action->Owner = Subsystem;
 	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
@@ -5358,3508 +5685,6 @@ void UHaivenRestGetStoreSearchAsyncAction::Finish(const FHaivenHttpResult& Resul
 	SetReadyToDestroy();
 }
 
-UHaivenRestGetStudiosAsyncAction* UHaivenRestGetStudiosAsyncAction::RestGetStudios(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudios();
-	UHaivenRestGetStudiosAsyncAction* Action = NewObject<UHaivenRestGetStudiosAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::DeveloperStudioResponse> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestDeveloperStudioResponse> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosAsyncAction* UHaivenRestPostStudiosAsyncAction::RestPostStudios(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestCreateStudioRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudios(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosAsyncAction* Action = NewObject<UHaivenRestPostStudiosAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::CreateStudioRow Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestCreateStudioRow Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosAppsSteamImportAsyncAction* UHaivenRestGetStudiosAppsSteamImportAsyncAction::RestGetStudiosAppsSteamImport(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, int64 SteamID)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosAppsSteamImport(static_cast<std::int64_t>(SteamID));
-	UHaivenRestGetStudiosAppsSteamImportAsyncAction* Action = NewObject<UHaivenRestGetStudiosAppsSteamImportAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosAppsSteamImportAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosAppsSteamImportAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosAppsSteamImportAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosAppsSteamImportAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::AppImport Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestAppImport Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAsyncAction* UHaivenRestGetStudiosStudioIdAsyncAction::RestGetStudiosStudioId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioId(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId));
-	UHaivenRestGetStudiosStudioIdAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::StudioResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestStudioResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPatchStudiosStudioIdAsyncAction* UHaivenRestPatchStudiosStudioIdAsyncAction::RestPatchStudiosStudioId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FHaivenRestUpdateStudioRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PatchStudiosStudioId(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPatchStudiosStudioIdAsyncAction* Action = NewObject<UHaivenRestPatchStudiosStudioIdAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPatchStudiosStudioIdAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPatchStudiosStudioIdAsyncAction::Finish));
-}
-
-void UHaivenRestPatchStudiosStudioIdAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPatchStudiosStudioIdAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::UpdateStudioRow Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestUpdateStudioRow Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAsyncAction* UHaivenRestGetStudiosStudioIdAppsAsyncAction::RestGetStudiosStudioIdApps(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdApps(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId));
-	UHaivenRestGetStudiosStudioIdAppsAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::StudioAppResponse> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestStudioAppResponse> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAsyncAction* UHaivenRestPostStudiosStudioIdAppsAsyncAction::RestPostStudiosStudioIdApps(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FHaivenRestCreateAppRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdApps(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdAppsAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::App Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestApp Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdAsyncAction::RestGetStudiosStudioIdAppsAppId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppId(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::App Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestApp Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPatchStudiosStudioIdAppsAppIdAsyncAction* UHaivenRestPatchStudiosStudioIdAppsAppIdAsyncAction::RestPatchStudiosStudioIdAppsAppId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestUpdateAppRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PatchStudiosStudioIdAppsAppId(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPatchStudiosStudioIdAppsAppIdAsyncAction* Action = NewObject<UHaivenRestPatchStudiosStudioIdAppsAppIdAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPatchStudiosStudioIdAppsAppIdAsyncAction::Finish));
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::UpdateAppRow Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestUpdateAppRow Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdBuildsAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdBuildsAsyncAction::RestGetStudiosStudioIdAppsAppIdBuilds(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdBuilds(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdBuildsAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdBuildsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdBuildsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdBuildsAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdBuildsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdBuildsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::Build> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestBuild> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdBuildsAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdBuildsAsyncAction::RestPostStudiosStudioIdAppsAppIdBuilds(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestCreateBuildRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdBuilds(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdAppsAppIdBuildsAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdBuildsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdBuildsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdBuildsAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdBuildsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdBuildsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestDeleteStudiosStudioIdAppsAppIdBuildsAsyncAction* UHaivenRestDeleteStudiosStudioIdAppsAppIdBuildsAsyncAction::RestDeleteStudiosStudioIdAppsAppIdBuilds(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const TArray<int64>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::DeleteStudiosStudioIdAppsAppIdBuilds(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(HaivenBlueprintRestOperationsDetail::Integers(Body)));
-	UHaivenRestDeleteStudiosStudioIdAppsAppIdBuildsAsyncAction* Action = NewObject<UHaivenRestDeleteStudiosStudioIdAppsAppIdBuildsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdBuildsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestDeleteStudiosStudioIdAppsAppIdBuildsAsyncAction::Finish));
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdBuildsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdBuildsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdBuildsBuildIdAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdBuildsBuildIdAsyncAction::RestGetStudiosStudioIdAppsAppIdBuildsBuildId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& BuildId, bool bHasPlatformCode, const FString& PlatformCode)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdBuildsBuildId(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(BuildId), bHasPlatformCode ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(PlatformCode)) : std::optional<std::string>());
-	UHaivenRestGetStudiosStudioIdAppsAppIdBuildsBuildIdAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdBuildsBuildIdAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdBuildsBuildIdAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdBuildsBuildIdAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdBuildsBuildIdAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdBuildsBuildIdAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::GetBuildPlatformsByIDResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestGetBuildPlatformsByIDResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdBuildsBuildIdPlatformsAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdBuildsBuildIdPlatformsAsyncAction::RestPostStudiosStudioIdAppsAppIdBuildsBuildIdPlatforms(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& BuildId, const TArray<FHaivenRestCreateBuildPlatformRequest>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdBuildsBuildIdPlatforms(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(BuildId), HaivenBlueprintRestOperationsDetail::RecordsJson(Body));
-	UHaivenRestPostStudiosStudioIdAppsAppIdBuildsBuildIdPlatformsAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdBuildsBuildIdPlatformsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdBuildsBuildIdPlatformsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdBuildsBuildIdPlatformsAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdBuildsBuildIdPlatformsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdBuildsBuildIdPlatformsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::CreateBuildPlatformResponse> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestCreateBuildPlatformResponse> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdCommunityAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdCommunityAsyncAction::RestPostStudiosStudioIdAppsAppIdCommunity(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestOfficialCommunityRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdCommunity(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdAppsAppIdCommunityAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdCommunityAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdCommunityAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdCommunityAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdCommunityAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdCommunityAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::CommunityResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestCommunityResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdDemoTemplateAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdDemoTemplateAsyncAction::RestGetStudiosStudioIdAppsAppIdDemoTemplate(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdDemoTemplate(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdDemoTemplateAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdDemoTemplateAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdDemoTemplateAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdDemoTemplateAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdDemoTemplateAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdDemoTemplateAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::InstalledTemplateResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestInstalledTemplateResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdExternalLinksAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdExternalLinksAsyncAction::RestGetStudiosStudioIdAppsAppIdExternalLinks(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdExternalLinks(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdExternalLinksAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdExternalLinksAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::ListExternalLinks> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestListExternalLinks> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdExternalLinksAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdExternalLinksAsyncAction::RestPostStudiosStudioIdAppsAppIdExternalLinks(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const TArray<FHaivenRestCreateExternalLinks>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdExternalLinks(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::RecordsJson(Body));
-	UHaivenRestPostStudiosStudioIdAppsAppIdExternalLinksAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdExternalLinksAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::CreateExternalLinkRow> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestCreateExternalLinkRow> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPatchStudiosStudioIdAppsAppIdExternalLinksAsyncAction* UHaivenRestPatchStudiosStudioIdAppsAppIdExternalLinksAsyncAction::RestPatchStudiosStudioIdAppsAppIdExternalLinks(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const TArray<FHaivenRestUpdateExternalLinks>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PatchStudiosStudioIdAppsAppIdExternalLinks(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::RecordsJson(Body));
-	UHaivenRestPatchStudiosStudioIdAppsAppIdExternalLinksAsyncAction* Action = NewObject<UHaivenRestPatchStudiosStudioIdAppsAppIdExternalLinksAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPatchStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Finish));
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::UpdateExternalLinkRow> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestUpdateExternalLinkRow> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestDeleteStudiosStudioIdAppsAppIdExternalLinksAsyncAction* UHaivenRestDeleteStudiosStudioIdAppsAppIdExternalLinksAsyncAction::RestDeleteStudiosStudioIdAppsAppIdExternalLinks(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const TArray<FString>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::DeleteStudiosStudioIdAppsAppIdExternalLinks(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(HaivenBlueprintRestOperationsDetail::Strings(Body)));
-	UHaivenRestDeleteStudiosStudioIdAppsAppIdExternalLinksAsyncAction* Action = NewObject<UHaivenRestDeleteStudiosStudioIdAppsAppIdExternalLinksAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestDeleteStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Finish));
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdExternalLinksAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdHeaderAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdHeaderAsyncAction::RestGetStudiosStudioIdAppsAppIdHeader(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdHeader(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdHeaderAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdHeaderAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdHeaderAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdHeaderAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdHeaderAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdHeaderAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::StudioAppHeader Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestStudioAppHeader Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdInsightsAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdInsightsAsyncAction::RestGetStudiosStudioIdAppsAppIdInsights(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, bool bHasDays, int64 Days)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdInsights(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), bHasDays ? std::optional<std::int64_t>(static_cast<std::int64_t>(Days)) : std::optional<std::int64_t>());
-	UHaivenRestGetStudiosStudioIdAppsAppIdInsightsAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdInsightsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdInsightsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdInsightsAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdInsightsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdInsightsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::AppInsights Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestAppInsights Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsAsyncAction::RestGetStudiosStudioIdAppsAppIdIntegrations(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrations(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::IntegrationsResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestIntegrationsResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsAsyncAction::RestPostStudiosStudioIdAppsAppIdIntegrations(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestRegisterAppIntegrationRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdIntegrations(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::IntegrationResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestIntegrationResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEventsAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEventsAsyncAction::RestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEvents(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId, bool bHasAfterEventId, const FString& AfterEventId, bool bHasType, const FString& Type, bool bHasLimit, int64 Limit)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEvents(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId), bHasAfterEventId ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(AfterEventId)) : std::optional<std::string>(), bHasType ? std::optional<std::string>(HaivenBlueprintRestOperationsDetail::ToUtf8(Type)) : std::optional<std::string>(), bHasLimit ? std::optional<std::int64_t>(static_cast<std::int64_t>(Limit)) : std::optional<std::int64_t>());
-	UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEventsAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEventsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEventsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEventsAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEventsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEventsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::EventsResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestEventsResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealthAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealthAsyncAction::RestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealth(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealth(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealthAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealthAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealthAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealthAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealthAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealthAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::IntegrationHealthResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestIntegrationHealthResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUrisAsyncAction* UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUrisAsyncAction::RestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUris(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FHaivenRestSetRedirectURIsRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUris(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUrisAsyncAction* Action = NewObject<UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUrisAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUrisAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUrisAsyncAction::Finish));
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUrisAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUrisAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::IntegrationResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestIntegrationResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction::RestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewards(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewards(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::RewardsResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestRewardsResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction::RestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewards(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FHaivenRestCreateRewardRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewards(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::RewardResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestRewardResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction* UHaivenRestPatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction::RestPatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FString& RewardId, const FHaivenRestUpdateRewardRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardId(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId), HaivenBlueprintRestOperationsDetail::ToUtf8(RewardId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction* Action = NewObject<UHaivenRestPatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction::Finish));
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::RewardResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestRewardResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction* UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction::RestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FString& RewardId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::DeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardId(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId), HaivenBlueprintRestOperationsDetail::ToUtf8(RewardId));
-	UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction* Action = NewObject<UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction::Finish));
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardIdAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction::RestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeys(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeys(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::ServerKeysResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestServerKeysResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction::RestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeys(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FHaivenRestIssueServerKeyRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeys(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::IssuedServerKeyResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestIssuedServerKeyResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyIdAsyncAction* UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyIdAsyncAction::RestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FString& KeyId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::DeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyId(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId), HaivenBlueprintRestOperationsDetail::ToUtf8(KeyId));
-	UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyIdAsyncAction* Action = NewObject<UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyIdAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyIdAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyIdAsyncAction::Finish));
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyIdAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyIdAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetupAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetupAsyncAction::RestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetup(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetup(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetupAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetupAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetupAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetupAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetupAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetupAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::IntegrationSetupResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestIntegrationSetupResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOriginsAsyncAction* UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOriginsAsyncAction::RestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOrigins(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FHaivenRestSetWebOriginsRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOrigins(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(IntegrationId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOriginsAsyncAction* Action = NewObject<UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOriginsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOriginsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOriginsAsyncAction::Finish));
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOriginsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOriginsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::IntegrationResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestIntegrationResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdItemsAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdItemsAsyncAction::RestGetStudiosStudioIdAppsAppIdItems(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdItems(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdItemsAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdItemsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdItemsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdItemsAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdItemsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdItemsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::ItemsResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestItemsResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdItemsAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdItemsAsyncAction::RestPostStudiosStudioIdAppsAppIdItems(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestCreateItemRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdItems(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdAppsAppIdItemsAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdItemsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdItemsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdItemsAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdItemsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdItemsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::ItemResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestItemResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPatchStudiosStudioIdAppsAppIdItemsItemIdAsyncAction* UHaivenRestPatchStudiosStudioIdAppsAppIdItemsItemIdAsyncAction::RestPatchStudiosStudioIdAppsAppIdItemsItemId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FString& ItemId, const FHaivenRestUpdateItemRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PatchStudiosStudioIdAppsAppIdItemsItemId(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::ToUtf8(ItemId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPatchStudiosStudioIdAppsAppIdItemsItemIdAsyncAction* Action = NewObject<UHaivenRestPatchStudiosStudioIdAppsAppIdItemsItemIdAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdItemsItemIdAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPatchStudiosStudioIdAppsAppIdItemsItemIdAsyncAction::Finish));
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdItemsItemIdAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdItemsItemIdAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::ItemResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestItemResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdMediaAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdMediaAsyncAction::RestGetStudiosStudioIdAppsAppIdMedia(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdMedia(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdMediaAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdMediaAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdMediaAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdMediaAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdMediaAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdMediaAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::AppMedia Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestAppMedia Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdMediaAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdMediaAsyncAction::RestPostStudiosStudioIdAppsAppIdMedia(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestCreateAppMediaRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdMedia(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdAppsAppIdMediaAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdMediaAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdMediaAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdMediaAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdMediaAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdMediaAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::CreateAppMedia Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestCreateAppMedia Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestDeleteStudiosStudioIdAppsAppIdMediaAsyncAction* UHaivenRestDeleteStudiosStudioIdAppsAppIdMediaAsyncAction::RestDeleteStudiosStudioIdAppsAppIdMedia(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const TArray<FString>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::DeleteStudiosStudioIdAppsAppIdMedia(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(HaivenBlueprintRestOperationsDetail::Strings(Body)));
-	UHaivenRestDeleteStudiosStudioIdAppsAppIdMediaAsyncAction* Action = NewObject<UHaivenRestDeleteStudiosStudioIdAppsAppIdMediaAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdMediaAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestDeleteStudiosStudioIdAppsAppIdMediaAsyncAction::Finish));
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdMediaAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdMediaAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdMediaCompleteAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdMediaCompleteAsyncAction::RestPostStudiosStudioIdAppsAppIdMediaComplete(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestCompleteAppMediaRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdMediaComplete(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdAppsAppIdMediaCompleteAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdMediaCompleteAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdMediaCompleteAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdMediaCompleteAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdMediaCompleteAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdMediaCompleteAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPatchStudiosStudioIdAppsAppIdMediaOrderAsyncAction* UHaivenRestPatchStudiosStudioIdAppsAppIdMediaOrderAsyncAction::RestPatchStudiosStudioIdAppsAppIdMediaOrder(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const TArray<FHaivenRestMediaOrderUpdate>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PatchStudiosStudioIdAppsAppIdMediaOrder(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::RecordsJson(Body));
-	UHaivenRestPatchStudiosStudioIdAppsAppIdMediaOrderAsyncAction* Action = NewObject<UHaivenRestPatchStudiosStudioIdAppsAppIdMediaOrderAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdMediaOrderAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPatchStudiosStudioIdAppsAppIdMediaOrderAsyncAction::Finish));
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdMediaOrderAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdMediaOrderAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdMediaPartsAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdMediaPartsAsyncAction::RestPostStudiosStudioIdAppsAppIdMediaParts(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestRenewAppMediaPartsRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdMediaParts(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdAppsAppIdMediaPartsAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdMediaPartsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdMediaPartsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdMediaPartsAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdMediaPartsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdMediaPartsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::RenewAppMediaPartsResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestRenewAppMediaPartsResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPutStudiosStudioIdAppsAppIdOfficialCommunityAsyncAction* UHaivenRestPutStudiosStudioIdAppsAppIdOfficialCommunityAsyncAction::RestPutStudiosStudioIdAppsAppIdOfficialCommunity(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestSetAppOfficialCommunityRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PutStudiosStudioIdAppsAppIdOfficialCommunity(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPutStudiosStudioIdAppsAppIdOfficialCommunityAsyncAction* Action = NewObject<UHaivenRestPutStudiosStudioIdAppsAppIdOfficialCommunityAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdOfficialCommunityAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPutStudiosStudioIdAppsAppIdOfficialCommunityAsyncAction::Finish));
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdOfficialCommunityAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdOfficialCommunityAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::App Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestApp Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdRequirementsAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdRequirementsAsyncAction::RestGetStudiosStudioIdAppsAppIdRequirements(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdRequirements(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdRequirementsAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdRequirementsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdRequirementsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdRequirementsAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdRequirementsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdRequirementsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::PlatformRequirement> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestPlatformRequirement> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdRequirementsAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdRequirementsAsyncAction::RestPostStudiosStudioIdAppsAppIdRequirements(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const TArray<FHaivenRestCreateSystemRequirementsRequest>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdRequirements(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::RecordsJson(Body));
-	UHaivenRestPostStudiosStudioIdAppsAppIdRequirementsAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdRequirementsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdRequirementsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdRequirementsAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdRequirementsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdRequirementsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::PlatformRequirement> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestPlatformRequirement> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPatchStudiosStudioIdAppsAppIdRequirementsAsyncAction* UHaivenRestPatchStudiosStudioIdAppsAppIdRequirementsAsyncAction::RestPatchStudiosStudioIdAppsAppIdRequirements(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const TArray<FHaivenRestUpdateSystemRequirementsRequest>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PatchStudiosStudioIdAppsAppIdRequirements(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), HaivenBlueprintRestOperationsDetail::RecordsJson(Body));
-	UHaivenRestPatchStudiosStudioIdAppsAppIdRequirementsAsyncAction* Action = NewObject<UHaivenRestPatchStudiosStudioIdAppsAppIdRequirementsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdRequirementsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPatchStudiosStudioIdAppsAppIdRequirementsAsyncAction::Finish));
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdRequirementsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPatchStudiosStudioIdAppsAppIdRequirementsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::PlatformRequirement> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestPlatformRequirement> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdReviewAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdReviewAsyncAction::RestGetStudiosStudioIdAppsAppIdReview(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdReview(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdReviewAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdReviewAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdReviewAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdReviewAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdReviewAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdReviewAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::AppReviewStatus Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestAppReviewStatus Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdReviewKeyAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdReviewKeyAsyncAction::RestGetStudiosStudioIdAppsAppIdReviewKey(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdReviewKey(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdReviewKeyAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdReviewKeyAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdReviewKeyAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdReviewKeyAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdReviewKeyAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdReviewKeyAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::AppReviewKeyStatus Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestAppReviewKeyStatus Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPutStudiosStudioIdAppsAppIdReviewKeyAsyncAction* UHaivenRestPutStudiosStudioIdAppsAppIdReviewKeyAsyncAction::RestPutStudiosStudioIdAppsAppIdReviewKey(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const FHaivenRestSetAppReviewKeyRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PutStudiosStudioIdAppsAppIdReviewKey(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPutStudiosStudioIdAppsAppIdReviewKeyAsyncAction* Action = NewObject<UHaivenRestPutStudiosStudioIdAppsAppIdReviewKeyAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdReviewKeyAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPutStudiosStudioIdAppsAppIdReviewKeyAsyncAction::Finish));
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdReviewKeyAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPutStudiosStudioIdAppsAppIdReviewKeyAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdReviewArchiveAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdReviewArchiveAsyncAction::RestPostStudiosStudioIdAppsAppIdReviewArchive(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdReviewArchive(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestPostStudiosStudioIdAppsAppIdReviewArchiveAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdReviewArchiveAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewArchiveAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdReviewArchiveAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewArchiveAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewArchiveAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdReviewPublishAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdReviewPublishAsyncAction::RestPostStudiosStudioIdAppsAppIdReviewPublish(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdReviewPublish(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestPostStudiosStudioIdAppsAppIdReviewPublishAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdReviewPublishAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewPublishAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdReviewPublishAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewPublishAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewPublishAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdReviewSubmitAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdReviewSubmitAsyncAction::RestPostStudiosStudioIdAppsAppIdReviewSubmit(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdReviewSubmit(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestPostStudiosStudioIdAppsAppIdReviewSubmitAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdReviewSubmitAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewSubmitAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdReviewSubmitAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewSubmitAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewSubmitAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdReviewWithdrawAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdReviewWithdrawAsyncAction::RestPostStudiosStudioIdAppsAppIdReviewWithdraw(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdReviewWithdraw(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestPostStudiosStudioIdAppsAppIdReviewWithdrawAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdReviewWithdrawAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewWithdrawAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdReviewWithdrawAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewWithdrawAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdReviewWithdrawAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdAppsAppIdTagsAsyncAction* UHaivenRestGetStudiosStudioIdAppsAppIdTagsAsyncAction::RestGetStudiosStudioIdAppsAppIdTags(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdAppsAppIdTags(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId));
-	UHaivenRestGetStudiosStudioIdAppsAppIdTagsAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdAppsAppIdTagsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdTagsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdAppsAppIdTagsAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdTagsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdAppsAppIdTagsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::Tag> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestTag> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdAppsAppIdTagsAsyncAction* UHaivenRestPostStudiosStudioIdAppsAppIdTagsAsyncAction::RestPostStudiosStudioIdAppsAppIdTags(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const TArray<FString>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdAppsAppIdTags(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(HaivenBlueprintRestOperationsDetail::Strings(Body)));
-	UHaivenRestPostStudiosStudioIdAppsAppIdTagsAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdAppsAppIdTagsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdTagsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdAppsAppIdTagsAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdTagsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdAppsAppIdTagsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestDeleteStudiosStudioIdAppsAppIdTagsAsyncAction* UHaivenRestDeleteStudiosStudioIdAppsAppIdTagsAsyncAction::RestDeleteStudiosStudioIdAppsAppIdTags(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& AppId, const TArray<FString>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::DeleteStudiosStudioIdAppsAppIdTags(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(AppId), Haiven::ContractsJson::ToJson(HaivenBlueprintRestOperationsDetail::Strings(Body)));
-	UHaivenRestDeleteStudiosStudioIdAppsAppIdTagsAsyncAction* Action = NewObject<UHaivenRestDeleteStudiosStudioIdAppsAppIdTagsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdTagsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestDeleteStudiosStudioIdAppsAppIdTagsAsyncAction::Finish));
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdTagsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestDeleteStudiosStudioIdAppsAppIdTagsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdCommunityAsyncAction* UHaivenRestPostStudiosStudioIdCommunityAsyncAction::RestPostStudiosStudioIdCommunity(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FHaivenRestStudioCommunityRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdCommunity(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdCommunityAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdCommunityAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdCommunityAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdCommunityAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdCommunityAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdCommunityAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::CommunityResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestCommunityResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdDemoTemplatesAsyncAction* UHaivenRestGetStudiosStudioIdDemoTemplatesAsyncAction::RestGetStudiosStudioIdDemoTemplates(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdDemoTemplates(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId));
-	UHaivenRestGetStudiosStudioIdDemoTemplatesAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdDemoTemplatesAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdDemoTemplatesAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdDemoTemplatesAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdDemoTemplatesAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdDemoTemplatesAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::TemplateList Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestTemplateList Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdExternalLinksAsyncAction* UHaivenRestGetStudiosStudioIdExternalLinksAsyncAction::RestGetStudiosStudioIdExternalLinks(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdExternalLinks(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId));
-	UHaivenRestGetStudiosStudioIdExternalLinksAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdExternalLinksAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdExternalLinksAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdExternalLinksAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdExternalLinksAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdExternalLinksAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::ListExternalLinks> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestListExternalLinks> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdExternalLinksAsyncAction* UHaivenRestPostStudiosStudioIdExternalLinksAsyncAction::RestPostStudiosStudioIdExternalLinks(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const TArray<FHaivenRestCreateExternalLinks>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdExternalLinks(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::RecordsJson(Body));
-	UHaivenRestPostStudiosStudioIdExternalLinksAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdExternalLinksAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdExternalLinksAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdExternalLinksAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdExternalLinksAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdExternalLinksAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::CreateExternalLinkRow> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestCreateExternalLinkRow> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPatchStudiosStudioIdExternalLinksAsyncAction* UHaivenRestPatchStudiosStudioIdExternalLinksAsyncAction::RestPatchStudiosStudioIdExternalLinks(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const TArray<FHaivenRestUpdateExternalLinks>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PatchStudiosStudioIdExternalLinks(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::RecordsJson(Body));
-	UHaivenRestPatchStudiosStudioIdExternalLinksAsyncAction* Action = NewObject<UHaivenRestPatchStudiosStudioIdExternalLinksAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPatchStudiosStudioIdExternalLinksAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPatchStudiosStudioIdExternalLinksAsyncAction::Finish));
-}
-
-void UHaivenRestPatchStudiosStudioIdExternalLinksAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPatchStudiosStudioIdExternalLinksAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::UpdateExternalLinkRow> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestUpdateExternalLinkRow> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestDeleteStudiosStudioIdExternalLinksAsyncAction* UHaivenRestDeleteStudiosStudioIdExternalLinksAsyncAction::RestDeleteStudiosStudioIdExternalLinks(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const TArray<FString>& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::DeleteStudiosStudioIdExternalLinks(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), Haiven::ContractsJson::ToJson(HaivenBlueprintRestOperationsDetail::Strings(Body)));
-	UHaivenRestDeleteStudiosStudioIdExternalLinksAsyncAction* Action = NewObject<UHaivenRestDeleteStudiosStudioIdExternalLinksAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestDeleteStudiosStudioIdExternalLinksAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestDeleteStudiosStudioIdExternalLinksAsyncAction::Finish));
-}
-
-void UHaivenRestDeleteStudiosStudioIdExternalLinksAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestDeleteStudiosStudioIdExternalLinksAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdImagesAsyncAction* UHaivenRestPostStudiosStudioIdImagesAsyncAction::RestPostStudiosStudioIdImages(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FHaivenRestCreateStudioImageRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdImages(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdImagesAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdImagesAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdImagesAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdImagesAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdImagesAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdImagesAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::CreateImageItemResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestCreateImageItemResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdImagesCompleteAsyncAction* UHaivenRestPostStudiosStudioIdImagesCompleteAsyncAction::RestPostStudiosStudioIdImagesComplete(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FHaivenRestCompleteStudioImageRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdImagesComplete(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdImagesCompleteAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdImagesCompleteAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdImagesCompleteAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdImagesCompleteAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdImagesCompleteAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdImagesCompleteAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::Scanning Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestScanning Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdInvitesAsyncAction* UHaivenRestGetStudiosStudioIdInvitesAsyncAction::RestGetStudiosStudioIdInvites(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdInvites(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId));
-	UHaivenRestGetStudiosStudioIdInvitesAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdInvitesAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdInvitesAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdInvitesAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdInvitesAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdInvitesAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::InviteResponse> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestInviteResponse> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestPostStudiosStudioIdInvitesAsyncAction* UHaivenRestPostStudiosStudioIdInvitesAsyncAction::RestPostStudiosStudioIdInvites(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FHaivenRestCreateStudioInviteRequest& Body)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostStudiosStudioIdInvites(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
-	UHaivenRestPostStudiosStudioIdInvitesAsyncAction* Action = NewObject<UHaivenRestPostStudiosStudioIdInvitesAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestPostStudiosStudioIdInvitesAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostStudiosStudioIdInvitesAsyncAction::Finish));
-}
-
-void UHaivenRestPostStudiosStudioIdInvitesAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestPostStudiosStudioIdInvitesAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::InviteResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestInviteResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdMembersAsyncAction* UHaivenRestGetStudiosStudioIdMembersAsyncAction::RestGetStudiosStudioIdMembers(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdMembers(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId));
-	UHaivenRestGetStudiosStudioIdMembersAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdMembersAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdMembersAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdMembersAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdMembersAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdMembersAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	std::vector<Haiven::RestTypes::ListStudioMemberResponse> Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	TArray<FHaivenRestListStudioMemberResponse> Payload;
-	for (const auto& Item : Parsed) Payload.Add(Haiven::Blueprint::FromCpp(Item));
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
-UHaivenRestDeleteStudiosStudioIdMembersMemberIdAsyncAction* UHaivenRestDeleteStudiosStudioIdMembersMemberIdAsyncAction::RestDeleteStudiosStudioIdMembersMemberId(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId, const FString& MemberId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::DeleteStudiosStudioIdMembersMemberId(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId), HaivenBlueprintRestOperationsDetail::ToUtf8(MemberId));
-	UHaivenRestDeleteStudiosStudioIdMembersMemberIdAsyncAction* Action = NewObject<UHaivenRestDeleteStudiosStudioIdMembersMemberIdAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestDeleteStudiosStudioIdMembersMemberIdAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestDeleteStudiosStudioIdMembersMemberIdAsyncAction::Finish));
-}
-
-void UHaivenRestDeleteStudiosStudioIdMembersMemberIdAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestDeleteStudiosStudioIdMembersMemberIdAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Completed.Broadcast(Result);
-	SetReadyToDestroy();
-}
-
-UHaivenRestGetStudiosStudioIdReferralsAsyncAction* UHaivenRestGetStudiosStudioIdReferralsAsyncAction::RestGetStudiosStudioIdReferrals(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& StudioId)
-{
-	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetStudiosStudioIdReferrals(HaivenBlueprintRestOperationsDetail::ToUtf8(StudioId));
-	UHaivenRestGetStudiosStudioIdReferralsAsyncAction* Action = NewObject<UHaivenRestGetStudiosStudioIdReferralsAsyncAction>();
-	Action->Owner = Subsystem;
-	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
-	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
-	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
-	Action->RegisterWithGameInstance(WorldContextObject);
-	return Action;
-}
-
-void UHaivenRestGetStudiosStudioIdReferralsAsyncAction::Activate()
-{
-	if (!Owner)
-	{
-		FHaivenHttpResult Result;
-		Result.Error = TEXT("The Haiven subsystem is unavailable.");
-		Finish(Result);
-		return;
-	}
-	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetStudiosStudioIdReferralsAsyncAction::Finish));
-}
-
-void UHaivenRestGetStudiosStudioIdReferralsAsyncAction::Cancel()
-{
-	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
-}
-
-void UHaivenRestGetStudiosStudioIdReferralsAsyncAction::Finish(const FHaivenHttpResult& Result)
-{
-	if (!Result.bSucceeded)
-	{
-		Failed.Broadcast(Result);
-		SetReadyToDestroy();
-		return;
-	}
-	Haiven::RestTypes::ReferralResponse Parsed;
-	FHaivenHttpResult Unreadable;
-	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
-	{
-		Failed.Broadcast(Unreadable);
-		SetReadyToDestroy();
-		return;
-	}
-	FHaivenRestReferralResponse Payload;
-	Payload = Haiven::Blueprint::FromCpp(Parsed);
-	Completed.Broadcast(Result, Payload);
-	SetReadyToDestroy();
-}
-
 UHaivenRestGetSubscriptionsMeAsyncAction* UHaivenRestGetSubscriptionsMeAsyncAction::RestGetSubscriptionsMe(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
 {
 	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetSubscriptionsMe();
@@ -9411,6 +6236,57 @@ void UHaivenRestPostUsersMeAgeGateCheckAsyncAction::Finish(const FHaivenHttpResu
 	SetReadyToDestroy();
 }
 
+UHaivenRestPostUsersMeAgeGateEnableFeatureAsyncAction* UHaivenRestPostUsersMeAgeGateEnableFeatureAsyncAction::RestPostUsersMeAgeGateEnableFeature(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestEnableFeatureRequest& Body)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostUsersMeAgeGateEnableFeature(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
+	UHaivenRestPostUsersMeAgeGateEnableFeatureAsyncAction* Action = NewObject<UHaivenRestPostUsersMeAgeGateEnableFeatureAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPostUsersMeAgeGateEnableFeatureAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostUsersMeAgeGateEnableFeatureAsyncAction::Finish));
+}
+
+void UHaivenRestPostUsersMeAgeGateEnableFeatureAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPostUsersMeAgeGateEnableFeatureAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::AgeGateUpgradeResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestAgeGateUpgradeResponse Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
 UHaivenRestPostUsersMeAgeGateParentLinkCancelAsyncAction* UHaivenRestPostUsersMeAgeGateParentLinkCancelAsyncAction::RestPostUsersMeAgeGateParentLinkCancel(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
 {
 	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostUsersMeAgeGateParentLinkCancel();
@@ -9559,6 +6435,108 @@ void UHaivenRestGetUsersMeAgeGateParentLinkStatusAsyncAction::Finish(const FHaiv
 		return;
 	}
 	FHaivenRestParentLinkStatus Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
+UHaivenRestPostUsersMeAgeGateRequestAccessAsyncAction* UHaivenRestPostUsersMeAgeGateRequestAccessAsyncAction::RestPostUsersMeAgeGateRequestAccess(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestRequestAccessRequest& Body)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostUsersMeAgeGateRequestAccess(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
+	UHaivenRestPostUsersMeAgeGateRequestAccessAsyncAction* Action = NewObject<UHaivenRestPostUsersMeAgeGateRequestAccessAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPostUsersMeAgeGateRequestAccessAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostUsersMeAgeGateRequestAccessAsyncAction::Finish));
+}
+
+void UHaivenRestPostUsersMeAgeGateRequestAccessAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPostUsersMeAgeGateRequestAccessAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::AgeGateUpgradeResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestAgeGateUpgradeResponse Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
+UHaivenRestPostUsersMeAgeGateUpgradeAsyncAction* UHaivenRestPostUsersMeAgeGateUpgradeAsyncAction::RestPostUsersMeAgeGateUpgrade(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostUsersMeAgeGateUpgrade();
+	UHaivenRestPostUsersMeAgeGateUpgradeAsyncAction* Action = NewObject<UHaivenRestPostUsersMeAgeGateUpgradeAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPostUsersMeAgeGateUpgradeAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostUsersMeAgeGateUpgradeAsyncAction::Finish));
+}
+
+void UHaivenRestPostUsersMeAgeGateUpgradeAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPostUsersMeAgeGateUpgradeAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::AgeGateUpgradeResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestAgeGateUpgradeResponse Payload;
 	Payload = Haiven::Blueprint::FromCpp(Parsed);
 	Completed.Broadcast(Result, Payload);
 	SetReadyToDestroy();
@@ -10227,6 +7205,98 @@ void UHaivenRestPostUsersMeAgeGateWidgetsE2eAsyncAction::Finish(const FHaivenHtt
 	SetReadyToDestroy();
 }
 
+UHaivenRestGetUsersMeBanAsyncAction* UHaivenRestGetUsersMeBanAsyncAction::RestGetUsersMeBan(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetUsersMeBan();
+	UHaivenRestGetUsersMeBanAsyncAction* Action = NewObject<UHaivenRestGetUsersMeBanAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestGetUsersMeBanAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetUsersMeBanAsyncAction::Finish));
+}
+
+void UHaivenRestGetUsersMeBanAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestGetUsersMeBanAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::AccountBanResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestAccountBanResponse Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
+UHaivenRestPostUsersMeBanAppealAsyncAction* UHaivenRestPostUsersMeBanAppealAsyncAction::RestPostUsersMeBanAppeal(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FHaivenRestAccountBanAppealRequest& Body)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostUsersMeBanAppeal(Haiven::ContractsJson::ToJson(Haiven::Blueprint::ToCpp(Body)));
+	UHaivenRestPostUsersMeBanAppealAsyncAction* Action = NewObject<UHaivenRestPostUsersMeBanAppealAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPostUsersMeBanAppealAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostUsersMeBanAppealAsyncAction::Finish));
+}
+
+void UHaivenRestPostUsersMeBanAppealAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPostUsersMeBanAppealAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Completed.Broadcast(Result);
+	SetReadyToDestroy();
+}
+
 UHaivenRestGetUsersMeBlockAsyncAction* UHaivenRestGetUsersMeBlockAsyncAction::RestGetUsersMeBlock(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
 {
 	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetUsersMeBlock();
@@ -10329,6 +7399,159 @@ void UHaivenRestPostUsersMeBlockUserIdAsyncAction::Finish(const FHaivenHttpResul
 	SetReadyToDestroy();
 }
 
+UHaivenRestGetUsersMeDataExportAsyncAction* UHaivenRestGetUsersMeDataExportAsyncAction::RestGetUsersMeDataExport(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetUsersMeDataExport();
+	UHaivenRestGetUsersMeDataExportAsyncAction* Action = NewObject<UHaivenRestGetUsersMeDataExportAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestGetUsersMeDataExportAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetUsersMeDataExportAsyncAction::Finish));
+}
+
+void UHaivenRestGetUsersMeDataExportAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestGetUsersMeDataExportAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::DataExportStatusResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestDataExportStatusResponse Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
+UHaivenRestPostUsersMeDataExportAsyncAction* UHaivenRestPostUsersMeDataExportAsyncAction::RestPostUsersMeDataExport(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PostUsersMeDataExport();
+	UHaivenRestPostUsersMeDataExportAsyncAction* Action = NewObject<UHaivenRestPostUsersMeDataExportAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestPostUsersMeDataExportAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestPostUsersMeDataExportAsyncAction::Finish));
+}
+
+void UHaivenRestPostUsersMeDataExportAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestPostUsersMeDataExportAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::DataExportStatusResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestDataExportStatusResponse Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
+UHaivenRestGetUsersMeDataExportDownloadAsyncAction* UHaivenRestGetUsersMeDataExportDownloadAsyncAction::RestGetUsersMeDataExportDownload(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetUsersMeDataExportDownload();
+	UHaivenRestGetUsersMeDataExportDownloadAsyncAction* Action = NewObject<UHaivenRestGetUsersMeDataExportDownloadAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestGetUsersMeDataExportDownloadAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetUsersMeDataExportDownloadAsyncAction::Finish));
+}
+
+void UHaivenRestGetUsersMeDataExportDownloadAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestGetUsersMeDataExportDownloadAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::DataExportDownloadResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestDataExportDownloadResponse Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
 UHaivenRestPutUsersMeDisableAsyncAction* UHaivenRestPutUsersMeDisableAsyncAction::RestPutUsersMeDisable(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
 {
 	const Haiven::Rest::FRestRequest Request = Haiven::Rest::PutUsersMeDisable();
@@ -10366,7 +7589,68 @@ void UHaivenRestPutUsersMeDisableAsyncAction::Finish(const FHaivenHttpResult& Re
 		SetReadyToDestroy();
 		return;
 	}
-	Completed.Broadcast(Result);
+	Haiven::RestTypes::DisableAccountResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestDisableAccountResponse Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
+UHaivenRestGetUsersMeDisablePreviewAsyncAction* UHaivenRestGetUsersMeDisablePreviewAsyncAction::RestGetUsersMeDisablePreview(UObject* WorldContextObject, UHaivenSubsystem* Subsystem)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::GetUsersMeDisablePreview();
+	UHaivenRestGetUsersMeDisablePreviewAsyncAction* Action = NewObject<UHaivenRestGetUsersMeDisablePreviewAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestGetUsersMeDisablePreviewAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestGetUsersMeDisablePreviewAsyncAction::Finish));
+}
+
+void UHaivenRestGetUsersMeDisablePreviewAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestGetUsersMeDisablePreviewAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Haiven::RestTypes::DisablePreviewResponse Parsed;
+	FHaivenHttpResult Unreadable;
+	if (!HaivenBlueprintRestOperationsDetail::ReadReply(Result, Parsed, Unreadable))
+	{
+		Failed.Broadcast(Unreadable);
+		SetReadyToDestroy();
+		return;
+	}
+	FHaivenRestDisablePreviewResponse Payload;
+	Payload = Haiven::Blueprint::FromCpp(Parsed);
+	Completed.Broadcast(Result, Payload);
 	SetReadyToDestroy();
 }
 
@@ -11286,6 +8570,47 @@ void UHaivenRestPostUsersMeImagesCompleteAsyncAction::Finish(const FHaivenHttpRe
 	FHaivenRestScanning Payload;
 	Payload = Haiven::Blueprint::FromCpp(Parsed);
 	Completed.Broadcast(Result, Payload);
+	SetReadyToDestroy();
+}
+
+UHaivenRestDeleteUsersMeImagesImageTypeAsyncAction* UHaivenRestDeleteUsersMeImagesImageTypeAsyncAction::RestDeleteUsersMeImagesImageType(UObject* WorldContextObject, UHaivenSubsystem* Subsystem, const FString& ImageType)
+{
+	const Haiven::Rest::FRestRequest Request = Haiven::Rest::DeleteUsersMeImagesImageType(HaivenBlueprintRestOperationsDetail::ToUtf8(ImageType));
+	UHaivenRestDeleteUsersMeImagesImageTypeAsyncAction* Action = NewObject<UHaivenRestDeleteUsersMeImagesImageTypeAsyncAction>();
+	Action->Owner = Subsystem;
+	Action->Method = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Method);
+	Action->Path = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Path);
+	Action->Body = HaivenBlueprintRestOperationsDetail::FromUtf8(Request.Body);
+	Action->RegisterWithGameInstance(WorldContextObject);
+	return Action;
+}
+
+void UHaivenRestDeleteUsersMeImagesImageTypeAsyncAction::Activate()
+{
+	if (!Owner)
+	{
+		FHaivenHttpResult Result;
+		Result.Error = TEXT("The Haiven subsystem is unavailable.");
+		Finish(Result);
+		return;
+	}
+	Handle = Owner->Request(Method, Path, Body, FHaivenHttpComplete::CreateUObject(this, &UHaivenRestDeleteUsersMeImagesImageTypeAsyncAction::Finish));
+}
+
+void UHaivenRestDeleteUsersMeImagesImageTypeAsyncAction::Cancel()
+{
+	if (Owner && Handle.IsValid()) Owner->CancelHttpRequest(Handle);
+}
+
+void UHaivenRestDeleteUsersMeImagesImageTypeAsyncAction::Finish(const FHaivenHttpResult& Result)
+{
+	if (!Result.bSucceeded)
+	{
+		Failed.Broadcast(Result);
+		SetReadyToDestroy();
+		return;
+	}
+	Completed.Broadcast(Result);
 	SetReadyToDestroy();
 }
 

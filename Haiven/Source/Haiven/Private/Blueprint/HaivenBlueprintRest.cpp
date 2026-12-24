@@ -135,6 +135,11 @@ FHaivenRestRequest UHaivenRestRequests::DeleteAppsAppIdWishlist(const FString& A
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::DeleteAppsAppIdWishlist(HaivenBlueprintRestDetail::ToUtf8(AppId)));
 }
 
+FHaivenRestRequest UHaivenRestRequests::PostAuthBanAppeal(const FString& BodyJson)
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostAuthBanAppeal(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
+}
+
 FHaivenRestRequest UHaivenRestRequests::GetAuthCallbackUrl(const FString& Code, const FString& State)
 {
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetAuthCallbackUrl(HaivenBlueprintRestDetail::ToUtf8(Code), HaivenBlueprintRestDetail::ToUtf8(State)));
@@ -160,14 +165,14 @@ FHaivenRestRequest UHaivenRestRequests::PostAuthHandoff(const FString& BodyJson)
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostAuthHandoff(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
 }
 
-FHaivenRestRequest UHaivenRestRequests::GetAuthHandoffConfig(const FString& IntegrationId, bool bHasCompletion, const FString& Completion, bool bHasRedirectUri, const FString& RedirectUri, bool bHasState, const FString& State, bool bHasCodeChallenge, const FString& CodeChallenge, bool bHasCodeChallengeMethod, const FString& CodeChallengeMethod, bool bHasInstructionsId, const FString& InstructionsId, bool bHasScreenHint, const FString& ScreenHint)
+FHaivenRestRequest UHaivenRestRequests::GetAuthHandoffConfig(bool bHasEnvironmentId, const FString& EnvironmentId, bool bHasIntegrationId, const FString& IntegrationId, bool bHasCompletion, const FString& Completion, bool bHasRedirectUri, const FString& RedirectUri, bool bHasState, const FString& State, bool bHasCodeChallenge, const FString& CodeChallenge, bool bHasCodeChallengeMethod, const FString& CodeChallengeMethod, bool bHasInstructionsId, const FString& InstructionsId, bool bHasScreenHint, const FString& ScreenHint)
 {
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetAuthHandoffConfig(HaivenBlueprintRestDetail::ToUtf8(IntegrationId), bHasCompletion ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(Completion)) : std::optional<std::string>(), bHasRedirectUri ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(RedirectUri)) : std::optional<std::string>(), bHasState ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(State)) : std::optional<std::string>(), bHasCodeChallenge ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(CodeChallenge)) : std::optional<std::string>(), bHasCodeChallengeMethod ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(CodeChallengeMethod)) : std::optional<std::string>(), bHasInstructionsId ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(InstructionsId)) : std::optional<std::string>(), bHasScreenHint ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(ScreenHint)) : std::optional<std::string>()));
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetAuthHandoffConfig(bHasEnvironmentId ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(EnvironmentId)) : std::optional<std::string>(), bHasIntegrationId ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(IntegrationId)) : std::optional<std::string>(), bHasCompletion ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(Completion)) : std::optional<std::string>(), bHasRedirectUri ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(RedirectUri)) : std::optional<std::string>(), bHasState ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(State)) : std::optional<std::string>(), bHasCodeChallenge ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(CodeChallenge)) : std::optional<std::string>(), bHasCodeChallengeMethod ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(CodeChallengeMethod)) : std::optional<std::string>(), bHasInstructionsId ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(InstructionsId)) : std::optional<std::string>(), bHasScreenHint ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(ScreenHint)) : std::optional<std::string>()));
 }
 
-FHaivenRestRequest UHaivenRestRequests::GetAuthHandoffCredential(const FString& IntegrationId)
+FHaivenRestRequest UHaivenRestRequests::GetAuthHandoffCredential(bool bHasEnvironmentId, const FString& EnvironmentId, bool bHasIntegrationId, const FString& IntegrationId)
 {
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetAuthHandoffCredential(HaivenBlueprintRestDetail::ToUtf8(IntegrationId)));
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetAuthHandoffCredential(bHasEnvironmentId ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(EnvironmentId)) : std::optional<std::string>(), bHasIntegrationId ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(IntegrationId)) : std::optional<std::string>()));
 }
 
 FHaivenRestRequest UHaivenRestRequests::PostAuthHandoffExchange(const FString& BodyJson)
@@ -183,6 +188,16 @@ FHaivenRestRequest UHaivenRestRequests::PostAuthLogin(const FString& BodyJson)
 FHaivenRestRequest UHaivenRestRequests::PostAuthLogout(const FString& BodyJson)
 {
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostAuthLogout(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
+}
+
+FHaivenRestRequest UHaivenRestRequests::PostAuthReenable(const FString& BodyJson)
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostAuthReenable(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
+}
+
+FHaivenRestRequest UHaivenRestRequests::PostAuthReenableConfirm(const FString& BodyJson)
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostAuthReenableConfirm(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
 }
 
 FHaivenRestRequest UHaivenRestRequests::PostAuthRefresh(const FString& BodyJson)
@@ -400,6 +415,11 @@ FHaivenRestRequest UHaivenRestRequests::DeleteChatCommunitiesCommunityIdMembersM
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::DeleteChatCommunitiesCommunityIdMembersMemberId(HaivenBlueprintRestDetail::ToUtf8(CommunityId), HaivenBlueprintRestDetail::ToUtf8(MemberId)));
 }
 
+FHaivenRestRequest UHaivenRestRequests::PutChatCommunitiesCommunityIdOwner(const FString& CommunityId, const FString& BodyJson)
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PutChatCommunitiesCommunityIdOwner(HaivenBlueprintRestDetail::ToUtf8(CommunityId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
+}
+
 FHaivenRestRequest UHaivenRestRequests::PostChatCommunitiesCommunityIdReport(const FString& CommunityId, const FString& BodyJson)
 {
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostChatCommunitiesCommunityIdReport(HaivenBlueprintRestDetail::ToUtf8(CommunityId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
@@ -455,6 +475,16 @@ FHaivenRestRequest UHaivenRestRequests::PostChatMessagesMessageIdReport(const FS
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostChatMessagesMessageIdReport(HaivenBlueprintRestDetail::ToUtf8(MessageId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
 }
 
+FHaivenRestRequest UHaivenRestRequests::PostEnvironmentsRewardsClaims(const FString& BodyJson)
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostEnvironmentsRewardsClaims(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
+}
+
+FHaivenRestRequest UHaivenRestRequests::PostEnvironmentsRewardsClaimsClaimIdConfirm(const FString& ClaimId)
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostEnvironmentsRewardsClaimsClaimIdConfirm(HaivenBlueprintRestDetail::ToUtf8(ClaimId)));
+}
+
 FHaivenRestRequest UHaivenRestRequests::GetGamesAccess()
 {
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetGamesAccess());
@@ -478,6 +508,11 @@ FHaivenRestRequest UHaivenRestRequests::GetGamesSessionsSessionId(const FString&
 FHaivenRestRequest UHaivenRestRequests::PatchGamesSessionsSessionId(const FString& SessionId, const FString& BodyJson)
 {
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PatchGamesSessionsSessionId(HaivenBlueprintRestDetail::ToUtf8(SessionId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
+}
+
+FHaivenRestRequest UHaivenRestRequests::PostGamesSessionsSessionIdChats(const FString& SessionId, const FString& BodyJson)
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostGamesSessionsSessionIdChats(HaivenBlueprintRestDetail::ToUtf8(SessionId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
 }
 
 FHaivenRestRequest UHaivenRestRequests::PostGamesSessionsSessionIdInvites(const FString& SessionId, const FString& BodyJson)
@@ -550,9 +585,9 @@ FHaivenRestRequest UHaivenRestRequests::GetLegalTypePdf(const FString& Type)
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetLegalTypePdf(HaivenBlueprintRestDetail::ToUtf8(Type)));
 }
 
-FHaivenRestRequest UHaivenRestRequests::GetMotd(const FString& IntegrationId)
+FHaivenRestRequest UHaivenRestRequests::GetMotd(bool bHasEnvironmentId, const FString& EnvironmentId, bool bHasIntegrationId, const FString& IntegrationId)
 {
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetMotd(HaivenBlueprintRestDetail::ToUtf8(IntegrationId)));
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetMotd(bHasEnvironmentId ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(EnvironmentId)) : std::optional<std::string>(), bHasIntegrationId ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(IntegrationId)) : std::optional<std::string>()));
 }
 
 FHaivenRestRequest UHaivenRestRequests::GetNotifications()
@@ -640,366 +675,6 @@ FHaivenRestRequest UHaivenRestRequests::GetStoreSearch(const FString& Query, con
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStoreSearch(HaivenBlueprintRestDetail::ToUtf8(Query), HaivenBlueprintRestDetail::ToUtf8(Mode), HaivenBlueprintRestDetail::ToUtf8(Types), bHasLimit ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(Limit)) : std::optional<std::string>()));
 }
 
-FHaivenRestRequest UHaivenRestRequests::GetStudios()
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudios());
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudios(const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudios(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosAppsSteamImport(int64 SteamID)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosAppsSteamImport(static_cast<std::int64_t>(SteamID)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioId(const FString& StudioId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioId(HaivenBlueprintRestDetail::ToUtf8(StudioId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PatchStudiosStudioId(const FString& StudioId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PatchStudiosStudioId(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdApps(const FString& StudioId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdApps(HaivenBlueprintRestDetail::ToUtf8(StudioId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdApps(const FString& StudioId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdApps(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppId(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppId(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PatchStudiosStudioIdAppsAppId(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PatchStudiosStudioIdAppsAppId(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdBuilds(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdBuilds(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdBuilds(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdBuilds(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::DeleteStudiosStudioIdAppsAppIdBuilds(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::DeleteStudiosStudioIdAppsAppIdBuilds(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdBuildsBuildId(const FString& StudioId, const FString& AppId, const FString& BuildId, bool bHasPlatformCode, const FString& PlatformCode)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdBuildsBuildId(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BuildId), bHasPlatformCode ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(PlatformCode)) : std::optional<std::string>()));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdBuildsBuildIdPlatforms(const FString& StudioId, const FString& AppId, const FString& BuildId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdBuildsBuildIdPlatforms(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BuildId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdCommunity(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdCommunity(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdDemoTemplate(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdDemoTemplate(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdExternalLinks(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdExternalLinks(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdExternalLinks(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdExternalLinks(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PatchStudiosStudioIdAppsAppIdExternalLinks(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PatchStudiosStudioIdAppsAppIdExternalLinks(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::DeleteStudiosStudioIdAppsAppIdExternalLinks(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::DeleteStudiosStudioIdAppsAppIdExternalLinks(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdHeader(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdHeader(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdInsights(const FString& StudioId, const FString& AppId, bool bHasDays, int64 Days)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdInsights(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), bHasDays ? std::optional<std::int64_t>(static_cast<std::int64_t>(Days)) : std::optional<std::int64_t>()));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdIntegrations(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrations(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdIntegrations(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdIntegrations(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEvents(const FString& StudioId, const FString& AppId, const FString& IntegrationId, bool bHasAfterEventId, const FString& AfterEventId, bool bHasType, const FString& Type, bool bHasLimit, int64 Limit)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdEvents(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId), bHasAfterEventId ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(AfterEventId)) : std::optional<std::string>(), bHasType ? std::optional<std::string>(HaivenBlueprintRestDetail::ToUtf8(Type)) : std::optional<std::string>(), bHasLimit ? std::optional<std::int64_t>(static_cast<std::int64_t>(Limit)) : std::optional<std::int64_t>()));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealth(const FString& StudioId, const FString& AppId, const FString& IntegrationId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdHealth(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUris(const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRedirectUris(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewards(const FString& StudioId, const FString& AppId, const FString& IntegrationId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewards(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewards(const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewards(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardId(const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FString& RewardId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PatchStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardId(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId), HaivenBlueprintRestDetail::ToUtf8(RewardId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::DeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardId(const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FString& RewardId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::DeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdRewardsRewardId(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId), HaivenBlueprintRestDetail::ToUtf8(RewardId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeys(const FString& StudioId, const FString& AppId, const FString& IntegrationId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeys(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeys(const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeys(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::DeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyId(const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FString& KeyId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::DeleteStudiosStudioIdAppsAppIdIntegrationsIntegrationIdServerKeysKeyId(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId), HaivenBlueprintRestDetail::ToUtf8(KeyId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetup(const FString& StudioId, const FString& AppId, const FString& IntegrationId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdIntegrationsIntegrationIdSetup(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOrigins(const FString& StudioId, const FString& AppId, const FString& IntegrationId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PutStudiosStudioIdAppsAppIdIntegrationsIntegrationIdWebOrigins(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(IntegrationId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdItems(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdItems(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdItems(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdItems(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PatchStudiosStudioIdAppsAppIdItemsItemId(const FString& StudioId, const FString& AppId, const FString& ItemId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PatchStudiosStudioIdAppsAppIdItemsItemId(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(ItemId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdMedia(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdMedia(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdMedia(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdMedia(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::DeleteStudiosStudioIdAppsAppIdMedia(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::DeleteStudiosStudioIdAppsAppIdMedia(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdMediaComplete(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdMediaComplete(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PatchStudiosStudioIdAppsAppIdMediaOrder(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PatchStudiosStudioIdAppsAppIdMediaOrder(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdMediaParts(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdMediaParts(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PutStudiosStudioIdAppsAppIdOfficialCommunity(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PutStudiosStudioIdAppsAppIdOfficialCommunity(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdRequirements(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdRequirements(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdRequirements(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdRequirements(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PatchStudiosStudioIdAppsAppIdRequirements(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PatchStudiosStudioIdAppsAppIdRequirements(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdReview(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdReview(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdReviewKey(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdReviewKey(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PutStudiosStudioIdAppsAppIdReviewKey(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PutStudiosStudioIdAppsAppIdReviewKey(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdReviewArchive(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdReviewArchive(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdReviewPublish(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdReviewPublish(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdReviewSubmit(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdReviewSubmit(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdReviewWithdraw(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdReviewWithdraw(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdAppsAppIdTags(const FString& StudioId, const FString& AppId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdAppsAppIdTags(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdAppsAppIdTags(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdAppsAppIdTags(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::DeleteStudiosStudioIdAppsAppIdTags(const FString& StudioId, const FString& AppId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::DeleteStudiosStudioIdAppsAppIdTags(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(AppId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdCommunity(const FString& StudioId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdCommunity(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdDemoTemplates(const FString& StudioId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdDemoTemplates(HaivenBlueprintRestDetail::ToUtf8(StudioId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdExternalLinks(const FString& StudioId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdExternalLinks(HaivenBlueprintRestDetail::ToUtf8(StudioId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdExternalLinks(const FString& StudioId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdExternalLinks(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PatchStudiosStudioIdExternalLinks(const FString& StudioId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PatchStudiosStudioIdExternalLinks(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::DeleteStudiosStudioIdExternalLinks(const FString& StudioId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::DeleteStudiosStudioIdExternalLinks(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdImages(const FString& StudioId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdImages(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdImagesComplete(const FString& StudioId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdImagesComplete(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdInvites(const FString& StudioId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdInvites(HaivenBlueprintRestDetail::ToUtf8(StudioId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::PostStudiosStudioIdInvites(const FString& StudioId, const FString& BodyJson)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostStudiosStudioIdInvites(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdMembers(const FString& StudioId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdMembers(HaivenBlueprintRestDetail::ToUtf8(StudioId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::DeleteStudiosStudioIdMembersMemberId(const FString& StudioId, const FString& MemberId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::DeleteStudiosStudioIdMembersMemberId(HaivenBlueprintRestDetail::ToUtf8(StudioId), HaivenBlueprintRestDetail::ToUtf8(MemberId)));
-}
-
-FHaivenRestRequest UHaivenRestRequests::GetStudiosStudioIdReferrals(const FString& StudioId)
-{
-	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetStudiosStudioIdReferrals(HaivenBlueprintRestDetail::ToUtf8(StudioId)));
-}
-
 FHaivenRestRequest UHaivenRestRequests::GetSubscriptionsMe()
 {
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetSubscriptionsMe());
@@ -1055,6 +730,11 @@ FHaivenRestRequest UHaivenRestRequests::PostUsersMeAgeGateCheck(const FString& B
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostUsersMeAgeGateCheck(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
 }
 
+FHaivenRestRequest UHaivenRestRequests::PostUsersMeAgeGateEnableFeature(const FString& BodyJson)
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostUsersMeAgeGateEnableFeature(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
+}
+
 FHaivenRestRequest UHaivenRestRequests::PostUsersMeAgeGateParentLinkCancel()
 {
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostUsersMeAgeGateParentLinkCancel());
@@ -1068,6 +748,16 @@ FHaivenRestRequest UHaivenRestRequests::PostUsersMeAgeGateParentLinkInvite(const
 FHaivenRestRequest UHaivenRestRequests::GetUsersMeAgeGateParentLinkStatus()
 {
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetUsersMeAgeGateParentLinkStatus());
+}
+
+FHaivenRestRequest UHaivenRestRequests::PostUsersMeAgeGateRequestAccess(const FString& BodyJson)
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostUsersMeAgeGateRequestAccess(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
+}
+
+FHaivenRestRequest UHaivenRestRequests::PostUsersMeAgeGateUpgrade()
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostUsersMeAgeGateUpgrade());
 }
 
 FHaivenRestRequest UHaivenRestRequests::PostUsersMeAgeGateVerificationAccessAgeVerification(const FString& BodyJson)
@@ -1135,6 +825,16 @@ FHaivenRestRequest UHaivenRestRequests::PostUsersMeAgeGateWidgetsE2e()
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostUsersMeAgeGateWidgetsE2e());
 }
 
+FHaivenRestRequest UHaivenRestRequests::GetUsersMeBan()
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetUsersMeBan());
+}
+
+FHaivenRestRequest UHaivenRestRequests::PostUsersMeBanAppeal(const FString& BodyJson)
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostUsersMeBanAppeal(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
+}
+
 FHaivenRestRequest UHaivenRestRequests::GetUsersMeBlock()
 {
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetUsersMeBlock());
@@ -1145,9 +845,29 @@ FHaivenRestRequest UHaivenRestRequests::PostUsersMeBlockUserId(const FString& Us
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostUsersMeBlockUserId(HaivenBlueprintRestDetail::ToUtf8(UserId)));
 }
 
+FHaivenRestRequest UHaivenRestRequests::GetUsersMeDataExport()
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetUsersMeDataExport());
+}
+
+FHaivenRestRequest UHaivenRestRequests::PostUsersMeDataExport()
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostUsersMeDataExport());
+}
+
+FHaivenRestRequest UHaivenRestRequests::GetUsersMeDataExportDownload()
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetUsersMeDataExportDownload());
+}
+
 FHaivenRestRequest UHaivenRestRequests::PutUsersMeDisable()
 {
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PutUsersMeDisable());
+}
+
+FHaivenRestRequest UHaivenRestRequests::GetUsersMeDisablePreview()
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::GetUsersMeDisablePreview());
 }
 
 FHaivenRestRequest UHaivenRestRequests::GetUsersMeEmoji()
@@ -1243,6 +963,11 @@ FHaivenRestRequest UHaivenRestRequests::PostUsersMeImages(const FString& BodyJso
 FHaivenRestRequest UHaivenRestRequests::PostUsersMeImagesComplete(const FString& BodyJson)
 {
 	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::PostUsersMeImagesComplete(HaivenBlueprintRestDetail::ToUtf8(BodyJson)));
+}
+
+FHaivenRestRequest UHaivenRestRequests::DeleteUsersMeImagesImageType(const FString& ImageType)
+{
+	return HaivenBlueprintRestDetail::FromCpp(Haiven::Rest::DeleteUsersMeImagesImageType(HaivenBlueprintRestDetail::ToUtf8(ImageType)));
 }
 
 FHaivenRestRequest UHaivenRestRequests::GetUsersMeInterests()

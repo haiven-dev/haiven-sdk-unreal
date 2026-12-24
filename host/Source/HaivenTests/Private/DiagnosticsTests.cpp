@@ -60,6 +60,19 @@ bool FHaivenDiagnosticsHealth::RunTest(const FString& Parameters)
 	TestFalse(TEXT("starts without a close"), Health.bHasLastClose);
 	TestEqual(TEXT("starts with no ready sessions"), Health.RealtimeReadyCount, 0);
 
+	FHaivenGameLoginOptions ConflictingIds;
+	ConflictingIds.EntryUrl = TEXT("https://haiven.gg/connect/game");
+	ConflictingIds.ExchangeUrl = TEXT("https://haiven.gg/v0/auth/handoff/exchange");
+	ConflictingIds.RedirectUrl = TEXT("mygame://callback");
+	ConflictingIds.IntegrationId = TEXT("legacy-id");
+	ConflictingIds.EnvironmentId = TEXT("other-id");
+	AddExpectedMessage(TEXT("config_missing_integration_id"), ELogVerbosity::Warning, EAutomationExpectedMessageFlags::Contains, 1);
+	FString AuthorizationUrl, LoginError;
+	TestFalse(TEXT("conflicting handoff ids refuse login"), Subsystem->BeginGameLogin(ConflictingIds, AuthorizationUrl, LoginError));
+	Health = Subsystem->GetHealth();
+	TestEqual(TEXT("conflicting ids record a login failure"), Health.LastErrorArea, EHaivenHealthArea::Login);
+	TestTrue(TEXT("the login error identifies the mismatch"), Health.LastError.Contains(TEXT("must match")));
+
 	const FDateTime ExpiredAt = FDateTime::UtcNow() - FTimespan::FromMinutes(1);
 	Subsystem->SetAccessToken(TEXT("expired"), ExpiredAt);
 	TestFalse(TEXT("an expired token is not reported as available"), Subsystem->GetHealth().bHasAccessToken);

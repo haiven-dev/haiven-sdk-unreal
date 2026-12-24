@@ -66,6 +66,10 @@ namespace Haiven
 		HAIVEN_API Haiven::Contracts::V0::ChatTyping ToCpp(const FHaivenChatTyping& Value);
 		HAIVEN_API FHaivenContentSafetyInput FromCpp(const Haiven::Contracts::V0::ContentSafetyInput& Value);
 		HAIVEN_API Haiven::Contracts::V0::ContentSafetyInput ToCpp(const FHaivenContentSafetyInput& Value);
+		HAIVEN_API FHaivenDepotBuildLaunch FromCpp(const Haiven::Contracts::V0::DepotBuildLaunch& Value);
+		HAIVEN_API Haiven::Contracts::V0::DepotBuildLaunch ToCpp(const FHaivenDepotBuildLaunch& Value);
+		HAIVEN_API FHaivenDepotBuild FromCpp(const Haiven::Contracts::V0::DepotBuild& Value);
+		HAIVEN_API Haiven::Contracts::V0::DepotBuild ToCpp(const FHaivenDepotBuild& Value);
 		HAIVEN_API FHaivenEntitlementsUpdated FromCpp(const Haiven::Contracts::V0::EntitlementsUpdated& Value);
 		HAIVEN_API Haiven::Contracts::V0::EntitlementsUpdated ToCpp(const FHaivenEntitlementsUpdated& Value);
 		HAIVEN_API FHaivenErrorGuidanceMapItem FromCpp(const Haiven::Contracts::V0::ErrorGuidanceMapItem& Value);
@@ -142,6 +146,8 @@ namespace Haiven
 		HAIVEN_API Haiven::Contracts::V0::Presence ToCpp(const FHaivenPresence& Value);
 		HAIVEN_API FHaivenSafetyBundleManifest FromCpp(const Haiven::Contracts::V0::SafetyBundleManifest& Value);
 		HAIVEN_API Haiven::Contracts::V0::SafetyBundleManifest ToCpp(const FHaivenSafetyBundleManifest& Value);
+		HAIVEN_API FHaivenSessionChatDeclared FromCpp(const Haiven::Contracts::V0::SessionChatDeclared& Value);
+		HAIVEN_API Haiven::Contracts::V0::SessionChatDeclared ToCpp(const FHaivenSessionChatDeclared& Value);
 		HAIVEN_API FHaivenSessionClosed FromCpp(const Haiven::Contracts::V0::SessionClosed& Value);
 		HAIVEN_API Haiven::Contracts::V0::SessionClosed ToCpp(const FHaivenSessionClosed& Value);
 		HAIVEN_API FHaivenSessionMemberJoined FromCpp(const Haiven::Contracts::V0::SessionMemberJoined& Value);
@@ -172,6 +178,10 @@ namespace Haiven
 		HAIVEN_API Haiven::Contracts::V0::SetupManifestUrlTemplates ToCpp(const FHaivenSetupManifestUrlTemplates& Value);
 		HAIVEN_API FHaivenSetupManifest FromCpp(const Haiven::Contracts::V0::SetupManifest& Value);
 		HAIVEN_API Haiven::Contracts::V0::SetupManifest ToCpp(const FHaivenSetupManifest& Value);
+		HAIVEN_API FHaivenSignedDepotBuildSignaturesItem FromCpp(const Haiven::Contracts::V0::SignedDepotBuildSignaturesItem& Value);
+		HAIVEN_API Haiven::Contracts::V0::SignedDepotBuildSignaturesItem ToCpp(const FHaivenSignedDepotBuildSignaturesItem& Value);
+		HAIVEN_API FHaivenSignedDepotBuild FromCpp(const Haiven::Contracts::V0::SignedDepotBuild& Value);
+		HAIVEN_API Haiven::Contracts::V0::SignedDepotBuild ToCpp(const FHaivenSignedDepotBuild& Value);
 		HAIVEN_API FHaivenWsAuthExpiredDroppedTypesItem FromCpp(const Haiven::Contracts::V0::WsAuthExpiredDroppedTypesItem& Value);
 		HAIVEN_API Haiven::Contracts::V0::WsAuthExpiredDroppedTypesItem ToCpp(const FHaivenWsAuthExpiredDroppedTypesItem& Value);
 		HAIVEN_API FHaivenWsAuthExpiredDropped FromCpp(const Haiven::Contracts::V0::WsAuthExpiredDropped& Value);

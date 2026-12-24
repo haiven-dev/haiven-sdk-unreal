@@ -242,137 +242,132 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestAccessCounts FromCpp(const Haiven::RestTypes::AccessCounts& Value)
+	FHaivenRestAccountBan FromCpp(const Haiven::RestTypes::AccountBan& Value)
 	{
-		FHaivenRestAccessCounts Result;
-		Result.bHasOwners = Value.Owners.has_value();
-		if (Value.Owners)
+		FHaivenRestAccountBan Result;
+		Result.bHasAppealDeadline = Value.AppealDeadline.has_value();
+		if (Value.AppealDeadline)
 		{
-			Result.Owners = (*Value.Owners);
+			Result.AppealDeadline = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppealDeadline));
 		}
-		Result.bHasPurchased = Value.Purchased.has_value();
-		if (Value.Purchased)
+		Result.bHasAppealResolution = Value.AppealResolution.has_value();
+		if (Value.AppealResolution)
 		{
-			Result.Purchased = (*Value.Purchased);
+			Result.AppealResolution = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppealResolution));
+		}
+		Result.bHasAppealable = Value.Appealable.has_value();
+		if (Value.Appealable)
+		{
+			Result.Appealable = (*Value.Appealable);
+		}
+		Result.bHasAppealed = Value.Appealed.has_value();
+		if (Value.Appealed)
+		{
+			Result.Appealed = (*Value.Appealed);
+		}
+		Result.bHasBannedAt = Value.BannedAt.has_value();
+		if (Value.BannedAt)
+		{
+			Result.BannedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.BannedAt));
+		}
+		Result.bHasBannedUntil = Value.BannedUntil.has_value();
+		if (Value.BannedUntil)
+		{
+			Result.BannedUntil = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.BannedUntil));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasReason = Value.Reason.has_value();
+		if (Value.Reason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
+		}
+		Result.bHasTosSection = Value.TosSection.has_value();
+		if (Value.TosSection)
+		{
+			Result.TosSection = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.TosSection));
 		}
 		return Result;
 	}
 
-	Haiven::RestTypes::AccessCounts ToCpp(const FHaivenRestAccessCounts& Value)
+	Haiven::RestTypes::AccountBan ToCpp(const FHaivenRestAccountBan& Value)
 	{
-		Haiven::RestTypes::AccessCounts Result;
-		if (Value.bHasOwners)
+		Haiven::RestTypes::AccountBan Result;
+		if (Value.bHasAppealDeadline)
 		{
-			Result.Owners = Value.Owners;
+			Result.AppealDeadline = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppealDeadline);
 		}
-		if (Value.bHasPurchased)
+		if (Value.bHasAppealResolution)
 		{
-			Result.Purchased = Value.Purchased;
+			Result.AppealResolution = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppealResolution);
+		}
+		if (Value.bHasAppealable)
+		{
+			Result.Appealable = Value.Appealable;
+		}
+		if (Value.bHasAppealed)
+		{
+			Result.Appealed = Value.Appealed;
+		}
+		if (Value.bHasBannedAt)
+		{
+			Result.BannedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.BannedAt);
+		}
+		if (Value.bHasBannedUntil)
+		{
+			Result.BannedUntil = HaivenBlueprintRestTypesDetail::ToUtf8(Value.BannedUntil);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasReason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
+		}
+		if (Value.bHasTosSection)
+		{
+			Result.TosSection = HaivenBlueprintRestTypesDetail::ToUtf8(Value.TosSection);
 		}
 		return Result;
 	}
 
-	FHaivenRestCountryAccess FromCpp(const Haiven::RestTypes::CountryAccess& Value)
+	FHaivenRestAccountBanAppealRequest FromCpp(const Haiven::RestTypes::AccountBanAppealRequest& Value)
 	{
-		FHaivenRestCountryAccess Result;
-		Result.bHasCountry = Value.Country.has_value();
-		if (Value.Country)
+		FHaivenRestAccountBanAppealRequest Result;
+		Result.BanId = HaivenBlueprintRestTypesDetail::FromUtf8(Value.BanId);
+		Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Message);
+		return Result;
+	}
+
+	Haiven::RestTypes::AccountBanAppealRequest ToCpp(const FHaivenRestAccountBanAppealRequest& Value)
+	{
+		Haiven::RestTypes::AccountBanAppealRequest Result;
+		Result.BanId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.BanId);
+		Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
+		return Result;
+	}
+
+	FHaivenRestAccountBanResponse FromCpp(const Haiven::RestTypes::AccountBanResponse& Value)
+	{
+		FHaivenRestAccountBanResponse Result;
+		Result.bHasBan = Value.Ban.has_value();
+		if (Value.Ban)
 		{
-			Result.Country = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Country));
-		}
-		Result.bHasOwners = Value.Owners.has_value();
-		if (Value.Owners)
-		{
-			Result.Owners = (*Value.Owners);
-		}
-		Result.bHasPurchased = Value.Purchased.has_value();
-		if (Value.Purchased)
-		{
-			Result.Purchased = (*Value.Purchased);
+			Result.Ban = FromCpp((*Value.Ban));
 		}
 		return Result;
 	}
 
-	Haiven::RestTypes::CountryAccess ToCpp(const FHaivenRestCountryAccess& Value)
+	Haiven::RestTypes::AccountBanResponse ToCpp(const FHaivenRestAccountBanResponse& Value)
 	{
-		Haiven::RestTypes::CountryAccess Result;
-		if (Value.bHasCountry)
+		Haiven::RestTypes::AccountBanResponse Result;
+		if (Value.bHasBan)
 		{
-			Result.Country = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Country);
-		}
-		if (Value.bHasOwners)
-		{
-			Result.Owners = Value.Owners;
-		}
-		if (Value.bHasPurchased)
-		{
-			Result.Purchased = Value.Purchased;
-		}
-		return Result;
-	}
-
-	FHaivenRestAccessInsights FromCpp(const Haiven::RestTypes::AccessInsights& Value)
-	{
-		FHaivenRestAccessInsights Result;
-		Result.bHasByCountry = Value.ByCountry.has_value();
-		if (Value.ByCountry)
-		{
-			for (const auto& Item : (*Value.ByCountry))
-			{
-				Result.ByCountry.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasFree = Value.Free.has_value();
-		if (Value.Free)
-		{
-			Result.Free = (*Value.Free);
-		}
-		Result.bHasOtherCountries = Value.OtherCountries.has_value();
-		if (Value.OtherCountries)
-		{
-			Result.OtherCountries = FromCpp((*Value.OtherCountries));
-		}
-		Result.bHasOwners = Value.Owners.has_value();
-		if (Value.Owners)
-		{
-			Result.Owners = (*Value.Owners);
-		}
-		Result.bHasPurchased = Value.Purchased.has_value();
-		if (Value.Purchased)
-		{
-			Result.Purchased = (*Value.Purchased);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::AccessInsights ToCpp(const FHaivenRestAccessInsights& Value)
-	{
-		Haiven::RestTypes::AccessInsights Result;
-		if (Value.bHasByCountry)
-		{
-			std::vector<Haiven::RestTypes::CountryAccess> ByCountryItems;
-			ByCountryItems.reserve(Value.ByCountry.Num());
-			for (const auto& Item : Value.ByCountry)
-			{
-				ByCountryItems.push_back(ToCpp(Item));
-			}
-			Result.ByCountry = std::move(ByCountryItems);
-		}
-		if (Value.bHasFree)
-		{
-			Result.Free = Value.Free;
-		}
-		if (Value.bHasOtherCountries)
-		{
-			Result.OtherCountries = ToCpp(Value.OtherCountries);
-		}
-		if (Value.bHasOwners)
-		{
-			Result.Owners = Value.Owners;
-		}
-		if (Value.bHasPurchased)
-		{
-			Result.Purchased = Value.Purchased;
+			Result.Ban = ToCpp(Value.Ban);
 		}
 		return Result;
 	}
@@ -553,36 +548,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasUseDisplayName)
 		{
 			Result.UseDisplayName = Value.UseDisplayName;
-		}
-		return Result;
-	}
-
-	FHaivenRestActorResponse FromCpp(const Haiven::RestTypes::ActorResponse& Value)
-	{
-		FHaivenRestActorResponse Result;
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasType = Value.Type.has_value();
-		if (Value.Type)
-		{
-			Result.Type = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Type));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ActorResponse ToCpp(const FHaivenRestActorResponse& Value)
-	{
-		Haiven::RestTypes::ActorResponse Result;
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasType)
-		{
-			Result.Type = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Type);
 		}
 		return Result;
 	}
@@ -836,6 +801,22 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestLockedFeature FromCpp(const Haiven::RestTypes::LockedFeature& Value)
+	{
+		FHaivenRestLockedFeature Result;
+		Result.Code = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Code);
+		Result.Permission = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Permission);
+		return Result;
+	}
+
+	Haiven::RestTypes::LockedFeature ToCpp(const FHaivenRestLockedFeature& Value)
+	{
+		Haiven::RestTypes::LockedFeature Result;
+		Result.Code = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Code);
+		Result.Permission = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Permission);
+		return Result;
+	}
+
 	FHaivenRestSessionInfo FromCpp(const Haiven::RestTypes::SessionInfo& Value)
 	{
 		FHaivenRestSessionInfo Result;
@@ -912,10 +893,23 @@ namespace Haiven::Blueprint
 		{
 			Result.DateOfBirth = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DateOfBirth));
 		}
+		Result.bHasLockedFeatures = Value.LockedFeatures.has_value();
+		if (Value.LockedFeatures)
+		{
+			for (const auto& Item : (*Value.LockedFeatures))
+			{
+				Result.LockedFeatures.Add(FromCpp(Item));
+			}
+		}
 		Result.bHasPendingChallenge = Value.PendingChallenge.has_value();
 		if (Value.PendingChallenge)
 		{
 			Result.PendingChallenge = FromCpp((*Value.PendingChallenge));
+		}
+		Result.bHasPendingUpgrade = Value.PendingUpgrade.has_value();
+		if (Value.PendingUpgrade)
+		{
+			Result.PendingUpgrade = FromCpp((*Value.PendingUpgrade));
 		}
 		Result.bHasSession = Value.Session.has_value();
 		if (Value.Session)
@@ -953,9 +947,23 @@ namespace Haiven::Blueprint
 		{
 			Result.DateOfBirth = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DateOfBirth);
 		}
+		if (Value.bHasLockedFeatures)
+		{
+			std::vector<Haiven::RestTypes::LockedFeature> LockedFeaturesItems;
+			LockedFeaturesItems.reserve(Value.LockedFeatures.Num());
+			for (const auto& Item : Value.LockedFeatures)
+			{
+				LockedFeaturesItems.push_back(ToCpp(Item));
+			}
+			Result.LockedFeatures = std::move(LockedFeaturesItems);
+		}
 		if (Value.bHasPendingChallenge)
 		{
 			Result.PendingChallenge = ToCpp(Value.PendingChallenge);
+		}
+		if (Value.bHasPendingUpgrade)
+		{
+			Result.PendingUpgrade = ToCpp(Value.PendingUpgrade);
 		}
 		if (Value.bHasSession)
 		{
@@ -965,6 +973,29 @@ namespace Haiven::Blueprint
 		{
 			Result.VerifiedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.VerifiedAt);
 		}
+		return Result;
+	}
+
+	FHaivenRestAgeGateUpgradeResponse FromCpp(const Haiven::RestTypes::AgeGateUpgradeResponse& Value)
+	{
+		FHaivenRestAgeGateUpgradeResponse Result;
+		Result.bHasChallenge = Value.Challenge.has_value();
+		if (Value.Challenge)
+		{
+			Result.Challenge = FromCpp((*Value.Challenge));
+		}
+		Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Status);
+		return Result;
+	}
+
+	Haiven::RestTypes::AgeGateUpgradeResponse ToCpp(const FHaivenRestAgeGateUpgradeResponse& Value)
+	{
+		Haiven::RestTypes::AgeGateUpgradeResponse Result;
+		if (Value.bHasChallenge)
+		{
+			Result.Challenge = ToCpp(Value.Challenge);
+		}
+		Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
 		return Result;
 	}
 
@@ -1286,171 +1317,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestApp FromCpp(const Haiven::RestTypes::App& Value)
-	{
-		FHaivenRestApp Result;
-		Result.bHasAutoPublish = Value.AutoPublish.has_value();
-		if (Value.AutoPublish)
-		{
-			Result.AutoPublish = (*Value.AutoPublish);
-		}
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasIsEarlyAccess = Value.IsEarlyAccess.has_value();
-		if (Value.IsEarlyAccess)
-		{
-			Result.IsEarlyAccess = (*Value.IsEarlyAccess);
-		}
-		Result.bHasLongDescription = Value.LongDescription.has_value();
-		if (Value.LongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LongDescription));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasOfficialCommunityId = Value.OfficialCommunityId.has_value();
-		if (Value.OfficialCommunityId)
-		{
-			Result.OfficialCommunityId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OfficialCommunityId));
-		}
-		Result.bHasPublicId = Value.PublicId.has_value();
-		if (Value.PublicId)
-		{
-			Result.PublicId = (*Value.PublicId);
-		}
-		Result.bHasPublishedAt = Value.PublishedAt.has_value();
-		if (Value.PublishedAt)
-		{
-			Result.PublishedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PublishedAt));
-		}
-		Result.bHasPublishers = Value.Publishers.has_value();
-		if (Value.Publishers)
-		{
-			for (const auto& Item : (*Value.Publishers))
-			{
-				Result.Publishers.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasReleaseDate = Value.ReleaseDate.has_value();
-		if (Value.ReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
-		}
-		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
-		if (Value.ReleaseKind)
-		{
-			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
-		}
-		Result.bHasShortDescription = Value.ShortDescription.has_value();
-		if (Value.ShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ShortDescription));
-		}
-		Result.bHasStatus = Value.Status.has_value();
-		if (Value.Status)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
-		}
-		Result.bHasSteamId = Value.SteamId.has_value();
-		if (Value.SteamId)
-		{
-			Result.SteamId = (*Value.SteamId);
-		}
-		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
-		if (Value.UpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::App ToCpp(const FHaivenRestApp& Value)
-	{
-		Haiven::RestTypes::App Result;
-		if (Value.bHasAutoPublish)
-		{
-			Result.AutoPublish = Value.AutoPublish;
-		}
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasIsEarlyAccess)
-		{
-			Result.IsEarlyAccess = Value.IsEarlyAccess;
-		}
-		if (Value.bHasLongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LongDescription);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasOfficialCommunityId)
-		{
-			Result.OfficialCommunityId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OfficialCommunityId);
-		}
-		if (Value.bHasPublicId)
-		{
-			Result.PublicId = Value.PublicId;
-		}
-		if (Value.bHasPublishedAt)
-		{
-			Result.PublishedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PublishedAt);
-		}
-		if (Value.bHasPublishers)
-		{
-			std::vector<std::string> PublishersItems;
-			PublishersItems.reserve(Value.Publishers.Num());
-			for (const auto& Item : Value.Publishers)
-			{
-				PublishersItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.Publishers = std::move(PublishersItems);
-		}
-		if (Value.bHasReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
-		}
-		if (Value.bHasReleaseKind)
-		{
-			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
-		}
-		if (Value.bHasShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ShortDescription);
-		}
-		if (Value.bHasStatus)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
-		}
-		if (Value.bHasSteamId)
-		{
-			Result.SteamId = Value.SteamId;
-		}
-		if (Value.bHasUpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
-		}
-		return Result;
-	}
-
 	FHaivenRestAppCommunityCard FromCpp(const Haiven::RestTypes::AppCommunityCard& Value)
 	{
 		FHaivenRestAppCommunityCard Result;
@@ -1543,864 +1409,6 @@ namespace Haiven::Blueprint
 				CommunitiesItems.push_back(ToCpp(Item));
 			}
 			Result.Communities = std::move(CommunitiesItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestScreenShot FromCpp(const Haiven::RestTypes::ScreenShot& Value)
-	{
-		FHaivenRestScreenShot Result;
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = (*Value.Id);
-		}
-		Result.bHasPathFull = Value.PathFull.has_value();
-		if (Value.PathFull)
-		{
-			Result.PathFull = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PathFull));
-		}
-		Result.bHasPathThumbnail = Value.PathThumbnail.has_value();
-		if (Value.PathThumbnail)
-		{
-			Result.PathThumbnail = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PathThumbnail));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ScreenShot ToCpp(const FHaivenRestScreenShot& Value)
-	{
-		Haiven::RestTypes::ScreenShot Result;
-		if (Value.bHasId)
-		{
-			Result.Id = Value.Id;
-		}
-		if (Value.bHasPathFull)
-		{
-			Result.PathFull = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PathFull);
-		}
-		if (Value.bHasPathThumbnail)
-		{
-			Result.PathThumbnail = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PathThumbnail);
-		}
-		return Result;
-	}
-
-	FHaivenRestMovie FromCpp(const Haiven::RestTypes::Movie& Value)
-	{
-		FHaivenRestMovie Result;
-		Result.bHasDashAv1 = Value.DashAv1.has_value();
-		if (Value.DashAv1)
-		{
-			Result.DashAv1 = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DashAv1));
-		}
-		Result.bHasDashH264 = Value.DashH264.has_value();
-		if (Value.DashH264)
-		{
-			Result.DashH264 = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DashH264));
-		}
-		Result.bHasHighlight = Value.Highlight.has_value();
-		if (Value.Highlight)
-		{
-			Result.Highlight = (*Value.Highlight);
-		}
-		Result.bHasHlsH264 = Value.HlsH264.has_value();
-		if (Value.HlsH264)
-		{
-			Result.HlsH264 = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.HlsH264));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = (*Value.Id);
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasThumbnail = Value.Thumbnail.has_value();
-		if (Value.Thumbnail)
-		{
-			Result.Thumbnail = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Thumbnail));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::Movie ToCpp(const FHaivenRestMovie& Value)
-	{
-		Haiven::RestTypes::Movie Result;
-		if (Value.bHasDashAv1)
-		{
-			Result.DashAv1 = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DashAv1);
-		}
-		if (Value.bHasDashH264)
-		{
-			Result.DashH264 = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DashH264);
-		}
-		if (Value.bHasHighlight)
-		{
-			Result.Highlight = Value.Highlight;
-		}
-		if (Value.bHasHlsH264)
-		{
-			Result.HlsH264 = HaivenBlueprintRestTypesDetail::ToUtf8(Value.HlsH264);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = Value.Id;
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasThumbnail)
-		{
-			Result.Thumbnail = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Thumbnail);
-		}
-		return Result;
-	}
-
-	FHaivenRestAppImport FromCpp(const Haiven::RestTypes::AppImport& Value)
-	{
-		FHaivenRestAppImport Result;
-		Result.bHasHeaderImage = Value.HeaderImage.has_value();
-		if (Value.HeaderImage)
-		{
-			Result.HeaderImage = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.HeaderImage));
-		}
-		Result.bHasLongDescription = Value.LongDescription.has_value();
-		if (Value.LongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LongDescription));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasPublisher = Value.Publisher.has_value();
-		if (Value.Publisher)
-		{
-			for (const auto& Item : (*Value.Publisher))
-			{
-				Result.Publisher.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasReleaseDate = Value.ReleaseDate.has_value();
-		if (Value.ReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
-		}
-		Result.bHasScreenShots = Value.ScreenShots.has_value();
-		if (Value.ScreenShots)
-		{
-			for (const auto& Item : (*Value.ScreenShots))
-			{
-				Result.ScreenShots.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasShortDescription = Value.ShortDescription.has_value();
-		if (Value.ShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ShortDescription));
-		}
-		Result.bHasSteamId = Value.SteamId.has_value();
-		if (Value.SteamId)
-		{
-			Result.SteamId = (*Value.SteamId);
-		}
-		Result.bHasVideos = Value.Videos.has_value();
-		if (Value.Videos)
-		{
-			for (const auto& Item : (*Value.Videos))
-			{
-				Result.Videos.Add(FromCpp(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::AppImport ToCpp(const FHaivenRestAppImport& Value)
-	{
-		Haiven::RestTypes::AppImport Result;
-		if (Value.bHasHeaderImage)
-		{
-			Result.HeaderImage = HaivenBlueprintRestTypesDetail::ToUtf8(Value.HeaderImage);
-		}
-		if (Value.bHasLongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LongDescription);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasPublisher)
-		{
-			std::vector<std::string> PublisherItems;
-			PublisherItems.reserve(Value.Publisher.Num());
-			for (const auto& Item : Value.Publisher)
-			{
-				PublisherItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.Publisher = std::move(PublisherItems);
-		}
-		if (Value.bHasReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
-		}
-		if (Value.bHasScreenShots)
-		{
-			std::vector<Haiven::RestTypes::ScreenShot> ScreenShotsItems;
-			ScreenShotsItems.reserve(Value.ScreenShots.Num());
-			for (const auto& Item : Value.ScreenShots)
-			{
-				ScreenShotsItems.push_back(ToCpp(Item));
-			}
-			Result.ScreenShots = std::move(ScreenShotsItems);
-		}
-		if (Value.bHasShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ShortDescription);
-		}
-		if (Value.bHasSteamId)
-		{
-			Result.SteamId = Value.SteamId;
-		}
-		if (Value.bHasVideos)
-		{
-			std::vector<Haiven::RestTypes::Movie> VideosItems;
-			VideosItems.reserve(Value.Videos.Num());
-			for (const auto& Item : Value.Videos)
-			{
-				VideosItems.push_back(ToCpp(Item));
-			}
-			Result.Videos = std::move(VideosItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestCountryMarks FromCpp(const Haiven::RestTypes::CountryMarks& Value)
-	{
-		FHaivenRestCountryMarks Result;
-		Result.bHasCount = Value.Count.has_value();
-		if (Value.Count)
-		{
-			Result.Count = (*Value.Count);
-		}
-		Result.bHasCountry = Value.Country.has_value();
-		if (Value.Country)
-		{
-			Result.Country = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Country));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CountryMarks ToCpp(const FHaivenRestCountryMarks& Value)
-	{
-		Haiven::RestTypes::CountryMarks Result;
-		if (Value.bHasCount)
-		{
-			Result.Count = Value.Count;
-		}
-		if (Value.bHasCountry)
-		{
-			Result.Country = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Country);
-		}
-		return Result;
-	}
-
-	FHaivenRestDailyCount FromCpp(const Haiven::RestTypes::DailyCount& Value)
-	{
-		FHaivenRestDailyCount Result;
-		Result.bHasCount = Value.Count.has_value();
-		if (Value.Count)
-		{
-			Result.Count = (*Value.Count);
-		}
-		Result.bHasDay = Value.Day.has_value();
-		if (Value.Day)
-		{
-			Result.Day = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Day));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::DailyCount ToCpp(const FHaivenRestDailyCount& Value)
-	{
-		Haiven::RestTypes::DailyCount Result;
-		if (Value.bHasCount)
-		{
-			Result.Count = Value.Count;
-		}
-		if (Value.bHasDay)
-		{
-			Result.Day = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Day);
-		}
-		return Result;
-	}
-
-	FHaivenRestMarkCounts FromCpp(const Haiven::RestTypes::MarkCounts& Value)
-	{
-		FHaivenRestMarkCounts Result;
-		Result.bHasCount = Value.Count.has_value();
-		if (Value.Count)
-		{
-			Result.Count = (*Value.Count);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::MarkCounts ToCpp(const FHaivenRestMarkCounts& Value)
-	{
-		Haiven::RestTypes::MarkCounts Result;
-		if (Value.bHasCount)
-		{
-			Result.Count = Value.Count;
-		}
-		return Result;
-	}
-
-	FHaivenRestMarkInsights FromCpp(const Haiven::RestTypes::MarkInsights& Value)
-	{
-		FHaivenRestMarkInsights Result;
-		Result.bHasByCountry = Value.ByCountry.has_value();
-		if (Value.ByCountry)
-		{
-			for (const auto& Item : (*Value.ByCountry))
-			{
-				Result.ByCountry.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasDaily = Value.Daily.has_value();
-		if (Value.Daily)
-		{
-			for (const auto& Item : (*Value.Daily))
-			{
-				Result.Daily.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasOtherCountries = Value.OtherCountries.has_value();
-		if (Value.OtherCountries)
-		{
-			Result.OtherCountries = FromCpp((*Value.OtherCountries));
-		}
-		Result.bHasTotal = Value.Total.has_value();
-		if (Value.Total)
-		{
-			Result.Total = (*Value.Total);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::MarkInsights ToCpp(const FHaivenRestMarkInsights& Value)
-	{
-		Haiven::RestTypes::MarkInsights Result;
-		if (Value.bHasByCountry)
-		{
-			std::vector<Haiven::RestTypes::CountryMarks> ByCountryItems;
-			ByCountryItems.reserve(Value.ByCountry.Num());
-			for (const auto& Item : Value.ByCountry)
-			{
-				ByCountryItems.push_back(ToCpp(Item));
-			}
-			Result.ByCountry = std::move(ByCountryItems);
-		}
-		if (Value.bHasDaily)
-		{
-			std::vector<Haiven::RestTypes::DailyCount> DailyItems;
-			DailyItems.reserve(Value.Daily.Num());
-			for (const auto& Item : Value.Daily)
-			{
-				DailyItems.push_back(ToCpp(Item));
-			}
-			Result.Daily = std::move(DailyItems);
-		}
-		if (Value.bHasOtherCountries)
-		{
-			Result.OtherCountries = ToCpp(Value.OtherCountries);
-		}
-		if (Value.bHasTotal)
-		{
-			Result.Total = Value.Total;
-		}
-		return Result;
-	}
-
-	FHaivenRestCountryPlay FromCpp(const Haiven::RestTypes::CountryPlay& Value)
-	{
-		FHaivenRestCountryPlay Result;
-		Result.bHasCountry = Value.Country.has_value();
-		if (Value.Country)
-		{
-			Result.Country = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Country));
-		}
-		Result.bHasPlayers = Value.Players.has_value();
-		if (Value.Players)
-		{
-			Result.Players = (*Value.Players);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CountryPlay ToCpp(const FHaivenRestCountryPlay& Value)
-	{
-		Haiven::RestTypes::CountryPlay Result;
-		if (Value.bHasCountry)
-		{
-			Result.Country = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Country);
-		}
-		if (Value.bHasPlayers)
-		{
-			Result.Players = Value.Players;
-		}
-		return Result;
-	}
-
-	FHaivenRestPlayCounts FromCpp(const Haiven::RestTypes::PlayCounts& Value)
-	{
-		FHaivenRestPlayCounts Result;
-		Result.bHasPlayers = Value.Players.has_value();
-		if (Value.Players)
-		{
-			Result.Players = (*Value.Players);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::PlayCounts ToCpp(const FHaivenRestPlayCounts& Value)
-	{
-		Haiven::RestTypes::PlayCounts Result;
-		if (Value.bHasPlayers)
-		{
-			Result.Players = Value.Players;
-		}
-		return Result;
-	}
-
-	FHaivenRestPlayInsights FromCpp(const Haiven::RestTypes::PlayInsights& Value)
-	{
-		FHaivenRestPlayInsights Result;
-		Result.bHasActivePlayers7d = Value.ActivePlayers7d.has_value();
-		if (Value.ActivePlayers7d)
-		{
-			Result.ActivePlayers7d = (*Value.ActivePlayers7d);
-		}
-		Result.bHasByCountry = Value.ByCountry.has_value();
-		if (Value.ByCountry)
-		{
-			for (const auto& Item : (*Value.ByCountry))
-			{
-				Result.ByCountry.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasLaunches = Value.Launches.has_value();
-		if (Value.Launches)
-		{
-			Result.Launches = (*Value.Launches);
-		}
-		Result.bHasOtherCountries = Value.OtherCountries.has_value();
-		if (Value.OtherCountries)
-		{
-			Result.OtherCountries = FromCpp((*Value.OtherCountries));
-		}
-		Result.bHasPlayers = Value.Players.has_value();
-		if (Value.Players)
-		{
-			Result.Players = (*Value.Players);
-		}
-		Result.bHasPlaytimeSeconds = Value.PlaytimeSeconds.has_value();
-		if (Value.PlaytimeSeconds)
-		{
-			Result.PlaytimeSeconds = (*Value.PlaytimeSeconds);
-		}
-		Result.bHasSessions = Value.Sessions.has_value();
-		if (Value.Sessions)
-		{
-			Result.Sessions = (*Value.Sessions);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::PlayInsights ToCpp(const FHaivenRestPlayInsights& Value)
-	{
-		Haiven::RestTypes::PlayInsights Result;
-		if (Value.bHasActivePlayers7d)
-		{
-			Result.ActivePlayers7d = Value.ActivePlayers7d;
-		}
-		if (Value.bHasByCountry)
-		{
-			std::vector<Haiven::RestTypes::CountryPlay> ByCountryItems;
-			ByCountryItems.reserve(Value.ByCountry.Num());
-			for (const auto& Item : Value.ByCountry)
-			{
-				ByCountryItems.push_back(ToCpp(Item));
-			}
-			Result.ByCountry = std::move(ByCountryItems);
-		}
-		if (Value.bHasLaunches)
-		{
-			Result.Launches = Value.Launches;
-		}
-		if (Value.bHasOtherCountries)
-		{
-			Result.OtherCountries = ToCpp(Value.OtherCountries);
-		}
-		if (Value.bHasPlayers)
-		{
-			Result.Players = Value.Players;
-		}
-		if (Value.bHasPlaytimeSeconds)
-		{
-			Result.PlaytimeSeconds = Value.PlaytimeSeconds;
-		}
-		if (Value.bHasSessions)
-		{
-			Result.Sessions = Value.Sessions;
-		}
-		return Result;
-	}
-
-	FHaivenRestCountryViews FromCpp(const Haiven::RestTypes::CountryViews& Value)
-	{
-		FHaivenRestCountryViews Result;
-		Result.bHasCountry = Value.Country.has_value();
-		if (Value.Country)
-		{
-			Result.Country = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Country));
-		}
-		Result.bHasSignedIn = Value.SignedIn.has_value();
-		if (Value.SignedIn)
-		{
-			Result.SignedIn = (*Value.SignedIn);
-		}
-		Result.bHasViews = Value.Views.has_value();
-		if (Value.Views)
-		{
-			Result.Views = (*Value.Views);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CountryViews ToCpp(const FHaivenRestCountryViews& Value)
-	{
-		Haiven::RestTypes::CountryViews Result;
-		if (Value.bHasCountry)
-		{
-			Result.Country = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Country);
-		}
-		if (Value.bHasSignedIn)
-		{
-			Result.SignedIn = Value.SignedIn;
-		}
-		if (Value.bHasViews)
-		{
-			Result.Views = Value.Views;
-		}
-		return Result;
-	}
-
-	FHaivenRestDailyViews FromCpp(const Haiven::RestTypes::DailyViews& Value)
-	{
-		FHaivenRestDailyViews Result;
-		Result.bHasDay = Value.Day.has_value();
-		if (Value.Day)
-		{
-			Result.Day = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Day));
-		}
-		Result.bHasSignedIn = Value.SignedIn.has_value();
-		if (Value.SignedIn)
-		{
-			Result.SignedIn = (*Value.SignedIn);
-		}
-		Result.bHasUniqueViewers = Value.UniqueViewers.has_value();
-		if (Value.UniqueViewers)
-		{
-			Result.UniqueViewers = (*Value.UniqueViewers);
-		}
-		Result.bHasViews = Value.Views.has_value();
-		if (Value.Views)
-		{
-			Result.Views = (*Value.Views);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::DailyViews ToCpp(const FHaivenRestDailyViews& Value)
-	{
-		Haiven::RestTypes::DailyViews Result;
-		if (Value.bHasDay)
-		{
-			Result.Day = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Day);
-		}
-		if (Value.bHasSignedIn)
-		{
-			Result.SignedIn = Value.SignedIn;
-		}
-		if (Value.bHasUniqueViewers)
-		{
-			Result.UniqueViewers = Value.UniqueViewers;
-		}
-		if (Value.bHasViews)
-		{
-			Result.Views = Value.Views;
-		}
-		return Result;
-	}
-
-	FHaivenRestViewCounts FromCpp(const Haiven::RestTypes::ViewCounts& Value)
-	{
-		FHaivenRestViewCounts Result;
-		Result.bHasSignedIn = Value.SignedIn.has_value();
-		if (Value.SignedIn)
-		{
-			Result.SignedIn = (*Value.SignedIn);
-		}
-		Result.bHasViews = Value.Views.has_value();
-		if (Value.Views)
-		{
-			Result.Views = (*Value.Views);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ViewCounts ToCpp(const FHaivenRestViewCounts& Value)
-	{
-		Haiven::RestTypes::ViewCounts Result;
-		if (Value.bHasSignedIn)
-		{
-			Result.SignedIn = Value.SignedIn;
-		}
-		if (Value.bHasViews)
-		{
-			Result.Views = Value.Views;
-		}
-		return Result;
-	}
-
-	FHaivenRestViewInsights FromCpp(const Haiven::RestTypes::ViewInsights& Value)
-	{
-		FHaivenRestViewInsights Result;
-		Result.bHasByCountry = Value.ByCountry.has_value();
-		if (Value.ByCountry)
-		{
-			for (const auto& Item : (*Value.ByCountry))
-			{
-				Result.ByCountry.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasDaily = Value.Daily.has_value();
-		if (Value.Daily)
-		{
-			for (const auto& Item : (*Value.Daily))
-			{
-				Result.Daily.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasOtherCountries = Value.OtherCountries.has_value();
-		if (Value.OtherCountries)
-		{
-			Result.OtherCountries = FromCpp((*Value.OtherCountries));
-		}
-		Result.bHasSignedIn = Value.SignedIn.has_value();
-		if (Value.SignedIn)
-		{
-			Result.SignedIn = (*Value.SignedIn);
-		}
-		Result.bHasTotal = Value.Total.has_value();
-		if (Value.Total)
-		{
-			Result.Total = (*Value.Total);
-		}
-		Result.bHasUniqueViewers = Value.UniqueViewers.has_value();
-		if (Value.UniqueViewers)
-		{
-			Result.UniqueViewers = (*Value.UniqueViewers);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ViewInsights ToCpp(const FHaivenRestViewInsights& Value)
-	{
-		Haiven::RestTypes::ViewInsights Result;
-		if (Value.bHasByCountry)
-		{
-			std::vector<Haiven::RestTypes::CountryViews> ByCountryItems;
-			ByCountryItems.reserve(Value.ByCountry.Num());
-			for (const auto& Item : Value.ByCountry)
-			{
-				ByCountryItems.push_back(ToCpp(Item));
-			}
-			Result.ByCountry = std::move(ByCountryItems);
-		}
-		if (Value.bHasDaily)
-		{
-			std::vector<Haiven::RestTypes::DailyViews> DailyItems;
-			DailyItems.reserve(Value.Daily.Num());
-			for (const auto& Item : Value.Daily)
-			{
-				DailyItems.push_back(ToCpp(Item));
-			}
-			Result.Daily = std::move(DailyItems);
-		}
-		if (Value.bHasOtherCountries)
-		{
-			Result.OtherCountries = ToCpp(Value.OtherCountries);
-		}
-		if (Value.bHasSignedIn)
-		{
-			Result.SignedIn = Value.SignedIn;
-		}
-		if (Value.bHasTotal)
-		{
-			Result.Total = Value.Total;
-		}
-		if (Value.bHasUniqueViewers)
-		{
-			Result.UniqueViewers = Value.UniqueViewers;
-		}
-		return Result;
-	}
-
-	FHaivenRestWishlistInsights FromCpp(const Haiven::RestTypes::WishlistInsights& Value)
-	{
-		FHaivenRestWishlistInsights Result;
-		Result.bHasByCountry = Value.ByCountry.has_value();
-		if (Value.ByCountry)
-		{
-			for (const auto& Item : (*Value.ByCountry))
-			{
-				Result.ByCountry.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasDaily = Value.Daily.has_value();
-		if (Value.Daily)
-		{
-			for (const auto& Item : (*Value.Daily))
-			{
-				Result.Daily.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasOtherCountries = Value.OtherCountries.has_value();
-		if (Value.OtherCountries)
-		{
-			Result.OtherCountries = FromCpp((*Value.OtherCountries));
-		}
-		Result.bHasPurchased = Value.Purchased.has_value();
-		if (Value.Purchased)
-		{
-			Result.Purchased = (*Value.Purchased);
-		}
-		Result.bHasTotal = Value.Total.has_value();
-		if (Value.Total)
-		{
-			Result.Total = (*Value.Total);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::WishlistInsights ToCpp(const FHaivenRestWishlistInsights& Value)
-	{
-		Haiven::RestTypes::WishlistInsights Result;
-		if (Value.bHasByCountry)
-		{
-			std::vector<Haiven::RestTypes::CountryMarks> ByCountryItems;
-			ByCountryItems.reserve(Value.ByCountry.Num());
-			for (const auto& Item : Value.ByCountry)
-			{
-				ByCountryItems.push_back(ToCpp(Item));
-			}
-			Result.ByCountry = std::move(ByCountryItems);
-		}
-		if (Value.bHasDaily)
-		{
-			std::vector<Haiven::RestTypes::DailyCount> DailyItems;
-			DailyItems.reserve(Value.Daily.Num());
-			for (const auto& Item : Value.Daily)
-			{
-				DailyItems.push_back(ToCpp(Item));
-			}
-			Result.Daily = std::move(DailyItems);
-		}
-		if (Value.bHasOtherCountries)
-		{
-			Result.OtherCountries = ToCpp(Value.OtherCountries);
-		}
-		if (Value.bHasPurchased)
-		{
-			Result.Purchased = Value.Purchased;
-		}
-		if (Value.bHasTotal)
-		{
-			Result.Total = Value.Total;
-		}
-		return Result;
-	}
-
-	FHaivenRestAppInsights FromCpp(const Haiven::RestTypes::AppInsights& Value)
-	{
-		FHaivenRestAppInsights Result;
-		Result.bHasAccess = Value.Access.has_value();
-		if (Value.Access)
-		{
-			Result.Access = FromCpp((*Value.Access));
-		}
-		Result.bHasDays = Value.Days.has_value();
-		if (Value.Days)
-		{
-			Result.Days = (*Value.Days);
-		}
-		Result.bHasFollows = Value.Follows.has_value();
-		if (Value.Follows)
-		{
-			Result.Follows = FromCpp((*Value.Follows));
-		}
-		Result.bHasPlay = Value.Play.has_value();
-		if (Value.Play)
-		{
-			Result.Play = FromCpp((*Value.Play));
-		}
-		Result.bHasViews = Value.Views.has_value();
-		if (Value.Views)
-		{
-			Result.Views = FromCpp((*Value.Views));
-		}
-		Result.bHasWishlist = Value.Wishlist.has_value();
-		if (Value.Wishlist)
-		{
-			Result.Wishlist = FromCpp((*Value.Wishlist));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::AppInsights ToCpp(const FHaivenRestAppInsights& Value)
-	{
-		Haiven::RestTypes::AppInsights Result;
-		if (Value.bHasAccess)
-		{
-			Result.Access = ToCpp(Value.Access);
-		}
-		if (Value.bHasDays)
-		{
-			Result.Days = Value.Days;
-		}
-		if (Value.bHasFollows)
-		{
-			Result.Follows = ToCpp(Value.Follows);
-		}
-		if (Value.bHasPlay)
-		{
-			Result.Play = ToCpp(Value.Play);
-		}
-		if (Value.bHasViews)
-		{
-			Result.Views = ToCpp(Value.Views);
-		}
-		if (Value.bHasWishlist)
-		{
-			Result.Wishlist = ToCpp(Value.Wishlist);
 		}
 		return Result;
 	}
@@ -2843,120 +1851,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestAppReviewKeyStatus FromCpp(const Haiven::RestTypes::AppReviewKeyStatus& Value)
-	{
-		FHaivenRestAppReviewKeyStatus Result;
-		Result.bHasHasKey = Value.HasKey.has_value();
-		if (Value.HasKey)
-		{
-			Result.HasKey = (*Value.HasKey);
-		}
-		Result.bHasRedemptionUrl = Value.RedemptionUrl.has_value();
-		if (Value.RedemptionUrl)
-		{
-			Result.RedemptionUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RedemptionUrl));
-		}
-		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
-		if (Value.UpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::AppReviewKeyStatus ToCpp(const FHaivenRestAppReviewKeyStatus& Value)
-	{
-		Haiven::RestTypes::AppReviewKeyStatus Result;
-		if (Value.bHasHasKey)
-		{
-			Result.HasKey = Value.HasKey;
-		}
-		if (Value.bHasRedemptionUrl)
-		{
-			Result.RedemptionUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RedemptionUrl);
-		}
-		if (Value.bHasUpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
-		}
-		return Result;
-	}
-
-	FHaivenRestAppReviewStatus FromCpp(const Haiven::RestTypes::AppReviewStatus& Value)
-	{
-		FHaivenRestAppReviewStatus Result;
-		Result.bHasDecidedAt = Value.DecidedAt.has_value();
-		if (Value.DecidedAt)
-		{
-			Result.DecidedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DecidedAt));
-		}
-		Result.bHasHasReviewer = Value.HasReviewer.has_value();
-		if (Value.HasReviewer)
-		{
-			Result.HasReviewer = (*Value.HasReviewer);
-		}
-		Result.bHasKeyRequestNote = Value.KeyRequestNote.has_value();
-		if (Value.KeyRequestNote)
-		{
-			Result.KeyRequestNote = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.KeyRequestNote));
-		}
-		Result.bHasKeyRequestedAt = Value.KeyRequestedAt.has_value();
-		if (Value.KeyRequestedAt)
-		{
-			Result.KeyRequestedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.KeyRequestedAt));
-		}
-		Result.bHasRejectionReason = Value.RejectionReason.has_value();
-		if (Value.RejectionReason)
-		{
-			Result.RejectionReason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RejectionReason));
-		}
-		Result.bHasStartedAt = Value.StartedAt.has_value();
-		if (Value.StartedAt)
-		{
-			Result.StartedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.StartedAt));
-		}
-		Result.bHasStatus = Value.Status.has_value();
-		if (Value.Status)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::AppReviewStatus ToCpp(const FHaivenRestAppReviewStatus& Value)
-	{
-		Haiven::RestTypes::AppReviewStatus Result;
-		if (Value.bHasDecidedAt)
-		{
-			Result.DecidedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DecidedAt);
-		}
-		if (Value.bHasHasReviewer)
-		{
-			Result.HasReviewer = Value.HasReviewer;
-		}
-		if (Value.bHasKeyRequestNote)
-		{
-			Result.KeyRequestNote = HaivenBlueprintRestTypesDetail::ToUtf8(Value.KeyRequestNote);
-		}
-		if (Value.bHasKeyRequestedAt)
-		{
-			Result.KeyRequestedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.KeyRequestedAt);
-		}
-		if (Value.bHasRejectionReason)
-		{
-			Result.RejectionReason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RejectionReason);
-		}
-		if (Value.bHasStartedAt)
-		{
-			Result.StartedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.StartedAt);
-		}
-		if (Value.bHasStatus)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
-		}
-		return Result;
-	}
-
 	FHaivenRestAppearanceSettings FromCpp(const Haiven::RestTypes::AppearanceSettings& Value)
 	{
 		FHaivenRestAppearanceSettings Result;
@@ -3136,6 +2030,22 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestBanAppealRequest FromCpp(const Haiven::RestTypes::BanAppealRequest& Value)
+	{
+		FHaivenRestBanAppealRequest Result;
+		Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Message);
+		Result.Ticket = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Ticket);
+		return Result;
+	}
+
+	Haiven::RestTypes::BanAppealRequest ToCpp(const FHaivenRestBanAppealRequest& Value)
+	{
+		Haiven::RestTypes::BanAppealRequest Result;
+		Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
+		Result.Ticket = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Ticket);
+		return Result;
+	}
+
 	FHaivenRestBlockedUser FromCpp(const Haiven::RestTypes::BlockedUser& Value)
 	{
 		FHaivenRestBlockedUser Result;
@@ -3207,156 +2117,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasUsername)
 		{
 			Result.Username = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Username);
-		}
-		return Result;
-	}
-
-	FHaivenRestBuild FromCpp(const Haiven::RestTypes::Build& Value)
-	{
-		FHaivenRestBuild Result;
-		Result.bHasAppId = Value.AppId.has_value();
-		if (Value.AppId)
-		{
-			Result.AppId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppId));
-		}
-		Result.bHasBranch = Value.Branch.has_value();
-		if (Value.Branch)
-		{
-			Result.Branch = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Branch));
-		}
-		Result.bHasChangelog = Value.Changelog.has_value();
-		if (Value.Changelog)
-		{
-			Result.Changelog = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Changelog));
-		}
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = (*Value.Id);
-		}
-		Result.bHasReleaseType = Value.ReleaseType.has_value();
-		if (Value.ReleaseType)
-		{
-			Result.ReleaseType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseType));
-		}
-		Result.bHasStatus = Value.Status.has_value();
-		if (Value.Status)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
-		}
-		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
-		if (Value.UpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
-		}
-		Result.bHasVersion = Value.Version.has_value();
-		if (Value.Version)
-		{
-			Result.Version = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Version));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::Build ToCpp(const FHaivenRestBuild& Value)
-	{
-		Haiven::RestTypes::Build Result;
-		if (Value.bHasAppId)
-		{
-			Result.AppId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppId);
-		}
-		if (Value.bHasBranch)
-		{
-			Result.Branch = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Branch);
-		}
-		if (Value.bHasChangelog)
-		{
-			Result.Changelog = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Changelog);
-		}
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = Value.Id;
-		}
-		if (Value.bHasReleaseType)
-		{
-			Result.ReleaseType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseType);
-		}
-		if (Value.bHasStatus)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
-		}
-		if (Value.bHasUpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
-		}
-		if (Value.bHasVersion)
-		{
-			Result.Version = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Version);
-		}
-		return Result;
-	}
-
-	FHaivenRestBuildPlatformResponse FromCpp(const Haiven::RestTypes::BuildPlatformResponse& Value)
-	{
-		FHaivenRestBuildPlatformResponse Result;
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasIsDisabled = Value.IsDisabled.has_value();
-		if (Value.IsDisabled)
-		{
-			Result.IsDisabled = (*Value.IsDisabled);
-		}
-		Result.bHasPlatformCode = Value.PlatformCode.has_value();
-		if (Value.PlatformCode)
-		{
-			Result.PlatformCode = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PlatformCode));
-		}
-		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
-		if (Value.UpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::BuildPlatformResponse ToCpp(const FHaivenRestBuildPlatformResponse& Value)
-	{
-		Haiven::RestTypes::BuildPlatformResponse Result;
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasIsDisabled)
-		{
-			Result.IsDisabled = Value.IsDisabled;
-		}
-		if (Value.bHasPlatformCode)
-		{
-			Result.PlatformCode = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PlatformCode);
-		}
-		if (Value.bHasUpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
 		}
 		return Result;
 	}
@@ -4635,150 +3395,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestUploadedPart FromCpp(const Haiven::RestTypes::UploadedPart& Value)
-	{
-		FHaivenRestUploadedPart Result;
-		Result.bHasEtag = Value.Etag.has_value();
-		if (Value.Etag)
-		{
-			Result.Etag = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Etag));
-		}
-		Result.bHasPartNumber = Value.PartNumber.has_value();
-		if (Value.PartNumber)
-		{
-			Result.PartNumber = (*Value.PartNumber);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::UploadedPart ToCpp(const FHaivenRestUploadedPart& Value)
-	{
-		Haiven::RestTypes::UploadedPart Result;
-		if (Value.bHasEtag)
-		{
-			Result.Etag = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Etag);
-		}
-		if (Value.bHasPartNumber)
-		{
-			Result.PartNumber = Value.PartNumber;
-		}
-		return Result;
-	}
-
-	FHaivenRestCompletedUpload FromCpp(const Haiven::RestTypes::CompletedUpload& Value)
-	{
-		FHaivenRestCompletedUpload Result;
-		Result.bHasMediaId = Value.MediaId.has_value();
-		if (Value.MediaId)
-		{
-			Result.MediaId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.MediaId));
-		}
-		Result.bHasParts = Value.Parts.has_value();
-		if (Value.Parts)
-		{
-			for (const auto& Item : (*Value.Parts))
-			{
-				Result.Parts.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasUploadId = Value.UploadId.has_value();
-		if (Value.UploadId)
-		{
-			Result.UploadId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UploadId));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CompletedUpload ToCpp(const FHaivenRestCompletedUpload& Value)
-	{
-		Haiven::RestTypes::CompletedUpload Result;
-		if (Value.bHasMediaId)
-		{
-			Result.MediaId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.MediaId);
-		}
-		if (Value.bHasParts)
-		{
-			std::vector<Haiven::RestTypes::UploadedPart> PartsItems;
-			PartsItems.reserve(Value.Parts.Num());
-			for (const auto& Item : Value.Parts)
-			{
-				PartsItems.push_back(ToCpp(Item));
-			}
-			Result.Parts = std::move(PartsItems);
-		}
-		if (Value.bHasUploadId)
-		{
-			Result.UploadId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UploadId);
-		}
-		return Result;
-	}
-
-	FHaivenRestCompleteAppMediaRequest FromCpp(const Haiven::RestTypes::CompleteAppMediaRequest& Value)
-	{
-		FHaivenRestCompleteAppMediaRequest Result;
-		Result.bHasMediaIDs = Value.MediaIDs.has_value();
-		if (Value.MediaIDs)
-		{
-			for (const auto& Item : (*Value.MediaIDs))
-			{
-				Result.MediaIDs.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasUploads = Value.Uploads.has_value();
-		if (Value.Uploads)
-		{
-			for (const auto& Item : (*Value.Uploads))
-			{
-				Result.Uploads.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasVideoThumbnails = Value.VideoThumbnails.has_value();
-		if (Value.VideoThumbnails)
-		{
-			for (const auto& Item : (*Value.VideoThumbnails))
-			{
-				Result.VideoThumbnails.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CompleteAppMediaRequest ToCpp(const FHaivenRestCompleteAppMediaRequest& Value)
-	{
-		Haiven::RestTypes::CompleteAppMediaRequest Result;
-		if (Value.bHasMediaIDs)
-		{
-			std::vector<std::string> MediaIDsItems;
-			MediaIDsItems.reserve(Value.MediaIDs.Num());
-			for (const auto& Item : Value.MediaIDs)
-			{
-				MediaIDsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.MediaIDs = std::move(MediaIDsItems);
-		}
-		if (Value.bHasUploads)
-		{
-			std::vector<Haiven::RestTypes::CompletedUpload> UploadsItems;
-			UploadsItems.reserve(Value.Uploads.Num());
-			for (const auto& Item : Value.Uploads)
-			{
-				UploadsItems.push_back(ToCpp(Item));
-			}
-			Result.Uploads = std::move(UploadsItems);
-		}
-		if (Value.bHasVideoThumbnails)
-		{
-			std::vector<std::string> VideoThumbnailsItems;
-			VideoThumbnailsItems.reserve(Value.VideoThumbnails.Num());
-			for (const auto& Item : Value.VideoThumbnails)
-			{
-				VideoThumbnailsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.VideoThumbnails = std::move(VideoThumbnailsItems);
-		}
-		return Result;
-	}
-
 	FHaivenRestCompleteCommunityImageRequest FromCpp(const Haiven::RestTypes::CompleteCommunityImageRequest& Value)
 	{
 		FHaivenRestCompleteCommunityImageRequest Result;
@@ -4793,27 +3409,6 @@ namespace Haiven::Blueprint
 	Haiven::RestTypes::CompleteCommunityImageRequest ToCpp(const FHaivenRestCompleteCommunityImageRequest& Value)
 	{
 		Haiven::RestTypes::CompleteCommunityImageRequest Result;
-		if (Value.bHasImageId)
-		{
-			Result.ImageId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ImageId);
-		}
-		return Result;
-	}
-
-	FHaivenRestCompleteStudioImageRequest FromCpp(const Haiven::RestTypes::CompleteStudioImageRequest& Value)
-	{
-		FHaivenRestCompleteStudioImageRequest Result;
-		Result.bHasImageId = Value.ImageId.has_value();
-		if (Value.ImageId)
-		{
-			Result.ImageId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ImageId));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CompleteStudioImageRequest ToCpp(const FHaivenRestCompleteStudioImageRequest& Value)
-	{
-		Haiven::RestTypes::CompleteStudioImageRequest Result;
 		if (Value.bHasImageId)
 		{
 			Result.ImageId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ImageId);
@@ -4878,6 +3473,22 @@ namespace Haiven::Blueprint
 		{
 			Result.Username = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Username);
 		}
+		return Result;
+	}
+
+	FHaivenRestConfirmReenableRequest FromCpp(const Haiven::RestTypes::ConfirmReenableRequest& Value)
+	{
+		FHaivenRestConfirmReenableRequest Result;
+		Result.Code = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Code);
+		Result.Ticket = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Ticket);
+		return Result;
+	}
+
+	Haiven::RestTypes::ConfirmReenableRequest ToCpp(const FHaivenRestConfirmReenableRequest& Value)
+	{
+		Haiven::RestTypes::ConfirmReenableRequest Result;
+		Result.Code = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Code);
+		Result.Ticket = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Ticket);
 		return Result;
 	}
 
@@ -5003,813 +3614,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasRevision)
 		{
 			Result.Revision = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Revision);
-		}
-		return Result;
-	}
-
-	FHaivenRestStoreArtItemResponse FromCpp(const Haiven::RestTypes::StoreArtItemResponse& Value)
-	{
-		FHaivenRestStoreArtItemResponse Result;
-		Result.bHasContentDisposition = Value.ContentDisposition.has_value();
-		if (Value.ContentDisposition)
-		{
-			Result.ContentDisposition = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ContentDisposition));
-		}
-		Result.bHasContentType = Value.ContentType.has_value();
-		if (Value.ContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ContentType));
-		}
-		Result.bHasFileName = Value.FileName.has_value();
-		if (Value.FileName)
-		{
-			Result.FileName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.FileName));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasPresignedUrl = Value.PresignedUrl.has_value();
-		if (Value.PresignedUrl)
-		{
-			Result.PresignedUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PresignedUrl));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::StoreArtItemResponse ToCpp(const FHaivenRestStoreArtItemResponse& Value)
-	{
-		Haiven::RestTypes::StoreArtItemResponse Result;
-		if (Value.bHasContentDisposition)
-		{
-			Result.ContentDisposition = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ContentDisposition);
-		}
-		if (Value.bHasContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ContentType);
-		}
-		if (Value.bHasFileName)
-		{
-			Result.FileName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FileName);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasPresignedUrl)
-		{
-			Result.PresignedUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PresignedUrl);
-		}
-		return Result;
-	}
-
-	FHaivenRestScreenshotItemResponse FromCpp(const Haiven::RestTypes::ScreenshotItemResponse& Value)
-	{
-		FHaivenRestScreenshotItemResponse Result;
-		Result.bHasContentDisposition = Value.ContentDisposition.has_value();
-		if (Value.ContentDisposition)
-		{
-			Result.ContentDisposition = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ContentDisposition));
-		}
-		Result.bHasContentType = Value.ContentType.has_value();
-		if (Value.ContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ContentType));
-		}
-		Result.bHasDisplayOrder = Value.DisplayOrder.has_value();
-		if (Value.DisplayOrder)
-		{
-			Result.DisplayOrder = (*Value.DisplayOrder);
-		}
-		Result.bHasFileName = Value.FileName.has_value();
-		if (Value.FileName)
-		{
-			Result.FileName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.FileName));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasPresignedUrl = Value.PresignedUrl.has_value();
-		if (Value.PresignedUrl)
-		{
-			Result.PresignedUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PresignedUrl));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ScreenshotItemResponse ToCpp(const FHaivenRestScreenshotItemResponse& Value)
-	{
-		Haiven::RestTypes::ScreenshotItemResponse Result;
-		if (Value.bHasContentDisposition)
-		{
-			Result.ContentDisposition = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ContentDisposition);
-		}
-		if (Value.bHasContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ContentType);
-		}
-		if (Value.bHasDisplayOrder)
-		{
-			Result.DisplayOrder = Value.DisplayOrder;
-		}
-		if (Value.bHasFileName)
-		{
-			Result.FileName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FileName);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasPresignedUrl)
-		{
-			Result.PresignedUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PresignedUrl);
-		}
-		return Result;
-	}
-
-	FHaivenRestVideoItemResponse FromCpp(const Haiven::RestTypes::VideoItemResponse& Value)
-	{
-		FHaivenRestVideoItemResponse Result;
-		Result.bHasContentDisposition = Value.ContentDisposition.has_value();
-		if (Value.ContentDisposition)
-		{
-			Result.ContentDisposition = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ContentDisposition));
-		}
-		Result.bHasContentType = Value.ContentType.has_value();
-		if (Value.ContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ContentType));
-		}
-		Result.bHasDisplayOrder = Value.DisplayOrder.has_value();
-		if (Value.DisplayOrder)
-		{
-			Result.DisplayOrder = (*Value.DisplayOrder);
-		}
-		Result.bHasFileName = Value.FileName.has_value();
-		if (Value.FileName)
-		{
-			Result.FileName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.FileName));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasPartSize = Value.PartSize.has_value();
-		if (Value.PartSize)
-		{
-			Result.PartSize = (*Value.PartSize);
-		}
-		Result.bHasPartUrls = Value.PartUrls.has_value();
-		if (Value.PartUrls)
-		{
-			for (const auto& Item : (*Value.PartUrls))
-			{
-				Result.PartUrls.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasPresignedUrl = Value.PresignedUrl.has_value();
-		if (Value.PresignedUrl)
-		{
-			Result.PresignedUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PresignedUrl));
-		}
-		Result.bHasThumbnailContentDisposition = Value.ThumbnailContentDisposition.has_value();
-		if (Value.ThumbnailContentDisposition)
-		{
-			Result.ThumbnailContentDisposition = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ThumbnailContentDisposition));
-		}
-		Result.bHasThumbnailContentType = Value.ThumbnailContentType.has_value();
-		if (Value.ThumbnailContentType)
-		{
-			Result.ThumbnailContentType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ThumbnailContentType));
-		}
-		Result.bHasThumbnailID = Value.ThumbnailID.has_value();
-		if (Value.ThumbnailID)
-		{
-			Result.ThumbnailID = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ThumbnailID));
-		}
-		Result.bHasThumbnailPresignedUrl = Value.ThumbnailPresignedUrl.has_value();
-		if (Value.ThumbnailPresignedUrl)
-		{
-			Result.ThumbnailPresignedUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ThumbnailPresignedUrl));
-		}
-		Result.bHasUploadId = Value.UploadId.has_value();
-		if (Value.UploadId)
-		{
-			Result.UploadId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UploadId));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::VideoItemResponse ToCpp(const FHaivenRestVideoItemResponse& Value)
-	{
-		Haiven::RestTypes::VideoItemResponse Result;
-		if (Value.bHasContentDisposition)
-		{
-			Result.ContentDisposition = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ContentDisposition);
-		}
-		if (Value.bHasContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ContentType);
-		}
-		if (Value.bHasDisplayOrder)
-		{
-			Result.DisplayOrder = Value.DisplayOrder;
-		}
-		if (Value.bHasFileName)
-		{
-			Result.FileName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FileName);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasPartSize)
-		{
-			Result.PartSize = Value.PartSize;
-		}
-		if (Value.bHasPartUrls)
-		{
-			std::vector<std::string> PartUrlsItems;
-			PartUrlsItems.reserve(Value.PartUrls.Num());
-			for (const auto& Item : Value.PartUrls)
-			{
-				PartUrlsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.PartUrls = std::move(PartUrlsItems);
-		}
-		if (Value.bHasPresignedUrl)
-		{
-			Result.PresignedUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PresignedUrl);
-		}
-		if (Value.bHasThumbnailContentDisposition)
-		{
-			Result.ThumbnailContentDisposition = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ThumbnailContentDisposition);
-		}
-		if (Value.bHasThumbnailContentType)
-		{
-			Result.ThumbnailContentType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ThumbnailContentType);
-		}
-		if (Value.bHasThumbnailID)
-		{
-			Result.ThumbnailID = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ThumbnailID);
-		}
-		if (Value.bHasThumbnailPresignedUrl)
-		{
-			Result.ThumbnailPresignedUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ThumbnailPresignedUrl);
-		}
-		if (Value.bHasUploadId)
-		{
-			Result.UploadId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UploadId);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateAppMediaResponse FromCpp(const Haiven::RestTypes::CreateAppMediaResponse& Value)
-	{
-		FHaivenRestCreateAppMediaResponse Result;
-		Result.bHasHeroImage = Value.HeroImage.has_value();
-		if (Value.HeroImage)
-		{
-			Result.HeroImage = FromCpp((*Value.HeroImage));
-		}
-		Result.bHasLandscape = Value.Landscape.has_value();
-		if (Value.Landscape)
-		{
-			Result.Landscape = FromCpp((*Value.Landscape));
-		}
-		Result.bHasPortrait = Value.Portrait.has_value();
-		if (Value.Portrait)
-		{
-			Result.Portrait = FromCpp((*Value.Portrait));
-		}
-		Result.bHasScreenshots = Value.Screenshots.has_value();
-		if (Value.Screenshots)
-		{
-			for (const auto& Item : (*Value.Screenshots))
-			{
-				Result.Screenshots.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasSquare = Value.Square.has_value();
-		if (Value.Square)
-		{
-			Result.Square = FromCpp((*Value.Square));
-		}
-		Result.bHasVideos = Value.Videos.has_value();
-		if (Value.Videos)
-		{
-			for (const auto& Item : (*Value.Videos))
-			{
-				Result.Videos.Add(FromCpp(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateAppMediaResponse ToCpp(const FHaivenRestCreateAppMediaResponse& Value)
-	{
-		Haiven::RestTypes::CreateAppMediaResponse Result;
-		if (Value.bHasHeroImage)
-		{
-			Result.HeroImage = ToCpp(Value.HeroImage);
-		}
-		if (Value.bHasLandscape)
-		{
-			Result.Landscape = ToCpp(Value.Landscape);
-		}
-		if (Value.bHasPortrait)
-		{
-			Result.Portrait = ToCpp(Value.Portrait);
-		}
-		if (Value.bHasScreenshots)
-		{
-			std::vector<Haiven::RestTypes::ScreenshotItemResponse> ScreenshotsItems;
-			ScreenshotsItems.reserve(Value.Screenshots.Num());
-			for (const auto& Item : Value.Screenshots)
-			{
-				ScreenshotsItems.push_back(ToCpp(Item));
-			}
-			Result.Screenshots = std::move(ScreenshotsItems);
-		}
-		if (Value.bHasSquare)
-		{
-			Result.Square = ToCpp(Value.Square);
-		}
-		if (Value.bHasVideos)
-		{
-			std::vector<Haiven::RestTypes::VideoItemResponse> VideosItems;
-			VideosItems.reserve(Value.Videos.Num());
-			for (const auto& Item : Value.Videos)
-			{
-				VideosItems.push_back(ToCpp(Item));
-			}
-			Result.Videos = std::move(VideosItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateAppMedia FromCpp(const Haiven::RestTypes::CreateAppMedia& Value)
-	{
-		FHaivenRestCreateAppMedia Result;
-		Result.bHasError = Value.Error.has_value();
-		if (Value.Error)
-		{
-			Result.Error = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Error));
-		}
-		Result.bHasMedia = Value.Media.has_value();
-		if (Value.Media)
-		{
-			Result.Media = FromCpp((*Value.Media));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateAppMedia ToCpp(const FHaivenRestCreateAppMedia& Value)
-	{
-		Haiven::RestTypes::CreateAppMedia Result;
-		if (Value.bHasError)
-		{
-			Result.Error = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Error);
-		}
-		if (Value.bHasMedia)
-		{
-			Result.Media = ToCpp(Value.Media);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateStoreArtMedia FromCpp(const Haiven::RestTypes::CreateStoreArtMedia& Value)
-	{
-		FHaivenRestCreateStoreArtMedia Result;
-		Result.bHasContentType = Value.ContentType.has_value();
-		if (Value.ContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ContentType));
-		}
-		Result.bHasFileExt = Value.FileExt.has_value();
-		if (Value.FileExt)
-		{
-			Result.FileExt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.FileExt));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateStoreArtMedia ToCpp(const FHaivenRestCreateStoreArtMedia& Value)
-	{
-		Haiven::RestTypes::CreateStoreArtMedia Result;
-		if (Value.bHasContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ContentType);
-		}
-		if (Value.bHasFileExt)
-		{
-			Result.FileExt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FileExt);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateScreenshotMedia FromCpp(const Haiven::RestTypes::CreateScreenshotMedia& Value)
-	{
-		FHaivenRestCreateScreenshotMedia Result;
-		Result.bHasContentType = Value.ContentType.has_value();
-		if (Value.ContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ContentType));
-		}
-		Result.bHasDisplayOrder = Value.DisplayOrder.has_value();
-		if (Value.DisplayOrder)
-		{
-			Result.DisplayOrder = (*Value.DisplayOrder);
-		}
-		Result.bHasFileExt = Value.FileExt.has_value();
-		if (Value.FileExt)
-		{
-			Result.FileExt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.FileExt));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateScreenshotMedia ToCpp(const FHaivenRestCreateScreenshotMedia& Value)
-	{
-		Haiven::RestTypes::CreateScreenshotMedia Result;
-		if (Value.bHasContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ContentType);
-		}
-		if (Value.bHasDisplayOrder)
-		{
-			Result.DisplayOrder = Value.DisplayOrder;
-		}
-		if (Value.bHasFileExt)
-		{
-			Result.FileExt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FileExt);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateVideoMedia FromCpp(const Haiven::RestTypes::CreateVideoMedia& Value)
-	{
-		FHaivenRestCreateVideoMedia Result;
-		Result.bHasContentType = Value.ContentType.has_value();
-		if (Value.ContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ContentType));
-		}
-		Result.bHasDisplayOrder = Value.DisplayOrder.has_value();
-		if (Value.DisplayOrder)
-		{
-			Result.DisplayOrder = (*Value.DisplayOrder);
-		}
-		Result.bHasFileExt = Value.FileExt.has_value();
-		if (Value.FileExt)
-		{
-			Result.FileExt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.FileExt));
-		}
-		Result.bHasFileSize = Value.FileSize.has_value();
-		if (Value.FileSize)
-		{
-			Result.FileSize = (*Value.FileSize);
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasThumbnailContentType = Value.ThumbnailContentType.has_value();
-		if (Value.ThumbnailContentType)
-		{
-			Result.ThumbnailContentType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ThumbnailContentType));
-		}
-		Result.bHasThumbnailFileExt = Value.ThumbnailFileExt.has_value();
-		if (Value.ThumbnailFileExt)
-		{
-			Result.ThumbnailFileExt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ThumbnailFileExt));
-		}
-		Result.bHasVideoTitle = Value.VideoTitle.has_value();
-		if (Value.VideoTitle)
-		{
-			Result.VideoTitle = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.VideoTitle));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateVideoMedia ToCpp(const FHaivenRestCreateVideoMedia& Value)
-	{
-		Haiven::RestTypes::CreateVideoMedia Result;
-		if (Value.bHasContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ContentType);
-		}
-		if (Value.bHasDisplayOrder)
-		{
-			Result.DisplayOrder = Value.DisplayOrder;
-		}
-		if (Value.bHasFileExt)
-		{
-			Result.FileExt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FileExt);
-		}
-		if (Value.bHasFileSize)
-		{
-			Result.FileSize = Value.FileSize;
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasThumbnailContentType)
-		{
-			Result.ThumbnailContentType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ThumbnailContentType);
-		}
-		if (Value.bHasThumbnailFileExt)
-		{
-			Result.ThumbnailFileExt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ThumbnailFileExt);
-		}
-		if (Value.bHasVideoTitle)
-		{
-			Result.VideoTitle = HaivenBlueprintRestTypesDetail::ToUtf8(Value.VideoTitle);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateAppMediaRequest FromCpp(const Haiven::RestTypes::CreateAppMediaRequest& Value)
-	{
-		FHaivenRestCreateAppMediaRequest Result;
-		Result.bHasHeroImage = Value.HeroImage.has_value();
-		if (Value.HeroImage)
-		{
-			Result.HeroImage = FromCpp((*Value.HeroImage));
-		}
-		Result.bHasLandscape = Value.Landscape.has_value();
-		if (Value.Landscape)
-		{
-			Result.Landscape = FromCpp((*Value.Landscape));
-		}
-		Result.bHasPortrait = Value.Portrait.has_value();
-		if (Value.Portrait)
-		{
-			Result.Portrait = FromCpp((*Value.Portrait));
-		}
-		Result.bHasScreenshots = Value.Screenshots.has_value();
-		if (Value.Screenshots)
-		{
-			for (const auto& Item : (*Value.Screenshots))
-			{
-				Result.Screenshots.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasSquare = Value.Square.has_value();
-		if (Value.Square)
-		{
-			Result.Square = FromCpp((*Value.Square));
-		}
-		Result.bHasVideos = Value.Videos.has_value();
-		if (Value.Videos)
-		{
-			for (const auto& Item : (*Value.Videos))
-			{
-				Result.Videos.Add(FromCpp(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateAppMediaRequest ToCpp(const FHaivenRestCreateAppMediaRequest& Value)
-	{
-		Haiven::RestTypes::CreateAppMediaRequest Result;
-		if (Value.bHasHeroImage)
-		{
-			Result.HeroImage = ToCpp(Value.HeroImage);
-		}
-		if (Value.bHasLandscape)
-		{
-			Result.Landscape = ToCpp(Value.Landscape);
-		}
-		if (Value.bHasPortrait)
-		{
-			Result.Portrait = ToCpp(Value.Portrait);
-		}
-		if (Value.bHasScreenshots)
-		{
-			std::vector<Haiven::RestTypes::CreateScreenshotMedia> ScreenshotsItems;
-			ScreenshotsItems.reserve(Value.Screenshots.Num());
-			for (const auto& Item : Value.Screenshots)
-			{
-				ScreenshotsItems.push_back(ToCpp(Item));
-			}
-			Result.Screenshots = std::move(ScreenshotsItems);
-		}
-		if (Value.bHasSquare)
-		{
-			Result.Square = ToCpp(Value.Square);
-		}
-		if (Value.bHasVideos)
-		{
-			std::vector<Haiven::RestTypes::CreateVideoMedia> VideosItems;
-			VideosItems.reserve(Value.Videos.Num());
-			for (const auto& Item : Value.Videos)
-			{
-				VideosItems.push_back(ToCpp(Item));
-			}
-			Result.Videos = std::move(VideosItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateAppRequest FromCpp(const Haiven::RestTypes::CreateAppRequest& Value)
-	{
-		FHaivenRestCreateAppRequest Result;
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateAppRequest ToCpp(const FHaivenRestCreateAppRequest& Value)
-	{
-		Haiven::RestTypes::CreateAppRequest Result;
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateBuildPlatformRequest FromCpp(const Haiven::RestTypes::CreateBuildPlatformRequest& Value)
-	{
-		FHaivenRestCreateBuildPlatformRequest Result;
-		Result.bHasFileNames = Value.FileNames.has_value();
-		if (Value.FileNames)
-		{
-			for (const auto& Item : (*Value.FileNames))
-			{
-				Result.FileNames.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasPlatformCode = Value.PlatformCode.has_value();
-		if (Value.PlatformCode)
-		{
-			Result.PlatformCode = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PlatformCode));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateBuildPlatformRequest ToCpp(const FHaivenRestCreateBuildPlatformRequest& Value)
-	{
-		Haiven::RestTypes::CreateBuildPlatformRequest Result;
-		if (Value.bHasFileNames)
-		{
-			std::vector<std::string> FileNamesItems;
-			FileNamesItems.reserve(Value.FileNames.Num());
-			for (const auto& Item : Value.FileNames)
-			{
-				FileNamesItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.FileNames = std::move(FileNamesItems);
-		}
-		if (Value.bHasPlatformCode)
-		{
-			Result.PlatformCode = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PlatformCode);
-		}
-		return Result;
-	}
-
-	FHaivenRestPresignedUpload FromCpp(const Haiven::RestTypes::PresignedUpload& Value)
-	{
-		FHaivenRestPresignedUpload Result;
-		Result.bHasFileName = Value.FileName.has_value();
-		if (Value.FileName)
-		{
-			Result.FileName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.FileName));
-		}
-		Result.bHasPresignedUploadUrl = Value.PresignedUploadUrl.has_value();
-		if (Value.PresignedUploadUrl)
-		{
-			Result.PresignedUploadUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PresignedUploadUrl));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::PresignedUpload ToCpp(const FHaivenRestPresignedUpload& Value)
-	{
-		Haiven::RestTypes::PresignedUpload Result;
-		if (Value.bHasFileName)
-		{
-			Result.FileName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FileName);
-		}
-		if (Value.bHasPresignedUploadUrl)
-		{
-			Result.PresignedUploadUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PresignedUploadUrl);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateBuildPlatformResponse FromCpp(const Haiven::RestTypes::CreateBuildPlatformResponse& Value)
-	{
-		FHaivenRestCreateBuildPlatformResponse Result;
-		Result.bHasFileUrls = Value.FileUrls.has_value();
-		if (Value.FileUrls)
-		{
-			for (const auto& Item : (*Value.FileUrls))
-			{
-				Result.FileUrls.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasPlatformCode = Value.PlatformCode.has_value();
-		if (Value.PlatformCode)
-		{
-			Result.PlatformCode = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PlatformCode));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateBuildPlatformResponse ToCpp(const FHaivenRestCreateBuildPlatformResponse& Value)
-	{
-		Haiven::RestTypes::CreateBuildPlatformResponse Result;
-		if (Value.bHasFileUrls)
-		{
-			std::vector<Haiven::RestTypes::PresignedUpload> FileUrlsItems;
-			FileUrlsItems.reserve(Value.FileUrls.Num());
-			for (const auto& Item : Value.FileUrls)
-			{
-				FileUrlsItems.push_back(ToCpp(Item));
-			}
-			Result.FileUrls = std::move(FileUrlsItems);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasPlatformCode)
-		{
-			Result.PlatformCode = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PlatformCode);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateBuildRequest FromCpp(const Haiven::RestTypes::CreateBuildRequest& Value)
-	{
-		FHaivenRestCreateBuildRequest Result;
-		Result.bHasChangelog = Value.Changelog.has_value();
-		if (Value.Changelog)
-		{
-			Result.Changelog = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Changelog));
-		}
-		Result.bHasReleaseType = Value.ReleaseType.has_value();
-		if (Value.ReleaseType)
-		{
-			Result.ReleaseType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseType));
-		}
-		Result.bHasVersion = Value.Version.has_value();
-		if (Value.Version)
-		{
-			Result.Version = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Version));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateBuildRequest ToCpp(const FHaivenRestCreateBuildRequest& Value)
-	{
-		Haiven::RestTypes::CreateBuildRequest Result;
-		if (Value.bHasChangelog)
-		{
-			Result.Changelog = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Changelog);
-		}
-		if (Value.bHasReleaseType)
-		{
-			Result.ReleaseType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseType);
-		}
-		if (Value.bHasVersion)
-		{
-			Result.Version = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Version);
 		}
 		return Result;
 	}
@@ -6056,93 +3860,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestCreateExternalLinkRow FromCpp(const Haiven::RestTypes::CreateExternalLinkRow& Value)
-	{
-		FHaivenRestCreateExternalLinkRow Result;
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasLabel = Value.Label.has_value();
-		if (Value.Label)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Label));
-		}
-		Result.bHasLink = Value.Link.has_value();
-		if (Value.Link)
-		{
-			Result.Link = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Link));
-		}
-		Result.bHasLinkType = Value.LinkType.has_value();
-		if (Value.LinkType)
-		{
-			Result.LinkType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LinkType));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateExternalLinkRow ToCpp(const FHaivenRestCreateExternalLinkRow& Value)
-	{
-		Haiven::RestTypes::CreateExternalLinkRow Result;
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasLabel)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Label);
-		}
-		if (Value.bHasLink)
-		{
-			Result.Link = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Link);
-		}
-		if (Value.bHasLinkType)
-		{
-			Result.LinkType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LinkType);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateExternalLinks FromCpp(const Haiven::RestTypes::CreateExternalLinks& Value)
-	{
-		FHaivenRestCreateExternalLinks Result;
-		Result.bHasLabel = Value.Label.has_value();
-		if (Value.Label)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Label));
-		}
-		Result.bHasLink = Value.Link.has_value();
-		if (Value.Link)
-		{
-			Result.Link = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Link));
-		}
-		Result.bHasType = Value.Type.has_value();
-		if (Value.Type)
-		{
-			Result.Type = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Type));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateExternalLinks ToCpp(const FHaivenRestCreateExternalLinks& Value)
-	{
-		Haiven::RestTypes::CreateExternalLinks Result;
-		if (Value.bHasLabel)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Label);
-		}
-		if (Value.bHasLink)
-		{
-			Result.Link = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Link);
-		}
-		if (Value.bHasType)
-		{
-			Result.Type = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Type);
-		}
-		return Result;
-	}
-
 	FHaivenRestCreateGroupRequest FromCpp(const Haiven::RestTypes::CreateGroupRequest& Value)
 	{
 		FHaivenRestCreateGroupRequest Result;
@@ -6195,6 +3912,11 @@ namespace Haiven::Blueprint
 		{
 			Result.CodeChallengeMethod = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CodeChallengeMethod));
 		}
+		Result.bHasEnvironmentId = Value.EnvironmentId.has_value();
+		if (Value.EnvironmentId)
+		{
+			Result.EnvironmentId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.EnvironmentId));
+		}
 		Result.bHasIntegrationId = Value.IntegrationId.has_value();
 		if (Value.IntegrationId)
 		{
@@ -6223,6 +3945,10 @@ namespace Haiven::Blueprint
 		if (Value.bHasCodeChallengeMethod)
 		{
 			Result.CodeChallengeMethod = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CodeChallengeMethod);
+		}
+		if (Value.bHasEnvironmentId)
+		{
+			Result.EnvironmentId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.EnvironmentId);
 		}
 		if (Value.bHasIntegrationId)
 		{
@@ -6341,58 +4067,6 @@ namespace Haiven::Blueprint
 		{
 			Result.PresignedUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PresignedUrl);
 		}
-		return Result;
-	}
-
-	FHaivenRestCreateItemRequest FromCpp(const Haiven::RestTypes::CreateItemRequest& Value)
-	{
-		FHaivenRestCreateItemRequest Result;
-		Result.bHasAssetRef = Value.AssetRef.has_value();
-		if (Value.AssetRef)
-		{
-			Result.AssetRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AssetRef));
-		}
-		Result.bHasConsumable = Value.Consumable.has_value();
-		if (Value.Consumable)
-		{
-			Result.Consumable = (*Value.Consumable);
-		}
-		Result.bHasConsumeAccess = Value.ConsumeAccess.has_value();
-		if (Value.ConsumeAccess)
-		{
-			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ConsumeAccess));
-		}
-		Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8(Value.DisplayName);
-		Result.bHasGrantAccess = Value.GrantAccess.has_value();
-		if (Value.GrantAccess)
-		{
-			Result.GrantAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.GrantAccess));
-		}
-		Result.Ref = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Ref);
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateItemRequest ToCpp(const FHaivenRestCreateItemRequest& Value)
-	{
-		Haiven::RestTypes::CreateItemRequest Result;
-		if (Value.bHasAssetRef)
-		{
-			Result.AssetRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AssetRef);
-		}
-		if (Value.bHasConsumable)
-		{
-			Result.Consumable = Value.Consumable;
-		}
-		if (Value.bHasConsumeAccess)
-		{
-			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ConsumeAccess);
-		}
-		Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		if (Value.bHasGrantAccess)
-		{
-			Result.GrantAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.GrantAccess);
-		}
-		Result.Ref = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Ref);
 		return Result;
 	}
 
@@ -6563,45 +4237,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestCreateRewardRequest FromCpp(const Haiven::RestTypes::CreateRewardRequest& Value)
-	{
-		FHaivenRestCreateRewardRequest Result;
-		Result.bHasActive = Value.Active.has_value();
-		if (Value.Active)
-		{
-			Result.Active = (*Value.Active);
-		}
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		Result.bHasRewardRef = Value.RewardRef.has_value();
-		if (Value.RewardRef)
-		{
-			Result.RewardRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RewardRef));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateRewardRequest ToCpp(const FHaivenRestCreateRewardRequest& Value)
-	{
-		Haiven::RestTypes::CreateRewardRequest Result;
-		if (Value.bHasActive)
-		{
-			Result.Active = Value.Active;
-		}
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		}
-		if (Value.bHasRewardRef)
-		{
-			Result.RewardRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RewardRef);
-		}
-		return Result;
-	}
-
 	FHaivenRestCreateRoleRequest FromCpp(const Haiven::RestTypes::CreateRoleRequest& Value)
 	{
 		FHaivenRestCreateRoleRequest Result;
@@ -6655,300 +4290,6 @@ namespace Haiven::Blueprint
 				PermissionsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
 			}
 			Result.Permissions = std::move(PermissionsItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateStudioImageRequest FromCpp(const Haiven::RestTypes::CreateStudioImageRequest& Value)
-	{
-		FHaivenRestCreateStudioImageRequest Result;
-		Result.bHasContentType = Value.ContentType.has_value();
-		if (Value.ContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ContentType));
-		}
-		Result.bHasFileExt = Value.FileExt.has_value();
-		if (Value.FileExt)
-		{
-			Result.FileExt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.FileExt));
-		}
-		Result.bHasImageType = Value.ImageType.has_value();
-		if (Value.ImageType)
-		{
-			Result.ImageType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ImageType));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateStudioImageRequest ToCpp(const FHaivenRestCreateStudioImageRequest& Value)
-	{
-		Haiven::RestTypes::CreateStudioImageRequest Result;
-		if (Value.bHasContentType)
-		{
-			Result.ContentType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ContentType);
-		}
-		if (Value.bHasFileExt)
-		{
-			Result.FileExt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FileExt);
-		}
-		if (Value.bHasImageType)
-		{
-			Result.ImageType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ImageType);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateStudioInviteRequest FromCpp(const Haiven::RestTypes::CreateStudioInviteRequest& Value)
-	{
-		FHaivenRestCreateStudioInviteRequest Result;
-		Result.bHasAssignedRoles = Value.AssignedRoles.has_value();
-		if (Value.AssignedRoles)
-		{
-			for (const auto& Item : (*Value.AssignedRoles))
-			{
-				Result.AssignedRoles.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasExpiresAt = Value.ExpiresAt.has_value();
-		if (Value.ExpiresAt)
-		{
-			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ExpiresAt));
-		}
-		Result.bHasTargetUserId = Value.TargetUserId.has_value();
-		if (Value.TargetUserId)
-		{
-			Result.TargetUserId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.TargetUserId));
-		}
-		Result.bHasUsesAllowed = Value.UsesAllowed.has_value();
-		if (Value.UsesAllowed)
-		{
-			Result.UsesAllowed = (*Value.UsesAllowed);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateStudioInviteRequest ToCpp(const FHaivenRestCreateStudioInviteRequest& Value)
-	{
-		Haiven::RestTypes::CreateStudioInviteRequest Result;
-		if (Value.bHasAssignedRoles)
-		{
-			std::vector<std::string> AssignedRolesItems;
-			AssignedRolesItems.reserve(Value.AssignedRoles.Num());
-			for (const auto& Item : Value.AssignedRoles)
-			{
-				AssignedRolesItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.AssignedRoles = std::move(AssignedRolesItems);
-		}
-		if (Value.bHasExpiresAt)
-		{
-			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ExpiresAt);
-		}
-		if (Value.bHasTargetUserId)
-		{
-			Result.TargetUserId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.TargetUserId);
-		}
-		if (Value.bHasUsesAllowed)
-		{
-			Result.UsesAllowed = Value.UsesAllowed;
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateStudioRequest FromCpp(const Haiven::RestTypes::CreateStudioRequest& Value)
-	{
-		FHaivenRestCreateStudioRequest Result;
-		Result.bHasAbout = Value.About.has_value();
-		if (Value.About)
-		{
-			Result.About = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.About));
-		}
-		Result.bHasEmail = Value.Email.has_value();
-		if (Value.Email)
-		{
-			Result.Email = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Email));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasWebsiteUrl = Value.WebsiteUrl.has_value();
-		if (Value.WebsiteUrl)
-		{
-			Result.WebsiteUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.WebsiteUrl));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateStudioRequest ToCpp(const FHaivenRestCreateStudioRequest& Value)
-	{
-		Haiven::RestTypes::CreateStudioRequest Result;
-		if (Value.bHasAbout)
-		{
-			Result.About = HaivenBlueprintRestTypesDetail::ToUtf8(Value.About);
-		}
-		if (Value.bHasEmail)
-		{
-			Result.Email = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Email);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasWebsiteUrl)
-		{
-			Result.WebsiteUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.WebsiteUrl);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateStudioRow FromCpp(const Haiven::RestTypes::CreateStudioRow& Value)
-	{
-		FHaivenRestCreateStudioRow Result;
-		Result.bHasAbout = Value.About.has_value();
-		if (Value.About)
-		{
-			Result.About = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.About));
-		}
-		Result.bHasEmail = Value.Email.has_value();
-		if (Value.Email)
-		{
-			Result.Email = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Email));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasOwnerUserId = Value.OwnerUserId.has_value();
-		if (Value.OwnerUserId)
-		{
-			Result.OwnerUserId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OwnerUserId));
-		}
-		Result.bHasSlug = Value.Slug.has_value();
-		if (Value.Slug)
-		{
-			Result.Slug = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Slug));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateStudioRow ToCpp(const FHaivenRestCreateStudioRow& Value)
-	{
-		Haiven::RestTypes::CreateStudioRow Result;
-		if (Value.bHasAbout)
-		{
-			Result.About = HaivenBlueprintRestTypesDetail::ToUtf8(Value.About);
-		}
-		if (Value.bHasEmail)
-		{
-			Result.Email = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Email);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasOwnerUserId)
-		{
-			Result.OwnerUserId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OwnerUserId);
-		}
-		if (Value.bHasSlug)
-		{
-			Result.Slug = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Slug);
-		}
-		return Result;
-	}
-
-	FHaivenRestCreateSystemRequirementsRequest FromCpp(const Haiven::RestTypes::CreateSystemRequirementsRequest& Value)
-	{
-		FHaivenRestCreateSystemRequirementsRequest Result;
-		Result.bHasGraphics = Value.Graphics.has_value();
-		if (Value.Graphics)
-		{
-			Result.Graphics = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Graphics));
-		}
-		Result.bHasMemory = Value.Memory.has_value();
-		if (Value.Memory)
-		{
-			Result.Memory = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Memory));
-		}
-		Result.bHasNotes = Value.Notes.has_value();
-		if (Value.Notes)
-		{
-			Result.Notes = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Notes));
-		}
-		Result.bHasOsCode = Value.OsCode.has_value();
-		if (Value.OsCode)
-		{
-			Result.OsCode = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OsCode));
-		}
-		Result.bHasOsDescription = Value.OsDescription.has_value();
-		if (Value.OsDescription)
-		{
-			Result.OsDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OsDescription));
-		}
-		Result.bHasProcessor = Value.Processor.has_value();
-		if (Value.Processor)
-		{
-			Result.Processor = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Processor));
-		}
-		Result.bHasReqType = Value.ReqType.has_value();
-		if (Value.ReqType)
-		{
-			Result.ReqType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReqType));
-		}
-		Result.bHasStorage = Value.Storage.has_value();
-		if (Value.Storage)
-		{
-			Result.Storage = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Storage));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::CreateSystemRequirementsRequest ToCpp(const FHaivenRestCreateSystemRequirementsRequest& Value)
-	{
-		Haiven::RestTypes::CreateSystemRequirementsRequest Result;
-		if (Value.bHasGraphics)
-		{
-			Result.Graphics = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Graphics);
-		}
-		if (Value.bHasMemory)
-		{
-			Result.Memory = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Memory);
-		}
-		if (Value.bHasNotes)
-		{
-			Result.Notes = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Notes);
-		}
-		if (Value.bHasOsCode)
-		{
-			Result.OsCode = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OsCode);
-		}
-		if (Value.bHasOsDescription)
-		{
-			Result.OsDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OsDescription);
-		}
-		if (Value.bHasProcessor)
-		{
-			Result.Processor = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Processor);
-		}
-		if (Value.bHasReqType)
-		{
-			Result.ReqType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReqType);
-		}
-		if (Value.bHasStorage)
-		{
-			Result.Storage = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Storage);
 		}
 		return Result;
 	}
@@ -7394,6 +4735,314 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestDataExportDownloadResponse FromCpp(const Haiven::RestTypes::DataExportDownloadResponse& Value)
+	{
+		FHaivenRestDataExportDownloadResponse Result;
+		Result.bHasExpiresAt = Value.ExpiresAt.has_value();
+		if (Value.ExpiresAt)
+		{
+			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ExpiresAt));
+		}
+		Result.bHasUrl = Value.Url.has_value();
+		if (Value.Url)
+		{
+			Result.Url = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Url));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::DataExportDownloadResponse ToCpp(const FHaivenRestDataExportDownloadResponse& Value)
+	{
+		Haiven::RestTypes::DataExportDownloadResponse Result;
+		if (Value.bHasExpiresAt)
+		{
+			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ExpiresAt);
+		}
+		if (Value.bHasUrl)
+		{
+			Result.Url = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Url);
+		}
+		return Result;
+	}
+
+	FHaivenRestDataExportResponse FromCpp(const Haiven::RestTypes::DataExportResponse& Value)
+	{
+		FHaivenRestDataExportResponse Result;
+		Result.bHasExpiresAt = Value.ExpiresAt.has_value();
+		if (Value.ExpiresAt)
+		{
+			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ExpiresAt));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasReadyAt = Value.ReadyAt.has_value();
+		if (Value.ReadyAt)
+		{
+			Result.ReadyAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReadyAt));
+		}
+		Result.bHasRequestedAt = Value.RequestedAt.has_value();
+		if (Value.RequestedAt)
+		{
+			Result.RequestedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RequestedAt));
+		}
+		Result.bHasSizeBytes = Value.SizeBytes.has_value();
+		if (Value.SizeBytes)
+		{
+			Result.SizeBytes = (*Value.SizeBytes);
+		}
+		Result.bHasStatus = Value.Status.has_value();
+		if (Value.Status)
+		{
+			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::DataExportResponse ToCpp(const FHaivenRestDataExportResponse& Value)
+	{
+		Haiven::RestTypes::DataExportResponse Result;
+		if (Value.bHasExpiresAt)
+		{
+			Result.ExpiresAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ExpiresAt);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasReadyAt)
+		{
+			Result.ReadyAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReadyAt);
+		}
+		if (Value.bHasRequestedAt)
+		{
+			Result.RequestedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RequestedAt);
+		}
+		if (Value.bHasSizeBytes)
+		{
+			Result.SizeBytes = Value.SizeBytes;
+		}
+		if (Value.bHasStatus)
+		{
+			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
+		}
+		return Result;
+	}
+
+	FHaivenRestDataExportStatusResponse FromCpp(const Haiven::RestTypes::DataExportStatusResponse& Value)
+	{
+		FHaivenRestDataExportStatusResponse Result;
+		Result.bHasDownloadable = Value.Downloadable.has_value();
+		if (Value.Downloadable)
+		{
+			Result.Downloadable = FromCpp((*Value.Downloadable));
+		}
+		Result.bHasExport = Value.Export.has_value();
+		if (Value.Export)
+		{
+			Result.Export = FromCpp((*Value.Export));
+		}
+		Result.bHasNextAllowedAt = Value.NextAllowedAt.has_value();
+		if (Value.NextAllowedAt)
+		{
+			Result.NextAllowedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.NextAllowedAt));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::DataExportStatusResponse ToCpp(const FHaivenRestDataExportStatusResponse& Value)
+	{
+		Haiven::RestTypes::DataExportStatusResponse Result;
+		if (Value.bHasDownloadable)
+		{
+			Result.Downloadable = ToCpp(Value.Downloadable);
+		}
+		if (Value.bHasExport)
+		{
+			Result.Export = ToCpp(Value.Export);
+		}
+		if (Value.bHasNextAllowedAt)
+		{
+			Result.NextAllowedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.NextAllowedAt);
+		}
+		return Result;
+	}
+
+	FHaivenRestDataExportTooSoonErrorResponse FromCpp(const Haiven::RestTypes::DataExportTooSoonErrorResponse& Value)
+	{
+		FHaivenRestDataExportTooSoonErrorResponse Result;
+		Result.bHasCode = Value.Code.has_value();
+		if (Value.Code)
+		{
+			Result.Code = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Code));
+		}
+		Result.bHasMessage = Value.Message.has_value();
+		if (Value.Message)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Message));
+		}
+		Result.bHasNextAllowedAt = Value.NextAllowedAt.has_value();
+		if (Value.NextAllowedAt)
+		{
+			Result.NextAllowedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.NextAllowedAt));
+		}
+		Result.bHasPermission = Value.Permission.has_value();
+		if (Value.Permission)
+		{
+			Result.Permission = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Permission));
+		}
+		Result.bHasReason = Value.Reason.has_value();
+		if (Value.Reason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
+		}
+		Result.bHasRequestId = Value.RequestId.has_value();
+		if (Value.RequestId)
+		{
+			Result.RequestId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RequestId));
+		}
+		Result.bHasStatus = Value.Status.has_value();
+		if (Value.Status)
+		{
+			Result.Status = (*Value.Status);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::DataExportTooSoonErrorResponse ToCpp(const FHaivenRestDataExportTooSoonErrorResponse& Value)
+	{
+		Haiven::RestTypes::DataExportTooSoonErrorResponse Result;
+		if (Value.bHasCode)
+		{
+			Result.Code = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Code);
+		}
+		if (Value.bHasMessage)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
+		}
+		if (Value.bHasNextAllowedAt)
+		{
+			Result.NextAllowedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.NextAllowedAt);
+		}
+		if (Value.bHasPermission)
+		{
+			Result.Permission = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Permission);
+		}
+		if (Value.bHasReason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
+		}
+		if (Value.bHasRequestId)
+		{
+			Result.RequestId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RequestId);
+		}
+		if (Value.bHasStatus)
+		{
+			Result.Status = Value.Status;
+		}
+		return Result;
+	}
+
+	FHaivenRestDeclareChatRequest FromCpp(const Haiven::RestTypes::DeclareChatRequest& Value)
+	{
+		FHaivenRestDeclareChatRequest Result;
+		Result.bHasKey = Value.Key.has_value();
+		if (Value.Key)
+		{
+			Result.Key = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Key));
+		}
+		Result.bHasKind = Value.Kind.has_value();
+		if (Value.Kind)
+		{
+			Result.Kind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Kind));
+		}
+		Result.bHasMemberUserIds = Value.MemberUserIds.has_value();
+		if (Value.MemberUserIds)
+		{
+			for (const auto& Item : (*Value.MemberUserIds))
+			{
+				Result.MemberUserIds.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::DeclareChatRequest ToCpp(const FHaivenRestDeclareChatRequest& Value)
+	{
+		Haiven::RestTypes::DeclareChatRequest Result;
+		if (Value.bHasKey)
+		{
+			Result.Key = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Key);
+		}
+		if (Value.bHasKind)
+		{
+			Result.Kind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Kind);
+		}
+		if (Value.bHasMemberUserIds)
+		{
+			std::vector<std::string> MemberUserIdsItems;
+			MemberUserIdsItems.reserve(Value.MemberUserIds.Num());
+			for (const auto& Item : Value.MemberUserIds)
+			{
+				MemberUserIdsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.MemberUserIds = std::move(MemberUserIdsItems);
+		}
+		return Result;
+	}
+
+	FHaivenRestDeclareChatResponse FromCpp(const Haiven::RestTypes::DeclareChatResponse& Value)
+	{
+		FHaivenRestDeclareChatResponse Result;
+		Result.bHasChatChannelId = Value.ChatChannelId.has_value();
+		if (Value.ChatChannelId)
+		{
+			Result.ChatChannelId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ChatChannelId));
+		}
+		Result.bHasKey = Value.Key.has_value();
+		if (Value.Key)
+		{
+			Result.Key = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Key));
+		}
+		Result.Kind = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Kind);
+		Result.bHasMemberUserIds = Value.MemberUserIds.has_value();
+		if (Value.MemberUserIds)
+		{
+			for (const auto& Item : (*Value.MemberUserIds))
+			{
+				Result.MemberUserIds.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::DeclareChatResponse ToCpp(const FHaivenRestDeclareChatResponse& Value)
+	{
+		Haiven::RestTypes::DeclareChatResponse Result;
+		if (Value.bHasChatChannelId)
+		{
+			Result.ChatChannelId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ChatChannelId);
+		}
+		if (Value.bHasKey)
+		{
+			Result.Key = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Key);
+		}
+		Result.Kind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Kind);
+		if (Value.bHasMemberUserIds)
+		{
+			std::vector<std::string> MemberUserIdsItems;
+			MemberUserIdsItems.reserve(Value.MemberUserIds.Num());
+			for (const auto& Item : Value.MemberUserIds)
+			{
+				MemberUserIdsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.MemberUserIds = std::move(MemberUserIdsItems);
+		}
+		return Result;
+	}
+
 	FHaivenRestDefinition FromCpp(const Haiven::RestTypes::Definition& Value)
 	{
 		FHaivenRestDefinition Result;
@@ -7433,66 +5082,69 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestDemoTemplateErrorResponse FromCpp(const Haiven::RestTypes::DemoTemplateErrorResponse& Value)
+	FHaivenRestDisableAccountResponse FromCpp(const Haiven::RestTypes::DisableAccountResponse& Value)
 	{
-		FHaivenRestDemoTemplateErrorResponse Result;
-		Result.bHasCode = Value.Code.has_value();
-		if (Value.Code)
+		FHaivenRestDisableAccountResponse Result;
+		Result.bHasDeleteAfter = Value.DeleteAfter.has_value();
+		if (Value.DeleteAfter)
 		{
-			Result.Code = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Code));
-		}
-		Result.bHasMessage = Value.Message.has_value();
-		if (Value.Message)
-		{
-			Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Message));
-		}
-		Result.bHasReason = Value.Reason.has_value();
-		if (Value.Reason)
-		{
-			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
-		}
-		Result.bHasRequestId = Value.RequestId.has_value();
-		if (Value.RequestId)
-		{
-			Result.RequestId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RequestId));
-		}
-		Result.bHasStatus = Value.Status.has_value();
-		if (Value.Status)
-		{
-			Result.Status = (*Value.Status);
+			Result.DeleteAfter = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DeleteAfter));
 		}
 		return Result;
 	}
 
-	Haiven::RestTypes::DemoTemplateErrorResponse ToCpp(const FHaivenRestDemoTemplateErrorResponse& Value)
+	Haiven::RestTypes::DisableAccountResponse ToCpp(const FHaivenRestDisableAccountResponse& Value)
 	{
-		Haiven::RestTypes::DemoTemplateErrorResponse Result;
-		if (Value.bHasCode)
+		Haiven::RestTypes::DisableAccountResponse Result;
+		if (Value.bHasDeleteAfter)
 		{
-			Result.Code = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Code);
-		}
-		if (Value.bHasMessage)
-		{
-			Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
-		}
-		if (Value.bHasReason)
-		{
-			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
-		}
-		if (Value.bHasRequestId)
-		{
-			Result.RequestId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RequestId);
-		}
-		if (Value.bHasStatus)
-		{
-			Result.Status = Value.Status;
+			Result.DeleteAfter = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DeleteAfter);
 		}
 		return Result;
 	}
 
-	FHaivenRestDeveloperStudioResponse FromCpp(const Haiven::RestTypes::DeveloperStudioResponse& Value)
+	FHaivenRestStudioSuccessor FromCpp(const Haiven::RestTypes::StudioSuccessor& Value)
 	{
-		FHaivenRestDeveloperStudioResponse Result;
+		FHaivenRestStudioSuccessor Result;
+		Result.bHasDisplayName = Value.DisplayName.has_value();
+		if (Value.DisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
+		}
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasUsername = Value.Username.has_value();
+		if (Value.Username)
+		{
+			Result.Username = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Username));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::StudioSuccessor ToCpp(const FHaivenRestStudioSuccessor& Value)
+	{
+		Haiven::RestTypes::StudioSuccessor Result;
+		if (Value.bHasDisplayName)
+		{
+			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
+		}
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasUsername)
+		{
+			Result.Username = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Username);
+		}
+		return Result;
+	}
+
+	FHaivenRestStudioOutcome FromCpp(const Haiven::RestTypes::StudioOutcome& Value)
+	{
+		FHaivenRestStudioOutcome Result;
 		Result.bHasId = Value.Id.has_value();
 		if (Value.Id)
 		{
@@ -7503,15 +5155,10 @@ namespace Haiven::Blueprint
 		{
 			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
 		}
-		Result.bHasOwnerUserId = Value.OwnerUserId.has_value();
-		if (Value.OwnerUserId)
+		Result.bHasNewOwner = Value.NewOwner.has_value();
+		if (Value.NewOwner)
 		{
-			Result.OwnerUserId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OwnerUserId));
-		}
-		Result.bHasProfileImageUrl = Value.ProfileImageUrl.has_value();
-		if (Value.ProfileImageUrl)
-		{
-			Result.ProfileImageUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ProfileImageUrl));
+			Result.NewOwner = FromCpp((*Value.NewOwner));
 		}
 		Result.bHasSlug = Value.Slug.has_value();
 		if (Value.Slug)
@@ -7521,9 +5168,9 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	Haiven::RestTypes::DeveloperStudioResponse ToCpp(const FHaivenRestDeveloperStudioResponse& Value)
+	Haiven::RestTypes::StudioOutcome ToCpp(const FHaivenRestStudioOutcome& Value)
 	{
-		Haiven::RestTypes::DeveloperStudioResponse Result;
+		Haiven::RestTypes::StudioOutcome Result;
 		if (Value.bHasId)
 		{
 			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
@@ -7532,17 +5179,43 @@ namespace Haiven::Blueprint
 		{
 			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
 		}
-		if (Value.bHasOwnerUserId)
+		if (Value.bHasNewOwner)
 		{
-			Result.OwnerUserId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OwnerUserId);
-		}
-		if (Value.bHasProfileImageUrl)
-		{
-			Result.ProfileImageUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ProfileImageUrl);
+			Result.NewOwner = ToCpp(Value.NewOwner);
 		}
 		if (Value.bHasSlug)
 		{
 			Result.Slug = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Slug);
+		}
+		return Result;
+	}
+
+	FHaivenRestDisablePreviewResponse FromCpp(const Haiven::RestTypes::DisablePreviewResponse& Value)
+	{
+		FHaivenRestDisablePreviewResponse Result;
+		Result.bHasStudios = Value.Studios.has_value();
+		if (Value.Studios)
+		{
+			for (const auto& Item : (*Value.Studios))
+			{
+				Result.Studios.Add(FromCpp(Item));
+			}
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::DisablePreviewResponse ToCpp(const FHaivenRestDisablePreviewResponse& Value)
+	{
+		Haiven::RestTypes::DisablePreviewResponse Result;
+		if (Value.bHasStudios)
+		{
+			std::vector<Haiven::RestTypes::StudioOutcome> StudiosItems;
+			StudiosItems.reserve(Value.Studios.Num());
+			for (const auto& Item : Value.Studios)
+			{
+				StudiosItems.push_back(ToCpp(Item));
+			}
+			Result.Studios = std::move(StudiosItems);
 		}
 		return Result;
 	}
@@ -7661,6 +5334,20 @@ namespace Haiven::Blueprint
 		{
 			Result.WeeklyActiveSummary = Value.WeeklyActiveSummary;
 		}
+		return Result;
+	}
+
+	FHaivenRestEnableFeatureRequest FromCpp(const Haiven::RestTypes::EnableFeatureRequest& Value)
+	{
+		FHaivenRestEnableFeatureRequest Result;
+		Result.Permission = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Permission);
+		return Result;
+	}
+
+	Haiven::RestTypes::EnableFeatureRequest ToCpp(const FHaivenRestEnableFeatureRequest& Value)
+	{
+		Haiven::RestTypes::EnableFeatureRequest Result;
+		Result.Permission = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Permission);
 		return Result;
 	}
 
@@ -7872,6 +5559,11 @@ namespace Haiven::Blueprint
 		{
 			Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Message));
 		}
+		Result.bHasPermission = Value.Permission.has_value();
+		if (Value.Permission)
+		{
+			Result.Permission = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Permission));
+		}
 		Result.bHasReason = Value.Reason.has_value();
 		if (Value.Reason)
 		{
@@ -7901,6 +5593,10 @@ namespace Haiven::Blueprint
 		{
 			Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
 		}
+		if (Value.bHasPermission)
+		{
+			Result.Permission = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Permission);
+		}
 		if (Value.bHasReason)
 		{
 			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
@@ -7912,156 +5608,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasStatus)
 		{
 			Result.Status = Value.Status;
-		}
-		return Result;
-	}
-
-	FHaivenRestEventResponse FromCpp(const Haiven::RestTypes::EventResponse& Value)
-	{
-		FHaivenRestEventResponse Result;
-		Result.bHasAnalyticsSessionId = Value.AnalyticsSessionId.has_value();
-		if (Value.AnalyticsSessionId)
-		{
-			Result.AnalyticsSessionId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AnalyticsSessionId));
-		}
-		Result.bHasEnvironment = Value.Environment.has_value();
-		if (Value.Environment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Environment));
-		}
-		Result.bHasEventId = Value.EventId.has_value();
-		if (Value.EventId)
-		{
-			Result.EventId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.EventId));
-		}
-		Result.bHasOccurredAt = Value.OccurredAt.has_value();
-		if (Value.OccurredAt)
-		{
-			Result.OccurredAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OccurredAt));
-		}
-		Result.bHasPlatform = Value.Platform.has_value();
-		if (Value.Platform)
-		{
-			Result.Platform = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Platform));
-		}
-		Result.bHasProperties = Value.Properties.has_value();
-		if (Value.Properties)
-		{
-			Result.Properties = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Properties));
-		}
-		Result.bHasReceivedAt = Value.ReceivedAt.has_value();
-		if (Value.ReceivedAt)
-		{
-			Result.ReceivedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReceivedAt));
-		}
-		Result.bHasSdkName = Value.SdkName.has_value();
-		if (Value.SdkName)
-		{
-			Result.SdkName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkName));
-		}
-		Result.bHasSdkVersion = Value.SdkVersion.has_value();
-		if (Value.SdkVersion)
-		{
-			Result.SdkVersion = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkVersion));
-		}
-		Result.bHasSignedIn = Value.SignedIn.has_value();
-		if (Value.SignedIn)
-		{
-			Result.SignedIn = (*Value.SignedIn);
-		}
-		Result.bHasType = Value.Type.has_value();
-		if (Value.Type)
-		{
-			Result.Type = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Type));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::EventResponse ToCpp(const FHaivenRestEventResponse& Value)
-	{
-		Haiven::RestTypes::EventResponse Result;
-		if (Value.bHasAnalyticsSessionId)
-		{
-			Result.AnalyticsSessionId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AnalyticsSessionId);
-		}
-		if (Value.bHasEnvironment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Environment);
-		}
-		if (Value.bHasEventId)
-		{
-			Result.EventId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.EventId);
-		}
-		if (Value.bHasOccurredAt)
-		{
-			Result.OccurredAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OccurredAt);
-		}
-		if (Value.bHasPlatform)
-		{
-			Result.Platform = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Platform);
-		}
-		if (Value.bHasProperties)
-		{
-			Result.Properties = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Properties);
-		}
-		if (Value.bHasReceivedAt)
-		{
-			Result.ReceivedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReceivedAt);
-		}
-		if (Value.bHasSdkName)
-		{
-			Result.SdkName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkName);
-		}
-		if (Value.bHasSdkVersion)
-		{
-			Result.SdkVersion = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkVersion);
-		}
-		if (Value.bHasSignedIn)
-		{
-			Result.SignedIn = Value.SignedIn;
-		}
-		if (Value.bHasType)
-		{
-			Result.Type = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Type);
-		}
-		return Result;
-	}
-
-	FHaivenRestEventsResponse FromCpp(const Haiven::RestTypes::EventsResponse& Value)
-	{
-		FHaivenRestEventsResponse Result;
-		Result.bHasEvents = Value.Events.has_value();
-		if (Value.Events)
-		{
-			for (const auto& Item : (*Value.Events))
-			{
-				Result.Events.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasNextAfterEventId = Value.NextAfterEventId.has_value();
-		if (Value.NextAfterEventId)
-		{
-			Result.NextAfterEventId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.NextAfterEventId));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::EventsResponse ToCpp(const FHaivenRestEventsResponse& Value)
-	{
-		Haiven::RestTypes::EventsResponse Result;
-		if (Value.bHasEvents)
-		{
-			std::vector<Haiven::RestTypes::EventResponse> EventsItems;
-			EventsItems.reserve(Value.Events.Num());
-			for (const auto& Item : Value.Events)
-			{
-				EventsItems.push_back(ToCpp(Item));
-			}
-			Result.Events = std::move(EventsItems);
-		}
-		if (Value.bHasNextAfterEventId)
-		{
-			Result.NextAfterEventId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.NextAfterEventId);
 		}
 		return Result;
 	}
@@ -9173,6 +6719,11 @@ namespace Haiven::Blueprint
 	FHaivenRestGameCredentialResponse FromCpp(const Haiven::RestTypes::GameCredentialResponse& Value)
 	{
 		FHaivenRestGameCredentialResponse Result;
+		Result.bHasAppId = Value.AppId.has_value();
+		if (Value.AppId)
+		{
+			Result.AppId = (*Value.AppId);
+		}
 		Result.bHasCredentialId = Value.CredentialId.has_value();
 		if (Value.CredentialId)
 		{
@@ -9214,6 +6765,10 @@ namespace Haiven::Blueprint
 	Haiven::RestTypes::GameCredentialResponse ToCpp(const FHaivenRestGameCredentialResponse& Value)
 	{
 		Haiven::RestTypes::GameCredentialResponse Result;
+		if (Value.bHasAppId)
+		{
+			Result.AppId = Value.AppId;
+		}
 		if (Value.bHasCredentialId)
 		{
 			Result.CredentialId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CredentialId);
@@ -9305,98 +6860,32 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestGeneratedSettings FromCpp(const Haiven::RestTypes::GeneratedSettings& Value)
+	FHaivenRestGlobalChat FromCpp(const Haiven::RestTypes::GlobalChat& Value)
 	{
-		FHaivenRestGeneratedSettings Result;
-		Result.bHasMissing = Value.Missing.has_value();
-		if (Value.Missing)
+		FHaivenRestGlobalChat Result;
+		Result.bHasChatChannelId = Value.ChatChannelId.has_value();
+		if (Value.ChatChannelId)
 		{
-			for (const auto& Item : (*Value.Missing))
-			{
-				Result.Missing.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
+			Result.ChatChannelId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ChatChannelId));
 		}
-		Result.bHasPath = Value.Path.has_value();
-		if (Value.Path)
+		Result.bHasKey = Value.Key.has_value();
+		if (Value.Key)
 		{
-			Result.Path = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Path));
-		}
-		Result.bHasSchemaVersion = Value.SchemaVersion.has_value();
-		if (Value.SchemaVersion)
-		{
-			Result.SchemaVersion = (*Value.SchemaVersion);
-		}
-		Result.bHasValues = Value.Values.has_value();
-		if (Value.Values)
-		{
-			Result.Values = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Values));
+			Result.Key = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Key));
 		}
 		return Result;
 	}
 
-	Haiven::RestTypes::GeneratedSettings ToCpp(const FHaivenRestGeneratedSettings& Value)
+	Haiven::RestTypes::GlobalChat ToCpp(const FHaivenRestGlobalChat& Value)
 	{
-		Haiven::RestTypes::GeneratedSettings Result;
-		if (Value.bHasMissing)
+		Haiven::RestTypes::GlobalChat Result;
+		if (Value.bHasChatChannelId)
 		{
-			std::vector<std::string> MissingItems;
-			MissingItems.reserve(Value.Missing.Num());
-			for (const auto& Item : Value.Missing)
-			{
-				MissingItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.Missing = std::move(MissingItems);
+			Result.ChatChannelId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ChatChannelId);
 		}
-		if (Value.bHasPath)
+		if (Value.bHasKey)
 		{
-			Result.Path = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Path);
-		}
-		if (Value.bHasSchemaVersion)
-		{
-			Result.SchemaVersion = Value.SchemaVersion;
-		}
-		if (Value.bHasValues)
-		{
-			Result.Values = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Values);
-		}
-		return Result;
-	}
-
-	FHaivenRestGetBuildPlatformsByIDResponse FromCpp(const Haiven::RestTypes::GetBuildPlatformsByIDResponse& Value)
-	{
-		FHaivenRestGetBuildPlatformsByIDResponse Result;
-		Result.bHasBuild = Value.Build.has_value();
-		if (Value.Build)
-		{
-			Result.Build = FromCpp((*Value.Build));
-		}
-		Result.bHasPlatforms = Value.Platforms.has_value();
-		if (Value.Platforms)
-		{
-			for (const auto& Item : (*Value.Platforms))
-			{
-				Result.Platforms.Add(FromCpp(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::GetBuildPlatformsByIDResponse ToCpp(const FHaivenRestGetBuildPlatformsByIDResponse& Value)
-	{
-		Haiven::RestTypes::GetBuildPlatformsByIDResponse Result;
-		if (Value.bHasBuild)
-		{
-			Result.Build = ToCpp(Value.Build);
-		}
-		if (Value.bHasPlatforms)
-		{
-			std::vector<Haiven::RestTypes::BuildPlatformResponse> PlatformsItems;
-			PlatformsItems.reserve(Value.Platforms.Num());
-			for (const auto& Item : Value.Platforms)
-			{
-				PlatformsItems.push_back(ToCpp(Item));
-			}
-			Result.Platforms = std::move(PlatformsItems);
+			Result.Key = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Key);
 		}
 		return Result;
 	}
@@ -9585,6 +7074,11 @@ namespace Haiven::Blueprint
 		{
 			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
 		}
+		Result.bHasEnvironmentId = Value.EnvironmentId.has_value();
+		if (Value.EnvironmentId)
+		{
+			Result.EnvironmentId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.EnvironmentId));
+		}
 		Result.bHasInstructions = Value.Instructions.has_value();
 		if (Value.Instructions)
 		{
@@ -9619,6 +7113,10 @@ namespace Haiven::Blueprint
 		{
 			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
 		}
+		if (Value.bHasEnvironmentId)
+		{
+			Result.EnvironmentId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.EnvironmentId);
+		}
 		if (Value.bHasInstructions)
 		{
 			Result.Instructions = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Instructions);
@@ -9634,54 +7132,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasRedirectUri)
 		{
 			Result.RedirectUri = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RedirectUri);
-		}
-		return Result;
-	}
-
-	FHaivenRestHealthReportResponse FromCpp(const Haiven::RestTypes::HealthReportResponse& Value)
-	{
-		FHaivenRestHealthReportResponse Result;
-		Result.bHasEventId = Value.EventId.has_value();
-		if (Value.EventId)
-		{
-			Result.EventId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.EventId));
-		}
-		Result.bHasOccurredAt = Value.OccurredAt.has_value();
-		if (Value.OccurredAt)
-		{
-			Result.OccurredAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OccurredAt));
-		}
-		Result.bHasProperties = Value.Properties.has_value();
-		if (Value.Properties)
-		{
-			Result.Properties = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Properties));
-		}
-		Result.bHasReceivedAt = Value.ReceivedAt.has_value();
-		if (Value.ReceivedAt)
-		{
-			Result.ReceivedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReceivedAt));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::HealthReportResponse ToCpp(const FHaivenRestHealthReportResponse& Value)
-	{
-		Haiven::RestTypes::HealthReportResponse Result;
-		if (Value.bHasEventId)
-		{
-			Result.EventId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.EventId);
-		}
-		if (Value.bHasOccurredAt)
-		{
-			Result.OccurredAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OccurredAt);
-		}
-		if (Value.bHasProperties)
-		{
-			Result.Properties = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Properties);
-		}
-		if (Value.bHasReceivedAt)
-		{
-			Result.ReceivedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReceivedAt);
 		}
 		return Result;
 	}
@@ -9812,933 +7262,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestInstallRequest FromCpp(const Haiven::RestTypes::InstallRequest& Value)
-	{
-		FHaivenRestInstallRequest Result;
-		Result.bHasAppName = Value.AppName.has_value();
-		if (Value.AppName)
-		{
-			Result.AppName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppName));
-		}
-		Result.bHasEnvironment = Value.Environment.has_value();
-		if (Value.Environment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Environment));
-		}
-		Result.bHasManifestDigest = Value.ManifestDigest.has_value();
-		if (Value.ManifestDigest)
-		{
-			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ManifestDigest));
-		}
-		Result.bHasSdkRelease = Value.SdkRelease.has_value();
-		if (Value.SdkRelease)
-		{
-			Result.SdkRelease = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkRelease));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::InstallRequest ToCpp(const FHaivenRestInstallRequest& Value)
-	{
-		Haiven::RestTypes::InstallRequest Result;
-		if (Value.bHasAppName)
-		{
-			Result.AppName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppName);
-		}
-		if (Value.bHasEnvironment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Environment);
-		}
-		if (Value.bHasManifestDigest)
-		{
-			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ManifestDigest);
-		}
-		if (Value.bHasSdkRelease)
-		{
-			Result.SdkRelease = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkRelease);
-		}
-		return Result;
-	}
-
-	FHaivenRestInstalledApp FromCpp(const Haiven::RestTypes::InstalledApp& Value)
-	{
-		FHaivenRestInstalledApp Result;
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasStatus = Value.Status.has_value();
-		if (Value.Status)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::InstalledApp ToCpp(const FHaivenRestInstalledApp& Value)
-	{
-		Haiven::RestTypes::InstalledApp Result;
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasStatus)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
-		}
-		return Result;
-	}
-
-	FHaivenRestInstalledCommunity FromCpp(const Haiven::RestTypes::InstalledCommunity& Value)
-	{
-		FHaivenRestInstalledCommunity Result;
-		Result.bHasChannelId = Value.ChannelId.has_value();
-		if (Value.ChannelId)
-		{
-			Result.ChannelId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ChannelId));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::InstalledCommunity ToCpp(const FHaivenRestInstalledCommunity& Value)
-	{
-		Haiven::RestTypes::InstalledCommunity Result;
-		if (Value.bHasChannelId)
-		{
-			Result.ChannelId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ChannelId);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		return Result;
-	}
-
-	FHaivenRestInstalledIntegration FromCpp(const Haiven::RestTypes::InstalledIntegration& Value)
-	{
-		FHaivenRestInstalledIntegration Result;
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		Result.bHasEnvironment = Value.Environment.has_value();
-		if (Value.Environment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Environment));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasLoginConfigured = Value.LoginConfigured.has_value();
-		if (Value.LoginConfigured)
-		{
-			Result.LoginConfigured = (*Value.LoginConfigured);
-		}
-		Result.bHasRedirectUris = Value.RedirectUris.has_value();
-		if (Value.RedirectUris)
-		{
-			for (const auto& Item : (*Value.RedirectUris))
-			{
-				Result.RedirectUris.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::InstalledIntegration ToCpp(const FHaivenRestInstalledIntegration& Value)
-	{
-		Haiven::RestTypes::InstalledIntegration Result;
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		}
-		if (Value.bHasEnvironment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Environment);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasLoginConfigured)
-		{
-			Result.LoginConfigured = Value.LoginConfigured;
-		}
-		if (Value.bHasRedirectUris)
-		{
-			std::vector<std::string> RedirectUrisItems;
-			RedirectUrisItems.reserve(Value.RedirectUris.Num());
-			for (const auto& Item : Value.RedirectUris)
-			{
-				RedirectUrisItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.RedirectUris = std::move(RedirectUrisItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestInstalledReward FromCpp(const Haiven::RestTypes::InstalledReward& Value)
-	{
-		FHaivenRestInstalledReward Result;
-		Result.bHasActive = Value.Active.has_value();
-		if (Value.Active)
-		{
-			Result.Active = (*Value.Active);
-		}
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasRewardRef = Value.RewardRef.has_value();
-		if (Value.RewardRef)
-		{
-			Result.RewardRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RewardRef));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::InstalledReward ToCpp(const FHaivenRestInstalledReward& Value)
-	{
-		Haiven::RestTypes::InstalledReward Result;
-		if (Value.bHasActive)
-		{
-			Result.Active = Value.Active;
-		}
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasRewardRef)
-		{
-			Result.RewardRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RewardRef);
-		}
-		return Result;
-	}
-
-	FHaivenRestInstalledTemplate FromCpp(const Haiven::RestTypes::InstalledTemplate& Value)
-	{
-		FHaivenRestInstalledTemplate Result;
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasManifestDigest = Value.ManifestDigest.has_value();
-		if (Value.ManifestDigest)
-		{
-			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ManifestDigest));
-		}
-		Result.bHasSdkRelease = Value.SdkRelease.has_value();
-		if (Value.SdkRelease)
-		{
-			Result.SdkRelease = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkRelease));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::InstalledTemplate ToCpp(const FHaivenRestInstalledTemplate& Value)
-	{
-		Haiven::RestTypes::InstalledTemplate Result;
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasManifestDigest)
-		{
-			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ManifestDigest);
-		}
-		if (Value.bHasSdkRelease)
-		{
-			Result.SdkRelease = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkRelease);
-		}
-		return Result;
-	}
-
-	FHaivenRestInstallResponse FromCpp(const Haiven::RestTypes::InstallResponse& Value)
-	{
-		FHaivenRestInstallResponse Result;
-		Result.bHasApp = Value.App.has_value();
-		if (Value.App)
-		{
-			Result.App = FromCpp((*Value.App));
-		}
-		Result.bHasCommunity = Value.Community.has_value();
-		if (Value.Community)
-		{
-			Result.Community = FromCpp((*Value.Community));
-		}
-		Result.bHasIntegration = Value.Integration.has_value();
-		if (Value.Integration)
-		{
-			Result.Integration = FromCpp((*Value.Integration));
-		}
-		Result.bHasRewards = Value.Rewards.has_value();
-		if (Value.Rewards)
-		{
-			for (const auto& Item : (*Value.Rewards))
-			{
-				Result.Rewards.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasSettings = Value.Settings.has_value();
-		if (Value.Settings)
-		{
-			Result.Settings = FromCpp((*Value.Settings));
-		}
-		Result.bHasTemplate = Value.Template.has_value();
-		if (Value.Template)
-		{
-			Result.Template = FromCpp((*Value.Template));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::InstallResponse ToCpp(const FHaivenRestInstallResponse& Value)
-	{
-		Haiven::RestTypes::InstallResponse Result;
-		if (Value.bHasApp)
-		{
-			Result.App = ToCpp(Value.App);
-		}
-		if (Value.bHasCommunity)
-		{
-			Result.Community = ToCpp(Value.Community);
-		}
-		if (Value.bHasIntegration)
-		{
-			Result.Integration = ToCpp(Value.Integration);
-		}
-		if (Value.bHasRewards)
-		{
-			std::vector<Haiven::RestTypes::InstalledReward> RewardsItems;
-			RewardsItems.reserve(Value.Rewards.Num());
-			for (const auto& Item : Value.Rewards)
-			{
-				RewardsItems.push_back(ToCpp(Item));
-			}
-			Result.Rewards = std::move(RewardsItems);
-		}
-		if (Value.bHasSettings)
-		{
-			Result.Settings = ToCpp(Value.Settings);
-		}
-		if (Value.bHasTemplate)
-		{
-			Result.Template = ToCpp(Value.Template);
-		}
-		return Result;
-	}
-
-	FHaivenRestInstalledTemplateResponse FromCpp(const Haiven::RestTypes::InstalledTemplateResponse& Value)
-	{
-		FHaivenRestInstalledTemplateResponse Result;
-		Result.bHasApp = Value.App.has_value();
-		if (Value.App)
-		{
-			Result.App = FromCpp((*Value.App));
-		}
-		Result.bHasCommunity = Value.Community.has_value();
-		if (Value.Community)
-		{
-			Result.Community = FromCpp((*Value.Community));
-		}
-		Result.bHasInstalledAt = Value.InstalledAt.has_value();
-		if (Value.InstalledAt)
-		{
-			Result.InstalledAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.InstalledAt));
-		}
-		Result.bHasIntegration = Value.Integration.has_value();
-		if (Value.Integration)
-		{
-			Result.Integration = FromCpp((*Value.Integration));
-		}
-		Result.bHasPinnedRelease = Value.PinnedRelease.has_value();
-		if (Value.PinnedRelease)
-		{
-			Result.PinnedRelease = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PinnedRelease));
-		}
-		Result.bHasRewards = Value.Rewards.has_value();
-		if (Value.Rewards)
-		{
-			for (const auto& Item : (*Value.Rewards))
-			{
-				Result.Rewards.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasSettings = Value.Settings.has_value();
-		if (Value.Settings)
-		{
-			Result.Settings = FromCpp((*Value.Settings));
-		}
-		Result.bHasSyncedAt = Value.SyncedAt.has_value();
-		if (Value.SyncedAt)
-		{
-			Result.SyncedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SyncedAt));
-		}
-		Result.bHasTemplate = Value.Template.has_value();
-		if (Value.Template)
-		{
-			Result.Template = FromCpp((*Value.Template));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::InstalledTemplateResponse ToCpp(const FHaivenRestInstalledTemplateResponse& Value)
-	{
-		Haiven::RestTypes::InstalledTemplateResponse Result;
-		if (Value.bHasApp)
-		{
-			Result.App = ToCpp(Value.App);
-		}
-		if (Value.bHasCommunity)
-		{
-			Result.Community = ToCpp(Value.Community);
-		}
-		if (Value.bHasInstalledAt)
-		{
-			Result.InstalledAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.InstalledAt);
-		}
-		if (Value.bHasIntegration)
-		{
-			Result.Integration = ToCpp(Value.Integration);
-		}
-		if (Value.bHasPinnedRelease)
-		{
-			Result.PinnedRelease = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PinnedRelease);
-		}
-		if (Value.bHasRewards)
-		{
-			std::vector<Haiven::RestTypes::InstalledReward> RewardsItems;
-			RewardsItems.reserve(Value.Rewards.Num());
-			for (const auto& Item : Value.Rewards)
-			{
-				RewardsItems.push_back(ToCpp(Item));
-			}
-			Result.Rewards = std::move(RewardsItems);
-		}
-		if (Value.bHasSettings)
-		{
-			Result.Settings = ToCpp(Value.Settings);
-		}
-		if (Value.bHasSyncedAt)
-		{
-			Result.SyncedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SyncedAt);
-		}
-		if (Value.bHasTemplate)
-		{
-			Result.Template = ToCpp(Value.Template);
-		}
-		return Result;
-	}
-
-	FHaivenRestSDKHealthResponse FromCpp(const Haiven::RestTypes::SDKHealthResponse& Value)
-	{
-		FHaivenRestSDKHealthResponse Result;
-		Result.bHasEvents24h = Value.Events24h.has_value();
-		if (Value.Events24h)
-		{
-			Result.Events24h = (*Value.Events24h);
-		}
-		Result.bHasLastConnectedAt = Value.LastConnectedAt.has_value();
-		if (Value.LastConnectedAt)
-		{
-			Result.LastConnectedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LastConnectedAt));
-		}
-		Result.bHasLastSeenAt = Value.LastSeenAt.has_value();
-		if (Value.LastSeenAt)
-		{
-			Result.LastSeenAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LastSeenAt));
-		}
-		Result.bHasLatestHealth = Value.LatestHealth.has_value();
-		if (Value.LatestHealth)
-		{
-			Result.LatestHealth = FromCpp((*Value.LatestHealth));
-		}
-		Result.bHasPlatform = Value.Platform.has_value();
-		if (Value.Platform)
-		{
-			Result.Platform = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Platform));
-		}
-		Result.bHasSdkName = Value.SdkName.has_value();
-		if (Value.SdkName)
-		{
-			Result.SdkName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkName));
-		}
-		Result.bHasSdkVersion = Value.SdkVersion.has_value();
-		if (Value.SdkVersion)
-		{
-			Result.SdkVersion = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkVersion));
-		}
-		Result.bHasSessions24h = Value.Sessions24h.has_value();
-		if (Value.Sessions24h)
-		{
-			Result.Sessions24h = (*Value.Sessions24h);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::SDKHealthResponse ToCpp(const FHaivenRestSDKHealthResponse& Value)
-	{
-		Haiven::RestTypes::SDKHealthResponse Result;
-		if (Value.bHasEvents24h)
-		{
-			Result.Events24h = Value.Events24h;
-		}
-		if (Value.bHasLastConnectedAt)
-		{
-			Result.LastConnectedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LastConnectedAt);
-		}
-		if (Value.bHasLastSeenAt)
-		{
-			Result.LastSeenAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LastSeenAt);
-		}
-		if (Value.bHasLatestHealth)
-		{
-			Result.LatestHealth = ToCpp(Value.LatestHealth);
-		}
-		if (Value.bHasPlatform)
-		{
-			Result.Platform = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Platform);
-		}
-		if (Value.bHasSdkName)
-		{
-			Result.SdkName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkName);
-		}
-		if (Value.bHasSdkVersion)
-		{
-			Result.SdkVersion = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkVersion);
-		}
-		if (Value.bHasSessions24h)
-		{
-			Result.Sessions24h = Value.Sessions24h;
-		}
-		return Result;
-	}
-
-	FHaivenRestServerKeyUseResponse FromCpp(const Haiven::RestTypes::ServerKeyUseResponse& Value)
-	{
-		FHaivenRestServerKeyUseResponse Result;
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasLabel = Value.Label.has_value();
-		if (Value.Label)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Label));
-		}
-		Result.bHasLastUsedAt = Value.LastUsedAt.has_value();
-		if (Value.LastUsedAt)
-		{
-			Result.LastUsedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LastUsedAt));
-		}
-		Result.bHasPrefix = Value.Prefix.has_value();
-		if (Value.Prefix)
-		{
-			Result.Prefix = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Prefix));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ServerKeyUseResponse ToCpp(const FHaivenRestServerKeyUseResponse& Value)
-	{
-		Haiven::RestTypes::ServerKeyUseResponse Result;
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasLabel)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Label);
-		}
-		if (Value.bHasLastUsedAt)
-		{
-			Result.LastUsedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LastUsedAt);
-		}
-		if (Value.bHasPrefix)
-		{
-			Result.Prefix = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Prefix);
-		}
-		return Result;
-	}
-
-	FHaivenRestIntegrationHealthResponse FromCpp(const Haiven::RestTypes::IntegrationHealthResponse& Value)
-	{
-		FHaivenRestIntegrationHealthResponse Result;
-		Result.bHasSdks = Value.Sdks.has_value();
-		if (Value.Sdks)
-		{
-			for (const auto& Item : (*Value.Sdks))
-			{
-				Result.Sdks.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasServerKeys = Value.ServerKeys.has_value();
-		if (Value.ServerKeys)
-		{
-			for (const auto& Item : (*Value.ServerKeys))
-			{
-				Result.ServerKeys.Add(FromCpp(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::IntegrationHealthResponse ToCpp(const FHaivenRestIntegrationHealthResponse& Value)
-	{
-		Haiven::RestTypes::IntegrationHealthResponse Result;
-		if (Value.bHasSdks)
-		{
-			std::vector<Haiven::RestTypes::SDKHealthResponse> SdksItems;
-			SdksItems.reserve(Value.Sdks.Num());
-			for (const auto& Item : Value.Sdks)
-			{
-				SdksItems.push_back(ToCpp(Item));
-			}
-			Result.Sdks = std::move(SdksItems);
-		}
-		if (Value.bHasServerKeys)
-		{
-			std::vector<Haiven::RestTypes::ServerKeyUseResponse> ServerKeysItems;
-			ServerKeysItems.reserve(Value.ServerKeys.Num());
-			for (const auto& Item : Value.ServerKeys)
-			{
-				ServerKeysItems.push_back(ToCpp(Item));
-			}
-			Result.ServerKeys = std::move(ServerKeysItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestIntegrationResponse FromCpp(const Haiven::RestTypes::IntegrationResponse& Value)
-	{
-		FHaivenRestIntegrationResponse Result;
-		Result.bHasAppId = Value.AppId.has_value();
-		if (Value.AppId)
-		{
-			Result.AppId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppId));
-		}
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		Result.bHasEnvironment = Value.Environment.has_value();
-		if (Value.Environment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Environment));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasLoginConfigured = Value.LoginConfigured.has_value();
-		if (Value.LoginConfigured)
-		{
-			Result.LoginConfigured = (*Value.LoginConfigured);
-		}
-		Result.bHasOperatorManaged = Value.OperatorManaged.has_value();
-		if (Value.OperatorManaged)
-		{
-			Result.OperatorManaged = (*Value.OperatorManaged);
-		}
-		Result.bHasRedirectUris = Value.RedirectUris.has_value();
-		if (Value.RedirectUris)
-		{
-			for (const auto& Item : (*Value.RedirectUris))
-			{
-				Result.RedirectUris.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasWebOrigins = Value.WebOrigins.has_value();
-		if (Value.WebOrigins)
-		{
-			for (const auto& Item : (*Value.WebOrigins))
-			{
-				Result.WebOrigins.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::IntegrationResponse ToCpp(const FHaivenRestIntegrationResponse& Value)
-	{
-		Haiven::RestTypes::IntegrationResponse Result;
-		if (Value.bHasAppId)
-		{
-			Result.AppId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppId);
-		}
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		}
-		if (Value.bHasEnvironment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Environment);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasLoginConfigured)
-		{
-			Result.LoginConfigured = Value.LoginConfigured;
-		}
-		if (Value.bHasOperatorManaged)
-		{
-			Result.OperatorManaged = Value.OperatorManaged;
-		}
-		if (Value.bHasRedirectUris)
-		{
-			std::vector<std::string> RedirectUrisItems;
-			RedirectUrisItems.reserve(Value.RedirectUris.Num());
-			for (const auto& Item : Value.RedirectUris)
-			{
-				RedirectUrisItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.RedirectUris = std::move(RedirectUrisItems);
-		}
-		if (Value.bHasWebOrigins)
-		{
-			std::vector<std::string> WebOriginsItems;
-			WebOriginsItems.reserve(Value.WebOrigins.Num());
-			for (const auto& Item : Value.WebOrigins)
-			{
-				WebOriginsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.WebOrigins = std::move(WebOriginsItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestLoginSetupResponse FromCpp(const Haiven::RestTypes::LoginSetupResponse& Value)
-	{
-		FHaivenRestLoginSetupResponse Result;
-		Result.bHasAllowedRedirectUris = Value.AllowedRedirectUris.has_value();
-		if (Value.AllowedRedirectUris)
-		{
-			for (const auto& Item : (*Value.AllowedRedirectUris))
-			{
-				Result.AllowedRedirectUris.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasAllowedWebOrigins = Value.AllowedWebOrigins.has_value();
-		if (Value.AllowedWebOrigins)
-		{
-			for (const auto& Item : (*Value.AllowedWebOrigins))
-			{
-				Result.AllowedWebOrigins.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasConfigured = Value.Configured.has_value();
-		if (Value.Configured)
-		{
-			Result.Configured = (*Value.Configured);
-		}
-		Result.bHasDefaultInstructionsId = Value.DefaultInstructionsId.has_value();
-		if (Value.DefaultInstructionsId)
-		{
-			Result.DefaultInstructionsId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DefaultInstructionsId));
-		}
-		Result.bHasInstructionsIds = Value.InstructionsIds.has_value();
-		if (Value.InstructionsIds)
-		{
-			for (const auto& Item : (*Value.InstructionsIds))
-			{
-				Result.InstructionsIds.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::LoginSetupResponse ToCpp(const FHaivenRestLoginSetupResponse& Value)
-	{
-		Haiven::RestTypes::LoginSetupResponse Result;
-		if (Value.bHasAllowedRedirectUris)
-		{
-			std::vector<std::string> AllowedRedirectUrisItems;
-			AllowedRedirectUrisItems.reserve(Value.AllowedRedirectUris.Num());
-			for (const auto& Item : Value.AllowedRedirectUris)
-			{
-				AllowedRedirectUrisItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.AllowedRedirectUris = std::move(AllowedRedirectUrisItems);
-		}
-		if (Value.bHasAllowedWebOrigins)
-		{
-			std::vector<std::string> AllowedWebOriginsItems;
-			AllowedWebOriginsItems.reserve(Value.AllowedWebOrigins.Num());
-			for (const auto& Item : Value.AllowedWebOrigins)
-			{
-				AllowedWebOriginsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.AllowedWebOrigins = std::move(AllowedWebOriginsItems);
-		}
-		if (Value.bHasConfigured)
-		{
-			Result.Configured = Value.Configured;
-		}
-		if (Value.bHasDefaultInstructionsId)
-		{
-			Result.DefaultInstructionsId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DefaultInstructionsId);
-		}
-		if (Value.bHasInstructionsIds)
-		{
-			std::vector<std::string> InstructionsIdsItems;
-			InstructionsIdsItems.reserve(Value.InstructionsIds.Num());
-			for (const auto& Item : Value.InstructionsIds)
-			{
-				InstructionsIdsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.InstructionsIds = std::move(InstructionsIdsItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestIntegrationSetupResponse FromCpp(const Haiven::RestTypes::IntegrationSetupResponse& Value)
-	{
-		FHaivenRestIntegrationSetupResponse Result;
-		Result.bHasApiBaseUrl = Value.ApiBaseUrl.has_value();
-		if (Value.ApiBaseUrl)
-		{
-			Result.ApiBaseUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ApiBaseUrl));
-		}
-		Result.bHasAppId = Value.AppId.has_value();
-		if (Value.AppId)
-		{
-			Result.AppId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppId));
-		}
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		Result.bHasEnvironment = Value.Environment.has_value();
-		if (Value.Environment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Environment));
-		}
-		Result.bHasIntegrationId = Value.IntegrationId.has_value();
-		if (Value.IntegrationId)
-		{
-			Result.IntegrationId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.IntegrationId));
-		}
-		Result.bHasLogin = Value.Login.has_value();
-		if (Value.Login)
-		{
-			Result.Login = FromCpp((*Value.Login));
-		}
-		Result.bHasServerKeyHeader = Value.ServerKeyHeader.has_value();
-		if (Value.ServerKeyHeader)
-		{
-			Result.ServerKeyHeader = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ServerKeyHeader));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::IntegrationSetupResponse ToCpp(const FHaivenRestIntegrationSetupResponse& Value)
-	{
-		Haiven::RestTypes::IntegrationSetupResponse Result;
-		if (Value.bHasApiBaseUrl)
-		{
-			Result.ApiBaseUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ApiBaseUrl);
-		}
-		if (Value.bHasAppId)
-		{
-			Result.AppId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppId);
-		}
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		}
-		if (Value.bHasEnvironment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Environment);
-		}
-		if (Value.bHasIntegrationId)
-		{
-			Result.IntegrationId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.IntegrationId);
-		}
-		if (Value.bHasLogin)
-		{
-			Result.Login = ToCpp(Value.Login);
-		}
-		if (Value.bHasServerKeyHeader)
-		{
-			Result.ServerKeyHeader = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ServerKeyHeader);
-		}
-		return Result;
-	}
-
-	FHaivenRestIntegrationsResponse FromCpp(const Haiven::RestTypes::IntegrationsResponse& Value)
-	{
-		FHaivenRestIntegrationsResponse Result;
-		Result.bHasIntegrations = Value.Integrations.has_value();
-		if (Value.Integrations)
-		{
-			for (const auto& Item : (*Value.Integrations))
-			{
-				Result.Integrations.Add(FromCpp(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::IntegrationsResponse ToCpp(const FHaivenRestIntegrationsResponse& Value)
-	{
-		Haiven::RestTypes::IntegrationsResponse Result;
-		if (Value.bHasIntegrations)
-		{
-			std::vector<Haiven::RestTypes::IntegrationResponse> IntegrationsItems;
-			IntegrationsItems.reserve(Value.Integrations.Num());
-			for (const auto& Item : Value.Integrations)
-			{
-				IntegrationsItems.push_back(ToCpp(Item));
-			}
-			Result.Integrations = std::move(IntegrationsItems);
-		}
-		return Result;
-	}
-
 	FHaivenRestInterests FromCpp(const Haiven::RestTypes::Interests& Value)
 	{
 		FHaivenRestInterests Result;
@@ -10790,6 +7313,11 @@ namespace Haiven::Blueprint
 	FHaivenRestInventoryItemResponse FromCpp(const Haiven::RestTypes::InventoryItemResponse& Value)
 	{
 		FHaivenRestInventoryItemResponse Result;
+		Result.bHasAppId = Value.AppId.has_value();
+		if (Value.AppId)
+		{
+			Result.AppId = (*Value.AppId);
+		}
 		Result.bHasConsumable = Value.Consumable.has_value();
 		if (Value.Consumable)
 		{
@@ -10826,6 +7354,10 @@ namespace Haiven::Blueprint
 	Haiven::RestTypes::InventoryItemResponse ToCpp(const FHaivenRestInventoryItemResponse& Value)
 	{
 		Haiven::RestTypes::InventoryItemResponse Result;
+		if (Value.bHasAppId)
+		{
+			Result.AppId = Value.AppId;
+		}
 		if (Value.bHasConsumable)
 		{
 			Result.Consumable = Value.Consumable;
@@ -11099,129 +7631,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestIssueServerKeyRequest FromCpp(const Haiven::RestTypes::IssueServerKeyRequest& Value)
-	{
-		FHaivenRestIssueServerKeyRequest Result;
-		Result.bHasLabel = Value.Label.has_value();
-		if (Value.Label)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Label));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::IssueServerKeyRequest ToCpp(const FHaivenRestIssueServerKeyRequest& Value)
-	{
-		Haiven::RestTypes::IssueServerKeyRequest Result;
-		if (Value.bHasLabel)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Label);
-		}
-		return Result;
-	}
-
-	FHaivenRestIssuedServerKeyResponse FromCpp(const Haiven::RestTypes::IssuedServerKeyResponse& Value)
-	{
-		FHaivenRestIssuedServerKeyResponse Result;
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasCreatedBy = Value.CreatedBy.has_value();
-		if (Value.CreatedBy)
-		{
-			Result.CreatedBy = FromCpp((*Value.CreatedBy));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasIntegrationId = Value.IntegrationId.has_value();
-		if (Value.IntegrationId)
-		{
-			Result.IntegrationId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.IntegrationId));
-		}
-		Result.bHasKey = Value.Key.has_value();
-		if (Value.Key)
-		{
-			Result.Key = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Key));
-		}
-		Result.bHasLabel = Value.Label.has_value();
-		if (Value.Label)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Label));
-		}
-		Result.bHasLastUsedAt = Value.LastUsedAt.has_value();
-		if (Value.LastUsedAt)
-		{
-			Result.LastUsedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LastUsedAt));
-		}
-		Result.bHasPrefix = Value.Prefix.has_value();
-		if (Value.Prefix)
-		{
-			Result.Prefix = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Prefix));
-		}
-		Result.bHasRevokedAt = Value.RevokedAt.has_value();
-		if (Value.RevokedAt)
-		{
-			Result.RevokedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RevokedAt));
-		}
-		Result.bHasRevokedBy = Value.RevokedBy.has_value();
-		if (Value.RevokedBy)
-		{
-			Result.RevokedBy = FromCpp((*Value.RevokedBy));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::IssuedServerKeyResponse ToCpp(const FHaivenRestIssuedServerKeyResponse& Value)
-	{
-		Haiven::RestTypes::IssuedServerKeyResponse Result;
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasCreatedBy)
-		{
-			Result.CreatedBy = ToCpp(Value.CreatedBy);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasIntegrationId)
-		{
-			Result.IntegrationId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.IntegrationId);
-		}
-		if (Value.bHasKey)
-		{
-			Result.Key = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Key);
-		}
-		if (Value.bHasLabel)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Label);
-		}
-		if (Value.bHasLastUsedAt)
-		{
-			Result.LastUsedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LastUsedAt);
-		}
-		if (Value.bHasPrefix)
-		{
-			Result.Prefix = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Prefix);
-		}
-		if (Value.bHasRevokedAt)
-		{
-			Result.RevokedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RevokedAt);
-		}
-		if (Value.bHasRevokedBy)
-		{
-			Result.RevokedBy = ToCpp(Value.RevokedBy);
-		}
-		return Result;
-	}
-
 	FHaivenRestItemQuantityRequest FromCpp(const Haiven::RestTypes::ItemQuantityRequest& Value)
 	{
 		FHaivenRestItemQuantityRequest Result;
@@ -11233,138 +7642,6 @@ namespace Haiven::Blueprint
 	{
 		Haiven::RestTypes::ItemQuantityRequest Result;
 		Result.Quantity = Value.Quantity;
-		return Result;
-	}
-
-	FHaivenRestItemResponse FromCpp(const Haiven::RestTypes::ItemResponse& Value)
-	{
-		FHaivenRestItemResponse Result;
-		Result.bHasAssetRef = Value.AssetRef.has_value();
-		if (Value.AssetRef)
-		{
-			Result.AssetRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AssetRef));
-		}
-		Result.bHasConsumable = Value.Consumable.has_value();
-		if (Value.Consumable)
-		{
-			Result.Consumable = (*Value.Consumable);
-		}
-		Result.bHasConsumeAccess = Value.ConsumeAccess.has_value();
-		if (Value.ConsumeAccess)
-		{
-			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ConsumeAccess));
-		}
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		Result.bHasGrantAccess = Value.GrantAccess.has_value();
-		if (Value.GrantAccess)
-		{
-			Result.GrantAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.GrantAccess));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasKind = Value.Kind.has_value();
-		if (Value.Kind)
-		{
-			Result.Kind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Kind));
-		}
-		Result.bHasRef = Value.Ref.has_value();
-		if (Value.Ref)
-		{
-			Result.Ref = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Ref));
-		}
-		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
-		if (Value.UpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ItemResponse ToCpp(const FHaivenRestItemResponse& Value)
-	{
-		Haiven::RestTypes::ItemResponse Result;
-		if (Value.bHasAssetRef)
-		{
-			Result.AssetRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AssetRef);
-		}
-		if (Value.bHasConsumable)
-		{
-			Result.Consumable = Value.Consumable;
-		}
-		if (Value.bHasConsumeAccess)
-		{
-			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ConsumeAccess);
-		}
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		}
-		if (Value.bHasGrantAccess)
-		{
-			Result.GrantAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.GrantAccess);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasKind)
-		{
-			Result.Kind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Kind);
-		}
-		if (Value.bHasRef)
-		{
-			Result.Ref = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Ref);
-		}
-		if (Value.bHasUpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
-		}
-		return Result;
-	}
-
-	FHaivenRestItemsResponse FromCpp(const Haiven::RestTypes::ItemsResponse& Value)
-	{
-		FHaivenRestItemsResponse Result;
-		Result.bHasItems = Value.Items.has_value();
-		if (Value.Items)
-		{
-			for (const auto& Item : (*Value.Items))
-			{
-				Result.Items.Add(FromCpp(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ItemsResponse ToCpp(const FHaivenRestItemsResponse& Value)
-	{
-		Haiven::RestTypes::ItemsResponse Result;
-		if (Value.bHasItems)
-		{
-			std::vector<Haiven::RestTypes::ItemResponse> ItemsItems;
-			ItemsItems.reserve(Value.Items.Num());
-			for (const auto& Item : Value.Items)
-			{
-				ItemsItems.push_back(ToCpp(Item));
-			}
-			Result.Items = std::move(ItemsItems);
-		}
 		return Result;
 	}
 
@@ -11782,138 +8059,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestStudioRoleSummary FromCpp(const Haiven::RestTypes::StudioRoleSummary& Value)
-	{
-		FHaivenRestStudioRoleSummary Result;
-		Result.bHasColor = Value.Color.has_value();
-		if (Value.Color)
-		{
-			Result.Color = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Color));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::StudioRoleSummary ToCpp(const FHaivenRestStudioRoleSummary& Value)
-	{
-		Haiven::RestTypes::StudioRoleSummary Result;
-		if (Value.bHasColor)
-		{
-			Result.Color = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Color);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		return Result;
-	}
-
-	FHaivenRestListStudioMemberResponse FromCpp(const Haiven::RestTypes::ListStudioMemberResponse& Value)
-	{
-		FHaivenRestListStudioMemberResponse Result;
-		Result.bHasAvatarFrame = Value.AvatarFrame.has_value();
-		if (Value.AvatarFrame)
-		{
-			Result.AvatarFrame = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AvatarFrame));
-		}
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		Result.bHasIsOwner = Value.IsOwner.has_value();
-		if (Value.IsOwner)
-		{
-			Result.IsOwner = (*Value.IsOwner);
-		}
-		Result.bHasJoinedAt = Value.JoinedAt.has_value();
-		if (Value.JoinedAt)
-		{
-			Result.JoinedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.JoinedAt));
-		}
-		Result.bHasProfileImageUrl = Value.ProfileImageUrl.has_value();
-		if (Value.ProfileImageUrl)
-		{
-			Result.ProfileImageUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ProfileImageUrl));
-		}
-		Result.bHasRoles = Value.Roles.has_value();
-		if (Value.Roles)
-		{
-			for (const auto& Item : (*Value.Roles))
-			{
-				Result.Roles.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasUserId = Value.UserId.has_value();
-		if (Value.UserId)
-		{
-			Result.UserId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UserId));
-		}
-		Result.bHasUsername = Value.Username.has_value();
-		if (Value.Username)
-		{
-			Result.Username = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Username));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ListStudioMemberResponse ToCpp(const FHaivenRestListStudioMemberResponse& Value)
-	{
-		Haiven::RestTypes::ListStudioMemberResponse Result;
-		if (Value.bHasAvatarFrame)
-		{
-			Result.AvatarFrame = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AvatarFrame);
-		}
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		}
-		if (Value.bHasIsOwner)
-		{
-			Result.IsOwner = Value.IsOwner;
-		}
-		if (Value.bHasJoinedAt)
-		{
-			Result.JoinedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.JoinedAt);
-		}
-		if (Value.bHasProfileImageUrl)
-		{
-			Result.ProfileImageUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ProfileImageUrl);
-		}
-		if (Value.bHasRoles)
-		{
-			std::vector<Haiven::RestTypes::StudioRoleSummary> RolesItems;
-			RolesItems.reserve(Value.Roles.Num());
-			for (const auto& Item : Value.Roles)
-			{
-				RolesItems.push_back(ToCpp(Item));
-			}
-			Result.Roles = std::move(RolesItems);
-		}
-		if (Value.bHasUserId)
-		{
-			Result.UserId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UserId);
-		}
-		if (Value.bHasUsername)
-		{
-			Result.Username = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Username);
-		}
-		return Result;
-	}
-
 	FHaivenRestListedSession FromCpp(const Haiven::RestTypes::ListedSession& Value)
 	{
 		FHaivenRestListedSession Result;
@@ -12093,32 +8238,41 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestMediaOrderUpdate FromCpp(const Haiven::RestTypes::MediaOrderUpdate& Value)
+	FHaivenRestMemberChat FromCpp(const Haiven::RestTypes::MemberChat& Value)
 	{
-		FHaivenRestMediaOrderUpdate Result;
-		Result.bHasDisplayOrder = Value.DisplayOrder.has_value();
-		if (Value.DisplayOrder)
+		FHaivenRestMemberChat Result;
+		Result.bHasChatChannelId = Value.ChatChannelId.has_value();
+		if (Value.ChatChannelId)
 		{
-			Result.DisplayOrder = (*Value.DisplayOrder);
+			Result.ChatChannelId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ChatChannelId));
 		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
+		Result.bHasMemberUserIds = Value.MemberUserIds.has_value();
+		if (Value.MemberUserIds)
 		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+			for (const auto& Item : (*Value.MemberUserIds))
+			{
+				Result.MemberUserIds.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
+			}
 		}
 		return Result;
 	}
 
-	Haiven::RestTypes::MediaOrderUpdate ToCpp(const FHaivenRestMediaOrderUpdate& Value)
+	Haiven::RestTypes::MemberChat ToCpp(const FHaivenRestMemberChat& Value)
 	{
-		Haiven::RestTypes::MediaOrderUpdate Result;
-		if (Value.bHasDisplayOrder)
+		Haiven::RestTypes::MemberChat Result;
+		if (Value.bHasChatChannelId)
 		{
-			Result.DisplayOrder = Value.DisplayOrder;
+			Result.ChatChannelId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ChatChannelId);
 		}
-		if (Value.bHasId)
+		if (Value.bHasMemberUserIds)
 		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+			std::vector<std::string> MemberUserIdsItems;
+			MemberUserIdsItems.reserve(Value.MemberUserIds.Num());
+			for (const auto& Item : Value.MemberUserIds)
+			{
+				MemberUserIdsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
+			}
+			Result.MemberUserIds = std::move(MemberUserIdsItems);
 		}
 		return Result;
 	}
@@ -12567,27 +8721,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestOfficialCommunityRequest FromCpp(const Haiven::RestTypes::OfficialCommunityRequest& Value)
-	{
-		FHaivenRestOfficialCommunityRequest Result;
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::OfficialCommunityRequest ToCpp(const FHaivenRestOfficialCommunityRequest& Value)
-	{
-		Haiven::RestTypes::OfficialCommunityRequest Result;
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		return Result;
-	}
-
 	FHaivenRestOnLoadResponse FromCpp(const Haiven::RestTypes::OnLoadResponse& Value)
 	{
 		FHaivenRestOnLoadResponse Result;
@@ -12632,6 +8765,120 @@ namespace Haiven::Blueprint
 				UnreadItems.push_back(ToCpp(Item));
 			}
 			Result.Unread = std::move(UnreadItems);
+		}
+		return Result;
+	}
+
+	FHaivenRestOwnedCommunity FromCpp(const Haiven::RestTypes::OwnedCommunity& Value)
+	{
+		FHaivenRestOwnedCommunity Result;
+		Result.bHasId = Value.Id.has_value();
+		if (Value.Id)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
+		}
+		Result.bHasName = Value.Name.has_value();
+		if (Value.Name)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::OwnedCommunity ToCpp(const FHaivenRestOwnedCommunity& Value)
+	{
+		Haiven::RestTypes::OwnedCommunity Result;
+		if (Value.bHasId)
+		{
+			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
+		}
+		if (Value.bHasName)
+		{
+			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
+		}
+		return Result;
+	}
+
+	FHaivenRestOwnedCommunitiesErrorResponse FromCpp(const Haiven::RestTypes::OwnedCommunitiesErrorResponse& Value)
+	{
+		FHaivenRestOwnedCommunitiesErrorResponse Result;
+		Result.bHasCode = Value.Code.has_value();
+		if (Value.Code)
+		{
+			Result.Code = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Code));
+		}
+		Result.bHasCommunities = Value.Communities.has_value();
+		if (Value.Communities)
+		{
+			for (const auto& Item : (*Value.Communities))
+			{
+				Result.Communities.Add(FromCpp(Item));
+			}
+		}
+		Result.bHasMessage = Value.Message.has_value();
+		if (Value.Message)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Message));
+		}
+		Result.bHasPermission = Value.Permission.has_value();
+		if (Value.Permission)
+		{
+			Result.Permission = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Permission));
+		}
+		Result.bHasReason = Value.Reason.has_value();
+		if (Value.Reason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
+		}
+		Result.bHasRequestId = Value.RequestId.has_value();
+		if (Value.RequestId)
+		{
+			Result.RequestId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RequestId));
+		}
+		Result.bHasStatus = Value.Status.has_value();
+		if (Value.Status)
+		{
+			Result.Status = (*Value.Status);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::OwnedCommunitiesErrorResponse ToCpp(const FHaivenRestOwnedCommunitiesErrorResponse& Value)
+	{
+		Haiven::RestTypes::OwnedCommunitiesErrorResponse Result;
+		if (Value.bHasCode)
+		{
+			Result.Code = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Code);
+		}
+		if (Value.bHasCommunities)
+		{
+			std::vector<Haiven::RestTypes::OwnedCommunity> CommunitiesItems;
+			CommunitiesItems.reserve(Value.Communities.Num());
+			for (const auto& Item : Value.Communities)
+			{
+				CommunitiesItems.push_back(ToCpp(Item));
+			}
+			Result.Communities = std::move(CommunitiesItems);
+		}
+		if (Value.bHasMessage)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
+		}
+		if (Value.bHasPermission)
+		{
+			Result.Permission = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Permission);
+		}
+		if (Value.bHasReason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
+		}
+		if (Value.bHasRequestId)
+		{
+			Result.RequestId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RequestId);
+		}
+		if (Value.bHasStatus)
+		{
+			Result.Status = Value.Status;
 		}
 		return Result;
 	}
@@ -12734,126 +8981,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasStatus)
 		{
 			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
-		}
-		return Result;
-	}
-
-	FHaivenRestPlatformRequirement FromCpp(const Haiven::RestTypes::PlatformRequirement& Value)
-	{
-		FHaivenRestPlatformRequirement Result;
-		Result.bHasAppId = Value.AppId.has_value();
-		if (Value.AppId)
-		{
-			Result.AppId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppId));
-		}
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasGraphics = Value.Graphics.has_value();
-		if (Value.Graphics)
-		{
-			Result.Graphics = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Graphics));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasMemory = Value.Memory.has_value();
-		if (Value.Memory)
-		{
-			Result.Memory = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Memory));
-		}
-		Result.bHasNotes = Value.Notes.has_value();
-		if (Value.Notes)
-		{
-			Result.Notes = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Notes));
-		}
-		Result.bHasOsCode = Value.OsCode.has_value();
-		if (Value.OsCode)
-		{
-			Result.OsCode = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OsCode));
-		}
-		Result.bHasOsDescription = Value.OsDescription.has_value();
-		if (Value.OsDescription)
-		{
-			Result.OsDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OsDescription));
-		}
-		Result.bHasProcessor = Value.Processor.has_value();
-		if (Value.Processor)
-		{
-			Result.Processor = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Processor));
-		}
-		Result.bHasReqType = Value.ReqType.has_value();
-		if (Value.ReqType)
-		{
-			Result.ReqType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReqType));
-		}
-		Result.bHasStorage = Value.Storage.has_value();
-		if (Value.Storage)
-		{
-			Result.Storage = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Storage));
-		}
-		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
-		if (Value.UpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::PlatformRequirement ToCpp(const FHaivenRestPlatformRequirement& Value)
-	{
-		Haiven::RestTypes::PlatformRequirement Result;
-		if (Value.bHasAppId)
-		{
-			Result.AppId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppId);
-		}
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasGraphics)
-		{
-			Result.Graphics = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Graphics);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasMemory)
-		{
-			Result.Memory = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Memory);
-		}
-		if (Value.bHasNotes)
-		{
-			Result.Notes = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Notes);
-		}
-		if (Value.bHasOsCode)
-		{
-			Result.OsCode = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OsCode);
-		}
-		if (Value.bHasOsDescription)
-		{
-			Result.OsDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OsDescription);
-		}
-		if (Value.bHasProcessor)
-		{
-			Result.Processor = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Processor);
-		}
-		if (Value.bHasReqType)
-		{
-			Result.ReqType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReqType);
-		}
-		if (Value.bHasStorage)
-		{
-			Result.Storage = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Storage);
-		}
-		if (Value.bHasUpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
 		}
 		return Result;
 	}
@@ -13556,6 +9683,20 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
+	FHaivenRestReenableRequest FromCpp(const Haiven::RestTypes::ReenableRequest& Value)
+	{
+		FHaivenRestReenableRequest Result;
+		Result.Ticket = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Ticket);
+		return Result;
+	}
+
+	Haiven::RestTypes::ReenableRequest ToCpp(const FHaivenRestReenableRequest& Value)
+	{
+		Haiven::RestTypes::ReenableRequest Result;
+		Result.Ticket = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Ticket);
+		return Result;
+	}
+
 	FHaivenRestReferralResponse FromCpp(const Haiven::RestTypes::ReferralResponse& Value)
 	{
 		FHaivenRestReferralResponse Result;
@@ -13598,45 +9739,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestRegisterAppIntegrationRequest FromCpp(const Haiven::RestTypes::RegisterAppIntegrationRequest& Value)
-	{
-		FHaivenRestRegisterAppIntegrationRequest Result;
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		Result.bHasEnvironment = Value.Environment.has_value();
-		if (Value.Environment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Environment));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::RegisterAppIntegrationRequest ToCpp(const FHaivenRestRegisterAppIntegrationRequest& Value)
-	{
-		Haiven::RestTypes::RegisterAppIntegrationRequest Result;
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		}
-		if (Value.bHasEnvironment)
-		{
-			Result.Environment = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Environment);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		return Result;
-	}
-
 	FHaivenRestRemovedFriend FromCpp(const Haiven::RestTypes::RemovedFriend& Value)
 	{
 		FHaivenRestRemovedFriend Result;
@@ -13654,84 +9756,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasFriendId)
 		{
 			Result.FriendId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.FriendId);
-		}
-		return Result;
-	}
-
-	FHaivenRestRenewAppMediaPartsRequest FromCpp(const Haiven::RestTypes::RenewAppMediaPartsRequest& Value)
-	{
-		FHaivenRestRenewAppMediaPartsRequest Result;
-		Result.bHasMediaId = Value.MediaId.has_value();
-		if (Value.MediaId)
-		{
-			Result.MediaId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.MediaId));
-		}
-		Result.bHasPartNumbers = Value.PartNumbers.has_value();
-		if (Value.PartNumbers)
-		{
-			for (const auto& Item : (*Value.PartNumbers))
-			{
-				Result.PartNumbers.Add(Item);
-			}
-		}
-		Result.bHasUploadId = Value.UploadId.has_value();
-		if (Value.UploadId)
-		{
-			Result.UploadId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UploadId));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::RenewAppMediaPartsRequest ToCpp(const FHaivenRestRenewAppMediaPartsRequest& Value)
-	{
-		Haiven::RestTypes::RenewAppMediaPartsRequest Result;
-		if (Value.bHasMediaId)
-		{
-			Result.MediaId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.MediaId);
-		}
-		if (Value.bHasPartNumbers)
-		{
-			std::vector<std::int64_t> PartNumbersItems;
-			PartNumbersItems.reserve(Value.PartNumbers.Num());
-			for (const auto& Item : Value.PartNumbers)
-			{
-				PartNumbersItems.push_back(Item);
-			}
-			Result.PartNumbers = std::move(PartNumbersItems);
-		}
-		if (Value.bHasUploadId)
-		{
-			Result.UploadId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UploadId);
-		}
-		return Result;
-	}
-
-	FHaivenRestRenewAppMediaPartsResponse FromCpp(const Haiven::RestTypes::RenewAppMediaPartsResponse& Value)
-	{
-		FHaivenRestRenewAppMediaPartsResponse Result;
-		Result.bHasPartUrls = Value.PartUrls.has_value();
-		if (Value.PartUrls)
-		{
-			for (const auto& Item : (*Value.PartUrls))
-			{
-				Result.PartUrls.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::RenewAppMediaPartsResponse ToCpp(const FHaivenRestRenewAppMediaPartsResponse& Value)
-	{
-		Haiven::RestTypes::RenewAppMediaPartsResponse Result;
-		if (Value.bHasPartUrls)
-		{
-			std::vector<std::string> PartUrlsItems;
-			PartUrlsItems.reserve(Value.PartUrls.Num());
-			for (const auto& Item : Value.PartUrls)
-			{
-				PartUrlsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.PartUrls = std::move(PartUrlsItems);
 		}
 		return Result;
 	}
@@ -13941,6 +9965,29 @@ namespace Haiven::Blueprint
 		{
 			Result.Duplicate = Value.Duplicate;
 		}
+		return Result;
+	}
+
+	FHaivenRestRequestAccessRequest FromCpp(const Haiven::RestTypes::RequestAccessRequest& Value)
+	{
+		FHaivenRestRequestAccessRequest Result;
+		Result.bHasLocale = Value.Locale.has_value();
+		if (Value.Locale)
+		{
+			Result.Locale = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Locale));
+		}
+		Result.ParentEmail = HaivenBlueprintRestTypesDetail::FromUtf8(Value.ParentEmail);
+		return Result;
+	}
+
+	Haiven::RestTypes::RequestAccessRequest ToCpp(const FHaivenRestRequestAccessRequest& Value)
+	{
+		Haiven::RestTypes::RequestAccessRequest Result;
+		if (Value.bHasLocale)
+		{
+			Result.Locale = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Locale);
+		}
+		Result.ParentEmail = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ParentEmail);
 		return Result;
 	}
 
@@ -14180,6 +10227,11 @@ namespace Haiven::Blueprint
 		{
 			Result.RewardRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RewardRef));
 		}
+		Result.bHasSandbox = Value.Sandbox.has_value();
+		if (Value.Sandbox)
+		{
+			Result.Sandbox = (*Value.Sandbox);
+		}
 		Result.bHasStatus = Value.Status.has_value();
 		if (Value.Status)
 		{
@@ -14215,6 +10267,10 @@ namespace Haiven::Blueprint
 		{
 			Result.RewardRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RewardRef);
 		}
+		if (Value.bHasSandbox)
+		{
+			Result.Sandbox = Value.Sandbox;
+		}
 		if (Value.bHasStatus)
 		{
 			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
@@ -14244,6 +10300,11 @@ namespace Haiven::Blueprint
 		if (Value.ProjectionVersion)
 		{
 			Result.ProjectionVersion = (*Value.ProjectionVersion);
+		}
+		Result.bHasSandbox = Value.Sandbox.has_value();
+		if (Value.Sandbox)
+		{
+			Result.Sandbox = (*Value.Sandbox);
 		}
 		Result.bHasStatuses = Value.Statuses.has_value();
 		if (Value.Statuses)
@@ -14280,6 +10341,10 @@ namespace Haiven::Blueprint
 		{
 			Result.ProjectionVersion = Value.ProjectionVersion;
 		}
+		if (Value.bHasSandbox)
+		{
+			Result.Sandbox = Value.Sandbox;
+		}
 		if (Value.bHasStatuses)
 		{
 			std::vector<Haiven::RestTypes::PlayerStatus> StatusesItems;
@@ -14293,129 +10358,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasSubscriptionValidTo)
 		{
 			Result.SubscriptionValidTo = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SubscriptionValidTo);
-		}
-		return Result;
-	}
-
-	FHaivenRestRewardResponse FromCpp(const Haiven::RestTypes::RewardResponse& Value)
-	{
-		FHaivenRestRewardResponse Result;
-		Result.bHasActive = Value.Active.has_value();
-		if (Value.Active)
-		{
-			Result.Active = (*Value.Active);
-		}
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasCreatedBy = Value.CreatedBy.has_value();
-		if (Value.CreatedBy)
-		{
-			Result.CreatedBy = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedBy));
-		}
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasIntegrationId = Value.IntegrationId.has_value();
-		if (Value.IntegrationId)
-		{
-			Result.IntegrationId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.IntegrationId));
-		}
-		Result.bHasRewardRef = Value.RewardRef.has_value();
-		if (Value.RewardRef)
-		{
-			Result.RewardRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RewardRef));
-		}
-		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
-		if (Value.UpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
-		}
-		Result.bHasUpdatedBy = Value.UpdatedBy.has_value();
-		if (Value.UpdatedBy)
-		{
-			Result.UpdatedBy = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedBy));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::RewardResponse ToCpp(const FHaivenRestRewardResponse& Value)
-	{
-		Haiven::RestTypes::RewardResponse Result;
-		if (Value.bHasActive)
-		{
-			Result.Active = Value.Active;
-		}
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasCreatedBy)
-		{
-			Result.CreatedBy = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedBy);
-		}
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasIntegrationId)
-		{
-			Result.IntegrationId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.IntegrationId);
-		}
-		if (Value.bHasRewardRef)
-		{
-			Result.RewardRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RewardRef);
-		}
-		if (Value.bHasUpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
-		}
-		if (Value.bHasUpdatedBy)
-		{
-			Result.UpdatedBy = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedBy);
-		}
-		return Result;
-	}
-
-	FHaivenRestRewardsResponse FromCpp(const Haiven::RestTypes::RewardsResponse& Value)
-	{
-		FHaivenRestRewardsResponse Result;
-		Result.bHasRewards = Value.Rewards.has_value();
-		if (Value.Rewards)
-		{
-			for (const auto& Item : (*Value.Rewards))
-			{
-				Result.Rewards.Add(FromCpp(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::RewardsResponse ToCpp(const FHaivenRestRewardsResponse& Value)
-	{
-		Haiven::RestTypes::RewardsResponse Result;
-		if (Value.bHasRewards)
-		{
-			std::vector<Haiven::RestTypes::RewardResponse> RewardsItems;
-			RewardsItems.reserve(Value.Rewards.Num());
-			for (const auto& Item : Value.Rewards)
-			{
-				RewardsItems.push_back(ToCpp(Item));
-			}
-			Result.Rewards = std::move(RewardsItems);
 		}
 		return Result;
 	}
@@ -14596,6 +10538,14 @@ namespace Haiven::Blueprint
 		{
 			Result.ChatChannelId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ChatChannelId));
 		}
+		Result.bHasGlobalChats = Value.GlobalChats.has_value();
+		if (Value.GlobalChats)
+		{
+			for (const auto& Item : (*Value.GlobalChats))
+			{
+				Result.GlobalChats.Add(FromCpp(Item));
+			}
+		}
 		Result.bHasHostUserId = Value.HostUserId.has_value();
 		if (Value.HostUserId)
 		{
@@ -14615,6 +10565,14 @@ namespace Haiven::Blueprint
 		if (Value.MaxMembers)
 		{
 			Result.MaxMembers = (*Value.MaxMembers);
+		}
+		Result.bHasMemberChats = Value.MemberChats.has_value();
+		if (Value.MemberChats)
+		{
+			for (const auto& Item : (*Value.MemberChats))
+			{
+				Result.MemberChats.Add(FromCpp(Item));
+			}
 		}
 		Result.bHasMembers = Value.Members.has_value();
 		if (Value.Members)
@@ -14662,6 +10620,16 @@ namespace Haiven::Blueprint
 		{
 			Result.ChatChannelId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ChatChannelId);
 		}
+		if (Value.bHasGlobalChats)
+		{
+			std::vector<Haiven::RestTypes::GlobalChat> GlobalChatsItems;
+			GlobalChatsItems.reserve(Value.GlobalChats.Num());
+			for (const auto& Item : Value.GlobalChats)
+			{
+				GlobalChatsItems.push_back(ToCpp(Item));
+			}
+			Result.GlobalChats = std::move(GlobalChatsItems);
+		}
 		if (Value.bHasHostUserId)
 		{
 			Result.HostUserId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.HostUserId);
@@ -14677,6 +10645,16 @@ namespace Haiven::Blueprint
 		if (Value.bHasMaxMembers)
 		{
 			Result.MaxMembers = Value.MaxMembers;
+		}
+		if (Value.bHasMemberChats)
+		{
+			std::vector<Haiven::RestTypes::MemberChat> MemberChatsItems;
+			MemberChatsItems.reserve(Value.MemberChats.Num());
+			for (const auto& Item : Value.MemberChats)
+			{
+				MemberChatsItems.push_back(ToCpp(Item));
+			}
+			Result.MemberChats = std::move(MemberChatsItems);
 		}
 		if (Value.bHasMembers)
 		{
@@ -15058,129 +11036,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestServerKeyResponse FromCpp(const Haiven::RestTypes::ServerKeyResponse& Value)
-	{
-		FHaivenRestServerKeyResponse Result;
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasCreatedBy = Value.CreatedBy.has_value();
-		if (Value.CreatedBy)
-		{
-			Result.CreatedBy = FromCpp((*Value.CreatedBy));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasIntegrationId = Value.IntegrationId.has_value();
-		if (Value.IntegrationId)
-		{
-			Result.IntegrationId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.IntegrationId));
-		}
-		Result.bHasLabel = Value.Label.has_value();
-		if (Value.Label)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Label));
-		}
-		Result.bHasLastUsedAt = Value.LastUsedAt.has_value();
-		if (Value.LastUsedAt)
-		{
-			Result.LastUsedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LastUsedAt));
-		}
-		Result.bHasPrefix = Value.Prefix.has_value();
-		if (Value.Prefix)
-		{
-			Result.Prefix = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Prefix));
-		}
-		Result.bHasRevokedAt = Value.RevokedAt.has_value();
-		if (Value.RevokedAt)
-		{
-			Result.RevokedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RevokedAt));
-		}
-		Result.bHasRevokedBy = Value.RevokedBy.has_value();
-		if (Value.RevokedBy)
-		{
-			Result.RevokedBy = FromCpp((*Value.RevokedBy));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ServerKeyResponse ToCpp(const FHaivenRestServerKeyResponse& Value)
-	{
-		Haiven::RestTypes::ServerKeyResponse Result;
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasCreatedBy)
-		{
-			Result.CreatedBy = ToCpp(Value.CreatedBy);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasIntegrationId)
-		{
-			Result.IntegrationId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.IntegrationId);
-		}
-		if (Value.bHasLabel)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Label);
-		}
-		if (Value.bHasLastUsedAt)
-		{
-			Result.LastUsedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LastUsedAt);
-		}
-		if (Value.bHasPrefix)
-		{
-			Result.Prefix = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Prefix);
-		}
-		if (Value.bHasRevokedAt)
-		{
-			Result.RevokedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RevokedAt);
-		}
-		if (Value.bHasRevokedBy)
-		{
-			Result.RevokedBy = ToCpp(Value.RevokedBy);
-		}
-		return Result;
-	}
-
-	FHaivenRestServerKeysResponse FromCpp(const Haiven::RestTypes::ServerKeysResponse& Value)
-	{
-		FHaivenRestServerKeysResponse Result;
-		Result.bHasKeys = Value.Keys.has_value();
-		if (Value.Keys)
-		{
-			for (const auto& Item : (*Value.Keys))
-			{
-				Result.Keys.Add(FromCpp(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::ServerKeysResponse ToCpp(const FHaivenRestServerKeysResponse& Value)
-	{
-		Haiven::RestTypes::ServerKeysResponse Result;
-		if (Value.bHasKeys)
-		{
-			std::vector<Haiven::RestTypes::ServerKeyResponse> KeysItems;
-			KeysItems.reserve(Value.Keys.Num());
-			for (const auto& Item : Value.Keys)
-			{
-				KeysItems.push_back(ToCpp(Item));
-			}
-			Result.Keys = std::move(KeysItems);
-		}
-		return Result;
-	}
-
 	FHaivenRestSessionList FromCpp(const Haiven::RestTypes::SessionList& Value)
 	{
 		FHaivenRestSessionList Result;
@@ -15216,87 +11071,6 @@ namespace Haiven::Blueprint
 				ItemsItems.push_back(ToCpp(Item));
 			}
 			Result.Items = std::move(ItemsItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestSetAppOfficialCommunityRequest FromCpp(const Haiven::RestTypes::SetAppOfficialCommunityRequest& Value)
-	{
-		FHaivenRestSetAppOfficialCommunityRequest Result;
-		Result.bHasCommunityId = Value.CommunityId.has_value();
-		if (Value.CommunityId)
-		{
-			Result.CommunityId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CommunityId));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::SetAppOfficialCommunityRequest ToCpp(const FHaivenRestSetAppOfficialCommunityRequest& Value)
-	{
-		Haiven::RestTypes::SetAppOfficialCommunityRequest Result;
-		if (Value.bHasCommunityId)
-		{
-			Result.CommunityId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CommunityId);
-		}
-		return Result;
-	}
-
-	FHaivenRestSetAppReviewKeyRequest FromCpp(const Haiven::RestTypes::SetAppReviewKeyRequest& Value)
-	{
-		FHaivenRestSetAppReviewKeyRequest Result;
-		Result.bHasRedemptionKey = Value.RedemptionKey.has_value();
-		if (Value.RedemptionKey)
-		{
-			Result.RedemptionKey = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RedemptionKey));
-		}
-		Result.bHasRedemptionUrl = Value.RedemptionUrl.has_value();
-		if (Value.RedemptionUrl)
-		{
-			Result.RedemptionUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RedemptionUrl));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::SetAppReviewKeyRequest ToCpp(const FHaivenRestSetAppReviewKeyRequest& Value)
-	{
-		Haiven::RestTypes::SetAppReviewKeyRequest Result;
-		if (Value.bHasRedemptionKey)
-		{
-			Result.RedemptionKey = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RedemptionKey);
-		}
-		if (Value.bHasRedemptionUrl)
-		{
-			Result.RedemptionUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RedemptionUrl);
-		}
-		return Result;
-	}
-
-	FHaivenRestSetRedirectURIsRequest FromCpp(const Haiven::RestTypes::SetRedirectURIsRequest& Value)
-	{
-		FHaivenRestSetRedirectURIsRequest Result;
-		Result.bHasRedirectUris = Value.RedirectUris.has_value();
-		if (Value.RedirectUris)
-		{
-			for (const auto& Item : (*Value.RedirectUris))
-			{
-				Result.RedirectUris.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::SetRedirectURIsRequest ToCpp(const FHaivenRestSetRedirectURIsRequest& Value)
-	{
-		Haiven::RestTypes::SetRedirectURIsRequest Result;
-		if (Value.bHasRedirectUris)
-		{
-			std::vector<std::string> RedirectUrisItems;
-			RedirectUrisItems.reserve(Value.RedirectUris.Num());
-			for (const auto& Item : Value.RedirectUris)
-			{
-				RedirectUrisItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.RedirectUris = std::move(RedirectUrisItems);
 		}
 		return Result;
 	}
@@ -15366,36 +11140,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasPassword)
 		{
 			Result.Password = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Password);
-		}
-		return Result;
-	}
-
-	FHaivenRestSetWebOriginsRequest FromCpp(const Haiven::RestTypes::SetWebOriginsRequest& Value)
-	{
-		FHaivenRestSetWebOriginsRequest Result;
-		Result.bHasWebOrigins = Value.WebOrigins.has_value();
-		if (Value.WebOrigins)
-		{
-			for (const auto& Item : (*Value.WebOrigins))
-			{
-				Result.WebOrigins.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::SetWebOriginsRequest ToCpp(const FHaivenRestSetWebOriginsRequest& Value)
-	{
-		Haiven::RestTypes::SetWebOriginsRequest Result;
-		if (Value.bHasWebOrigins)
-		{
-			std::vector<std::string> WebOriginsItems;
-			WebOriginsItems.reserve(Value.WebOrigins.Num());
-			for (const auto& Item : Value.WebOrigins)
-			{
-				WebOriginsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.WebOrigins = std::move(WebOriginsItems);
 		}
 		return Result;
 	}
@@ -15531,6 +11275,126 @@ namespace Haiven::Blueprint
 				IdentitiesItems.push_back(ToCpp(Item));
 			}
 			Result.Identities = std::move(IdentitiesItems);
+		}
+		return Result;
+	}
+
+	FHaivenRestSignInRefusedErrorResponse FromCpp(const Haiven::RestTypes::SignInRefusedErrorResponse& Value)
+	{
+		FHaivenRestSignInRefusedErrorResponse Result;
+		Result.bHasAppealTicket = Value.AppealTicket.has_value();
+		if (Value.AppealTicket)
+		{
+			Result.AppealTicket = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppealTicket));
+		}
+		Result.bHasAppealed = Value.Appealed.has_value();
+		if (Value.Appealed)
+		{
+			Result.Appealed = (*Value.Appealed);
+		}
+		Result.bHasBannedUntil = Value.BannedUntil.has_value();
+		if (Value.BannedUntil)
+		{
+			Result.BannedUntil = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.BannedUntil));
+		}
+		Result.bHasCode = Value.Code.has_value();
+		if (Value.Code)
+		{
+			Result.Code = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Code));
+		}
+		Result.bHasMessage = Value.Message.has_value();
+		if (Value.Message)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Message));
+		}
+		Result.bHasPermanent = Value.Permanent.has_value();
+		if (Value.Permanent)
+		{
+			Result.Permanent = (*Value.Permanent);
+		}
+		Result.bHasPermission = Value.Permission.has_value();
+		if (Value.Permission)
+		{
+			Result.Permission = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Permission));
+		}
+		Result.bHasReason = Value.Reason.has_value();
+		if (Value.Reason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
+		}
+		Result.bHasReenableTicket = Value.ReenableTicket.has_value();
+		if (Value.ReenableTicket)
+		{
+			Result.ReenableTicket = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReenableTicket));
+		}
+		Result.bHasRequestId = Value.RequestId.has_value();
+		if (Value.RequestId)
+		{
+			Result.RequestId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RequestId));
+		}
+		Result.bHasSignInUrl = Value.SignInUrl.has_value();
+		if (Value.SignInUrl)
+		{
+			Result.SignInUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SignInUrl));
+		}
+		Result.bHasStatus = Value.Status.has_value();
+		if (Value.Status)
+		{
+			Result.Status = (*Value.Status);
+		}
+		return Result;
+	}
+
+	Haiven::RestTypes::SignInRefusedErrorResponse ToCpp(const FHaivenRestSignInRefusedErrorResponse& Value)
+	{
+		Haiven::RestTypes::SignInRefusedErrorResponse Result;
+		if (Value.bHasAppealTicket)
+		{
+			Result.AppealTicket = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppealTicket);
+		}
+		if (Value.bHasAppealed)
+		{
+			Result.Appealed = Value.Appealed;
+		}
+		if (Value.bHasBannedUntil)
+		{
+			Result.BannedUntil = HaivenBlueprintRestTypesDetail::ToUtf8(Value.BannedUntil);
+		}
+		if (Value.bHasCode)
+		{
+			Result.Code = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Code);
+		}
+		if (Value.bHasMessage)
+		{
+			Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
+		}
+		if (Value.bHasPermanent)
+		{
+			Result.Permanent = Value.Permanent;
+		}
+		if (Value.bHasPermission)
+		{
+			Result.Permission = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Permission);
+		}
+		if (Value.bHasReason)
+		{
+			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
+		}
+		if (Value.bHasReenableTicket)
+		{
+			Result.ReenableTicket = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReenableTicket);
+		}
+		if (Value.bHasRequestId)
+		{
+			Result.RequestId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RequestId);
+		}
+		if (Value.bHasSignInUrl)
+		{
+			Result.SignInUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SignInUrl);
+		}
+		if (Value.bHasStatus)
+		{
+			Result.Status = Value.Status;
 		}
 		return Result;
 	}
@@ -15715,10 +11579,20 @@ namespace Haiven::Blueprint
 	FHaivenRestSignupResponse FromCpp(const Haiven::RestTypes::SignupResponse& Value)
 	{
 		FHaivenRestSignupResponse Result;
+		Result.bHasAccessToken = Value.AccessToken.has_value();
+		if (Value.AccessToken)
+		{
+			Result.AccessToken = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AccessToken));
+		}
 		Result.bHasPendingChallenge = Value.PendingChallenge.has_value();
 		if (Value.PendingChallenge)
 		{
 			Result.PendingChallenge = FromCpp((*Value.PendingChallenge));
+		}
+		Result.bHasRefreshToken = Value.RefreshToken.has_value();
+		if (Value.RefreshToken)
+		{
+			Result.RefreshToken = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RefreshToken));
 		}
 		Result.bHasUsername = Value.Username.has_value();
 		if (Value.Username)
@@ -15731,9 +11605,17 @@ namespace Haiven::Blueprint
 	Haiven::RestTypes::SignupResponse ToCpp(const FHaivenRestSignupResponse& Value)
 	{
 		Haiven::RestTypes::SignupResponse Result;
+		if (Value.bHasAccessToken)
+		{
+			Result.AccessToken = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AccessToken);
+		}
 		if (Value.bHasPendingChallenge)
 		{
 			Result.PendingChallenge = ToCpp(Value.PendingChallenge);
+		}
+		if (Value.bHasRefreshToken)
+		{
+			Result.RefreshToken = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RefreshToken);
 		}
 		if (Value.bHasUsername)
 		{
@@ -16125,305 +12007,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestStudioAppHeader FromCpp(const Haiven::RestTypes::StudioAppHeader& Value)
-	{
-		FHaivenRestStudioAppHeader Result;
-		Result.bHasHeroImageUrl = Value.HeroImageUrl.has_value();
-		if (Value.HeroImageUrl)
-		{
-			Result.HeroImageUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.HeroImageUrl));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasPublicId = Value.PublicId.has_value();
-		if (Value.PublicId)
-		{
-			Result.PublicId = (*Value.PublicId);
-		}
-		Result.bHasRating = Value.Rating.has_value();
-		if (Value.Rating)
-		{
-			Result.Rating = (*Value.Rating);
-		}
-		Result.bHasStatus = Value.Status.has_value();
-		if (Value.Status)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
-		}
-		Result.bHasTotalPlayers = Value.TotalPlayers.has_value();
-		if (Value.TotalPlayers)
-		{
-			Result.TotalPlayers = (*Value.TotalPlayers);
-		}
-		Result.bHasTotalReviews = Value.TotalReviews.has_value();
-		if (Value.TotalReviews)
-		{
-			Result.TotalReviews = (*Value.TotalReviews);
-		}
-		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
-		if (Value.UpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
-		}
-		Result.bHasVersion = Value.Version.has_value();
-		if (Value.Version)
-		{
-			Result.Version = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Version));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::StudioAppHeader ToCpp(const FHaivenRestStudioAppHeader& Value)
-	{
-		Haiven::RestTypes::StudioAppHeader Result;
-		if (Value.bHasHeroImageUrl)
-		{
-			Result.HeroImageUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.HeroImageUrl);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasPublicId)
-		{
-			Result.PublicId = Value.PublicId;
-		}
-		if (Value.bHasRating)
-		{
-			Result.Rating = Value.Rating;
-		}
-		if (Value.bHasStatus)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
-		}
-		if (Value.bHasTotalPlayers)
-		{
-			Result.TotalPlayers = Value.TotalPlayers;
-		}
-		if (Value.bHasTotalReviews)
-		{
-			Result.TotalReviews = Value.TotalReviews;
-		}
-		if (Value.bHasUpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
-		}
-		if (Value.bHasVersion)
-		{
-			Result.Version = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Version);
-		}
-		return Result;
-	}
-
-	FHaivenRestStudioAppResponse FromCpp(const Haiven::RestTypes::StudioAppResponse& Value)
-	{
-		FHaivenRestStudioAppResponse Result;
-		Result.bHasAutoPublish = Value.AutoPublish.has_value();
-		if (Value.AutoPublish)
-		{
-			Result.AutoPublish = (*Value.AutoPublish);
-		}
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasIsEarlyAccess = Value.IsEarlyAccess.has_value();
-		if (Value.IsEarlyAccess)
-		{
-			Result.IsEarlyAccess = (*Value.IsEarlyAccess);
-		}
-		Result.bHasLongDescription = Value.LongDescription.has_value();
-		if (Value.LongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LongDescription));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasPublicId = Value.PublicId.has_value();
-		if (Value.PublicId)
-		{
-			Result.PublicId = (*Value.PublicId);
-		}
-		Result.bHasPublishedAt = Value.PublishedAt.has_value();
-		if (Value.PublishedAt)
-		{
-			Result.PublishedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.PublishedAt));
-		}
-		Result.bHasPublishers = Value.Publishers.has_value();
-		if (Value.Publishers)
-		{
-			for (const auto& Item : (*Value.Publishers))
-			{
-				Result.Publishers.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasReleaseDate = Value.ReleaseDate.has_value();
-		if (Value.ReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
-		}
-		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
-		if (Value.ReleaseKind)
-		{
-			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
-		}
-		Result.bHasSdkEnabled = Value.SdkEnabled.has_value();
-		if (Value.SdkEnabled)
-		{
-			Result.SdkEnabled = (*Value.SdkEnabled);
-		}
-		Result.bHasShortDescription = Value.ShortDescription.has_value();
-		if (Value.ShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ShortDescription));
-		}
-		Result.bHasStatus = Value.Status.has_value();
-		if (Value.Status)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
-		}
-		Result.bHasSteamId = Value.SteamId.has_value();
-		if (Value.SteamId)
-		{
-			Result.SteamId = (*Value.SteamId);
-		}
-		Result.bHasTemplateId = Value.TemplateId.has_value();
-		if (Value.TemplateId)
-		{
-			Result.TemplateId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.TemplateId));
-		}
-		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
-		if (Value.UpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::StudioAppResponse ToCpp(const FHaivenRestStudioAppResponse& Value)
-	{
-		Haiven::RestTypes::StudioAppResponse Result;
-		if (Value.bHasAutoPublish)
-		{
-			Result.AutoPublish = Value.AutoPublish;
-		}
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasIsEarlyAccess)
-		{
-			Result.IsEarlyAccess = Value.IsEarlyAccess;
-		}
-		if (Value.bHasLongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LongDescription);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasPublicId)
-		{
-			Result.PublicId = Value.PublicId;
-		}
-		if (Value.bHasPublishedAt)
-		{
-			Result.PublishedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.PublishedAt);
-		}
-		if (Value.bHasPublishers)
-		{
-			std::vector<std::string> PublishersItems;
-			PublishersItems.reserve(Value.Publishers.Num());
-			for (const auto& Item : Value.Publishers)
-			{
-				PublishersItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.Publishers = std::move(PublishersItems);
-		}
-		if (Value.bHasReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
-		}
-		if (Value.bHasReleaseKind)
-		{
-			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
-		}
-		if (Value.bHasSdkEnabled)
-		{
-			Result.SdkEnabled = Value.SdkEnabled;
-		}
-		if (Value.bHasShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ShortDescription);
-		}
-		if (Value.bHasStatus)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
-		}
-		if (Value.bHasSteamId)
-		{
-			Result.SteamId = Value.SteamId;
-		}
-		if (Value.bHasTemplateId)
-		{
-			Result.TemplateId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.TemplateId);
-		}
-		if (Value.bHasUpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
-		}
-		return Result;
-	}
-
-	FHaivenRestStudioCommunityRequest FromCpp(const Haiven::RestTypes::StudioCommunityRequest& Value)
-	{
-		FHaivenRestStudioCommunityRequest Result;
-		Result.bHasJoinPolicy = Value.JoinPolicy.has_value();
-		if (Value.JoinPolicy)
-		{
-			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.JoinPolicy));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.Visibility = HaivenBlueprintRestTypesDetail::FromUtf8(Value.Visibility);
-		return Result;
-	}
-
-	Haiven::RestTypes::StudioCommunityRequest ToCpp(const FHaivenRestStudioCommunityRequest& Value)
-	{
-		Haiven::RestTypes::StudioCommunityRequest Result;
-		if (Value.bHasJoinPolicy)
-		{
-			Result.JoinPolicy = HaivenBlueprintRestTypesDetail::ToUtf8(Value.JoinPolicy);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		Result.Visibility = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Visibility);
-		return Result;
-	}
-
 	FHaivenRestStudioMemberResponse FromCpp(const Haiven::RestTypes::StudioMemberResponse& Value)
 	{
 		FHaivenRestStudioMemberResponse Result;
@@ -16591,117 +12174,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestStudioResponse FromCpp(const Haiven::RestTypes::StudioResponse& Value)
-	{
-		FHaivenRestStudioResponse Result;
-		Result.bHasAbout = Value.About.has_value();
-		if (Value.About)
-		{
-			Result.About = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.About));
-		}
-		Result.bHasBackgroundImageUrl = Value.BackgroundImageUrl.has_value();
-		if (Value.BackgroundImageUrl)
-		{
-			Result.BackgroundImageUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.BackgroundImageUrl));
-		}
-		Result.bHasCreatedAt = Value.CreatedAt.has_value();
-		if (Value.CreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.CreatedAt));
-		}
-		Result.bHasEmail = Value.Email.has_value();
-		if (Value.Email)
-		{
-			Result.Email = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Email));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasOwnerUserId = Value.OwnerUserId.has_value();
-		if (Value.OwnerUserId)
-		{
-			Result.OwnerUserId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OwnerUserId));
-		}
-		Result.bHasProfileImageUrl = Value.ProfileImageUrl.has_value();
-		if (Value.ProfileImageUrl)
-		{
-			Result.ProfileImageUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ProfileImageUrl));
-		}
-		Result.bHasSlug = Value.Slug.has_value();
-		if (Value.Slug)
-		{
-			Result.Slug = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Slug));
-		}
-		Result.bHasUpdatedAt = Value.UpdatedAt.has_value();
-		if (Value.UpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.UpdatedAt));
-		}
-		Result.bHasWebsiteUrl = Value.WebsiteUrl.has_value();
-		if (Value.WebsiteUrl)
-		{
-			Result.WebsiteUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.WebsiteUrl));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::StudioResponse ToCpp(const FHaivenRestStudioResponse& Value)
-	{
-		Haiven::RestTypes::StudioResponse Result;
-		if (Value.bHasAbout)
-		{
-			Result.About = HaivenBlueprintRestTypesDetail::ToUtf8(Value.About);
-		}
-		if (Value.bHasBackgroundImageUrl)
-		{
-			Result.BackgroundImageUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.BackgroundImageUrl);
-		}
-		if (Value.bHasCreatedAt)
-		{
-			Result.CreatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.CreatedAt);
-		}
-		if (Value.bHasEmail)
-		{
-			Result.Email = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Email);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasOwnerUserId)
-		{
-			Result.OwnerUserId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OwnerUserId);
-		}
-		if (Value.bHasProfileImageUrl)
-		{
-			Result.ProfileImageUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ProfileImageUrl);
-		}
-		if (Value.bHasSlug)
-		{
-			Result.Slug = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Slug);
-		}
-		if (Value.bHasUpdatedAt)
-		{
-			Result.UpdatedAt = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UpdatedAt);
-		}
-		if (Value.bHasWebsiteUrl)
-		{
-			Result.WebsiteUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.WebsiteUrl);
-		}
-		return Result;
-	}
-
 	FHaivenRestSubmitRequest FromCpp(const Haiven::RestTypes::SubmitRequest& Value)
 	{
 		FHaivenRestSubmitRequest Result;
@@ -16780,357 +12252,17 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestSyncItem FromCpp(const Haiven::RestTypes::SyncItem& Value)
+	FHaivenRestTransferCommunityRequest FromCpp(const Haiven::RestTypes::TransferCommunityRequest& Value)
 	{
-		FHaivenRestSyncItem Result;
-		Result.bHasKind = Value.Kind.has_value();
-		if (Value.Kind)
-		{
-			Result.Kind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Kind));
-		}
-		Result.bHasReason = Value.Reason.has_value();
-		if (Value.Reason)
-		{
-			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
-		}
-		Result.bHasRef = Value.Ref.has_value();
-		if (Value.Ref)
-		{
-			Result.Ref = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Ref));
-		}
+		FHaivenRestTransferCommunityRequest Result;
+		Result.UserId = HaivenBlueprintRestTypesDetail::FromUtf8(Value.UserId);
 		return Result;
 	}
 
-	Haiven::RestTypes::SyncItem ToCpp(const FHaivenRestSyncItem& Value)
+	Haiven::RestTypes::TransferCommunityRequest ToCpp(const FHaivenRestTransferCommunityRequest& Value)
 	{
-		Haiven::RestTypes::SyncItem Result;
-		if (Value.bHasKind)
-		{
-			Result.Kind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Kind);
-		}
-		if (Value.bHasReason)
-		{
-			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
-		}
-		if (Value.bHasRef)
-		{
-			Result.Ref = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Ref);
-		}
-		return Result;
-	}
-
-	FHaivenRestSyncReport FromCpp(const Haiven::RestTypes::SyncReport& Value)
-	{
-		FHaivenRestSyncReport Result;
-		Result.bHasCreated = Value.Created.has_value();
-		if (Value.Created)
-		{
-			for (const auto& Item : (*Value.Created))
-			{
-				Result.Created.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasDropped = Value.Dropped.has_value();
-		if (Value.Dropped)
-		{
-			for (const auto& Item : (*Value.Dropped))
-			{
-				Result.Dropped.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasKept = Value.Kept.has_value();
-		if (Value.Kept)
-		{
-			for (const auto& Item : (*Value.Kept))
-			{
-				Result.Kept.Add(FromCpp(Item));
-			}
-		}
-		Result.bHasSkipped = Value.Skipped.has_value();
-		if (Value.Skipped)
-		{
-			for (const auto& Item : (*Value.Skipped))
-			{
-				Result.Skipped.Add(FromCpp(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::SyncReport ToCpp(const FHaivenRestSyncReport& Value)
-	{
-		Haiven::RestTypes::SyncReport Result;
-		if (Value.bHasCreated)
-		{
-			std::vector<Haiven::RestTypes::SyncItem> CreatedItems;
-			CreatedItems.reserve(Value.Created.Num());
-			for (const auto& Item : Value.Created)
-			{
-				CreatedItems.push_back(ToCpp(Item));
-			}
-			Result.Created = std::move(CreatedItems);
-		}
-		if (Value.bHasDropped)
-		{
-			std::vector<Haiven::RestTypes::SyncItem> DroppedItems;
-			DroppedItems.reserve(Value.Dropped.Num());
-			for (const auto& Item : Value.Dropped)
-			{
-				DroppedItems.push_back(ToCpp(Item));
-			}
-			Result.Dropped = std::move(DroppedItems);
-		}
-		if (Value.bHasKept)
-		{
-			std::vector<Haiven::RestTypes::SyncItem> KeptItems;
-			KeptItems.reserve(Value.Kept.Num());
-			for (const auto& Item : Value.Kept)
-			{
-				KeptItems.push_back(ToCpp(Item));
-			}
-			Result.Kept = std::move(KeptItems);
-		}
-		if (Value.bHasSkipped)
-		{
-			std::vector<Haiven::RestTypes::SyncItem> SkippedItems;
-			SkippedItems.reserve(Value.Skipped.Num());
-			for (const auto& Item : Value.Skipped)
-			{
-				SkippedItems.push_back(ToCpp(Item));
-			}
-			Result.Skipped = std::move(SkippedItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestSyncRequest FromCpp(const Haiven::RestTypes::SyncRequest& Value)
-	{
-		FHaivenRestSyncRequest Result;
-		Result.bHasManifestDigest = Value.ManifestDigest.has_value();
-		if (Value.ManifestDigest)
-		{
-			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ManifestDigest));
-		}
-		Result.bHasSdkRelease = Value.SdkRelease.has_value();
-		if (Value.SdkRelease)
-		{
-			Result.SdkRelease = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkRelease));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::SyncRequest ToCpp(const FHaivenRestSyncRequest& Value)
-	{
-		Haiven::RestTypes::SyncRequest Result;
-		if (Value.bHasManifestDigest)
-		{
-			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ManifestDigest);
-		}
-		if (Value.bHasSdkRelease)
-		{
-			Result.SdkRelease = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkRelease);
-		}
-		return Result;
-	}
-
-	FHaivenRestSyncResponse FromCpp(const Haiven::RestTypes::SyncResponse& Value)
-	{
-		FHaivenRestSyncResponse Result;
-		Result.bHasReport = Value.Report.has_value();
-		if (Value.Report)
-		{
-			Result.Report = FromCpp((*Value.Report));
-		}
-		Result.bHasSettings = Value.Settings.has_value();
-		if (Value.Settings)
-		{
-			Result.Settings = FromCpp((*Value.Settings));
-		}
-		Result.bHasTemplate = Value.Template.has_value();
-		if (Value.Template)
-		{
-			Result.Template = FromCpp((*Value.Template));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::SyncResponse ToCpp(const FHaivenRestSyncResponse& Value)
-	{
-		Haiven::RestTypes::SyncResponse Result;
-		if (Value.bHasReport)
-		{
-			Result.Report = ToCpp(Value.Report);
-		}
-		if (Value.bHasSettings)
-		{
-			Result.Settings = ToCpp(Value.Settings);
-		}
-		if (Value.bHasTemplate)
-		{
-			Result.Template = ToCpp(Value.Template);
-		}
-		return Result;
-	}
-
-	FHaivenRestTemplateAppReviewErrorResponse FromCpp(const Haiven::RestTypes::TemplateAppReviewErrorResponse& Value)
-	{
-		FHaivenRestTemplateAppReviewErrorResponse Result;
-		Result.bHasCode = Value.Code.has_value();
-		if (Value.Code)
-		{
-			Result.Code = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Code));
-		}
-		Result.bHasMessage = Value.Message.has_value();
-		if (Value.Message)
-		{
-			Result.Message = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Message));
-		}
-		Result.bHasReason = Value.Reason.has_value();
-		if (Value.Reason)
-		{
-			Result.Reason = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Reason));
-		}
-		Result.bHasRequestId = Value.RequestId.has_value();
-		if (Value.RequestId)
-		{
-			Result.RequestId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.RequestId));
-		}
-		Result.bHasStatus = Value.Status.has_value();
-		if (Value.Status)
-		{
-			Result.Status = (*Value.Status);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::TemplateAppReviewErrorResponse ToCpp(const FHaivenRestTemplateAppReviewErrorResponse& Value)
-	{
-		Haiven::RestTypes::TemplateAppReviewErrorResponse Result;
-		if (Value.bHasCode)
-		{
-			Result.Code = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Code);
-		}
-		if (Value.bHasMessage)
-		{
-			Result.Message = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Message);
-		}
-		if (Value.bHasReason)
-		{
-			Result.Reason = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Reason);
-		}
-		if (Value.bHasRequestId)
-		{
-			Result.RequestId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.RequestId);
-		}
-		if (Value.bHasStatus)
-		{
-			Result.Status = Value.Status;
-		}
-		return Result;
-	}
-
-	FHaivenRestTemplateSummary FromCpp(const Haiven::RestTypes::TemplateSummary& Value)
-	{
-		FHaivenRestTemplateSummary Result;
-		Result.bHasAppDefaultName = Value.AppDefaultName.has_value();
-		if (Value.AppDefaultName)
-		{
-			Result.AppDefaultName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AppDefaultName));
-		}
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		Result.bHasEngine = Value.Engine.has_value();
-		if (Value.Engine)
-		{
-			Result.Engine = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Engine));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasInstalledAppId = Value.InstalledAppId.has_value();
-		if (Value.InstalledAppId)
-		{
-			Result.InstalledAppId = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.InstalledAppId));
-		}
-		Result.bHasManifestDigest = Value.ManifestDigest.has_value();
-		if (Value.ManifestDigest)
-		{
-			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ManifestDigest));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::TemplateSummary ToCpp(const FHaivenRestTemplateSummary& Value)
-	{
-		Haiven::RestTypes::TemplateSummary Result;
-		if (Value.bHasAppDefaultName)
-		{
-			Result.AppDefaultName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AppDefaultName);
-		}
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		}
-		if (Value.bHasEngine)
-		{
-			Result.Engine = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Engine);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasInstalledAppId)
-		{
-			Result.InstalledAppId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.InstalledAppId);
-		}
-		if (Value.bHasManifestDigest)
-		{
-			Result.ManifestDigest = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ManifestDigest);
-		}
-		return Result;
-	}
-
-	FHaivenRestTemplateList FromCpp(const Haiven::RestTypes::TemplateList& Value)
-	{
-		FHaivenRestTemplateList Result;
-		Result.bHasSdkRelease = Value.SdkRelease.has_value();
-		if (Value.SdkRelease)
-		{
-			Result.SdkRelease = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.SdkRelease));
-		}
-		Result.bHasTemplates = Value.Templates.has_value();
-		if (Value.Templates)
-		{
-			for (const auto& Item : (*Value.Templates))
-			{
-				Result.Templates.Add(FromCpp(Item));
-			}
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::TemplateList ToCpp(const FHaivenRestTemplateList& Value)
-	{
-		Haiven::RestTypes::TemplateList Result;
-		if (Value.bHasSdkRelease)
-		{
-			Result.SdkRelease = HaivenBlueprintRestTypesDetail::ToUtf8(Value.SdkRelease);
-		}
-		if (Value.bHasTemplates)
-		{
-			std::vector<Haiven::RestTypes::TemplateSummary> TemplatesItems;
-			TemplatesItems.reserve(Value.Templates.Num());
-			for (const auto& Item : Value.Templates)
-			{
-				TemplatesItems.push_back(ToCpp(Item));
-			}
-			Result.Templates = std::move(TemplatesItems);
-		}
+		Haiven::RestTypes::TransferCommunityRequest Result;
+		Result.UserId = HaivenBlueprintRestTypesDetail::ToUtf8(Value.UserId);
 		return Result;
 	}
 
@@ -17181,228 +12313,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasCount)
 		{
 			Result.Count = Value.Count;
-		}
-		return Result;
-	}
-
-	FHaivenRestUpdateAppRequest FromCpp(const Haiven::RestTypes::UpdateAppRequest& Value)
-	{
-		FHaivenRestUpdateAppRequest Result;
-		Result.bHasAutoPublish = Value.AutoPublish.has_value();
-		if (Value.AutoPublish)
-		{
-			Result.AutoPublish = (*Value.AutoPublish);
-		}
-		Result.bHasIsEarlyAccess = Value.IsEarlyAccess.has_value();
-		if (Value.IsEarlyAccess)
-		{
-			Result.IsEarlyAccess = (*Value.IsEarlyAccess);
-		}
-		Result.bHasLongDescription = Value.LongDescription.has_value();
-		if (Value.LongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LongDescription));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasPublishers = Value.Publishers.has_value();
-		if (Value.Publishers)
-		{
-			for (const auto& Item : (*Value.Publishers))
-			{
-				Result.Publishers.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasReleaseDate = Value.ReleaseDate.has_value();
-		if (Value.ReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
-		}
-		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
-		if (Value.ReleaseKind)
-		{
-			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
-		}
-		Result.bHasShortDescription = Value.ShortDescription.has_value();
-		if (Value.ShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ShortDescription));
-		}
-		Result.bHasSteamId = Value.SteamId.has_value();
-		if (Value.SteamId)
-		{
-			Result.SteamId = (*Value.SteamId);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::UpdateAppRequest ToCpp(const FHaivenRestUpdateAppRequest& Value)
-	{
-		Haiven::RestTypes::UpdateAppRequest Result;
-		if (Value.bHasAutoPublish)
-		{
-			Result.AutoPublish = Value.AutoPublish;
-		}
-		if (Value.bHasIsEarlyAccess)
-		{
-			Result.IsEarlyAccess = Value.IsEarlyAccess;
-		}
-		if (Value.bHasLongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LongDescription);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasPublishers)
-		{
-			std::vector<std::string> PublishersItems;
-			PublishersItems.reserve(Value.Publishers.Num());
-			for (const auto& Item : Value.Publishers)
-			{
-				PublishersItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.Publishers = std::move(PublishersItems);
-		}
-		if (Value.bHasReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
-		}
-		if (Value.bHasReleaseKind)
-		{
-			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
-		}
-		if (Value.bHasShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ShortDescription);
-		}
-		if (Value.bHasSteamId)
-		{
-			Result.SteamId = Value.SteamId;
-		}
-		return Result;
-	}
-
-	FHaivenRestUpdateAppRow FromCpp(const Haiven::RestTypes::UpdateAppRow& Value)
-	{
-		FHaivenRestUpdateAppRow Result;
-		Result.bHasAutoPublish = Value.AutoPublish.has_value();
-		if (Value.AutoPublish)
-		{
-			Result.AutoPublish = (*Value.AutoPublish);
-		}
-		Result.bHasIsEarlyAccess = Value.IsEarlyAccess.has_value();
-		if (Value.IsEarlyAccess)
-		{
-			Result.IsEarlyAccess = (*Value.IsEarlyAccess);
-		}
-		Result.bHasLongDescription = Value.LongDescription.has_value();
-		if (Value.LongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LongDescription));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		Result.bHasPublicId = Value.PublicId.has_value();
-		if (Value.PublicId)
-		{
-			Result.PublicId = (*Value.PublicId);
-		}
-		Result.bHasPublishers = Value.Publishers.has_value();
-		if (Value.Publishers)
-		{
-			for (const auto& Item : (*Value.Publishers))
-			{
-				Result.Publishers.Add(HaivenBlueprintRestTypesDetail::FromUtf8(Item));
-			}
-		}
-		Result.bHasReleaseDate = Value.ReleaseDate.has_value();
-		if (Value.ReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseDate));
-		}
-		Result.bHasReleaseKind = Value.ReleaseKind.has_value();
-		if (Value.ReleaseKind)
-		{
-			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ReleaseKind));
-		}
-		Result.bHasShortDescription = Value.ShortDescription.has_value();
-		if (Value.ShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ShortDescription));
-		}
-		Result.bHasStatus = Value.Status.has_value();
-		if (Value.Status)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Status));
-		}
-		Result.bHasSteamId = Value.SteamId.has_value();
-		if (Value.SteamId)
-		{
-			Result.SteamId = (*Value.SteamId);
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::UpdateAppRow ToCpp(const FHaivenRestUpdateAppRow& Value)
-	{
-		Haiven::RestTypes::UpdateAppRow Result;
-		if (Value.bHasAutoPublish)
-		{
-			Result.AutoPublish = Value.AutoPublish;
-		}
-		if (Value.bHasIsEarlyAccess)
-		{
-			Result.IsEarlyAccess = Value.IsEarlyAccess;
-		}
-		if (Value.bHasLongDescription)
-		{
-			Result.LongDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LongDescription);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		if (Value.bHasPublicId)
-		{
-			Result.PublicId = Value.PublicId;
-		}
-		if (Value.bHasPublishers)
-		{
-			std::vector<std::string> PublishersItems;
-			PublishersItems.reserve(Value.Publishers.Num());
-			for (const auto& Item : Value.Publishers)
-			{
-				PublishersItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
-			}
-			Result.Publishers = std::move(PublishersItems);
-		}
-		if (Value.bHasReleaseDate)
-		{
-			Result.ReleaseDate = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseDate);
-		}
-		if (Value.bHasReleaseKind)
-		{
-			Result.ReleaseKind = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ReleaseKind);
-		}
-		if (Value.bHasShortDescription)
-		{
-			Result.ShortDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ShortDescription);
-		}
-		if (Value.bHasStatus)
-		{
-			Result.Status = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Status);
-		}
-		if (Value.bHasSteamId)
-		{
-			Result.SteamId = Value.SteamId;
 		}
 		return Result;
 	}
@@ -17560,150 +12470,6 @@ namespace Haiven::Blueprint
 		return Result;
 	}
 
-	FHaivenRestUpdateExternalLinkRow FromCpp(const Haiven::RestTypes::UpdateExternalLinkRow& Value)
-	{
-		FHaivenRestUpdateExternalLinkRow Result;
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasLabel = Value.Label.has_value();
-		if (Value.Label)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Label));
-		}
-		Result.bHasLink = Value.Link.has_value();
-		if (Value.Link)
-		{
-			Result.Link = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Link));
-		}
-		Result.bHasLinkType = Value.LinkType.has_value();
-		if (Value.LinkType)
-		{
-			Result.LinkType = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.LinkType));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::UpdateExternalLinkRow ToCpp(const FHaivenRestUpdateExternalLinkRow& Value)
-	{
-		Haiven::RestTypes::UpdateExternalLinkRow Result;
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasLabel)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Label);
-		}
-		if (Value.bHasLink)
-		{
-			Result.Link = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Link);
-		}
-		if (Value.bHasLinkType)
-		{
-			Result.LinkType = HaivenBlueprintRestTypesDetail::ToUtf8(Value.LinkType);
-		}
-		return Result;
-	}
-
-	FHaivenRestUpdateExternalLinks FromCpp(const Haiven::RestTypes::UpdateExternalLinks& Value)
-	{
-		FHaivenRestUpdateExternalLinks Result;
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasLabel = Value.Label.has_value();
-		if (Value.Label)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Label));
-		}
-		Result.bHasLink = Value.Link.has_value();
-		if (Value.Link)
-		{
-			Result.Link = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Link));
-		}
-		Result.bHasType = Value.Type.has_value();
-		if (Value.Type)
-		{
-			Result.Type = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Type));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::UpdateExternalLinks ToCpp(const FHaivenRestUpdateExternalLinks& Value)
-	{
-		Haiven::RestTypes::UpdateExternalLinks Result;
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasLabel)
-		{
-			Result.Label = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Label);
-		}
-		if (Value.bHasLink)
-		{
-			Result.Link = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Link);
-		}
-		if (Value.bHasType)
-		{
-			Result.Type = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Type);
-		}
-		return Result;
-	}
-
-	FHaivenRestUpdateItemRequest FromCpp(const Haiven::RestTypes::UpdateItemRequest& Value)
-	{
-		FHaivenRestUpdateItemRequest Result;
-		Result.bHasAssetRef = Value.AssetRef.has_value();
-		if (Value.AssetRef)
-		{
-			Result.AssetRef = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.AssetRef));
-		}
-		Result.bHasConsumeAccess = Value.ConsumeAccess.has_value();
-		if (Value.ConsumeAccess)
-		{
-			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.ConsumeAccess));
-		}
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		Result.bHasGrantAccess = Value.GrantAccess.has_value();
-		if (Value.GrantAccess)
-		{
-			Result.GrantAccess = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.GrantAccess));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::UpdateItemRequest ToCpp(const FHaivenRestUpdateItemRequest& Value)
-	{
-		Haiven::RestTypes::UpdateItemRequest Result;
-		if (Value.bHasAssetRef)
-		{
-			Result.AssetRef = HaivenBlueprintRestTypesDetail::ToUtf8(Value.AssetRef);
-		}
-		if (Value.bHasConsumeAccess)
-		{
-			Result.ConsumeAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.ConsumeAccess);
-		}
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
-		}
-		if (Value.bHasGrantAccess)
-		{
-			Result.GrantAccess = HaivenBlueprintRestTypesDetail::ToUtf8(Value.GrantAccess);
-		}
-		return Result;
-	}
-
 	FHaivenRestUpdateRequest FromCpp(const Haiven::RestTypes::UpdateRequest& Value)
 	{
 		FHaivenRestUpdateRequest Result;
@@ -17747,36 +12513,6 @@ namespace Haiven::Blueprint
 		if (Value.bHasVisibility)
 		{
 			Result.Visibility = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Visibility);
-		}
-		return Result;
-	}
-
-	FHaivenRestUpdateRewardRequest FromCpp(const Haiven::RestTypes::UpdateRewardRequest& Value)
-	{
-		FHaivenRestUpdateRewardRequest Result;
-		Result.bHasActive = Value.Active.has_value();
-		if (Value.Active)
-		{
-			Result.Active = (*Value.Active);
-		}
-		Result.bHasDisplayName = Value.DisplayName.has_value();
-		if (Value.DisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.DisplayName));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::UpdateRewardRequest ToCpp(const FHaivenRestUpdateRewardRequest& Value)
-	{
-		Haiven::RestTypes::UpdateRewardRequest Result;
-		if (Value.bHasActive)
-		{
-			Result.Active = Value.Active;
-		}
-		if (Value.bHasDisplayName)
-		{
-			Result.DisplayName = HaivenBlueprintRestTypesDetail::ToUtf8(Value.DisplayName);
 		}
 		return Result;
 	}
@@ -17834,159 +12570,6 @@ namespace Haiven::Blueprint
 				PermissionsItems.push_back(HaivenBlueprintRestTypesDetail::ToUtf8(Item));
 			}
 			Result.Permissions = std::move(PermissionsItems);
-		}
-		return Result;
-	}
-
-	FHaivenRestUpdateStudioRequest FromCpp(const Haiven::RestTypes::UpdateStudioRequest& Value)
-	{
-		FHaivenRestUpdateStudioRequest Result;
-		Result.bHasAbout = Value.About.has_value();
-		if (Value.About)
-		{
-			Result.About = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.About));
-		}
-		Result.bHasEmail = Value.Email.has_value();
-		if (Value.Email)
-		{
-			Result.Email = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Email));
-		}
-		Result.bHasWebsiteUrl = Value.WebsiteUrl.has_value();
-		if (Value.WebsiteUrl)
-		{
-			Result.WebsiteUrl = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.WebsiteUrl));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::UpdateStudioRequest ToCpp(const FHaivenRestUpdateStudioRequest& Value)
-	{
-		Haiven::RestTypes::UpdateStudioRequest Result;
-		if (Value.bHasAbout)
-		{
-			Result.About = HaivenBlueprintRestTypesDetail::ToUtf8(Value.About);
-		}
-		if (Value.bHasEmail)
-		{
-			Result.Email = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Email);
-		}
-		if (Value.bHasWebsiteUrl)
-		{
-			Result.WebsiteUrl = HaivenBlueprintRestTypesDetail::ToUtf8(Value.WebsiteUrl);
-		}
-		return Result;
-	}
-
-	FHaivenRestUpdateStudioRow FromCpp(const Haiven::RestTypes::UpdateStudioRow& Value)
-	{
-		FHaivenRestUpdateStudioRow Result;
-		Result.bHasAbout = Value.About.has_value();
-		if (Value.About)
-		{
-			Result.About = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.About));
-		}
-		Result.bHasEmail = Value.Email.has_value();
-		if (Value.Email)
-		{
-			Result.Email = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Email));
-		}
-		Result.bHasName = Value.Name.has_value();
-		if (Value.Name)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Name));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::UpdateStudioRow ToCpp(const FHaivenRestUpdateStudioRow& Value)
-	{
-		Haiven::RestTypes::UpdateStudioRow Result;
-		if (Value.bHasAbout)
-		{
-			Result.About = HaivenBlueprintRestTypesDetail::ToUtf8(Value.About);
-		}
-		if (Value.bHasEmail)
-		{
-			Result.Email = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Email);
-		}
-		if (Value.bHasName)
-		{
-			Result.Name = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Name);
-		}
-		return Result;
-	}
-
-	FHaivenRestUpdateSystemRequirementsRequest FromCpp(const Haiven::RestTypes::UpdateSystemRequirementsRequest& Value)
-	{
-		FHaivenRestUpdateSystemRequirementsRequest Result;
-		Result.bHasGraphics = Value.Graphics.has_value();
-		if (Value.Graphics)
-		{
-			Result.Graphics = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Graphics));
-		}
-		Result.bHasId = Value.Id.has_value();
-		if (Value.Id)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Id));
-		}
-		Result.bHasMemory = Value.Memory.has_value();
-		if (Value.Memory)
-		{
-			Result.Memory = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Memory));
-		}
-		Result.bHasNotes = Value.Notes.has_value();
-		if (Value.Notes)
-		{
-			Result.Notes = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Notes));
-		}
-		Result.bHasOsDescription = Value.OsDescription.has_value();
-		if (Value.OsDescription)
-		{
-			Result.OsDescription = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.OsDescription));
-		}
-		Result.bHasProcessor = Value.Processor.has_value();
-		if (Value.Processor)
-		{
-			Result.Processor = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Processor));
-		}
-		Result.bHasStorage = Value.Storage.has_value();
-		if (Value.Storage)
-		{
-			Result.Storage = HaivenBlueprintRestTypesDetail::FromUtf8((*Value.Storage));
-		}
-		return Result;
-	}
-
-	Haiven::RestTypes::UpdateSystemRequirementsRequest ToCpp(const FHaivenRestUpdateSystemRequirementsRequest& Value)
-	{
-		Haiven::RestTypes::UpdateSystemRequirementsRequest Result;
-		if (Value.bHasGraphics)
-		{
-			Result.Graphics = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Graphics);
-		}
-		if (Value.bHasId)
-		{
-			Result.Id = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Id);
-		}
-		if (Value.bHasMemory)
-		{
-			Result.Memory = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Memory);
-		}
-		if (Value.bHasNotes)
-		{
-			Result.Notes = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Notes);
-		}
-		if (Value.bHasOsDescription)
-		{
-			Result.OsDescription = HaivenBlueprintRestTypesDetail::ToUtf8(Value.OsDescription);
-		}
-		if (Value.bHasProcessor)
-		{
-			Result.Processor = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Processor);
-		}
-		if (Value.bHasStorage)
-		{
-			Result.Storage = HaivenBlueprintRestTypesDetail::ToUtf8(Value.Storage);
 		}
 		return Result;
 	}

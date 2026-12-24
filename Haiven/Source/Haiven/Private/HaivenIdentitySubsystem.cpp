@@ -207,7 +207,8 @@ void UHaivenSubsystem::LoadMotd(const FString& IntegrationId)
 		return;
 	}
 	const Haiven::FIdentityReadTicket Ticket = Identity->BeginMotdRead();
-	const FHaivenRestRequest Operation = ToUnreal(Haiven::Rest::GetMotd(HaivenIdentitySubsystemDetail::ToUtf8(IntegrationId)));
+	const FHaivenRestRequest Operation = ToUnreal(Haiven::Rest::GetMotd(
+		std::nullopt, HaivenIdentitySubsystemDetail::ToUtf8(IntegrationId)));
 	TWeakObjectPtr<UHaivenSubsystem> WeakThis(this);
 	RequestPublic(Operation.Method, Operation.Path, Operation.Body, FHaivenHttpComplete::CreateLambda(
 		[WeakThis, Ticket](const FHaivenHttpResult& Reply)
